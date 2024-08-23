@@ -1,0 +1,81 @@
+package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public abstract class Giocatore {
+
+	private String nome;
+	private int posizione;
+	private int portafoglio;
+	private boolean inPrigione;
+	private int turniInPrigione;
+	private List<Proprietà> myProprietà;
+	private List<Stazioni> myStazioni;
+	private List<Servizi> myServizi;
+
+	public Giocatore(String n) {
+		nome = n;
+		posizione = 0;
+		portafoglio = 500;
+		inPrigione = false;
+		turniInPrigione = 0;
+		myProprietà = new ArrayList<>();
+		myStazioni = new ArrayList<>();
+		myServizi = new ArrayList<>();
+	}
+	
+	public String getNome() {
+		return nome;
+	}
+	
+	public int getPosizione() {
+		return posizione;
+	}
+	
+	public void setPosizione(int p) {
+		posizione=p;
+	}
+	
+	public int getPortafoglio() {
+		return portafoglio;
+	}
+	
+	public void setPortafoglio(int p) {
+		portafoglio=p;
+	}
+	
+	public boolean getInPrigione() {
+		return inPrigione;
+	}
+	
+	public void setInPrigione(boolean p) {
+		inPrigione=p;
+	}
+	
+	public int getTurniInPrigione() {
+		return turniInPrigione;
+	}
+	
+	public void setTurniInPrigione(int t) {
+		turniInPrigione=t;
+	}
+	
+	public List<Proprietà> getMyProprietà(){
+		return myProprietà;
+	}
+	
+	public List<Stazioni> getMyStazioni(){
+		return myStazioni;
+	}
+	
+	public List<Servizi> getMyServizi(){
+		return myServizi;
+	}
+
+	@Override
+	public String toString() {
+		return "Nome: " + this.nome + " - Soldi: " + this.portafoglio + " - Posizione: " + this.posizione;
+	}
+
+}
