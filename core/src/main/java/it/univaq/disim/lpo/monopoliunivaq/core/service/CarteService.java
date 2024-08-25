@@ -1,9 +1,10 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Carte;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
-public interface CarteService <T extends Carte>{
+@FunctionalInterface
+public interface CarteService{
 	
-	public void creaMazzo(T c);
+	public void creaMazzo(TabelloneImpl ti);
 
 }

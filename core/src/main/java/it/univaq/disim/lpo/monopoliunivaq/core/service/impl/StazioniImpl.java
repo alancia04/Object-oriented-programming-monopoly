@@ -1,11 +1,10 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
-public class StazioniImpl implements CasellaService, CaselleProprietàService {
+public class StazioniImpl implements CasellaService, CaselleProprietàService{
 
 	@Override
 	public void controllaGruppo() {
@@ -21,7 +20,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	}
 
 	@Override
-	public void azioni(Giocatore g, TabelloneSingleton t) {
+	public void azioni(Giocatore g) {
 
 	}
 

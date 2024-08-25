@@ -32,7 +32,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		
 	}
 	
-	public void conseguenzaAcquistoProprietà(CaselleProprietà c) {	//Con generics???
+	public void conseguenzaAcquistoProprietà(Giocatore g, CaselleProprietà c) {	//Con generics???
 	
 	}
 	
@@ -54,12 +54,12 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	// Operazioni
 	
 	@Override
-	public void paga(int a) {
+	public void paga(Giocatore g, int a) {
 		
 	}
 	
 	@Override
-	public void incassa(int a) {
+	public void incassa(Giocatore g, int a) {
 		
 	}
 

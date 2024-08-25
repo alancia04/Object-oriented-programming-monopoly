@@ -25,7 +25,7 @@ public class GiocoImpl {
 		tastiera=TastieraSingleton.getIstanza();
 	}
 
-	public void iniziaPartita() {
+	public void iniziaPartita(TabelloneImpl tabImpl) {
 
 		System.out.println("Benvenuto a MonopoliUnivaq!");
 
@@ -40,16 +40,15 @@ public class GiocoImpl {
 			System.out.println(elem);
 		System.out.println("");
 
-		TabelloneImpl tabImpl = new TabelloneImpl(gioco.getTabellone());
 		tabImpl.creaTabellone(n);
 		System.out.println("Tabellone: ");
 		System.out.println(gioco.getTabellone().getCorrispondenza());
 		System.out.println("");
 
 		ImprevistiImpl ii = new ImprevistiImpl();
-		ii.creaMazzo(gioco.getTabellone().getImprevisti());
+		ii.creaMazzo(tabImpl);
 		ProbabilitàImpl pi = new ProbabilitàImpl();
-		pi.creaMazzo(gioco.getTabellone().getProbabilità());
+		pi.creaMazzo(tabImpl);
 
 		gioco.setGiocatori(ordinaGiocatori(gioco.getGiocatori()));
 		System.out.println("");
@@ -133,7 +132,7 @@ public class GiocoImpl {
 	}
 
 	//Magari da ottimizzare senza isVirtuale e con metodi generics (?)
-	public void gioco() {
+	public void gioco(TabelloneImpl tab) {
 
 		Giocatore gTurno = null;
 		boolean isVirtuale=false;
@@ -144,13 +143,13 @@ public class GiocoImpl {
 	            if (n.name().equalsIgnoreCase(gTurno.getNome())) {
 	            	isVirtuale=true;
 	            	VirtualeImpl vi=new VirtualeImpl();
-	            	vi.mosseTurno(gTurno);
+	            	vi.mosseTurno(gTurno,tab);
 	            	break;
 	            }
 	        }
 			if(!isVirtuale) {
            	 UmanoImpl ui=new UmanoImpl();
-           	 ui.mosseTurno(gTurno);
+           	 ui.mosseTurno(gTurno,tab);
             }
 		}
 

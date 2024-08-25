@@ -6,7 +6,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
 	@Override
-	public void mosseTurno(Giocatore g) {
+	public void mosseTurno(Giocatore g,TabelloneImpl tab) {
 
 	}
 

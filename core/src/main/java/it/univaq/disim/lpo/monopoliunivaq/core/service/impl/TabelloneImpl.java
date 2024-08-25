@@ -1,5 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.HashMap;
+
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -7,6 +9,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
@@ -16,13 +19,25 @@ public class TabelloneImpl {
 	
 	// E' un po' cheattare, non so ancora bene come gestire dataModel e Impl
 	private TabelloneSingleton tabellone;
+	private HashMap<Integer,CasellaService> mappaImpl;
 	
-	public TabelloneImpl(TabelloneSingleton t) {
-		tabellone=t;
+	public TabelloneImpl() {
+		tabellone=TabelloneSingleton.getIstanza();
+		mappaImpl=new HashMap<>();
 	}
+	
+	public HashMap<Integer,CasellaService> getMappaImpl(){
+		return mappaImpl;
+	}
+
+	
 	
 	public Casella controllaPosizione(Giocatore g) {
 		return tabellone.getCorrispondenza().get(g.getPosizione());
+	}
+	
+	public void attivaCasella(Giocatore g) {
+		mappaImpl.get(g.getPosizione()).azioni(g);
 	}
 	
 	public void creaTabellone(int n) {
@@ -59,26 +74,40 @@ public class TabelloneImpl {
 		int indice = 0;
 		int iProprietà = 0;
 		int iStazioniServizi = 0;
-		tabellone.getCorrispondenza().put(indice++, tabellone.getVia());
+		
+		tabellone.getCorrispondenza().put(indice, tabellone.getVia());
+		mappaImpl.put(indice++, new ViaImpl());
+		
 		for (int i = 0; i < n; i++) { // Per ogni giocatore ripeto il set di caselle
 
-			tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
+			tabellone.getCorrispondenza().put(indice, tabellone.getTasse());
+			mappaImpl.put(indice++, new TasseImpl());
 
-			for (int j = 0; j < 3; j++) 
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
-
-			tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
-
-			tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioniServizi));
-
-			for (int j = 0; j < 3; j++) 
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
-
-			tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
-
+			for (int j = 0; j < 3; j++) {
+				tabellone.getCorrispondenza().put(indice, tabellone.getListaProprietà().get(iProprietà++));
+				mappaImpl.put(indice++, new ProprietàImpl());
+			}	
+				
+			tabellone.getCorrispondenza().put(indice, tabellone.getImprevisti());
+			mappaImpl.put(indice++, new ImprevistiImpl());
+			
+			tabellone.getCorrispondenza().put(indice, tabellone.getListaStazioni().get(iStazioniServizi));
+			mappaImpl.put(indice++, new StazioniImpl());
+			
+			for (int j = 0; j < 3; j++) { 
+				tabellone.getCorrispondenza().put(indice, tabellone.getListaProprietà().get(iProprietà++));
+				mappaImpl.put(indice++, new ProprietàImpl());
+			}	
+				
+			tabellone.getCorrispondenza().put(indice, tabellone.getProbabilità());
+			mappaImpl.put(indice++, new ProbabilitàImpl());
+			
 			if (i % 2 == 0) { // Ogni 2 giocatori aggiungo un servizio e una prigione
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaServizi().get(iStazioniServizi++));
-				tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
+				tabellone.getCorrispondenza().put(indice, tabellone.getListaServizi().get(iStazioniServizi++));
+				mappaImpl.put(indice++, new ServiziImpl());
+				
+				tabellone.getCorrispondenza().put(indice, tabellone.getPrigioni());
+				mappaImpl.put(indice++, new PrigioniImpl());
 			}
 				
 		}

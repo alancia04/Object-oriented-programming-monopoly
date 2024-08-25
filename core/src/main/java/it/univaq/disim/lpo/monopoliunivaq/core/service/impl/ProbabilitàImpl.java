@@ -1,20 +1,76 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.Random;
+
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Probabilità;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CarteService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
 
-public class ProbabilitàImpl implements CasellaService, CarteService <Probabilità>{
+public class ProbabilitàImpl implements CasellaService, CarteService{
 
+	private Random cartaPescata;
+	
+	public ProbabilitàImpl() {
+		cartaPescata=new Random();
+	}
+	
+	//Ottimizza con metodo static (?)
 	@Override
-	public void creaMazzo(Probabilità prob) {
-		//crea la mappa da zero e alla fine fai setMappa
+	public void creaMazzo(TabelloneImpl ti) {
+
+		GiocatoreImpl gi=new GiocatoreImpl();
+		TabelloneSingleton tab=TabelloneSingleton.getIstanza();
+		int i = 0;
+		// GUADAGNA50
+		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
+			System.out.println("Guadagni 50$. ");
+			gi.incassa(g, 50);
+		});
+		// PAGA50
+		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
+			System.out.println("Paga 50$ alla banca. ");
+			gi.paga(g, 50);
+		});
+		// GUADAGNA100
+		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
+			System.out.println("Guadagni 100$. ");
+			gi.incassa(g, 100);
+		});
+		// PAGA100
+		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
+			System.out.println("Paga 100$ alla banca. ");
+			gi.paga(g, 100);
+		});
+		// VAIAP12
+		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
+			System.out.println("Vai a P12. ");
+			int j = 0;
+			while (!(tab.getCorrispondenza().get(j).getNome().equals("P12")))
+				j++;
+			g.setPosizione(j);
+			ti.attivaCasella(g);
+		});
+		//VAIALLULTIMAPROPRIETà
+		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
+			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();
+			System.out.println("Vai a "+ultimaProprietà);
+			int j=tab.getCorrispondenza().size()-1;
+			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà)))
+				j--;
+			g.setPosizione(j);
+			ti.attivaCasella(g);
+		});
+		
 	}
 
 	@Override
-	public void azioni(Giocatore g, TabelloneSingleton t) {
+	public void azioni(Giocatore g) {
+		
+		int n = cartaPescata.nextInt(TabelloneSingleton.getIstanza().getProbabilità().getMappaProbabilità().size());
+		String probabilità = ListaProbabilità.values()[n].name();
+		TabelloneSingleton.getIstanza().getProbabilità().getMappaProbabilità().get(probabilità).eseguiCarta(g);
 
 	}
 
