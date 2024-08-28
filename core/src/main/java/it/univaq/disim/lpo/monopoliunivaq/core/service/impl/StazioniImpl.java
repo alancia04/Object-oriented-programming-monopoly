@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
@@ -10,17 +11,41 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 	public void controllaGruppo() {
 
 	}
-	// Forse questi due sarebbero da mettere in CaselleProprietàImpl che sarà
-	// super-classe di ServiziImpl, StazioniImpl e ProprietàImpl, perché
-	// questi 2 metodi funzionano allo stesso modo per tutti e 3, ma
-	// dipende come lo implementiamo
-	@Override
-	public void aggiornaPrezzo() {
 
+	@Override
+	public void aggiornaPrezzo(Giocatore g) {
+		int numeroStazioniPossedute = g.getMyStazioni().size();
+		int nuovoPrezzo = 50* numeroStazioniPossedute; // Supponiamo che il prezzo di pagamento aumenti di 50 per ogni stazione posseduta
+		
+		// Aggiorna il prezzo di pagamento per tutte le stazioni possedute
+		for (Stazioni stazioni : g.getMyStazioni()) {
+			stazioni.setPrezzoPagamento(nuovoPrezzo);
+		}
 	}
 
 	@Override
-	public void azioni(Giocatore g) {
+	public void azioni(Giocatore g, TabelloneImpl ti) {
+		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g);
+		GiocatoreImpl gi = new GiocatoreImpl();
+		
+		// Logica per acquistare la stazione
+		if (stazioni.getAcquistabile()) {
+			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 0 No)");
+			int scelta = TastieraSingleton.getIstanza().leggiInteger();
+			
+			
+			if (scelta == 0) {
+				if (gi.controllaSoldi(g, stazioni.getPrezzoPagamento())) {
+					gi.acquistaStazioni(g, stazioni); // Controllare che siano presenti nella classe GiocatoreImpl (Per Andrea)
+				} else {
+					System.out.println(g.getNome() + " non ha abbastanza soldi per acquistare " + stazioni.getNome());
+				}
+			}
+		} else {
+			// Se la stazione non è acquistabile, il giocatore deve pagare
+			gi.paga(g, stazioni.getPrezzoPagamento());
+		}
+			
 
 	}
 

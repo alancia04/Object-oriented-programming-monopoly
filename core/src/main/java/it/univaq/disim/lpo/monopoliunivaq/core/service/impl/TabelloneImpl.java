@@ -36,8 +36,8 @@ public class TabelloneImpl {
 		return tabellone.getCorrispondenza().get(g.getPosizione());
 	}
 	
-	public void attivaCasella(Giocatore g) {
-		mappaImpl.get(g.getPosizione()).azioni(g);
+	public void attivaCasella(Giocatore g, TabelloneImpl ti) {
+		mappaImpl.get(g.getPosizione()).azioni(g, ti);
 	}
 	
 	public void creaTabellone(int n) {
