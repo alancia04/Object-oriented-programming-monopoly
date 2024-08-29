@@ -1,25 +1,29 @@
 package it.univaq.disim.lpo.monopoliunivaq.test;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.*;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.*;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.*;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.*;
 
-import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class RunnerTest {
 	
-	public Runner it;
+	public static void main(String[] args) {
+        // Creare un'istanza del gioco e del tabellone
+        GiocoTest gioco = new GiocoTest(new Gioco());
+        TabelloneImpl tabelloneImpl = new TabelloneImpl();
 
-	@BeforeEach
-	public void setUp() {
-		it = new Runner();
-	}
+        // Testate una proprietà per ogni colore
+        String[] nomiProprietaTest = {"P1","P4", "P7", "P10", "P15", "P18", "P20","P22", "P25", "P30", "P32", "P36"};
 
-	@Test
-	void test() {
-		//Test
-	}
-
+        for (String nomeProprieta : nomiProprietaTest) {
+            System.out.println("Testando la proprietà: " + nomeProprieta);
+            gioco.iniziaPartita(tabelloneImpl, nomeProprieta);
+            System.out.println("----------------------------------------------------");
+        }
+    }
 }
 
