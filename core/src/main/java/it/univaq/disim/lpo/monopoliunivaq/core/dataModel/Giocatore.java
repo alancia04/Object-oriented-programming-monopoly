@@ -9,16 +9,18 @@ public abstract class Giocatore {
 	private int posizione;
 	private int portafoglio;
 	private boolean inPrigione;
+	private boolean isVirtuale;
 	private int turniInPrigione;
 	private List<Proprietà> myProprietà;
 	private List<Stazioni> myStazioni;
 	private List<Servizi> myServizi;
 
-	public Giocatore(String n) {
+	public Giocatore(String n, boolean v) {
 		nome = n;
 		posizione = 0;
 		portafoglio = 500;
 		inPrigione = false;
+		isVirtuale = v;
 		turniInPrigione = 0;
 		myProprietà = new ArrayList<>();
 		myStazioni = new ArrayList<>();
@@ -53,6 +55,10 @@ public abstract class Giocatore {
 		inPrigione=p;
 	}
 	
+	public boolean getIsVirtuale() {
+		return isVirtuale;
+	}
+	
 	public int getTurniInPrigione() {
 		return turniInPrigione;
 	}
@@ -77,5 +83,4 @@ public abstract class Giocatore {
 	public String toString() {
 		return "Nome: " + this.nome + " - Soldi: " + this.portafoglio + " - Posizione: " + this.posizione;
 	}
-
 }
