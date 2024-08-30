@@ -1,22 +1,53 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.awt.Color;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 
 	@Override
-	public void controllaGruppo() {
-		// Metodo per controllare il possesso del gruppo
-
+	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
+		Proprietà controlloProprietà = (Proprietà) ti.controllaPosizione(g);
+		
+		//Recupera il colore della proprietà
+		Color coloreProprietà = null;
+		for (ListaProprietà listaProprietà : ListaProprietà.values()) {
+			if (listaProprietà.name().equals(controlloProprietà.getNome())) {
+				coloreProprietà = listaProprietà.getColor();
+				break;
+			}
+		}
+		
+		// Controlla se il giocatore possiede tutte le proprietà di quel colore
+		for (ListaProprietà listaProprietà : ListaProprietà.values()) {
+			if (listaProprietà.getColor().equals(coloreProprietà)) {
+				boolean controlloColore = false;
+				for (Proprietà proprietà : g.getMyProprietà()) {
+					if (proprietà.getNome().equals(listaProprietà.name())) {
+						controlloColore =true;
+						break;
+					}
+				}
+				if (!controlloColore) {
+					return false; // Il gioatore non possiede tutte le proprietà di quel colore
+				}
+			}
+		}
+		return true;
 	}
-
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {
-		// Metodo per aggiornare il prezzo della proprietà in base al giocatore
+		GiocatoreImpl gi = new GiocatoreImpl();
+		int numeroCase = gi.aggiungiCase(0); // Il metodo aggiungiCase deve possedere il numero di case della proprietà
+		//int p                              // Prezzo iniziale della proprietà (TabelloneSingleton)
 
+		// Se diamo a GiocatoreImpl un metodo che legga "controllaGruppo" possiamo richiamarlo
+		// Altrimneti sono costretto ad aggiungere il parametro 'TabelloneImpl' ad aggiornaPrezzo
+		// E quindi anche alla classe [CaselleProprietàService]
 	}
 
 	@Override
@@ -38,24 +69,29 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 				}
 			}
 		} else {
-			// Se la proprietà non è acquistabile, il giocatore deve pagare
-			gi.paga(g, proprietà.getPrezzoPagamento());
+			gi.paga(g, proprietà.getPrezzoPagamento()); // Se la proprietà non è acquistabile, il giocatore deve pagare
 		}
 			
 
 	}
 	
+	// In elaborazione
 	// Metodo per costruire una casa sulla proprietà
-	public void aggiornaNumCase(Giocatore g, Proprietà proprietà) {
-		if (!g.getMyProprietà().contains(proprietà)) {
-			return; // Esce dal metodo se la proprietà non appartiene al giocatore
-		}
-		if (proprietà.getNumCase() >= 4) {
-			System.out.println("hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
-		} else {
-			// Incrementa il numero di case sulla proprietà
-			proprietà.setNumCase(proprietà.getNumCase() + 1);
-			System.out.println("Casa costruita su "+ proprietà.getNome() + ". Numero di case: " + proprietà.getNumCase());
+	public void aggiornaNumCase(Giocatore g, TabelloneImpl ti, Proprietà proprietà) {
+
+		// Verifica se il giocatore possiede tutte le proprietà del gruppo
+		if (controllaGruppo(g, ti)) {
+			// Veifica che la proprietà sia effetivamente acquistata dal giocatore
+			if (g.getMyProprietà().contains(proprietà)) {
+				// Controlla il numero di case sulla proprietà
+				if (proprietà.getNumCase() >= 4) {
+					System.out.println("hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
+				} else {
+					// Incrementa il numero di case sulla proprietà
+					proprietà.setNumCase(proprietà.getNumCase() + 1);
+					System.out.println("Casa costruita su "+ proprietà.getNome() + ". Numero di case: " + proprietà.getNumCase());
+				}
+			}
 		}
 	}
 }

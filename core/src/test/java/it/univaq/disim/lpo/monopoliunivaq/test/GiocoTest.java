@@ -16,9 +16,8 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaNomiGiocatoriVirtual
 import it.univaq.disim.lpo.monopoliunivaq.test.ListaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TastieraSingleton;
-public class GiocoTest {
 
-	// E' un po' cheattare, non so ancora bene come gestire dataModel e Impl
+public class GiocoTest {
 		private Gioco gioco;
 		private TastieraSingleton tastiera;
 
@@ -41,3 +40,4 @@ public class GiocoTest {
         }
 	}
 }
+	
