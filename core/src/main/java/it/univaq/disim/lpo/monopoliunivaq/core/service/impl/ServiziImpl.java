@@ -9,14 +9,16 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 
 	/**
 	 * 
+	 * @param g
+	 * @param ti
 	 */
 	@Override
-	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
-		return false;
+	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
 	}
 	
 	/**
-	 * 
+	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti
+	 * @param g
 	 */
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {
@@ -24,7 +26,6 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 		int p = 150;                           // Prezzo di base del servizio (TabelloneSingleton)
 		int nuovoPrezzo = 10* gi.lancioDadi(); // Il prezzo di pagamento (10) viene moltiplicato per il lancio del dado
 		
-		// Aggiorna il prezzo di pagamento per tutti i servizi posseduti
 		for (Servizi servizi : g.getMyServizi()) {
 			servizi.setPrezzoPagamento(p+nuovoPrezzo);
 		}
@@ -34,6 +35,8 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 
 	/**
 	 * 
+	 * @param g
+	 * @param ti
 	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
@@ -42,7 +45,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 		
 		// Logica per acquistare il servizio
 		if (servizi.getAcquistabile()) {
-			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 0 No)");
+			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 = No)");
 			int scelta = TastieraSingleton.getIstanza().leggiInteger();
 			
 			
@@ -54,8 +57,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 				}
 			}
 		} else {
-			// Se il servizio non è acquistabile, il giocatore deve pagare
-			gi.paga(g, servizi.getPrezzoPagamento());
+			gi.paga(g, servizi.getPrezzoPagamento()); // Se il servizio non è acquistabile, il giocatore deve pagare
 		}
 			
 

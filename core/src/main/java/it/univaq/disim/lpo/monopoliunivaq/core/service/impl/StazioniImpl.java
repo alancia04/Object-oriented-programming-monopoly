@@ -11,26 +11,29 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 	 * 
 	 */
 	@Override
-	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
-		return false;
+	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
 	}
 
 	/**
-	 * 
+	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute
+	 * @param g
 	 */
 	@Override
-	public void aggiornaPrezzo(Giocatore g) {
+	public void aggiornaPrezzo(Giocatore g) {                                     
 		int numeroStazioniPossedute = g.getMyStazioni().size();
-		int nuovoPrezzo = 50* numeroStazioniPossedute; // Supponiamo che il prezzo di pagamento aumenti di 50 per ogni stazione posseduta
+		int nuovoPrezzo = 50* numeroStazioniPossedute; // Il prezzo di pagamento aumenta di 50 per ogni stazione posseduta
+		//int p =                                      // Prezzo iniziale della stazione (TabelloneSingleton)
 		
-		// Aggiorna il prezzo di pagamento per tutte le stazioni possedute
 		for (Stazioni stazioni : g.getMyStazioni()) {
-			stazioni.setPrezzoPagamento(nuovoPrezzo);
+			stazioni.setPrezzoPagamento( //p +
+					nuovoPrezzo);
 		}
 	}
 
 	/**
 	 * 
+	 * @param g
+	 * @param ti
 	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
@@ -39,7 +42,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 		
 		// Logica per acquistare la stazione
 		if (stazioni.getAcquistabile()) {
-			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 0 No)");
+			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 = No)");
 			int scelta = TastieraSingleton.getIstanza().leggiInteger();
 			
 			
@@ -51,8 +54,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 				}
 			}
 		} else {
-			// Se la stazione non è acquistabile, il giocatore deve pagare
-			gi.paga(g, stazioni.getPrezzoPagamento());
+			gi.paga(g, stazioni.getPrezzoPagamento()); // Se la stazione non è acquistabile, il giocatore deve pagare
 		}
 			
 

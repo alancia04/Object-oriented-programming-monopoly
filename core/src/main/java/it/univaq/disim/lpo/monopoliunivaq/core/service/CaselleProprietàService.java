@@ -9,14 +9,13 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
  * implemnetati diversamente
  */
 public interface CaselleProprietàService {
-	
 	/**
 	 * 
 	 * @param g
 	 * @param ti
 	 * @return
 	 */
-	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti);
+	public void controllaGruppo(Giocatore g, TabelloneImpl ti);
 	/**
 	 * 
 	 * @param g

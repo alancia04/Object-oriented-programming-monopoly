@@ -8,12 +8,15 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 public class ProprietàImpl implements CasellaService, CaselleProprietàService{
+	
+	// Variabile di istanza per memorizzare il risultato di controllaGruppo
+	private int risultatoGruppo = 1; // 0 se il giocatore possiede tutte le proprietà di un colore
 
 	/**
-	 * 
+	 * Controlla se il giocatore possiede tutte le proprietà di quel colore
 	 */
 	@Override
-	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
+	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
 		Proprietà controlloProprietà = (Proprietà) ti.controllaPosizione(g);
 		
 		//Recupera il colore della proprietà
@@ -25,7 +28,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 			}
 		}
 		
-		// Controlla se il giocatore possiede tutte le proprietà di quel colore
+		// Controllo 
 		for (ListaProprietà listaProprietà : ListaProprietà.values()) {
 			if (listaProprietà.getColor().equals(coloreProprietà)) {
 				boolean controlloColore = false;
@@ -36,21 +39,22 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 					}
 				}
 				if (!controlloColore) {
-					return false; // Il giocatore non possiede tutte le proprietà di quel colore
+					risultatoGruppo = 1; // Il giocatore non possiede tutte le proprietà di quel colore
 				}
 			}
 		}
-		return true;
+		risultatoGruppo = 0; // Il giocatore possiede tutte le proprietà di quel colore
 	}
 	
 	/**
-	 * 
+	 * Aggiorna il prezzo di pagamento per tutte le proprietà possedute
+	 * @parag g
 	 */
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {
 		GiocatoreImpl gi = new GiocatoreImpl();
-		int numeroCase = gi.aggiungiCase(0); // Il metodo aggiungiCase deve possedere il numero di case della proprietà
-		int p                              // Prezzo iniziale della proprietà (TabelloneSingleton)
+	  //int numeroCase = gi.aggiungiCase(0); // Il metodo aggiungiCase deve possedere il numero di case della proprietà
+	  //int p                                // Prezzo iniziale della proprietà (TabelloneSingleton)
 
 		// Se diamo a GiocatoreImpl un metodo che legga "controllaGruppo" possiamo richiamarlo
 		// Altrimneti sono costretto ad aggiungere il parametro 'TabelloneImpl' ad aggiornaPrezzo
@@ -59,6 +63,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 
 	/**
 	 * 
+	 * @parag g
+	 * @param ti
 	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
@@ -83,9 +89,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 		}
 			
 
-	//}
+	}
 	
-	// In elaborazione
 	/**
 	 * Metodo per costruire una casa sulla proprietà
 	 * @param g
@@ -93,9 +98,12 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 	 * @param proprietà
 	 */
 	public void aggiornaNumCase(Giocatore g, TabelloneImpl ti, Proprietà proprietà) {
+		
+		// Chiama controllaGruppo per aggiornare risultatoGruppo
+		controllaGruppo(g, ti);
 
 		// Verifica se il giocatore possiede tutte le proprietà del gruppo
-		if (controllaGruppo(g, ti)) {
+		if (risultatoGruppo == 0) {
 			// Veifica che la proprietà sia effetivamente acquistata dal giocatore
 			if (g.getMyProprietà().contains(proprietà)) {
 				// Controlla il numero di case sulla proprietà
