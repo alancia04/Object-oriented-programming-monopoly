@@ -3,6 +3,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 import java.util.Random;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CarteService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
@@ -26,7 +27,7 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 	 * il giocatore che l'ha pescata
 	 */
 	@Override
-	public void creaMazzo(TabelloneImpl ti) {
+	public void creaMazzo(TabelloneImpl ti, Gioco partita) {
 
 		GiocatoreImpl gi=new GiocatoreImpl();
 		TabelloneSingleton tab=TabelloneSingleton.getIstanza();
@@ -39,7 +40,7 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 		// PAGA50
 		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
 			System.out.println("Paga 50$ alla banca. ");
-			gi.paga(g, 50);
+			gi.paga(g, 50, partita);
 		});
 		// GUADAGNA100
 		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
@@ -49,7 +50,7 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 		// PAGA100
 		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
 			System.out.println("Paga 100$ alla banca. ");
-			gi.paga(g, 100);
+			gi.paga(g, 100, partita);
 		});
 		// VAIAP12
 		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {

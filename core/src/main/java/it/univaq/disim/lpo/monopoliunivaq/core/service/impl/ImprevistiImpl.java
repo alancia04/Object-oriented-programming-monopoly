@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CarteService;
@@ -30,7 +31,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 	 * il giocatore che l'ha pescata
 	 */
 	@Override
-	public void creaMazzo(TabelloneImpl ti) {
+	public void creaMazzo(TabelloneImpl ti, Gioco partita) {
 		
 		GiocatoreImpl gi=new GiocatoreImpl();
 		TabelloneSingleton tab=TabelloneSingleton.getIstanza();
@@ -67,7 +68,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 			int n=0;
 			for(Proprietà p:g.getMyProprietà())
 				n+=p.getNumCase();
-			gi.paga(g, n*20);
+			gi.paga(g, n*20, partita);
 		});
 		//COMPRAPROPRIETàLIBERA
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {

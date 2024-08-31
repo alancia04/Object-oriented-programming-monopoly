@@ -1,6 +1,8 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
@@ -24,16 +26,16 @@ public interface GiocatoreService{
 	 * @param gGiocatore di turno
 	 * @param costoSoldi da pagare
 	 */
-	public void vendiProprietà(Giocatore g, int costo);	//Parametro <T extends CasellaProprietà>???
+	public void vendiProprietà(Giocatore g, int costo, Gioco partita);	//Parametro <T extends CasellaProprietà>???
 	/**
 	 * 
 	 * @param g
 	 */
-	public void propostaScambio(Giocatore g);
+	public void propostaScambio(Giocatore g, Gioco partita);
 	/**
 	 * 
 	 * @param g
 	 */
-	public void rispostaScambio(Giocatore g);
+	public void rispostaScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio);
 	
 }

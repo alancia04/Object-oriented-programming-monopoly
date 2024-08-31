@@ -5,6 +5,7 @@ import java.util.Random;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
@@ -17,7 +18,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 */
 	@Override
 	public void mosseTurno(Giocatore g,TabelloneImpl tab) {
-
+		
 	}
 
 	/**
@@ -25,11 +26,11 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * per pagare, se non si dispone di alcuna proprietà si va in bancarotta
 	 */
 	@Override
-	public void vendiProprietà(Giocatore g, int costo) {
+	public void vendiProprietà(Giocatore g, int costo, Gioco partita) {
 		GiocatoreImpl gI = new GiocatoreImpl();
 		while (g.getPortafoglio() <= costo) {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				gI.bancarotta(); 		// vedere parametro
+				gI.bancarotta(partita, g); 
 			} else {
 				int cont = 0;
 				HashMap<Integer, CaselleProprietà> mappa = new HashMap<>();
@@ -57,14 +58,14 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				gI.incassa(g, mappa.get(n).getPrezzoAcquisto()/2);
 			}
 		}
-		gI.paga(g, costo);
+		gI.paga(g, costo, partita);
 	}
 
 	/**
 	 * 
 	 */
 	@Override
-	public void propostaScambio(Giocatore g) {
+	public void propostaScambio(Giocatore g, Gioco partita) {
 
 	}
 
@@ -72,8 +73,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * 
 	 */
 	@Override
-	public void rispostaScambio(Giocatore g) {
-
+	public void rispostaScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio) {
+		
 	}
 
 }

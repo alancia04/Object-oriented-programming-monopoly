@@ -1,16 +1,17 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import java.util.List;
 import java.util.Random;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Operazioni;
 
-// Sarebbe da fare astratto ma dipende da come lo fa andrea,
-// in caso è da cambiare ordinaGiocatori in GiocoImpl
 public class GiocatoreImpl implements Dado, Operazioni{	
 
 	/**
@@ -35,16 +36,27 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	/**
 	 * 
 	 */
-	public void bancarotta() {		//vedere bene come prendere i parametri in gioco
-		
+	public void bancarotta(Gioco partita, Giocatore g) {
+		partita.getGiocatori().remove(g);
+		for ( Proprietà p : g.getMyProprietà()) {
+			p.setAcquistabile(true);
+			p.setNumCase(0);
+		}
+		for ( Servizi s : g.getMyServizi()) {
+			s.setAcquistabile(true);
+		}
+		for ( Stazioni s : g.getMyStazioni()) {
+			s.setAcquistabile(true);
+		}
+		TastieraSingleton.aggiornaLog("Il giocatore " + g.getNome() + " è stato eliminato.");
 	}
 	
 	/**
 	 * 
 	 * @return
 	 */
-	public Giocatore risoluzioneScambio() {
-		return null;
+	public void risoluzioneScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio) {
+		
 	}
 	
 	/**
@@ -54,16 +66,17 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param gGiocatore di turno
 	 * @param tImplementazione del Tabellone
 	 */
-	public void spostamento(Giocatore g, TabelloneImpl t) {
+	public void spostamento(Giocatore g, TabelloneImpl t, Gioco partita) {
 		int dado1, dado2;
 		dado1 = lancioDadi();
 		dado2 = lancioDadi();
 		System.out.println(g.getNome() + " ha fatto " + dado1 + " e " + dado2);
 		g.setPosizione((g.getPosizione() + dado1 + dado2) % TabelloneSingleton.getIstanza().getCorrispondenza().size());
 		t.attivaCasella(g, t);
+		if (!partita.getGiocatori().contains(g)) return;
 		if (controllaDadi(dado1, dado2)) {
 			System.out.println("Il giocatore " + g.getNome() + "può lanciare nuovamente i dadi");
-			spostamento(g, t); }
+			spostamento(g, t, partita); }
 		else {
 			if (g.getIsVirtuale()) {
 				VirtualeImpl virtuale = new VirtualeImpl ();
@@ -108,11 +121,11 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	// Operazioni
 	
 	/**
-	 *Questo metodo permette ad un giocatore di pagare se ha abbastanza soldi, altrimenti deve 
-	 *vendere delle proprietà
+	 *Questo metodo permette ad un giocatore di pagare, ma se non ha abbastanza soldi deve vendere
+	 * delle proprietà
 	 */
 	@Override
-	public void paga(Giocatore g, int costo) {
+	public void paga(Giocatore g, int costo, Gioco partita) {
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
 			System.out.println("Il giocatore " + g.getNome() + " ha pagato " + costo + " e ora ha " + g.getPortafoglio());
@@ -120,10 +133,10 @@ public class GiocatoreImpl implements Dado, Operazioni{
 			System.out.println("Il giocatore " + g.getNome() + " non ha abbastanza soldi e deve ipotecare delle proprietà");
 			if (g.getIsVirtuale()) {
 				VirtualeImpl virtuale = new VirtualeImpl ();
-				virtuale.vendiProprietà(g, costo);
+				virtuale.vendiProprietà(g, costo, partita);
 			} else {
 				UmanoImpl umano = new UmanoImpl ();
-				umano.vendiProprietà(g, costo);
+				umano.vendiProprietà(g, costo, partita);
 			}
 		}
 	}

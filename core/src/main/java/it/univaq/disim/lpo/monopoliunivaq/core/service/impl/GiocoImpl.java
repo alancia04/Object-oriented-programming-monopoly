@@ -74,9 +74,9 @@ public class GiocoImpl implements SalvataggioFile{
 			TastieraSingleton.aggiornaLog(gioco.getTabellone().toString() + "\n");
 
 			ImprevistiImpl ii = new ImprevistiImpl();
-			ii.creaMazzo(tabImpl);
+			ii.creaMazzo(tabImpl, gioco);
 			ProbabilitàImpl pi = new ProbabilitàImpl();
-			pi.creaMazzo(tabImpl);
+			pi.creaMazzo(tabImpl, gioco);
 
 			gioco.setGiocatori(ordinaGiocatori(gioco.getGiocatori()));
 			TastieraSingleton.aggiornaLog("\nOrdine dei giocatori: ");
@@ -233,7 +233,7 @@ public class GiocoImpl implements SalvataggioFile{
 		while (continuaGioco()) {
 			gioco.setGTurno(
 					(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
-			gi.spostamento(gioco.getGTurno(), tab);
+			gi.spostamento(gioco.getGTurno(), tab, gioco);
 		}
 
 		finePartita();
