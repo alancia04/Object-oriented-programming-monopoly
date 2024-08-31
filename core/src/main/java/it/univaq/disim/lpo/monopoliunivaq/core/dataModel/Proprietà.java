@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+@SuppressWarnings("serial")	// Per serialVersionUID
 public class Proprietà extends CaselleProprietà {
 	
 	private int numCase;
@@ -25,8 +26,9 @@ public class Proprietà extends CaselleProprietà {
 
 	@Override
 	public String toString() {
-		return " Nome: " + getNome() + " Prezzo: " + getPrezzoAcquisto() + " Paga: " + getPrezzoPagamento()
-				+ (getAcquistabile() ? " Libero" : " Comprato") + " Prezzo casa:" + this.prezzoCase;
+		return getNome() + " Prezzo: " + getPrezzoAcquisto() + " Paga: " + getPrezzoPagamento()
+		+ (getAcquistabile() ? " Libero" : " Comprato") + " Prezzo casa:" + prezzoCase;
+
 	}
 
 }

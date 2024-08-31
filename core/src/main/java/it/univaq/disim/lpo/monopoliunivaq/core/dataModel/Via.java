@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+@SuppressWarnings("serial")	// Per serialVersionUID
 public class Via extends CaselleAzioni {
 	
 	private int posizionePartenza;

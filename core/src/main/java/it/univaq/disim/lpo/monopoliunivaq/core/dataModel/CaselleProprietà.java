@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+@SuppressWarnings("serial")	// Per serialVersionUID
 public abstract class CaselleProprietà extends Casella {
 	
 	private int prezzoAcquisto;

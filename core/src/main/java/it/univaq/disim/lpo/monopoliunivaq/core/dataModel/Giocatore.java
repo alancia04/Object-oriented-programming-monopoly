@@ -1,9 +1,11 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Giocatore {
+@SuppressWarnings("serial")	// Per serialVersionUID
+public abstract class Giocatore implements Serializable{
 
 	private String nome;
 	private int posizione;
@@ -55,10 +57,6 @@ public abstract class Giocatore {
 		inPrigione=p;
 	}
 	
-	public boolean getIsVirtuale() {
-		return isVirtuale;
-	}
-	
 	public int getTurniInPrigione() {
 		return turniInPrigione;
 	}
@@ -77,6 +75,10 @@ public abstract class Giocatore {
 	
 	public List<Servizi> getMyServizi(){
 		return myServizi;
+	}
+	
+	public boolean getIsVirtuale() {
+		return isVirtuale;
 	}
 
 	@Override

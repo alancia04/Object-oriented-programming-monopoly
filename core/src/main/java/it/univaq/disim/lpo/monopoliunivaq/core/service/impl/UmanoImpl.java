@@ -11,13 +11,18 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
 public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 
+	/**
+	 * 
+	 */
 	@Override
 	public void mosseTurno(Giocatore g, TabelloneImpl tab) {
 		
 	}
 	
-	/* Questo metodo permette di vendere delle proprietà nel caso in cui non si hanno abbastanza soldi 
-	 * per pagare un altro giocatore, se non si dispone di alcuna proprietà si va in bancarotta */
+	/**
+	 * Questo metodo permette di vendere delle proprietà nel caso in cui non si hanno abbastanza soldi 
+	 * per pagare un altro giocatore, se non si dispone di alcuna proprietà si va in bancarotta
+	 */
 	@Override
 	public void vendiProprietà(Giocatore g, int costo) {
 		GiocatoreImpl gI = new GiocatoreImpl();
@@ -60,11 +65,17 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		gI.paga(g, costo);
 	}
 
+	/**
+	 * 
+	 */
 	@Override
 	public void propostaScambio(Giocatore g) {
 
 	}
 
+	/**
+	 * 
+	 */
 	@Override
 	public void rispostaScambio(Giocatore g) {
 

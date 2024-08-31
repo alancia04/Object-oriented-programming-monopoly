@@ -12,8 +12,6 @@ public static void main(String[] args) {
 		TabelloneImpl tabelloneImpl=new TabelloneImpl();
 
 		gioco.iniziaPartita(tabelloneImpl);
-		gioco.gioco(tabelloneImpl);	
-		gioco.finePartita();
 		
 	}
 }

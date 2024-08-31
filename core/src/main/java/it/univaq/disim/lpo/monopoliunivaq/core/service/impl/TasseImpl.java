@@ -5,6 +5,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 
 public class TasseImpl implements CasellaService{
 
+	/**
+	 * 
+	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
 

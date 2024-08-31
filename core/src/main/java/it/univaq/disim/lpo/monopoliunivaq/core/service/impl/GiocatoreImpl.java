@@ -13,26 +13,47 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Operazioni;
 // in caso è da cambiare ordinaGiocatori in GiocoImpl
 public class GiocatoreImpl implements Dado, Operazioni{	
 
+	/**
+	 * 
+	 * @param a
+	 */
 	public void aggiungiCase(int a) {
 		
 	}
 	
-	/* Questo metodo controlla se un giocatore ha la quantità di soldi necessaria prima di pagare */
+	/**
+	 * Questo metodo controlla se un giocatore ha la quantità di soldi 
+	 * necessaria prima di pagare
+	 * @param gGiocatore che deve pagare
+	 * @param costoSoldi da pagare
+	 * @return Vero se ha abbastanza soldi, Falso altrimenti
+	 */
 	public boolean controlloSoldi(Giocatore g, int costo) {
 		return (g.getPortafoglio() >= costo);
 	}
 	
+	/**
+	 * 
+	 */
 	public void bancarotta() {		//vedere bene come prendere i parametri in gioco
 		
 	}
 	
+	/**
+	 * 
+	 * @return
+	 */
 	public Giocatore risoluzioneScambio() {
 		return null;
 	}
 	
-	/* Questo metodo lancia 2 dadi, il giocatore così si sposta sul tabellone e viene attivata la casella 
+	/**
+	 * Questo metodo lancia 2 dadi, il giocatore così si sposta sul tabellone e viene attivata la casella 
 	 * sulla quale arriva, se i 2 dadi hanno lo stesso numero allora il giocatore può tirare nuovamente,
-	 * altrimenti ha la possibilità di decidere quale azione compiere prima di passare il turno */
+	 * altrimenti ha la possibilità di decidere quale azione compiere prima di passare il turno 
+	 * @param gGiocatore di turno
+	 * @param tImplementazione del Tabellone
+	 */
 	public void spostamento(Giocatore g, TabelloneImpl t) {
 		int dado1, dado2;
 		dado1 = lancioDadi();
@@ -54,6 +75,11 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		}
 	}
 	
+	/**
+	 * 
+	 * @param g
+	 * @param c
+	 */
 	public void conseguenzaAcquistoProprietà(Giocatore g, CaselleProprietà c) {	//Con generics???
 	
 	}
@@ -61,14 +87,18 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	
 	// Dado
 	
-	// Questo metodo lancia un dado
+	/**
+	 * Questo metodo lancia un dado
+	 */
 	@Override
 	public int lancioDadi() {
 		Random dado=new Random();
 		return dado.nextInt(6)+1;
 	}
 	
-	// Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero)
+	/**
+	 * Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero)
+	 */
 	@Override
 	public boolean controllaDadi(int dado1, int dado2) {
 		return (dado1 == dado2);
@@ -77,8 +107,10 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	
 	// Operazioni
 	
-	/* Questo metodo permette ad un giocatore di pagare se ha abbastanza soldi, altrimenti deve 
-	 * vendere delle proprietà */
+	/**
+	 *Questo metodo permette ad un giocatore di pagare se ha abbastanza soldi, altrimenti deve 
+	 *vendere delle proprietà
+	 */
 	@Override
 	public void paga(Giocatore g, int costo) {
 		if (controlloSoldi(g, costo)) {
@@ -96,7 +128,9 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		}
 	}
 	
-	// Questo metodo permette ad un giocatore di incassare soldi
+	/**
+	 *  Questo metodo permette ad un giocatore di incassare soldi
+	 */
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);

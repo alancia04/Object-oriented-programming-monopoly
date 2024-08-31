@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+@SuppressWarnings("serial")	// Per serialVersionUID
 public class Prigioni extends CaselleAzioni {
 	
 	public Prigioni(String s) {

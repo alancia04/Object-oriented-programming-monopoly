@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class TabelloneSingleton {
-	
+
 	private static TabelloneSingleton istanza;
 	private List<Proprietà> listaProprietà;
 	private List<Stazioni> listaStazioni;
@@ -16,22 +16,22 @@ public class TabelloneSingleton {
 	private Tasse tasse;
 	private Prigioni prigioni;
 	private HashMap<Integer, Casella> corrispondenza;
-	
-	public static final int PREZZO_ACQUISTO_COST=50;
-	public static final int PREZZO_PAGAMENTO_PROPRIETà_COST=20;
-	public static final int PREZZO_CASA_COST=100;
-	
-	public static final int PREZZO_STAZIONE_COST=200;
-	public static final int PREZZO_PAGAMENTO_STAZIONI_COST=50;
-	
-	public static final int PREZZO_SERVIZI_COST=150;
 
-	
+	public static final int PREZZO_ACQUISTO_COST = 50;
+	public static final int PREZZO_PAGAMENTO_PROPRIETà_COST = 20;
+	public static final int PREZZO_CASA_COST = 100;
+
+	public static final int PREZZO_STAZIONE_COST = 200;
+	public static final int PREZZO_PAGAMENTO_STAZIONI_COST = 50;
+
+	public static final int PREZZO_SERVIZI_COST = 150;
+	public static final int PREZZO_PAGAMENTO_SERVIZI_COST = 20;
+
 	private TabelloneSingleton() {
 		listaProprietà = new ArrayList<>();
 		listaStazioni = new ArrayList<>();
 		listaServizi = new ArrayList<>();
-		via=new Via("Via");
+		via = new Via("Via");
 		imprevisti = new Imprevisti("Imprevisto");
 		probabilità = new Probabilità("Probabilità");
 		tasse = new Tasse("Tassa");
@@ -44,41 +44,51 @@ public class TabelloneSingleton {
 			istanza = new TabelloneSingleton();
 		return istanza;
 	}
-	
-	public List<Proprietà> getListaProprietà(){
+
+	public List<Proprietà> getListaProprietà() {
 		return listaProprietà;
 	}
-	
-	public List<Stazioni> getListaStazioni(){
+
+	public List<Stazioni> getListaStazioni() {
 		return listaStazioni;
 	}
-	
-	public List<Servizi> getListaServizi(){
+
+	public List<Servizi> getListaServizi() {
 		return listaServizi;
 	}
-	
-	public Via getVia(){
+
+	public Via getVia() {
 		return via;
 	}
-	
-	public Imprevisti getImprevisti(){
+
+	public Imprevisti getImprevisti() {
 		return imprevisti;
 	}
-	
-	public Probabilità getProbabilità(){
+
+	public Probabilità getProbabilità() {
 		return probabilità;
 	}
-	
-	public Prigioni getPrigioni(){
+
+	public Prigioni getPrigioni() {
 		return prigioni;
 	}
-	
-	public Tasse getTasse(){
+
+	public Tasse getTasse() {
 		return tasse;
 	}
-	
-	public HashMap<Integer, Casella> getCorrispondenza(){
+
+	public HashMap<Integer, Casella> getCorrispondenza() {
 		return corrispondenza;
+	}
+
+	// String builder???
+	@Override
+	public String toString() {
+		String s = "";
+		for (int i = 0; i < corrispondenza.size(); i++) {
+			s += i + ": " + corrispondenza.get(i) + ", ";
+		}
+		return s;
 	}
 
 }

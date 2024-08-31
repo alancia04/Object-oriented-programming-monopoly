@@ -7,11 +7,17 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
 public class StazioniImpl implements CasellaService, CaselleProprietàService{
 
+	/**
+	 * 
+	 */
 	@Override
-	public void controllaGruppo() {
-
+	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
+		return false;
 	}
 
+	/**
+	 * 
+	 */
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {
 		int numeroStazioniPossedute = g.getMyStazioni().size();
@@ -23,6 +29,9 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 		}
 	}
 
+	/**
+	 * 
+	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
 		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g);

@@ -9,6 +9,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 
+	/**
+	 * 
+	 */
 	@Override
 	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
 		Proprietà controlloProprietà = (Proprietà) ti.controllaPosizione(g);
@@ -33,23 +36,30 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 					}
 				}
 				if (!controlloColore) {
-					return false; // Il gioatore non possiede tutte le proprietà di quel colore
+					return false; // Il giocatore non possiede tutte le proprietà di quel colore
 				}
 			}
 		}
 		return true;
 	}
+	
+	/**
+	 * 
+	 */
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		int numeroCase = gi.aggiungiCase(0); // Il metodo aggiungiCase deve possedere il numero di case della proprietà
-		//int p                              // Prezzo iniziale della proprietà (TabelloneSingleton)
+		int p                              // Prezzo iniziale della proprietà (TabelloneSingleton)
 
 		// Se diamo a GiocatoreImpl un metodo che legga "controllaGruppo" possiamo richiamarlo
 		// Altrimneti sono costretto ad aggiungere il parametro 'TabelloneImpl' ad aggiornaPrezzo
 		// E quindi anche alla classe [CaselleProprietàService]
 	}
 
+	/**
+	 * 
+	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
 		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g);
@@ -57,8 +67,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 		
 		// Logica per acquistare la proprietà
 		if (proprietà.getAcquistabile()) {
-			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 0 No)");
-			int scelta = TastieraSingleton.getIstanza().leggiInteger();
+			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 = No)");
+			int scelta = TastieraSingleton.prendiInput(0,1);
 			
 			
 			if (scelta == 0) {
@@ -73,10 +83,15 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 		}
 			
 
-	}
+	//}
 	
 	// In elaborazione
-	// Metodo per costruire una casa sulla proprietà
+	/**
+	 * Metodo per costruire una casa sulla proprietà
+	 * @param g
+	 * @param ti
+	 * @param proprietà
+	 */
 	public void aggiornaNumCase(Giocatore g, TabelloneImpl ti, Proprietà proprietà) {
 
 		// Verifica se il giocatore possiede tutte le proprietà del gruppo

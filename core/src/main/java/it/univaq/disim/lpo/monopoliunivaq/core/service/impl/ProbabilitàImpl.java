@@ -10,6 +10,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
 
 public class ProbabilitàImpl implements CasellaService, CarteService{
 
+	/**
+	 * Variabile per la pescata casuale di una carta Probabilità
+	 */
 	private Random cartaPescata;
 	
 	public ProbabilitàImpl() {
@@ -17,6 +20,11 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 	}
 	
 	//Ottimizza con metodo static (?)
+	/**
+	 * Crea il mazzo delle carte Probabilità, assegnando a ogni carta
+	 * (identificata con una stringa) un effetto da eseguire per
+	 * il giocatore che l'ha pescata
+	 */
 	@Override
 	public void creaMazzo(TabelloneImpl ti) {
 
@@ -65,6 +73,10 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 		
 	}
 
+	/**
+	 * Pesca casualmente una carta dal mazzo delle carte Probabilità e
+	 * la esegue
+	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
 		

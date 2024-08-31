@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.service.EseguiCarta;
 
+@SuppressWarnings("serial")	// Per serialVersionUID
 public class Imprevisti extends Carte {
 	
 	public HashMap<String, EseguiCarta> mappaImprevisti;

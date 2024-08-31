@@ -6,6 +6,10 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 
 public class ViaImpl implements CasellaService{
 
+	/**
+	 * Verifica se il giocatore di turno è passato per il Via, se ciò
+	 * è accaduto, il giocatore incassa 200$
+	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti) {
 

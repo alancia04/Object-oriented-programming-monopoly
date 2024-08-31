@@ -1,6 +1,9 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
-public abstract class Casella {
+import java.io.Serializable;
+
+@SuppressWarnings("serial")	// Per serialVersionUID
+public abstract class Casella implements Serializable{
 	
 	private String nome;
 	

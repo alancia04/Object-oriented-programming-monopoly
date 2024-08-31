@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+@SuppressWarnings("serial")	// Per serialVersionUID
 public class Stazioni extends CaselleProprietà {
 	
 	public Stazioni(String s, int pA, int pP) {
@@ -7,7 +8,7 @@ public class Stazioni extends CaselleProprietà {
 	}
 	
 	public String toString() {
-		return " Nome: " + getNome() + " Prezzo: " + getPrezzoAcquisto() + (getAcquistabile() ? " Libero" : " Comprato");
+		return getNome() + " Prezzo: " + getPrezzoAcquisto() + (getAcquistabile() ? " Libero" : " Comprato");
 	}
 
 }

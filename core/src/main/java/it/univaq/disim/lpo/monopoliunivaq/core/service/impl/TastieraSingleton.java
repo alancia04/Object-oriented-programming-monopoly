@@ -1,15 +1,30 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * Classe per gestire operazioni di input/output e lettura/scrittura del
+ * file di log
+ */
 public class TastieraSingleton {
-	
+
+	/**
+	 * Unica istanza della Tastiera (tramite pattern Singleton)
+	 */
 	private static TastieraSingleton istanza;
 	private Scanner keyboard = new Scanner(System.in);
-	
+
 	private TastieraSingleton() {}
 
+	/**
+	 * Se TastieraSingleton non è stato ancora istanziato, crea una nuova
+	 * istanza, altrimenti restituisce quella già creata
+	 * @return La sola istanza di TastieraSingleton
+	 */
 	public static TastieraSingleton getIstanza() {
 		if (istanza == null)
 			istanza = new TastieraSingleton();
@@ -20,23 +35,36 @@ public class TastieraSingleton {
 		return keyboard;
 	}
 
-	/*public void disposeScanner() {
-		scanner.close();
-	}
+	/*
+	 * public void disposeScanner() { scanner.close(); }
+	 * 
+	 * @Override public void close() throws IOException { scanner.close(); }
+	 */
 
-	@Override
-	public void close() throws IOException {
-		scanner.close();	
-	}*/
-	
-	public Integer leggiInteger(){
+	/**
+	 * Legge un Integer da console
+	 * @return L'Integer letto
+	 */
+	public Integer leggiInteger() {
 		return keyboard.nextInt();
 	}
-	
-	public String leggiStringa(){
+
+	/**
+	 * Legge una stringa da console
+	 * @return La stringa letta
+	 */
+	public String leggiStringa() {
 		return keyboard.next();
 	}
-	
+
+	/**
+	 * Dato un minimo e un massimo, prende in input un Integer valido
+	 * nell'intervallo definito; se l'input non è valido, viene chiesto di
+	 * reinserire un altro valore (gstione tramite eccezioni)
+	 * @param minMinimo dell'intervallo
+	 * @param maxMassimo dell'intervallo
+	 * @return L'Integer preso correttamente
+	 */
 	public static int prendiInput(int min, int max) {
 		int n = 0;
 		boolean inputValido = false;
@@ -55,6 +83,57 @@ public class TastieraSingleton {
 			}
 		}
 		return n;
+	}
+
+	
+	// Gestione log di gioco
+	
+	/**
+	 * Mette in output su console messaggio e lo scrive in una nuova riga
+	 * nel file log.txt
+	 * @param messaggioStringa da scrivere nel log
+	 */
+	public static void aggiornaLog(String messaggio) {
+		try {
+			System.out.print(messaggio);
+			FileWriter myWriter = new FileWriter("log.txt", true);
+			myWriter.write(messaggio);
+			myWriter.close();
+		} catch (IOException e) {
+			System.out.println("Errore nel log. ");
+		}
+	}
+
+	/**
+	 * Legge il file di log della partita in corso
+	 */
+	public static void leggiLog(File log) {
+		System.out.println("\n\nEcco il log della partita in corso. ");
+		System.out.println("- - - - - - - - - - - - - - - - - - - - - -");
+		try {
+			Scanner myReader = new Scanner(log);
+			while (myReader.hasNextLine()) {
+				String data = myReader.nextLine();
+				System.out.println(data);
+			}
+			myReader.close();
+		} catch (IOException e) {
+			System.out.println("Errore nella lettura del log. ");
+		}
+			System.out.println("- - - - - - - - - - - - - - - - - - - - - -");
+			System.out.println("Fine del log");
+	}
+
+	/**
+	 * Svuota il file di log quando viene iniziata una nuova partita
+	 */
+	public static void svuotaLog() {
+		try {
+			FileWriter myWriter = new FileWriter("log.txt");
+			myWriter.close();
+		} catch (IOException e) {
+			System.out.println("Errore durante la creazione del log.");
+		}
 	}
 
 }
