@@ -13,14 +13,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Operazioni;
 
 public class GiocatoreImpl implements Dado, Operazioni{	
-
-	/**
-	 * 
-	 * @param a
-	 */
-	public void aggiungiCase(int a) {
-		
-	}
 	
 	/**
 	 * Questo metodo controlla se un giocatore ha la quantità di soldi 
@@ -31,6 +23,33 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 */
 	public boolean controlloSoldi(Giocatore g, int costo) {
 		return (g.getPortafoglio() >= costo);
+	}
+	
+	public void stampaProprietà (Giocatore g, Gioco partita) {
+		if (g.getMyProprietà().isEmpty()) {
+			System.out.println("Non hai proprietà");
+		} else {
+			System.out.println("Queste sono le tue Proprietà: ");
+			for (Proprietà p : g.getMyProprietà()) {
+				System.out.println(p.getNome() + " , ");
+			}
+		}
+		if (g.getMyServizi().isEmpty()) {
+			System.out.println("Non hai servizi");
+		} else {
+			System.out.println("Queste sono i tuoi Servizi: ");
+			for (Proprietà p : g.getMyProprietà()) {
+				System.out.println(p.getNome() + " , ");
+			}
+		}
+		if (g.getMyStazioni().isEmpty()) {
+			System.out.println("Non hai stazioni");
+		} else {
+			System.out.println("Queste sono le tue Proprietà: ");
+			for (Proprietà p : g.getMyProprietà()) {
+				System.out.println(p.getNome() + " , ");
+			}
+		}
 	}
 	
 	/**
@@ -80,10 +99,10 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		else {
 			if (g.getIsVirtuale()) {
 				VirtualeImpl virtuale = new VirtualeImpl ();
-				virtuale.mosseTurno(g, t);
+				virtuale.mosseTurno(g, t, partita);
 			} else {
 				UmanoImpl umano = new UmanoImpl ();
-				umano.mosseTurno(g, t);
+				umano.mosseTurno(g, t, partita);
 			}	
 		}
 	}

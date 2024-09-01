@@ -16,7 +16,44 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	 * 
 	 */
 	@Override
-	public void mosseTurno(Giocatore g, TabelloneImpl tab) {
+	public void mosseTurno(Giocatore g, TabelloneImpl tab, Gioco partita) {
+		boolean bool = true;
+		while (bool) {
+			System.out.println("Quale mossa vuoi fare: 0 = costruire delle case, 1 = fare degli "
+				+ "scambi, 2 = vedere il portafoglio, 3 = vedere la lista di proprietà , 4 = passare il turno");
+			int scelta = TastieraSingleton.prendiInput(0, 5);
+			switch (scelta) {
+				case 0: {
+					UmanoImpl uI = new UmanoImpl();
+					uI.costruisciCase(g, partita);
+					break;
+				}
+				case 1: {
+					UmanoImpl uI = new UmanoImpl();
+					uI.propostaScambio(g, partita);
+					break;
+				}
+				case 2: {
+					System.out.println("Hai un portafoglio di " + g.getPortafoglio() + " soldi");
+					break;
+				}
+				case 3: {
+					GiocatoreImpl gI = new GiocatoreImpl();
+					gI.stampaProprietà(g, partita);
+					break;
+				}
+				case 4: {
+					bool = false;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public void costruisciCase (Giocatore g, Gioco partita) {
 		
 	}
 	
@@ -136,6 +173,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			soldi = TastieraSingleton.prendiInput(0, destinatario.getPortafoglio());
 			UmanoImpl uI = new UmanoImpl();
 			uI.rispostaScambio(mittente, destinatario, soldi, propDiScambio);
+			break;
 		}
 		}
 	}

@@ -17,7 +17,40 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * 
 	 */
 	@Override
-	public void mosseTurno(Giocatore g,TabelloneImpl tab) {
+	public void mosseTurno(Giocatore g,TabelloneImpl tab, Gioco partita) {
+		boolean bool = true;
+		while (bool) {
+			Random random = new Random();
+			int scelta = random.nextInt(5);
+			switch (scelta) {
+				case 0: {
+					// scambi
+					break;
+				}
+				case 1: {
+					// costruire case
+					break;
+				}
+				case 2: {
+					// vedere il portafoglio		(forse eliminerei dato che è il computer)
+					break;
+				}
+				case 3: {
+					// vedere la lista di proprietà	(forse eliminerei dato che è il computer)
+					break;
+				}
+				case 4: {
+					bool = false;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public void costruisciCase (Giocatore g, Gioco partita) {
 		
 	}
 
@@ -66,7 +99,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 */
 	@Override
 	public void propostaScambio(Giocatore g, Gioco partita) {
-
+		
 	}
 
 	/**

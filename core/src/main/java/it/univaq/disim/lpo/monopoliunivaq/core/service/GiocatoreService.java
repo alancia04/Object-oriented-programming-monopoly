@@ -17,7 +17,7 @@ public interface GiocatoreService{
 	 * @param gGiocatore di turno
 	 * @param tabImplementazione del Tabellone
 	 */
-	public void mosseTurno(Giocatore g, TabelloneImpl tab);
+	public void mosseTurno(Giocatore g, TabelloneImpl tab, Gioco partita);
 	/**
 	 * Se il giocatore non ha abbastanza soldi per pagare (costo), dovrà vendere 
 	 * una delle sue proprietà finché non avrà abbastanza soldi; se non riuscirà
@@ -38,4 +38,5 @@ public interface GiocatoreService{
 	 */
 	public void rispostaScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio);
 	
+	public void costruisciCase(Giocatore g, Gioco partita);
 }
