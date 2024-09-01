@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
@@ -36,7 +37,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 	 * @param ti
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti) {
+	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
 		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
@@ -47,6 +48,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 			
 			
 			if (scelta == 0) {
+				// Controlla se il giocatore ha abbastanza soldi per acquistare la stazione
 				if (gi.controllaSoldi(g, stazioni.getPrezzoPagamento())) {
 					gi.acquistaStazioni(g, stazioni); // Controllare che siano presenti nella classe GiocatoreImpl (Per Andrea)
 				} else {
@@ -54,10 +56,9 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 				}
 			}
 		} else {
-			gi.paga(g, stazioni.getPrezzoPagamento()); // Se la stazione non è acquistabile, il giocatore deve pagare
+			gi.paga(g, stazioni.getPrezzoPagamento(), partita); // Se la stazione non è acquistabile, il giocatore paga
+			System.out.println(g.getNome() + " ha pagato " + stazioni.getPrezzoPagamento() + " per usufruire della stazione " + stazioni.getNome());
 		}
-			
-
 	}
 
 }

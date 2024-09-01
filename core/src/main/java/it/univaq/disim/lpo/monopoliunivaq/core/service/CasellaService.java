@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
@@ -15,6 +16,6 @@ public interface CasellaService {
 	 * @param gGiocatore che è arrivato sulla casella
 	 * @param ti
 	 */
-	public void azioni(Giocatore g, TabelloneImpl ti);
+	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita);
 
 }

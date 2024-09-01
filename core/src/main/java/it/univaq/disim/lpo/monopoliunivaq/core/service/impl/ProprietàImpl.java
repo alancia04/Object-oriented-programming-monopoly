@@ -2,6 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.awt.Color;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
@@ -28,6 +29,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 			}
 		}
 		
+		risultatoGruppo = 0; // Supponiamo inizialmente che il giocatore possegga tutte le proprietà di quel colore
+		
 		// Controllo 
 		for (ListaProprietà listaProprietà : ListaProprietà.values()) {
 			if (listaProprietà.getColor().equals(coloreProprietà)) {
@@ -43,7 +46,6 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 				}
 			}
 		}
-		risultatoGruppo = 0; // Il giocatore possiede tutte le proprietà di quel colore
 	}
 	
 	/**
@@ -62,12 +64,10 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 	}
 
 	/**
-	 * 
-	 * @parag g
-	 * @param ti
+	 * Metodo che viene eseguito quando un giocatore passa su una proprietà acquistabile 
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti) {
+	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
 		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
@@ -78,6 +78,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 			
 			
 			if (scelta == 0) {
+				// Controlla se il giocatore ha abbastanza soldi per acquistare la proprietà
 				if (gi.controllaSoldi(g, proprietà.getPrezzoPagamento())) { 
 					gi.acquistaProprietà(g, proprietà); // Controllare che siano presenti nella classe GiocatoreImpl (Per Andrea)
 				} else {
@@ -85,10 +86,9 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 				}
 			}
 		} else {
-			gi.paga(g, proprietà.getPrezzoPagamento()); // Se la proprietà non è acquistabile, il giocatore deve pagare
+			gi.paga(g, proprietà.getPrezzoPagamento(), partita); // Se la proprietà non è acquistabile, il giocatore paga l'affitto
+			System.out.println(g.getNome() + " ha pagato " + proprietà.getPrezzoPagamento() + " di affitto per " + proprietà.getNome());
 		}
-			
-
 	}
 	
 	/**
