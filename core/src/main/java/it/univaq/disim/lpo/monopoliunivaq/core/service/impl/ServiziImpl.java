@@ -41,26 +41,22 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
+		// SE SI PUò TOGLIERE IL CAST
 		Servizi servizi = (Servizi) ti.controllaPosizione(g);
+		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+servizi);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
 		// Logica per acquistare il servizio
 		if (servizi.getAcquistabile()) {
-			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 = No)");
-			int scelta = TastieraSingleton.getIstanza().leggiInteger();
-			
+			System.out.println("\nVuoi comprare il servizio? (0 = Sì, 1 = No)");
+			int scelta = TastieraSingleton.prendiInput(0, 1);
 			
 			if (scelta == 0) {
 				// Controlla se il giocatore ha abbastanza soldi per acquistare il servizio
-				if (gi.controllaSoldi(g, servizi.getPrezzoPagamento())) {
-					gi.acquistaServizi(g, servizi); // Controllare che siano presenti nella classe GiocatoreImpl (Per Andrea)
-				} else {
-					System.out.println(g.getNome() + " non ha abbastanza soldi per acquistare " + servizi.getNome());
-				}
+				gi.conseguenzaAcquistoProprietà(g, servizi);
 			}
 		} else {
 			gi.paga(g, servizi.getPrezzoPagamento(), partita); // Se il servizio non è acquistabile, il giocatore paga
-			System.out.println(g.getNome() + " ha pagato " + servizi.getPrezzoPagamento() + " per l'utilizzo di " + servizi.getNome());
 		}
 			
 

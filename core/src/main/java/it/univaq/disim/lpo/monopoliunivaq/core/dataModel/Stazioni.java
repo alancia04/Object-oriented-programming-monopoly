@@ -8,7 +8,7 @@ public class Stazioni extends CaselleProprietà {
 	}
 	
 	public String toString() {
-		return getNome() + " Prezzo: " + getPrezzoAcquisto() + (getAcquistabile() ? " Libero" : " Comprato");
+		return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 }

@@ -41,19 +41,19 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 			System.out.println("Avanza fino alla Prigione più vicina. ");
 			while (!(tab.getCorrispondenza().get(g.getPosizione()).getNome().equals(tab.getPrigioni().getNome())))
 				g.setPosizione((g.getPosizione() + 1) % tab.getCorrispondenza().size());
-			ti.attivaCasella(g, ti);
+			ti.attivaCasella(g, ti, partita);
 		});
 		//AVANTI3
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
 			System.out.println("Vai avanti di 3 caselle. ");
 			g.setPosizione(g.getPosizione() + 3);	//Metodo movimento?
-			ti.attivaCasella(g, ti);
+			ti.attivaCasella(g, ti, partita);
 		});
 		//DIETRO3
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
 			System.out.println("Vai indietro di 3 caselle. ");
 			g.setPosizione(g.getPosizione() - 3);
-			ti.attivaCasella(g, ti);
+			ti.attivaCasella(g, ti, partita);
 		});
 		//VAIALVIA
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
@@ -99,7 +99,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 	 * la esegue
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti) {
+	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
 		
 		int n=cartaPescata.nextInt(TabelloneSingleton.getIstanza().getImprevisti().getMappaImprevisti().size());
 		String imprevisto=ListaImprevisti.values()[n].name();

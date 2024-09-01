@@ -125,7 +125,6 @@ public class GiocoImpl implements SalvataggioFile{
 			return;
 		}
 
-		TastieraSingleton.leggiLog(gioco.getLog());
 		gioco(tabImpl);
 
 	}
@@ -165,7 +164,7 @@ public class GiocoImpl implements SalvataggioFile{
 	public static List<Giocatore> ordinaGiocatori(List<Giocatore> lista) {
 
 		GiocatoreImpl gi = new GiocatoreImpl();
-		System.out.println("Lanciate i dadi per stabilire l'ordine. ");
+		System.out.println("\nLanciate i dadi per stabilire l'ordine. ");
 		HashMap<Integer, Giocatore> mappa = new HashMap<>();
 		HashMap<Integer, List<Giocatore>> mappaPareggi = new HashMap<>();
 		for (Giocatore elem : lista) {
@@ -219,7 +218,7 @@ public class GiocoImpl implements SalvataggioFile{
 
 	}
 
-	// Magari da ottimizzare senza isVirtuale e con metodi generics (?)
+	// Magari da ottimizzare con generics (?)
 	/**
 	 * Gestisce la continuazione del gioco: la partita andrà avanti finché
 	 * non rimarrà un solo giocatore in gioco; all'inizio di ogni nuovo
@@ -233,6 +232,7 @@ public class GiocoImpl implements SalvataggioFile{
 		while (continuaGioco()) {
 			gioco.setGTurno(
 					(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
+			TastieraSingleton.aggiornaLog("\n- - - - - Turno di "+gioco.getGTurno().getNome()+" - - - - -");
 			gi.spostamento(gioco.getGTurno(), tab, gioco);
 		}
 
@@ -294,7 +294,7 @@ public class GiocoImpl implements SalvataggioFile{
 	 */
 	public void finePartita() {
 
-		System.out.print("\nIl vincitore della partita è " + gioco.getGiocatori().get(0));
+		System.out.print("\nIl vincitore della partita è " + gioco.getGiocatori().get(0).getNome());
 
 	}
 

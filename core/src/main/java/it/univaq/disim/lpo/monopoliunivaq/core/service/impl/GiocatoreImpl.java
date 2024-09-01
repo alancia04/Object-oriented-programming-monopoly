@@ -70,12 +70,12 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		int dado1, dado2;
 		dado1 = lancioDadi();
 		dado2 = lancioDadi();
-		System.out.println(g.getNome() + " ha fatto " + dado1 + " e " + dado2);
+		TastieraSingleton.aggiornaLog("\n"+g.getNome() + " ha fatto " + dado1 + " e " + dado2);
 		g.setPosizione((g.getPosizione() + dado1 + dado2) % TabelloneSingleton.getIstanza().getCorrispondenza().size());
-		t.attivaCasella(g, t);
+		t.attivaCasella(g, t, partita);
 		if (!partita.getGiocatori().contains(g)) return;
 		if (controllaDadi(dado1, dado2)) {
-			System.out.println("Il giocatore " + g.getNome() + "può lanciare nuovamente i dadi");
+			System.out.println("Il giocatore " + g.getNome() + " può lanciare nuovamente i dadi");
 			spostamento(g, t, partita); }
 		else {
 			if (g.getIsVirtuale()) {
@@ -128,7 +128,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	public void paga(Giocatore g, int costo, Gioco partita) {
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
-			System.out.println("Il giocatore " + g.getNome() + " ha pagato " + costo + " e ora ha " + g.getPortafoglio());
+			TastieraSingleton.aggiornaLog("Il giocatore " + g.getNome() + " ha pagato " + costo + " e ora ha " + g.getPortafoglio());
 		} else {
 			System.out.println("Il giocatore " + g.getNome() + " non ha abbastanza soldi e deve ipotecare delle proprietà");
 			if (g.getIsVirtuale()) {

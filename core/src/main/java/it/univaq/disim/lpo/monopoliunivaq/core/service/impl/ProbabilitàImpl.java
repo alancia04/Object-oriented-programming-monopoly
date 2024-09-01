@@ -59,7 +59,7 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 			while (!(tab.getCorrispondenza().get(j).getNome().equals("P12")))
 				j++;
 			g.setPosizione(j);
-			ti.attivaCasella(g, ti);
+			ti.attivaCasella(g, ti, partita);
 		});
 		//VAIALLULTIMAPROPRIETà
 		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
@@ -69,7 +69,7 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà)))
 				j--;
 			g.setPosizione(j);
-			ti.attivaCasella(g, ti);
+			ti.attivaCasella(g, ti, partita);
 		});
 		
 	}
@@ -79,7 +79,7 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 	 * la esegue
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti) {
+	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
 		
 		int n = cartaPescata.nextInt(TabelloneSingleton.getIstanza().getProbabilità().getMappaProbabilità().size());
 		String probabilità = ListaProbabilità.values()[n].name();

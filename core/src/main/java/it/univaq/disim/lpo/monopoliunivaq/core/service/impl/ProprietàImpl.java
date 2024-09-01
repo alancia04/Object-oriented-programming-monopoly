@@ -18,6 +18,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 	 */
 	@Override
 	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
+		// SE SI PUò TOGLIERE IL CAST
 		Proprietà controlloProprietà = (Proprietà) ti.controllaPosizione(g);
 		
 		//Recupera il colore della proprietà
@@ -68,26 +69,22 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
-		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g);
+		//SE SI PUò TOGLIERE IL CAST
+		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g); 
+		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+proprietà);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
 		// Logica per acquistare la proprietà
 		if (proprietà.getAcquistabile()) {
-			System.out.println("Vuoi comprare la proprietà? (0 = Sì, 1 = No)");
-			int scelta = TastieraSingleton.prendiInput(0,1);
-			
+			System.out.println("\nVuoi comprare la proprietà? (0 = Sì, 1 = No)");
+			int scelta = TastieraSingleton.prendiInput(0, 1);
 			
 			if (scelta == 0) {
 				// Controlla se il giocatore ha abbastanza soldi per acquistare la proprietà
-				if (gi.controllaSoldi(g, proprietà.getPrezzoPagamento())) { 
-					gi.acquistaProprietà(g, proprietà); // Controllare che siano presenti nella classe GiocatoreImpl (Per Andrea)
-				} else {
-					System.out.println(g.getNome() + " non ha abbastanza soldi per acquistare " + proprietà.getNome());
-				}
+				gi.conseguenzaAcquistoProprietà(g, proprietà);
 			}
 		} else {
 			gi.paga(g, proprietà.getPrezzoPagamento(), partita); // Se la proprietà non è acquistabile, il giocatore paga l'affitto
-			System.out.println(g.getNome() + " ha pagato " + proprietà.getPrezzoPagamento() + " di affitto per " + proprietà.getNome());
 		}
 	}
 	
@@ -108,13 +105,14 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 			if (g.getMyProprietà().contains(proprietà)) {
 				// Controlla il numero di case sulla proprietà
 				if (proprietà.getNumCase() >= 4) {
-					System.out.println("hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
+					System.out.println("Hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
 				} else {
 					// Incrementa il numero di case sulla proprietà
 					proprietà.setNumCase(proprietà.getNumCase() + 1);
-					System.out.println("Casa costruita su "+ proprietà.getNome() + ". Numero di case: " + proprietà.getNumCase());
+					TastieraSingleton.aggiornaLog(g.getNome()+" ha costruito una su "+ proprietà.getNome() + ". Numero di case: " + proprietà.getNumCase());
 				}
 			}
 		}
 	}
+	
 }

@@ -9,7 +9,7 @@ public class Servizi extends CaselleProprietà {
 
 	@Override
 	public String toString() {
-		return getNome() + " Prezzo: " + getPrezzoAcquisto() + (getAcquistabile() ? " Libero" : " Comprato");
+		return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 

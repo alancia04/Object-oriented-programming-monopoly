@@ -3,7 +3,8 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 import java.awt.Color;
 
 /**
- * Lista dei nomi delle proprietà che possono essere presenti sul tabellone
+ * Lista dei nomi delle proprietà che possono essere presenti sul tabellone,
+ * ogni terzina è identificata da un colore
  */
 public enum ListaProprietà {
 	

@@ -5,6 +5,7 @@ import java.util.HashMap;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
@@ -52,8 +53,8 @@ public class TabelloneImpl {
 	 * @param gGiocatore
 	 * @param tiImplementazione del Tabellone
 	 */
-	public void attivaCasella(Giocatore g, TabelloneImpl ti) {
-		mappaImpl.get(g.getPosizione()).azioni(g, ti);
+	public void attivaCasella(Giocatore g, TabelloneImpl ti, Gioco partita) {
+		mappaImpl.get(g.getPosizione()).azioni(g, ti, partita);
 	}
 
 	/**

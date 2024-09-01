@@ -28,7 +28,7 @@ public class Via extends CaselleAzioni {
 		
 	@Override
 	public String toString() {
-		return " Via";
+		return "Via";
 	}
 
 }

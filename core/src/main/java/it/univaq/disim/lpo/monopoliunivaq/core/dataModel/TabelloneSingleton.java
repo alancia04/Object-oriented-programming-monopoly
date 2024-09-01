@@ -86,7 +86,7 @@ public class TabelloneSingleton {
 	public String toString() {
 		String s = "";
 		for (int i = 0; i < corrispondenza.size(); i++) {
-			s += i + ": " + corrispondenza.get(i) + ", ";
+			s += i + "=" + corrispondenza.get(i) + " - ";
 		}
 		return s;
 	}

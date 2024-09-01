@@ -19,7 +19,6 @@ public class PrigioniImpl implements CasellaService{
 	        boolean esce = controllaTurno(g, partita);
 	        if (esce) {
 	            System.out.println(g.getNome() + " è uscito di prigione!");
-	            esciPrigione(g);
 	        } else {
 	            System.out.println(g.getNome() + " rimane in prigione. Turni in prigione: " + g.getTurniInPrigione());
 	        }
