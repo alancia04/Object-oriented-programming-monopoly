@@ -10,7 +10,6 @@ public static void main(String[] args) {
 	
 		GiocoImpl gioco=new GiocoImpl(new Gioco());
 		TabelloneImpl tabelloneImpl=new TabelloneImpl();
-
 		gioco.iniziaPartita(tabelloneImpl);
 		
 	}

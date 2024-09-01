@@ -1,5 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
+
 @SuppressWarnings("serial")	// Per serialVersionUID
 public class Servizi extends CaselleProprietà {
 	
@@ -9,7 +11,12 @@ public class Servizi extends CaselleProprietà {
 
 	@Override
 	public String toString() {
-		return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+		ListaServizi servizi = ListaServizi.valueOf(getNome());
+        String coloreAnsi = servizi.getAnsiColor();
+        String nomeColorato = coloreAnsi + servizi;
+        String resetAnsi = "\u001B[0m";
+        
+        return nomeColorato + resetAnsi + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 

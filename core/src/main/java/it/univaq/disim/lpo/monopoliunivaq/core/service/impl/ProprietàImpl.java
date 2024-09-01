@@ -6,47 +6,29 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 	
-	// Variabile di istanza per memorizzare il risultato di controllaGruppo
-	private int risultatoGruppo = 1; // 0 se il giocatore possiede tutte le proprietà di un colore
-
 	/**
 	 * Controlla se il giocatore possiede tutte le proprietà di quel colore
+	 * @param g
+	 * @param proprietà
+	 * @param return
 	 */
 	@Override
-	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
-		// SE SI PUò TOGLIERE IL CAST
-		Proprietà controlloProprietà = (Proprietà) ti.controllaPosizione(g);
+	public boolean controllaGruppo (Giocatore g, Proprietà proprietà) {
+		// Recupera il colore della proprietà di riferimento
+		Color coloreProprietà = proprietà.getColor();
+		int contatore = 0;
 		
-		//Recupera il colore della proprietà
-		Color coloreProprietà = null;
-		for (ListaProprietà listaProprietà : ListaProprietà.values()) {
-			if (listaProprietà.name().equals(controlloProprietà.getNome())) {
-				coloreProprietà = listaProprietà.getColor();
-				break;
+		// Conta quante proprietà dello stesso colore possiede il giocatore
+		for (Proprietà p : g.getMyProprietà()) {
+			if (p.getColor().equals(coloreProprietà)) {
+				contatore++;
 			}
 		}
-		
-		risultatoGruppo = 0; // Supponiamo inizialmente che il giocatore possegga tutte le proprietà di quel colore
-		
-		// Controllo 
-		for (ListaProprietà listaProprietà : ListaProprietà.values()) {
-			if (listaProprietà.getColor().equals(coloreProprietà)) {
-				boolean controlloColore = false;
-				for (Proprietà proprietà : g.getMyProprietà()) {
-					if (proprietà.getNome().equals(listaProprietà.name())) {
-						controlloColore =true;
-						break;
-					}
-				}
-				if (!controlloColore) {
-					risultatoGruppo = 1; // Il giocatore non possiede tutte le proprietà di quel colore
-				}
-			}
-		}
+		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
+		return contatore == 3; // >= 3
 	}
 	
 	/**
@@ -58,7 +40,6 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 		GiocatoreImpl gi = new GiocatoreImpl();
 	  //int numeroCase = gi.aggiungiCase(0); // Il metodo aggiungiCase deve possedere il numero di case della proprietà
 	  //int p                                // Prezzo iniziale della proprietà (TabelloneSingleton)
-
 		// Se diamo a GiocatoreImpl un metodo che legga "controllaGruppo" possiamo richiamarlo
 		// Altrimneti sono costretto ad aggiungere il parametro 'TabelloneImpl' ad aggiornaPrezzo
 		// E quindi anche alla classe [CaselleProprietàService]
@@ -94,13 +75,12 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 	 * @param ti
 	 * @param proprietà
 	 */
-	public void aggiornaNumCase(Giocatore g, TabelloneImpl ti, Proprietà proprietà) {
+	public void aggiornaNumCase(Giocatore g, Proprietà proprietà) {
+		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le proprietà del gruppo
+		boolean possiedeTutteLeProprietà = controllaGruppo(g, proprietà);
 		
-		// Chiama controllaGruppo per aggiornare risultatoGruppo
-		controllaGruppo(g, ti);
-
-		// Verifica se il giocatore possiede tutte le proprietà del gruppo
-		if (risultatoGruppo == 0) {
+		// Veriica se il giocatore posside tutte le proprietà del gruppo
+		if (possiedeTutteLeProprietà) {
 			// Veifica che la proprietà sia effetivamente acquistata dal giocatore
 			if (g.getMyProprietà().contains(proprietà)) {
 				// Controlla il numero di case sulla proprietà

@@ -108,13 +108,41 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	}
 	
 	/**
-	 * 
-	 * @param g
-	 * @param c
-	 */
-	public void conseguenzaAcquistoProprietà(Giocatore g, CaselleProprietà c) {	//Con generics???
-	
-	}
+ * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un giocatore.
+ * @param g Il giocatore che sta acquistando la proprietà.
+ * @param c La proprietà che il giocatore sta acquistando.
+ */
+public void conseguenzaAcquistoProprietà(Giocatore g, CaselleProprietà c) {
+    // Verifica se la proprietà è acquistabile
+    if (c.getAcquistabile()) {
+        // Controlla se il giocatore ha abbastanza soldi per acquistare la proprietà
+        if (controlloSoldi(g, c.getPrezzoAcquisto())) {
+            // Deduce il costo dell'acquisto dal portafoglio del giocatore
+            g.setPortafoglio(g.getPortafoglio() - c.getPrezzoAcquisto());
+            
+            // Aggiunge la proprietà alla collezione del giocatore
+            if (c instanceof Proprietà) {
+                g.getMyProprietà().add((Proprietà) c);
+            } else if (c instanceof Servizi) {
+                g.getMyServizi().add((Servizi) c);
+            } else if (c instanceof Stazioni) {
+                g.getMyStazioni().add((Stazioni) c);
+            }
+            
+            // Contrassegna la proprietà come non più acquistabile
+            c.setAcquistabile(false);
+            
+            // Stampa un messaggio di conferma
+            TastieraSingleton.aggiornaLog("Il giocatore " + g.getNome() + " ha acquistato " + c.getNome() + " per " + c.getPrezzoAcquisto() + ". Il suo portafoglio ora è " + g.getPortafoglio() + ".");
+        } else {
+            // Il giocatore non ha abbastanza soldi per acquistare la proprietà
+            System.out.println("Il giocatore " + g.getNome() + " non ha abbastanza soldi per acquistare " + c.getNome() + ".");
+        }
+    } else {
+        // La proprietà non è acquistabile (già posseduta o non in vendita)
+        System.out.println("La proprietà " + c.getNome() + " non è acquistabile.");
+    }
+}
 	
 	
 	// Dado

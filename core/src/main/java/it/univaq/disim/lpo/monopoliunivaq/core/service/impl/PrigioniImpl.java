@@ -7,15 +7,17 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 public class PrigioniImpl implements CasellaService{
 
 	/**
-	 * Metodo che viene eseguito quando un giocatore si trova nella casella prigone
+	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione"
+	 * Verifica se il giocatore è già in prigione e se può uscire
 	 */
 	@Override
 	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
-		// Controlla se il giocatore è già in prigione
+		
+		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {
 	        System.out.println(g.getNome() + " è in prigione.");
 	        
-	        // Controlla se il giocatore può uscire
+	        // Controlla se il giocatore può uscire dalla prigione
 	        boolean esce = controllaTurno(g, partita);
 	        if (esce) {
 	            System.out.println(g.getNome() + " è uscito di prigione!");
@@ -26,7 +28,7 @@ public class PrigioniImpl implements CasellaService{
 	}
 
 	/**
-	 * Metodo per far uscire un giocatore dalla prigione
+	 * Gestisce l'uscita del giocatore dalla prigione, resettando il suo stato di prigione
 	 * @param g
 	 */
 	public void esciPrigione(Giocatore g) {
@@ -36,7 +38,9 @@ public class PrigioniImpl implements CasellaService{
 	
 	/**
 	 * Controlla se il giocatore può uscire dalla prigione
+	 * Il giocatore può uscire pagando una somma o lanciando i dadi
 	 * @param g
+	 * @param partita
 	 * @return
 	 */
 	public boolean controllaTurno(Giocatore g, Gioco partita) {
@@ -44,20 +48,23 @@ public class PrigioniImpl implements CasellaService{
 		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 3) {
-			gi.paga(g, 125, partita); 
-			return true;
+			gi.paga(g, 125, partita);
+			return true; // Il giocatore esce dalla prigione
 		} else {
+			
+			// Il giocatore tenta di uscire lanciando i dadi
 			int primoLancio = gi.lancioDadi();
 			int secondoLancio = gi.lancioDadi();
 			
-			// Il giocatore lancia due volte i dadi. Se escono lo stesso numero, esce dalla prigione
+			// Verifica se i due lanci dei dadi sono uguali
 			if (gi.controllaDadi(primoLancio, secondoLancio)) {
-				esciPrigione(g);
-				return true; // Esce dalla prigione
+				esciPrigione(g); // Il giocatore esce dalla prigione
+				return true; 
 			}
 		}
-		g.setTurniInPrigione(g.getTurniInPrigione() + 1); // Incrementa i turni in prigione di 1
-		return false; 
+		// Incrementa i turni in prigione se il giocatore non riesce ad uscire
+		g.setTurniInPrigione(g.getTurniInPrigione() + 1);
+		return false; // Il giocatore rimane in prigione
 	}
 	
 }

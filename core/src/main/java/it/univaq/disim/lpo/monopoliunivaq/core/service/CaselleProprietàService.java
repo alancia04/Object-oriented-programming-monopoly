@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 
 /**
  * Interfaccia implementata dalle caselle Proprietà, Stazioni e Servizi,
@@ -15,7 +15,7 @@ public interface CaselleProprietàService {
 	 * @param ti
 	 * @return
 	 */
-	public void controllaGruppo(Giocatore g, TabelloneImpl ti);
+	public boolean controllaGruppo(Giocatore g, Proprietà proprietà);
 	/**
 	 * 
 	 * @param g

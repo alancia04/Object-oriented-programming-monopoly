@@ -10,22 +10,33 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 
 	/**
 	 * 
+	 * @param g
+	 * @param ti
+	 * @param return
 	 */
 	@Override
-	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
+	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
+		return false;
 	}
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute
+	 * Il prezzo base aumenta di 50 per ogni stazione aggiuntiva oltre la prima
 	 * @param g
 	 */
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {                                     
 		int numeroStazioniPossedute = g.getMyStazioni().size();
-		int nuovoPrezzo = 50* numeroStazioniPossedute; // Il prezzo di pagamento aumenta di 50 per ogni stazione posseduta
 		
-		for (Stazioni stazioni : g.getMyStazioni()) {
-			stazioni.setPrezzoPagamento( stazioni.getPrezzoPagamento() + nuovoPrezzo);
+		// Verifica se il giocatore possiede almeno due stazioni
+		if (numeroStazioniPossedute > 1){ 
+			int nuovoPrezzo = 50* (numeroStazioniPossedute -1); // Calcola il nuovo incremento del prezzo per ogni stazione aggiuntiva oltre la prima
+			
+			// Aggiorna il prezzo di pagamento per ogni stazione posseduta
+			for (Stazioni stazioni : g.getMyStazioni()) {
+				// Aggiunge un incremento al prezzo di base della stazione
+				stazioni.setPrezzoPagamento(stazioni.getPrezzoPagamento() + nuovoPrezzo);
+			}
 		}
 	}
 

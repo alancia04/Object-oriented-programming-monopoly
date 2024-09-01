@@ -12,26 +12,32 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 	 * 
 	 * @param g
 	 * @param ti
+	 * @param return
 	 */
 	@Override
-	public void controllaGruppo(Giocatore g, TabelloneImpl ti) {
+	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
+		return false;
 	}
 	
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti
+	 * Il prezzo base aumenta di 50 per ogni servizio aggiuntiva oltre la prima
 	 * @param g
 	 */
 	@Override
 	public void aggiornaPrezzo(Giocatore g) {
-		GiocatoreImpl gi = new GiocatoreImpl();
-		int p = 150;                           // Prezzo di base del servizio (TabelloneSingleton)
-		int nuovoPrezzo = 10* gi.lancioDadi(); // Il prezzo di pagamento (10) viene moltiplicato per il lancio del dado
+		int numeroServiziPosseduti = g.getMyServizi().size();
 		
-		for (Servizi servizi : g.getMyServizi()) {
-			servizi.setPrezzoPagamento(p+nuovoPrezzo);
+		// Verifica se il giocatore possiede almeno due stazioni
+		if (numeroServiziPosseduti > 1){ 
+			int nuovoPrezzo = 15* (numeroServiziPosseduti -1); // Calcola il nuovo incremento del prezzo per ogni servizio aggiuntivo oltre il primo
+			
+			// Aggiorna il prezzo di pagamento per ogni servizio posseduta
+			for (Servizi servizi : g.getMyServizi()) {
+				// Aggiunge un incremento al prezzo di base del servizio
+				servizi.setPrezzoPagamento( servizi.getPrezzoPagamento() + nuovoPrezzo);
+			}
 		}
-		
-
 	}
 
 	/**
