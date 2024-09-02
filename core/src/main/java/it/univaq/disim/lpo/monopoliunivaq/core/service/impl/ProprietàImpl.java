@@ -55,14 +55,14 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+proprietà);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
-		// Logica per acquistare la proprietà
+		// Verifica se la proprietà è acquistabile
 		if (proprietà.getAcquistabile()) {
 			System.out.println("\nVuoi comprare la proprietà? (0 = Sì, 1 = No)");
 			int scelta = TastieraSingleton.prendiInput(0, 1);
 			
 			if (scelta == 0) {
-				// Controlla se il giocatore ha abbastanza soldi per acquistare la proprietà
-				gi.conseguenzaAcquistoProprietà(g, proprietà);
+				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e l'assegnazione della proprietà
+				gi.conseguenzaAcquistoProprietà(g, proprietà, partita);
 			}
 		} else {
 			gi.paga(g, proprietà.getPrezzoPagamento(), partita); // Se la proprietà non è acquistabile, il giocatore paga l'affitto

@@ -41,7 +41,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 	}
 
 	/**
-	 * 
+	 * Metodo che viene eseguito quando un giocatore passa su un servizio acquistabile 
 	 * @param g
 	 * @param ti
 	 */
@@ -52,14 +52,14 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+servizi);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
-		// Logica per acquistare il servizio
+		// Verifica se il servizio è acquistabile
 		if (servizi.getAcquistabile()) {
 			System.out.println("\nVuoi comprare il servizio? (0 = Sì, 1 = No)");
 			int scelta = TastieraSingleton.prendiInput(0, 1);
 			
 			if (scelta == 0) {
-				// Controlla se il giocatore ha abbastanza soldi per acquistare il servizio
-				gi.conseguenzaAcquistoProprietà(g, servizi);
+				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e l'assegnazione del servizio
+				gi.conseguenzaAcquistoProprietà(g, servizi, partita);
 			}
 		} else {
 			gi.paga(g, servizi.getPrezzoPagamento(), partita); // Se il servizio non è acquistabile, il giocatore paga

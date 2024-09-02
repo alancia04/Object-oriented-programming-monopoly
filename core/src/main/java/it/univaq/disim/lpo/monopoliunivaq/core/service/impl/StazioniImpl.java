@@ -41,7 +41,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 	}
 
 	/**
-	 * 
+	 * Metodo che viene eseguito quando un giocatore passa su una stazione acquistabile 
 	 * @param g
 	 * @param ti
 	 */
@@ -52,19 +52,15 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+stazioni);
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
-		// Logica per acquistare la stazione
+		// Verifica se la stazione è acquistabile
 		if (stazioni.getAcquistabile()) {
 			System.out.println("\nVuoi comprare la stazione? (0 = Sì, 1 = No)");
 			int scelta = TastieraSingleton.prendiInput(0, 1);
 			
 			if (scelta == 0) {
-				// Controlla se il giocatore ha abbastanza soldi per acquistare la stazione
-				gi.conseguenzaAcquistoProprietà(g, stazioni);
+				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e l'assegnazione della stazione
+				gi.conseguenzaAcquistoProprietà(g, stazioni, partita);
 			}
-			else {
-				TastieraSingleton.aggiornaLog(g.getNome()+" non ha acquistato la stazione. ");
-			}
-			
 		} else {
 			gi.paga(g, stazioni.getPrezzoPagamento(), partita); // Se la stazione non è acquistabile, il giocatore paga
 		}
