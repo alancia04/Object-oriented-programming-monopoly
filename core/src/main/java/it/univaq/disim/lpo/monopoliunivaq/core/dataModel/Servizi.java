@@ -8,15 +8,17 @@ public class Servizi extends CaselleProprietà {
 	public Servizi(String s, int pA, int pP) {
 		super(s,pA,pP);
 	}
-
+	
+	@Override
+	public String getNome() {
+		ListaServizi servizi = ListaServizi.valueOf(super.getNome());
+        String coloreAnsi = servizi.getAnsiColor();
+        String resetAnsi = "\u001B[0m";
+        return coloreAnsi + servizi + resetAnsi;
+	}
 	@Override
 	public String toString() {
-		ListaServizi servizi = ListaServizi.valueOf(getNome());
-        String coloreAnsi = servizi.getAnsiColor();
-        String nomeColorato = coloreAnsi + servizi;
-        String resetAnsi = "\u001B[0m";
-        
-        return nomeColorato + resetAnsi + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+        return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 

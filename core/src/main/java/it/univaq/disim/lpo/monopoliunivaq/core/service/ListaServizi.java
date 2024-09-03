@@ -10,8 +10,8 @@ public enum ListaServizi {
 	// Associazione dei colori ai servizi
 	
 	Acqua(new Color(37,109,123)), // Blu acqua
-	Luce(Color.YELLOW),
-	Gas(Color.WHITE);
+	Luce(new Color(37,109,123)),
+	Gas(new Color(37,109,123));
 	
 	private final Color color;
 	
@@ -38,11 +38,7 @@ public enum ListaServizi {
 	 */
 	public String getAnsiColor() {
 		if (color.equals(new Color(37,109,123))) {
-			return "\u001b[38;5;6m"; // Codice ANSI per il blu acqua
-		} else if (color.equals(Color.YELLOW)) {
-			return "\u001B[33m"; // Codice ANSI per il giallo
-		} else if (color.equals(Color.WHITE)) {
-			return "\u001b[37m"; // Codice ANSI per il bianco
+			return "\u001b[1m\u001b[38;5;6m"; // Codice ANSI per il blu acqua
 		} else {
 			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
 		}

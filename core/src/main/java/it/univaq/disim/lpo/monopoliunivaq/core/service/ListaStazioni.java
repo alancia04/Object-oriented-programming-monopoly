@@ -41,7 +41,7 @@ public enum ListaStazioni {
 	 */
 	public String getAnsiColor() {
 		if (color.equals(Color.BLACK)) {
-			return "\u001B[40m"; // Codice ANSI per il nero
+			return "\u001b[1m\u001B[30m"; // Codice ANSI per il nero
 		} else {
 			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
 		}

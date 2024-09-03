@@ -110,7 +110,9 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	 */
 	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
 		if(g.getMyProprietà().isEmpty())
-			throw new NoProprietàException();
+			
+			// NULL
+			throw new NoProprietàException(null);
 		
 		//Scegli la proprietà su cui costruire casa
 		System.out.println("Su quale proprietà vuoi costruire una casa?");

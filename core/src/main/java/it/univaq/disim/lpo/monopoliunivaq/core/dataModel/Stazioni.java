@@ -9,13 +9,14 @@ public class Stazioni extends CaselleProprietà {
 		super(s, pA, pP);
 	}
 	
-	public String toString() {
-		ListaStazioni stazioni = ListaStazioni.valueOf(getNome());
+	public String getNome() {
+		ListaStazioni stazioni = ListaStazioni.valueOf(super.getNome());
         String coloreAnsi = stazioni.getAnsiColor();
-        String nomeColorato = coloreAnsi + stazioni;
         String resetAnsi = "\u001B[0m";
-        
-        return nomeColorato + resetAnsi + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+        return coloreAnsi + stazioni + resetAnsi;
+	}
+    	public String toString() {      
+        return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 }

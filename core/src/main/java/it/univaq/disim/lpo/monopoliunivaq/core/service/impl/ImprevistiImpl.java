@@ -79,7 +79,8 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 					if(p.getAcquistabile())
 						propLibere.add(p);
 				if(propLibere.size()==0)
-					throw new NoProprietàException();
+					// NULL 
+					throw new NoProprietàException(null); 
 				
 				for(int j=0;j<propLibere.size();j++)
 					System.out.println(j+": "+propLibere.get(j).getNome()+", prezzo: "+propLibere.get(j).getPrezzoAcquisto());

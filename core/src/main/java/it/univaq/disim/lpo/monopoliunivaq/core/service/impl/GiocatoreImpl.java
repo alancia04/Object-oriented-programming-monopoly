@@ -32,7 +32,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		if (g.getMyProprietà().isEmpty()) {
 			System.out.println("Non hai proprietà");
 		} else {
-			System.out.println("Queste sono le tue Proprietà: ");
+			System.out.println("Queste sono le tue Proprietà: \n");
 			for (Proprietà p : g.getMyProprietà()) {
 				System.out.println(p.getNome() + " , ");
 			}

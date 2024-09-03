@@ -2,7 +2,6 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 
 /**
  * Interfaccia implementata dalle caselle Proprietà, Stazioni e Servizi,
