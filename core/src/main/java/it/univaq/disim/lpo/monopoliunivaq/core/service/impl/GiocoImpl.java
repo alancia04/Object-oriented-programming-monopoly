@@ -20,10 +20,10 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaNomiGiocatoriVirtuali;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
 
-public class GiocoImpl implements SalvataggioFile{
+public class GiocoImpl implements SalvataggioFile {
 
 	// E' un po' cheattare, non so ancora bene come gestire dataModel e Impl
-	
+
 	private Gioco gioco;
 	/**
 	 * Istanza di TastieraSingleton per operazioni di input ecc.
@@ -34,13 +34,18 @@ public class GiocoImpl implements SalvataggioFile{
 		gioco = g;
 		tastiera = TastieraSingleton.getIstanza();
 	}
+	
+	public Gioco getGioco() {
+		return gioco;
+	}
 
 	/**
-	 * Inizializza la partita: prima chiede se si vuole iniziare una nuova
-	 * partita o caricarne una esistente; nel primo caso, viene chiesto
-	 * quanti sono i giocatori e quanti quelli virtuali, vengono ordinati
-	 * in base a chi esegue il lancio di dadi maggiore e viene creato
-	 * il Tabellone di gioco in modo dinamico in base al numero di giocatori
+	 * Inizializza la partita: prima chiede se si vuole iniziare una nuova partita o
+	 * caricarne una esistente; nel primo caso, viene chiesto quanti sono i
+	 * giocatori e quanti quelli virtuali, vengono ordinati in base a chi esegue il
+	 * lancio di dadi maggiore e viene creato il Tabellone di gioco in modo dinamico
+	 * in base al numero di giocatori
+	 * 
 	 * @param tabImplImplementazione del Tabellone
 	 */
 	public void iniziaPartita(TabelloneImpl tabImpl) {
@@ -56,15 +61,15 @@ public class GiocoImpl implements SalvataggioFile{
 
 			// Pulizia del log della partita precedente
 			TastieraSingleton.svuotaLog();
-			
+
 			System.out.println("\nIn quanti giocate? (2-6)");
 			int n = TastieraSingleton.prendiInput(2, 6);
 
 			System.out.println("Quanti giocatori virtuali?");
 			int v = TastieraSingleton.prendiInput(0, n);
 
-			TastieraSingleton.aggiornaLog("La partita è iniziata!\n");
 			creaGiocatori(n, v);
+			TastieraSingleton.aggiornaLog("La partita è iniziata!\n");
 			for (Giocatore elem : gioco.getGiocatori())
 				System.out.println(elem);
 			System.out.println("");
@@ -74,9 +79,9 @@ public class GiocoImpl implements SalvataggioFile{
 			TastieraSingleton.aggiornaLog(gioco.getTabellone().toString() + "\n");
 
 			ImprevistiImpl ii = new ImprevistiImpl();
-			ii.creaMazzo(tabImpl, gioco);
+			ii.creaMazzo(tabImpl, this);
 			ProbabilitàImpl pi = new ProbabilitàImpl();
-			pi.creaMazzo(tabImpl, gioco);
+			pi.creaMazzo(tabImpl, this);
 
 			gioco.setGiocatori(ordinaGiocatori(gioco.getGiocatori()));
 			TastieraSingleton.aggiornaLog("\nOrdine dei giocatori: ");
@@ -96,30 +101,13 @@ public class GiocoImpl implements SalvataggioFile{
 			// ------------------------------------------------------------
 
 		} else if (m == 1) {
-
-			boolean inputValido = false;
-			System.out.println("\nScegli un salvataggio da caricare");
-			while (!inputValido) {
-				String nomeFile = tastiera.leggiStringa();
-				try {
-					gioco = caricaPartita(nomeFile);
-					inputValido = true;
-				} catch (ClassNotFoundException e) {
-					System.out.println("Il file non è stato trovato");
-				} catch (CloneNotSupportedException e) {
-					System.out.println("C'è stato un errore nel caricare la partita");
-				} catch (IOException e) {
-					System.out.println("Inserisci un nome valido");
-					e.printStackTrace();
-				}
-			}
+			caricaPartita();
 
 			System.out.println("Partita caricata!");
 			for (Giocatore elem : gioco.getGiocatori())
 				System.out.println(elem.getNome() + "\n");
 
 			System.out.println(gioco.getTabellone().getCorrispondenza());
-
 		} else { // if(m==2)
 			System.out.println("Alla prossima!");
 			return;
@@ -130,9 +118,10 @@ public class GiocoImpl implements SalvataggioFile{
 	}
 
 	/**
-	 * Crea la lista di giocatori coinvolti nella partita. Per quelli umani
-	 * richiede di inserire dei nomi su console, per quelli virtuali vengono
-	 * presi dei nomi da una enum preimpostata
+	 * Crea la lista di giocatori coinvolti nella partita. Per quelli umani richiede
+	 * di inserire dei nomi su console, per quelli virtuali vengono presi dei nomi
+	 * da una enum preimpostata
+	 * 
 	 * @param nNumero di giocatori totale
 	 * @param vNumero di giocatori virtuali
 	 */
@@ -154,10 +143,10 @@ public class GiocoImpl implements SalvataggioFile{
 	// CAMBIA E USA GLI STREAM PER ORDINARE LA LISTA
 	/**
 	 * Data una lista di giocatori, ognuno lancia 2 dadi, chi esegue il lancio
-	 * maggiore viene posizionato più in alto nella classifica. In caso di
-	 * pareggio, i giocatori alla pari devono ritirare i dadi fin quando
-	 * non si può determinare una classifica (il metodo viene richiamato
-	 * in modo ricorsivo)
+	 * maggiore viene posizionato più in alto nella classifica. In caso di pareggio,
+	 * i giocatori alla pari devono ritirare i dadi fin quando non si può
+	 * determinare una classifica (il metodo viene richiamato in modo ricorsivo)
+	 * 
 	 * @param listaLista di giocatori da ordinare
 	 * @return Lista di giocatori ordinata
 	 */
@@ -220,10 +209,11 @@ public class GiocoImpl implements SalvataggioFile{
 
 	// Magari da ottimizzare con generics (?)
 	/**
-	 * Gestisce la continuazione del gioco: la partita andrà avanti finché
-	 * non rimarrà un solo giocatore in gioco; all'inizio di ogni nuovo
-	 * turno viene selezionato il giocatore di turno in base alla classifica
-	 * prima stilata, allora toccherà a lui giocare il proprio turno
+	 * Gestisce la continuazione del gioco: la partita andrà avanti finché non
+	 * rimarrà un solo giocatore in gioco; all'inizio di ogni nuovo turno viene
+	 * selezionato il giocatore di turno in base alla classifica prima stilata,
+	 * allora toccherà a lui giocare il proprio turno
+	 * 
 	 * @param tabImplementazione del Tabellone
 	 */
 	public void gioco(TabelloneImpl tab) {
@@ -232,8 +222,8 @@ public class GiocoImpl implements SalvataggioFile{
 		while (continuaGioco()) {
 			gioco.setGTurno(
 					(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
-			TastieraSingleton.aggiornaLog("\n- - - - - Turno di "+gioco.getGTurno().getNome()+" - - - - -");
-			gi.spostamento(gioco.getGTurno(), tab, gioco);
+			TastieraSingleton.aggiornaLog("\n- - - - - Turno di " + gioco.getGTurno().getNome() + " - - - - -");
+			gi.spostamento(gioco.getGTurno(), tab, this);
 		}
 
 		finePartita();
@@ -242,6 +232,7 @@ public class GiocoImpl implements SalvataggioFile{
 
 	/**
 	 * Restituisce il nuovo giocatore di turno
+	 * 
 	 * @param gTurnoGiocatore che ha appena concluso il turno
 	 * @return Nuovo giocatore di turno
 	 */
@@ -253,8 +244,9 @@ public class GiocoImpl implements SalvataggioFile{
 
 	/**
 	 * Gestisce la fine della partita
-	 * @return Vero se la partita deve continuare (se ci sono più giocatori in 
-	 * partita), Falso altrimenti
+	 * 
+	 * @return Vero se la partita deve continuare (se ci sono più giocatori in
+	 *         partita), Falso altrimenti
 	 */
 	public boolean continuaGioco() {
 
@@ -264,8 +256,8 @@ public class GiocoImpl implements SalvataggioFile{
 
 	// Ottimizzare????????
 	/**
-	 * Restituisce lo stato corrente della partita, visualizzando tutti i
-	 * giocatori con i propri soldi, la posizione e le proprietà possedute
+	 * Restituisce lo stato corrente della partita, visualizzando tutti i giocatori
+	 * con i propri soldi, la posizione e le proprietà possedute
 	 */
 	public void statoGioco() {
 
@@ -298,46 +290,50 @@ public class GiocoImpl implements SalvataggioFile{
 
 	}
 
-	// Come lo facciamo?...
-	public void fineTurno() {
-
-	}
-
 	// SalvataggioFile - DA AGGIUSTARE
 	/**
 	 * Permette di salvare la partita nello stato corrente in un nuovo file
 	 */
 	@Override
-	public void salvaPartita(Gioco g, String nomeFile)
-			throws CloneNotSupportedException, IOException, ClassNotFoundException {
-		FileOutputStream fos = new FileOutputStream(nomeFile);
-		ObjectOutputStream oos = new ObjectOutputStream(fos);
-		oos.writeObject(g);
-		oos.close();
+	public void salvaPartita() {
+		System.out.println("\nScegli un nome per il tuo salvataggio");
+		try {
+			String nomeFile = TastieraSingleton.getIstanza().leggiStringa();
+			FileOutputStream fos = new FileOutputStream(nomeFile);
+			ObjectOutputStream oos = new ObjectOutputStream(fos);
+			oos.writeObject(gioco);
+			oos.close();
+			System.out.println("\nSalvataggio in corso...");
+			System.out.println("Partita salvata!");
+		} catch (IOException e) {
+			System.out.println("C'è stato un errore nel salvare la partita");
+		}
 	}
-
-	/*
-	 * PER RICHIAMARE SALVAPARTITA (IN MOSSE DI UMANOIMPL)
-	 * System.out.println("\nScegli un nome per il tuo salvataggio"); try { String
-	 * nomeFile = TastieraSingleton.getIstanza().leggiStringa(); salvaPartita(gioco,
-	 * nomeFile); } catch (ClassNotFoundException | CloneNotSupportedException |
-	 * IOException e) {
-	 * System.out.println("C'è stato un errore nel salvare la partita"); }
-	 * System.out.println("\nSalvataggio in corso...");
-	 * System.out.println("Partita salvata!");
-	 */
 
 	/**
-	 * Permette di caricare una partita da un file già esistente e continuarla
-	 * da dove è stata salvata
+	 * Permette di caricare una partita da un file già esistente e continuarla da
+	 * dove è stata salvata
 	 */
 	@Override
-	public Gioco caricaPartita(String nomeFile) throws CloneNotSupportedException, IOException, ClassNotFoundException {
-		FileInputStream fis = new FileInputStream(nomeFile);
-		ObjectInputStream ois = new ObjectInputStream(fis);
-		Gioco g = (Gioco) ois.readObject();
-		ois.close();
-		return g;
-	}
+	public void caricaPartita() {
+		boolean inputValido = false;
+		System.out.println("\nScegli un salvataggio da caricare");
+		while (!inputValido) {
+			String nomeFile = tastiera.leggiStringa();
+			try {
+				FileInputStream fis = new FileInputStream(nomeFile);
+				ObjectInputStream ois = new ObjectInputStream(fis);
+				Gioco g = (Gioco) ois.readObject();
+				ois.close();
+				gioco = g;
+				inputValido = true;
+			} catch (ClassNotFoundException e) {
+				System.out.println("Il file non è stato trovato");
+			} catch (IOException e) {
+				System.out.println("Inserisci un nome valido");
+			}
 
+		}
+
+	}
 }

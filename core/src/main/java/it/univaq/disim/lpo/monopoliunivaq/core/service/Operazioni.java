@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
  * Interfaccia con i metodi legati allo scambio di soldi
@@ -13,7 +13,7 @@ public interface Operazioni {
 	 * @param gGiocatore che deve pagare
 	 * @param costoSoldi da pagare
 	 */
-	public void paga(Giocatore g, int costo, Gioco partita);
+	public void paga(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
 	/**
 	 * Metodo che fa incassare al giocatore g una quantità di soldi costoSoldi
 	 * @param gGiocatore che deve incassare

@@ -12,7 +12,7 @@ public class ViaImpl implements CasellaService{
 	 * è accaduto, il giocatore incassa 200$
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
+	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
 
 		if (TabelloneSingleton.getIstanza().getVia().getPosizioneArrivo() < TabelloneSingleton.getIstanza().getVia().getPosizionePartenza()) {
 			System.out.println(g.getNome() + " ha superato il Via!, Incassa 200$");

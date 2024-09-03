@@ -53,8 +53,8 @@ public class TabelloneImpl {
 	 * @param gGiocatore
 	 * @param tiImplementazione del Tabellone
 	 */
-	public void attivaCasella(Giocatore g, TabelloneImpl ti, Gioco partita) {
-		mappaImpl.get(g.getPosizione()).azioni(g, ti, partita);
+	public void attivaCasella(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
+		mappaImpl.get(g.getPosizione()).azioni(g, ti, gimpl);
 	}
 
 	/**
@@ -76,11 +76,14 @@ public class TabelloneImpl {
 		for (int i = 0; i < n * 3 * 2; i++) { // Per ogni giocatore aggiungo 2 terzine (cioè 6=3*2 proprietà)
 			int cont = i + 1;
 			int fattore = (cont - 1) / 3 + 1;
-			ListaProprietà listaProprietà = ListaProprietà.values()[cont];
+			ListaProprietà listaProprietà = ListaProprietà.values()[cont-1];
 			tabellone.getListaProprietà().add(creaProprietà(() -> new Proprietà(
 					ListaProprietà.values()[cont - 1].name(), TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore,
 					TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore,
-					TabelloneSingleton.PREZZO_CASA_COST + TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1), listaProprietà)));
+					TabelloneSingleton.PREZZO_CASA_COST + TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1), 
+					listaProprietà,
+					TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore)));
+			// L'affitto base di una proprietà è il suo affitto iniziale
 		}
 
 		for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione

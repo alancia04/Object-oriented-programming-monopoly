@@ -9,13 +9,23 @@ public class Proprietà extends CaselleProprietà {
 	
 	private int numCase;
 	private int prezzoCase;
-    private ListaProprietà listaProprietà;	
+    private ListaProprietà listaProprietà;
+    private int affittoBase;
     
-	public Proprietà(String s, int pA, int pP, int pC, ListaProprietà lp) {
+	public Proprietà(String s, int pA, int pP, int pC, ListaProprietà lp, int aB) {
 		super(s, pA, pP);
 		numCase=0;
 		prezzoCase = pC;
 		listaProprietà = lp;
+		affittoBase = aB;
+	}
+	
+	@Override
+	public String getNome() {
+		ListaProprietà proprietà = ListaProprietà.valueOf(super.getNome().toUpperCase());
+        String coloreAnsi = proprietà.getAnsiColor();
+        String resetAnsi = "\u001B[0m";
+        return coloreAnsi + proprietà + resetAnsi;
 	}
 	
 	public int getNumCase() {
@@ -33,15 +43,14 @@ public class Proprietà extends CaselleProprietà {
 	public Color getColor() {
 		return listaProprietà.getColor();
 	}
+	
+	public int getAffittoBase() {
+		return affittoBase;
+	}
 
 	@Override
 	public String toString() {
-		ListaProprietà proprietà = ListaProprietà.valueOf(getNome().toUpperCase());
-        String coloreAnsi = proprietà.getAnsiColor();
-        String nomeColorato = coloreAnsi + proprietà;
-        String resetAnsi = "\u001B[0m";
-	
-		return nomeColorato + resetAnsi + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento()
+		return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento()
 		+ ", Prezzo case: " + prezzoCase;
 
 	}

@@ -10,6 +10,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Operazioni;
 
 public class GiocatoreImpl implements Dado, Operazioni{	
@@ -25,7 +28,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		return (g.getPortafoglio() >= costo);
 	}
 	
-	public void stampaProprietà (Giocatore g, Gioco partita) {
+	public void stampaProprietà (Giocatore g) {
 		if (g.getMyProprietà().isEmpty()) {
 			System.out.println("Non hai proprietà");
 		} else {
@@ -38,15 +41,15 @@ public class GiocatoreImpl implements Dado, Operazioni{
 			System.out.println("Non hai servizi");
 		} else {
 			System.out.println("Queste sono i tuoi Servizi: ");
-			for (Proprietà p : g.getMyProprietà()) {
+			for (Servizi p : g.getMyServizi()) {
 				System.out.println(p.getNome() + " , ");
 			}
 		}
 		if (g.getMyStazioni().isEmpty()) {
 			System.out.println("Non hai stazioni");
 		} else {
-			System.out.println("Queste sono le tue Proprietà: ");
-			for (Proprietà p : g.getMyProprietà()) {
+			System.out.println("Queste sono le tue Stazioni: ");
+			for (Stazioni p : g.getMyStazioni()) {
 				System.out.println(p.getNome() + " , ");
 			}
 		}
@@ -55,8 +58,8 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	/**
 	 * 
 	 */
-	public void bancarotta(Gioco partita, Giocatore g) {
-		partita.getGiocatori().remove(g);
+	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
+		gimpl.getGioco().getGiocatori().remove(g);
 		for ( Proprietà p : g.getMyProprietà()) {
 			p.setAcquistabile(true);
 			p.setNumCase(0);
@@ -74,8 +77,31 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * 
 	 * @return
 	 */
-	public void risoluzioneScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio) {
-		
+	public void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl) {
+
+		if (mod == ModScambi.VENDERE) {
+			// mittente cede pProposta, incassa sRichiesta
+			// destinatario prende pProposta, paga sRichiesta
+			incassa(mittente, sRichiesta);
+			paga(destinatario, sRichiesta, gimpl);
+
+			scambioProprietà(mittente, destinatario, pProposta);
+		} else if (mod == ModScambi.COMPRARE) {
+			// mittente prende pRichiesta, paga sProposta
+			// destinatario cede pRichiesta, incassa sProposta
+			incassa(destinatario, sProposta);
+			paga(mittente, sProposta, gimpl);
+
+			scambioProprietà(destinatario, mittente, pRichiesta);
+		} else if (mod == ModScambi.SCAMBIARE) {
+			// mittente cede pProposta, prende pRichiesta
+			// destinatario prende pProposta, cede pRichiesta
+			scambioProprietà(mittente, destinatario, pProposta);
+			scambioProprietà(destinatario, mittente, pRichiesta);
+		}
+
+		TastieraSingleton.aggiornaLog("\n~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~");
 	}
 	
 	/**
@@ -85,38 +111,32 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param gGiocatore di turno
 	 * @param tImplementazione del Tabellone
 	 */
-	public void spostamento(Giocatore g, TabelloneImpl t, Gioco partita) {
+	public void spostamento(Giocatore g, TabelloneImpl t, GiocoImpl gimpl) {
 		int dado1, dado2;
 		dado1 = lancioDadi();
 		dado2 = lancioDadi();
-		TastieraSingleton.aggiornaLog("\n"+g.getNome() + " ha fatto " + dado1 + " e " + dado2);
+		TastieraSingleton.aggiornaLog("\n" + g.getNome() + " ha fatto " + dado1 + " e " + dado2);
 		g.setPosizione((g.getPosizione() + dado1 + dado2) % TabelloneSingleton.getIstanza().getCorrispondenza().size());
-		t.attivaCasella(g, t, partita);
-		if (!partita.getGiocatori().contains(g)) return;
+		t.attivaCasella(g, t, gimpl);
+		// Se con l'ultimo spostamento il giocatore è stato eliminato, non continua il turno
+		if (!gimpl.getGioco().getGiocatori().contains(g))
+			return;
 		if (controllaDadi(dado1, dado2)) {
 			System.out.println("Il giocatore " + g.getNome() + " può lanciare nuovamente i dadi");
-			spostamento(g, t, partita); }
-		else {
-			if (g.getIsVirtuale()) {
-				VirtualeImpl virtuale = new VirtualeImpl ();
-				virtuale.mosseTurno(g, t, partita);
-			} else {
-				UmanoImpl umano = new UmanoImpl ();
-				umano.mosseTurno(g, t, partita);
-			}	
+			spostamento(g, t, gimpl);
+		} else {
+			getUmanoVirtualeImpl(g).mosseTurno(g, t, gimpl);
 		}
 	}
+
 	
 	/**
      * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un giocatore
      */
-	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T c, Gioco partita)  {
+	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T c, GiocoImpl gimpl)  {
 		
             // Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
-	        paga(g, c.getPrezzoAcquisto(), partita);
-	        
-	        // Se il giocatore ha pagato con successo, l'acquisto può procedere
-	        if (controlloSoldi(g, 0)) {
+	        paga(g, c.getPrezzoAcquisto(), gimpl);
 	        	
 	            // Aggiunge la proprietà alla collezione del giocatore
 	            if (c instanceof Proprietà) {
@@ -129,7 +149,6 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	            
 	            // Contrassegna la proprietà come non più acquistabile
 	            c.setAcquistabile(false);
-	        }
 	}
 	
 	
@@ -160,21 +179,23 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * delle proprietà
 	 */
 	@Override
-	public void paga(Giocatore g, int costo, Gioco partita) {
+	public void paga(Giocatore g, int costo, GiocoImpl gimpl) {
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
-			TastieraSingleton.aggiornaLog("Il giocatore " + g.getNome() + " ha pagato " + costo + " e ora ha " + g.getPortafoglio());
+			TastieraSingleton.aggiornaLog(
+					"Il giocatore " + g.getNome() + " ha pagato " + costo + " e ora ha " + g.getPortafoglio());
 		} else {
-			System.out.println("Il giocatore " + g.getNome() + " non ha abbastanza soldi e deve ipotecare delle proprietà");
-			if (g.getIsVirtuale()) {
-				VirtualeImpl virtuale = new VirtualeImpl ();
-				virtuale.vendiProprietà(g, costo, partita);
-			} else {
-				UmanoImpl umano = new UmanoImpl ();
-				umano.vendiProprietà(g, costo, partita);
+			System.out.println(
+					"Il giocatore " + g.getNome() + " non ha abbastanza soldi e deve ipotecare delle proprietà");
+			try {
+				getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
+			}
+			catch(NoProprietàException e) {
+				bancarotta(gimpl, g);
 			}
 		}
 	}
+
 	
 	/**
 	 *  Questo metodo permette ad un giocatore di incassare soldi
@@ -184,5 +205,24 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
 		System.out.println("Il giocatore " + g.getNome() + " ha incassato " + guadagno + " e ora ha " + g.getPortafoglio());
 	}
+	
+	
+	public static GiocatoreService getUmanoVirtualeImpl(Giocatore g) {
+		return (g.getIsVirtuale()) ? new VirtualeImpl() : new UmanoImpl();
+	}
+
+	public static void scambioProprietà(Giocatore proprietario, Giocatore destinatario, CaselleProprietà p) {
+		if (proprietario.getMyProprietà().contains(p)) {
+			proprietario.getMyProprietà().remove(p);
+			destinatario.getMyProprietà().add((Proprietà) p); // Non penso si possa fare a meno del cast
+		} else if (proprietario.getMyStazioni().contains(p)) {
+			proprietario.getMyStazioni().remove(p);
+			destinatario.getMyStazioni().add((Stazioni) p); // Non penso si possa fare a meno del cast
+		} else if (proprietario.getMyServizi().contains(p)) {
+			proprietario.getMyServizi().remove(p);
+			destinatario.getMyServizi().add((Servizi) p); // Non penso si possa fare a meno del cast
+		}
+	}
+
 
 }

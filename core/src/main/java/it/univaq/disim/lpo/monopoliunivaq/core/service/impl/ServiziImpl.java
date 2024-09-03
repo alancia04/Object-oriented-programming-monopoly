@@ -1,23 +1,14 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
 public class ServiziImpl implements CasellaService, CaselleProprietàService{
-
-	/**
-	 * 
-	 * @param g
-	 * @param ti
-	 * @param return
-	 */
-	@Override
-	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
-		return false;
-	}
 	
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti
@@ -25,20 +16,19 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 	 * @param g
 	 */
 	@Override
-	public void aggiornaPrezzo(Giocatore g) {
+	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T servizio) {
 		int numeroServiziPosseduti = g.getMyServizi().size();
-		
-		// Verifica se il giocatore possiede almeno due stazioni
-		if (numeroServiziPosseduti > 1){ 
-			int nuovoPrezzo = 15* (numeroServiziPosseduti -1); // Calcola il nuovo incremento del prezzo per ogni servizio aggiuntivo oltre il primo
-			
-			// Aggiorna il prezzo di pagamento per ogni servizio posseduta
-			for (Servizi servizi : g.getMyServizi()) {
-				// Aggiunge un incremento al prezzo di base del servizio
-				servizi.setPrezzoPagamento( servizi.getPrezzoPagamento() + nuovoPrezzo);
-			}
-		}
+														// 1 servizio: +0
+		int bonus = 10 * (numeroServiziPosseduti - 1); 	// 2 servizii: +10
+														// 3 servizi: +20
+														// ...
+		for (Servizi s : g.getMyServizi())
+			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
+		TastieraSingleton.aggiornaLog("Con una combo di " + g.getMyServizi().size() + " servizi, ora i servizi di "
+				+ g.getNome() + " ricevono un bonus di " + bonus + "$ e il loro affitto ora vale "
+				+ servizio.getPrezzoPagamento() + "$ moltiplicato per il risultato di un lancio di dado");
 	}
+
 
 	/**
 	 * Metodo che viene eseguito quando un giocatore passa su un servizio acquistabile 
@@ -46,7 +36,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 	 * @param ti
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
+	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
 		// SE SI PUò TOGLIERE IL CAST
 		Servizi servizi = (Servizi) ti.controllaPosizione(g);
 		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+servizi);
@@ -59,10 +49,10 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService{
 			
 			if (scelta == 0) {
 				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e l'assegnazione del servizio
-				gi.conseguenzaAcquistoProprietà(g, servizi, partita);
+				gi.conseguenzaAcquistoProprietà(g, servizi, gimpl);
 			}
 		} else {
-			gi.paga(g, servizi.getPrezzoPagamento(), partita); // Se il servizio non è acquistabile, il giocatore paga
+			gi.paga(g, servizi.getPrezzoPagamento(), gimpl); // Se il servizio non è acquistabile, il giocatore paga
 		}
 			
 

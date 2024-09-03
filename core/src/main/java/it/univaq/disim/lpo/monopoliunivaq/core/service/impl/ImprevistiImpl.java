@@ -31,7 +31,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 	 * il giocatore che l'ha pescata
 	 */
 	@Override
-	public void creaMazzo(TabelloneImpl ti, Gioco partita) {
+	public void creaMazzo(TabelloneImpl ti, GiocoImpl gimpl) {
 		
 		GiocatoreImpl gi=new GiocatoreImpl();
 		TabelloneSingleton tab=TabelloneSingleton.getIstanza();
@@ -41,19 +41,19 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 			System.out.println("Avanza fino alla Prigione più vicina. ");
 			while (!(tab.getCorrispondenza().get(g.getPosizione()).getNome().equals(tab.getPrigioni().getNome())))
 				g.setPosizione((g.getPosizione() + 1) % tab.getCorrispondenza().size());
-			ti.attivaCasella(g, ti, partita);
+			ti.attivaCasella(g, ti, gimpl);
 		});
 		//AVANTI3
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
 			System.out.println("Vai avanti di 3 caselle. ");
 			g.setPosizione(g.getPosizione() + 3);	//Metodo movimento?
-			ti.attivaCasella(g, ti, partita);
+			ti.attivaCasella(g, ti, gimpl);
 		});
 		//DIETRO3
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
 			System.out.println("Vai indietro di 3 caselle. ");
 			g.setPosizione(g.getPosizione() - 3);
-			ti.attivaCasella(g, ti, partita);
+			ti.attivaCasella(g, ti, gimpl);
 		});
 		//VAIALVIA
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
@@ -68,7 +68,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 			int n=0;
 			for(Proprietà p:g.getMyProprietà())
 				n+=p.getNumCase();
-			gi.paga(g, n*20, partita);
+			gi.paga(g, n*20, gimpl);
 		});
 		//COMPRAPROPRIETàLIBERA
 		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
@@ -84,7 +84,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 				for(int j=0;j<propLibere.size();j++)
 					System.out.println(j+": "+propLibere.get(j).getNome()+", prezzo: "+propLibere.get(j).getPrezzoAcquisto());
 				int n=TastieraSingleton.prendiInput(0, propLibere.size()-1);
-				gi.conseguenzaAcquistoProprietà(g, propLibere.get(n));
+				gi.conseguenzaAcquistoProprietà(g, propLibere.get(n), gimpl);
 			}catch(NoProprietàException e) {
 				gi.incassa(g, 100);
 			}
@@ -99,7 +99,7 @@ public class ImprevistiImpl implements CasellaService, CarteService{
 	 * la esegue
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
+	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
 		
 		int n=cartaPescata.nextInt(TabelloneSingleton.getIstanza().getImprevisti().getMappaImprevisti().size());
 		String imprevisto=ListaImprevisti.values()[n].name();

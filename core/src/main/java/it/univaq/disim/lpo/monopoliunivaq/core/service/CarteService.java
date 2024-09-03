@@ -1,6 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
@@ -13,6 +13,6 @@ public interface CarteService{
 	 * Metodo per la creazione del mazzo di carte
 	 * @param tiImplementazione del Tabellone
 	 */
-	public void creaMazzo(TabelloneImpl ti, Gioco partita);
+	public void creaMazzo(TabelloneImpl ti, GiocoImpl gimpl);
 
 }

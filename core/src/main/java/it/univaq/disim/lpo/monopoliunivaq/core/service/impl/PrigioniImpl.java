@@ -11,14 +11,14 @@ public class PrigioniImpl implements CasellaService{
 	 * Verifica se il giocatore è già in prigione e se può uscire
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
+	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
 		
 		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {
 	        System.out.println(g.getNome() + " è in prigione.");
 	        
 	        // Controlla se il giocatore può uscire dalla prigione
-	        boolean esce = controllaTurno(g, partita);
+	        boolean esce = controllaTurno(g, gimpl);
 	        if (esce) {
 	            System.out.println(g.getNome() + " è uscito di prigione!");
 	        } else {
@@ -43,12 +43,12 @@ public class PrigioniImpl implements CasellaService{
 	 * @param partita
 	 * @return
 	 */
-	public boolean controllaTurno(Giocatore g, Gioco partita) {
+	public boolean controllaTurno(Giocatore g, GiocoImpl gimpl) {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 3) {
-			gi.paga(g, 125, partita);
+			gi.paga(g, 125, gimpl);
 			return true; // Il giocatore esce dalla prigione
 		} else {
 			

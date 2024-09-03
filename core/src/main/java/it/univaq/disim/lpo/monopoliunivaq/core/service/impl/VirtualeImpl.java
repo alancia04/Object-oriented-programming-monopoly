@@ -10,6 +10,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
 
 public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
@@ -17,7 +18,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * 
 	 */
 	@Override
-	public void mosseTurno(Giocatore g,TabelloneImpl tab, Gioco partita) {
+	public void mosseTurno(Giocatore g,TabelloneImpl tab, GiocoImpl gimpl) {
 		boolean bool = true;
 		while (bool) {
 			Random random = new Random();
@@ -45,25 +46,17 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			}
 		}
 	}
-	
-	/**
-	 * 
-	 */
-	@Override
-	public void costruisciCase (Giocatore g, Gioco partita) {
-		
-	}
 
 	/**
 	 * Questo metodo permette di vendere delle proprietà nel caso in cui non si hanno abbastanza soldi 
 	 * per pagare, se non si dispone di alcuna proprietà si va in bancarotta
 	 */
 	@Override
-	public void vendiProprietà(Giocatore g, int costo, Gioco partita) {
+	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) {
 		GiocatoreImpl gI = new GiocatoreImpl();
 		while (g.getPortafoglio() <= costo) {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				gI.bancarotta(partita, g); 
+				gI.bancarotta(gimpl, g); 
 			} else {
 				int cont = 0;
 				HashMap<Integer, CaselleProprietà> mappa = new HashMap<>();
@@ -91,14 +84,14 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				gI.incassa(g, mappa.get(n).getPrezzoAcquisto()/2);
 			}
 		}
-		gI.paga(g, costo, partita);
+		gI.paga(g, costo, gimpl);
 	}
 
 	/**
 	 * 
 	 */
 	@Override
-	public void propostaScambio(Giocatore g, Gioco partita) {
+	public void propostaScambio(Giocatore g, GiocoImpl gimpl) {
 		
 	}
 
@@ -106,7 +99,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * 
 	 */
 	@Override
-	public void rispostaScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio) {
+	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl) {
 		
 	}
 

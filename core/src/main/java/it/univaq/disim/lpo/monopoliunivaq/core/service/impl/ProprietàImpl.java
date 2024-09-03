@@ -1,26 +1,32 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 
-public class ProprietàImpl implements CasellaService, CaselleProprietàService{
-	
+public class ProprietàImpl implements CasellaService, CaselleProprietàService {
+
 	/**
 	 * Controlla se il giocatore possiede tutte le proprietà di quel colore
+	 * 
 	 * @param g
 	 * @param proprietà
 	 * @param return
 	 */
-	@Override
-	public boolean controllaGruppo (Giocatore g, Proprietà proprietà) {
+	public boolean controllaGruppo(Giocatore g, Proprietà proprietà) {
 		// Recupera il colore della proprietà di riferimento
 		Color coloreProprietà = proprietà.getColor();
 		int contatore = 0;
-		
+
 		// Conta quante proprietà dello stesso colore possiede il giocatore
 		for (Proprietà p : g.getMyProprietà()) {
 			if (p.getColor().equals(coloreProprietà)) {
@@ -30,69 +36,114 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService{
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
 		return contatore == 3; // >= 3
 	}
-	
+
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le proprietà possedute
+	 * 
 	 * @parag g
 	 */
 	@Override
-	public void aggiornaPrezzo(Giocatore g) {
-		GiocatoreImpl gi = new GiocatoreImpl();
-	  //int numeroCase = gi.aggiungiCase(0); // Il metodo aggiungiCase deve possedere il numero di case della proprietà
-	  //int p                                // Prezzo iniziale della proprietà (TabelloneSingleton)
-		// Se diamo a GiocatoreImpl un metodo che legga "controllaGruppo" possiamo richiamarlo
-		// Altrimneti sono costretto ad aggiungere il parametro 'TabelloneImpl' ad aggiornaPrezzo
-		// E quindi anche alla classe [CaselleProprietàService]
+	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T p) {
+		Proprietà proprietà = (Proprietà) p;
+
+		if (controllaGruppo(g, proprietà)) {
+			for (Proprietà pr : g.getMyProprietà())
+				if (pr.getColor().equals(proprietà.getColor()))
+					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
+			TastieraSingleton.aggiornaLog(g.getNome() + " ha completato la terzina di " + proprietà.getNome() + "!");
+			TastieraSingleton.aggiornaLog(
+					"Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di "
+							+ proprietà.getPrezzoPagamento());
+		} else { // Se non ho la terzina non ho neanche le case, quindi ogni prezzo torna a
+					// quello originale
+			for (Proprietà pr : g.getMyProprietà())
+				if (pr.getColor().equals(proprietà.getColor())) {
+					pr.setNumCase(0);
+					pr.setPrezzoPagamento(pr.getAffittoBase());
+				}
+		}
+	}
+
+	// Da richiamare solo quando si costruiscono case
+	public void casaAggiunta(Proprietà p) {
+		int bonus = p.getNumCase() * 50;
+		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
+																// con terzina, che devi implicitamente avere per
+																// costruire una casa
+		TastieraSingleton.aggiornaLog("Grazie alla costruzione di case, la proprietà " + p.getNome()
+				+ " riceve un bonus sull'affitto di " + bonus + ", per un affitto totale di " + p.getPrezzoPagamento());
 	}
 
 	/**
-	 * Metodo che viene eseguito quando un giocatore passa su una proprietà acquistabile 
+	 * Metodo che viene eseguito quando un giocatore passa su una proprietà
+	 * acquistabile
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
-		//SE SI PUò TOGLIERE IL CAST
-		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g); 
-		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+proprietà);
+	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
+		// SE SI PUò TOGLIERE IL CAST
+		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g);
+		TastieraSingleton.aggiornaLog("\n" + g.getNome() + " è finito su " + proprietà);
 		GiocatoreImpl gi = new GiocatoreImpl();
-		
+
 		// Verifica se la proprietà è acquistabile
 		if (proprietà.getAcquistabile()) {
 			System.out.println("\nVuoi comprare la proprietà? (0 = Sì, 1 = No)");
 			int scelta = TastieraSingleton.prendiInput(0, 1);
-			
+
 			if (scelta == 0) {
-				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e l'assegnazione della proprietà
-				gi.conseguenzaAcquistoProprietà(g, proprietà, partita);
+				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e
+				// l'assegnazione della proprietà
+				gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
 			}
 		} else {
-			gi.paga(g, proprietà.getPrezzoPagamento(), partita); // Se la proprietà non è acquistabile, il giocatore paga l'affitto
+			gi.paga(g, proprietà.getPrezzoPagamento(), gimpl); // Se la proprietà non è acquistabile, il giocatore paga
+																// l'affitto
 		}
 	}
-	
+
 	/**
 	 * Metodo per costruire una casa sulla proprietà
+	 * 
 	 * @param g
 	 * @param ti
 	 * @param proprietà
 	 */
-	public void aggiornaNumCase(Giocatore g, Proprietà proprietà) {
-		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le proprietà del gruppo
-		boolean possiedeTutteLeProprietà = controllaGruppo(g, proprietà);
+	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
+		if(g.getMyProprietà().isEmpty())
+			throw new NoProprietàException();
 		
-		// Veriica se il giocatore posside tutte le proprietà del gruppo
-		if (possiedeTutteLeProprietà) {
-			// Veifica che la proprietà sia effetivamente acquistata dal giocatore
-			if (g.getMyProprietà().contains(proprietà)) {
-				// Controlla il numero di case sulla proprietà
-				if (proprietà.getNumCase() >= 4) {
-					System.out.println("Hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
-				} else {
-					// Incrementa il numero di case sulla proprietà
-					proprietà.setNumCase(proprietà.getNumCase() + 1);
-					TastieraSingleton.aggiornaLog(g.getNome()+" ha costruito una su "+ proprietà.getNome() + ". Numero di case: " + proprietà.getNumCase());
-				}
+		//Scegli la proprietà su cui costruire casa
+		System.out.println("Su quale proprietà vuoi costruire una casa?");
+		int cont=0;
+		for(Proprietà p : g.getMyProprietà())
+			System.out.println(cont++ + ": " + p.getNome());
+		int n=TastieraSingleton.prendiInput(0, cont);
+		Proprietà proprietà=g.getMyProprietà().get(n);
+		
+		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le
+		// proprietà del gruppo
+		boolean possiedeTutteLeProprietà = controllaGruppo(g, proprietà);
+
+		try {
+			// Veriica se il giocatore posside tutte le proprietà del gruppo
+			if (!possiedeTutteLeProprietà)
+				throw new NoTerzinaException();
+			// Controlla il numero di case sulla proprietà
+			if (proprietà.getNumCase() >= 4) {
+				System.out.println("Hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
+			} else {
+				// Incrementa il numero di case sulla proprietà
+				GiocatoreImpl gi=new GiocatoreImpl();
+				gi.paga(g, proprietà.getPrezzoCase(), gimpl);
+				proprietà.setNumCase(proprietà.getNumCase() + 1);
+				TastieraSingleton.aggiornaLog(g.getNome() + " ha costruito una casa su " + proprietà.getNome()
+						+ ". Numero di case: " + proprietà.getNumCase());
+				casaAggiunta(proprietà);
 			}
+
+		} catch (NoTerzinaException e) {
+			System.out.println("Non hai la terzina di questa proprietà!");
 		}
 	}
-	
+
 }

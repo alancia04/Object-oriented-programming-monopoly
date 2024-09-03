@@ -1,23 +1,14 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
 public class StazioniImpl implements CasellaService, CaselleProprietàService{
-
-	/**
-	 * 
-	 * @param g
-	 * @param ti
-	 * @param return
-	 */
-	@Override
-	public boolean controllaGruppo(Giocatore g, TabelloneImpl ti) {
-		return false;
-	}
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute
@@ -25,20 +16,17 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 	 * @param g
 	 */
 	@Override
-	public void aggiornaPrezzo(Giocatore g) {                                     
+	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T stazione) {
 		int numeroStazioniPossedute = g.getMyStazioni().size();
-		
-		// Verifica se il giocatore possiede almeno due stazioni
-		if (numeroStazioniPossedute > 1){ 
-			int nuovoPrezzo = 50* (numeroStazioniPossedute -1); // Calcola il nuovo incremento del prezzo per ogni stazione aggiuntiva oltre la prima
-			
-			// Aggiorna il prezzo di pagamento per ogni stazione posseduta
-			for (Stazioni stazioni : g.getMyStazioni()) {
-				// Aggiunge un incremento al prezzo di base della stazione
-				stazioni.setPrezzoPagamento(stazioni.getPrezzoPagamento() + nuovoPrezzo);
-			}
-		}
+														// 1 stazione: +0
+		int bonus = 50 * (numeroStazioniPossedute - 1); // 2 stazioni: +50
+														// 3 stazioni: +100
+														// ...
+		for (Stazioni s : g.getMyStazioni()) 
+			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
+		TastieraSingleton.aggiornaLog("Con una combo di " + g.getMyStazioni().size() + " stazioni, ora le stazioni di " + g.getNome() + " ricevono un bonus di " + bonus + "$ e il loro affitto ora vale " + stazione.getPrezzoPagamento() + "$");
 	}
+
 
 	/**
 	 * Metodo che viene eseguito quando un giocatore passa su una stazione acquistabile 
@@ -46,7 +34,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 	 * @param ti
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, Gioco partita) {
+	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
 		// SE SI PUò TOGLIERE IL CAST
 		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g);
 		TastieraSingleton.aggiornaLog("\n"+g.getNome()+" è finito su "+stazioni);
@@ -59,10 +47,10 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService{
 			
 			if (scelta == 0) {
 				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e l'assegnazione della stazione
-				gi.conseguenzaAcquistoProprietà(g, stazioni, partita);
+				gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
 			}
 		} else {
-			gi.paga(g, stazioni.getPrezzoPagamento(), partita); // Se la stazione non è acquistabile, il giocatore paga
+			gi.paga(g, stazioni.getPrezzoPagamento(), gimpl); // Se la stazione non è acquistabile, il giocatore paga
 		}
 	}
 

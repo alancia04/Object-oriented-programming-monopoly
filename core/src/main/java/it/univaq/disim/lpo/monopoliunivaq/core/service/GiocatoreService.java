@@ -2,7 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
@@ -17,7 +17,9 @@ public interface GiocatoreService{
 	 * @param gGiocatore di turno
 	 * @param tabImplementazione del Tabellone
 	 */
-	public void mosseTurno(Giocatore g, TabelloneImpl tab, Gioco partita);
+	public void mosseTurno(Giocatore g, TabelloneImpl tab, GiocoImpl gimpl);
+	// ??? Parametro <T extends CasellaProprietà> ???
+	
 	/**
 	 * Se il giocatore non ha abbastanza soldi per pagare (costo), dovrà vendere 
 	 * una delle sue proprietà finché non avrà abbastanza soldi; se non riuscirà
@@ -26,17 +28,15 @@ public interface GiocatoreService{
 	 * @param gGiocatore di turno
 	 * @param costoSoldi da pagare
 	 */
-	public void vendiProprietà(Giocatore g, int costo, Gioco partita);	//Parametro <T extends CasellaProprietà>???
+	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
+	 /** 
+	 * @param g
+	 */
+	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException;
 	/**
 	 * 
 	 * @param g
 	 */
-	public void propostaScambio(Giocatore g, Gioco partita);
-	/**
-	 * 
-	 * @param g
-	 */
-	public void rispostaScambio(Giocatore mittente, Giocatore destinatario, int soldi, CaselleProprietà propDiScambio);
-	
-	public void costruisciCase(Giocatore g, Gioco partita);
+	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl);
 }

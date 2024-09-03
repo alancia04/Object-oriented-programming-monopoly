@@ -17,7 +17,7 @@ public interface SalvataggioFile {
 	 * @throws IOException
 	 * @throws ClassNotFoundException
 	 */
-	public void salvaPartita(Gioco g, String file)throws CloneNotSupportedException, IOException, ClassNotFoundException;
+	public void salvaPartita();
 	/**
 	 * Metodo per il caricamento di una partita salvata in un file esistemte
 	 * @param fileNome del file da caricare
@@ -27,7 +27,7 @@ public interface SalvataggioFile {
 	 * @throws IOException
 	 * @throws ClassNotFoundException
 	 */
-	public Gioco caricaPartita(String file)throws CloneNotSupportedException, IOException, ClassNotFoundException;
+	public void caricaPartita();
 
 
 }

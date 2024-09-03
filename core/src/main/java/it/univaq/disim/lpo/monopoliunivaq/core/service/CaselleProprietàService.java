@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 
@@ -12,14 +13,7 @@ public interface CaselleProprietàService {
 	/**
 	 * 
 	 * @param g
-	 * @param ti
-	 * @return
 	 */
-	public boolean controllaGruppo(Giocatore g, Proprietà proprietà);
-	/**
-	 * 
-	 * @param g
-	 */
-	public void aggiornaPrezzo(Giocatore g);
+	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T p);
 
 }
