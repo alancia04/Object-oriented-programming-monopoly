@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -82,6 +83,16 @@ public class TastieraSingleton {
 				istanza.getScanner().next(); // Consuma l'input non valido
 			}
 		}
+		return n;
+	}
+	
+	public static <T> int inputMultiplo(List<T> lista) {
+		System.out.println(" - Scegli un numero corrispondente ad una scelta - ");
+		int cont = 0;
+		for(T elem : lista)
+			System.out.println(cont++ + ": " + elem);
+		int n = prendiInput(0, cont-1);
+		
 		return n;
 	}
 

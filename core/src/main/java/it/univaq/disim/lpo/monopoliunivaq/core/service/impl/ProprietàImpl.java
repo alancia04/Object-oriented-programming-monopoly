@@ -12,6 +12,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
 
 public class ProprietàImpl implements CasellaService, CaselleProprietàService {
 
@@ -110,16 +111,14 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	 */
 	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
 		if(g.getMyProprietà().isEmpty())
-			
-			// NULL
-			throw new NoProprietàException(null);
+			throw new NoProprietàException("Non hai proprietà su cui costruire case!");
 		
 		//Scegli la proprietà su cui costruire casa
 		System.out.println("Su quale proprietà vuoi costruire una casa?");
-		int cont=0;
+		List<String> list = new ArrayList<>();
 		for(Proprietà p : g.getMyProprietà())
-			System.out.println(cont++ + ": " + p.getNome());
-		int n=TastieraSingleton.prendiInput(0, cont);
+			list.add(p.getNome());
+		int n=TastieraSingleton.inputMultiplo(list);
 		Proprietà proprietà=g.getMyProprietà().get(n);
 		
 		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le
@@ -129,10 +128,10 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		try {
 			// Veriica se il giocatore posside tutte le proprietà del gruppo
 			if (!possiedeTutteLeProprietà)
-				throw new NoTerzinaException();
+				throw new NoTerzinaException("Non hai la terzina di questa proprietà!");
 			// Controlla il numero di case sulla proprietà
 			if (proprietà.getNumCase() >= 4) {
-				System.out.println("Hai già costruito il numero massimo di case su " + proprietà.getNome() + ".");
+				throw new ProprietàCompletaException("Hai già costruito il numero massimo di case su " + proprietà.getNome());
 			} else {
 				// Incrementa il numero di case sulla proprietà
 				GiocatoreImpl gi=new GiocatoreImpl();
@@ -143,8 +142,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				casaAggiunta(proprietà);
 			}
 
-		} catch (NoTerzinaException e) {
-			System.out.println("Non hai la terzina di questa proprietà!");
+		} catch (NoTerzinaException | ProprietàCompletaException e) {
+			System.out.println(e.getMessage());
 		}
 	}
 

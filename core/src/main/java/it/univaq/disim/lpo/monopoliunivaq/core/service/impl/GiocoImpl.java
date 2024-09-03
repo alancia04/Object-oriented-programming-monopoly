@@ -53,10 +53,12 @@ public class GiocoImpl implements SalvataggioFile {
 		System.out.println("Benvenuto a MonopoliUnivaq!");
 
 		System.out.println("Cosa vuoi fare?");
-		System.out.println("0: Inizia nuova partita");
-		System.out.println("1: Carica partita");
-		System.out.println("2: Abbandona");
-		int m = TastieraSingleton.prendiInput(0, 2);
+		List<String> list = new ArrayList<>();
+		list.add("Inizia nuova partita");
+		list.add("Carica partita");
+		list.add("Abbandona");
+		int m = TastieraSingleton.inputMultiplo(list);
+		
 		if (m == 0) {
 
 			// Pulizia del log della partita precedente

@@ -135,7 +135,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
      */
 	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T c, GiocoImpl gimpl)  {
 		
-            // Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
+           /* // Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
 	        paga(g, c.getPrezzoAcquisto(), gimpl);
 	        	
 	            // Aggiunge la proprietà alla collezione del giocatore
@@ -148,7 +148,8 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	            }
 	            
 	            // Contrassegna la proprietà come non più acquistabile
-	            c.setAcquistabile(false);
+	            c.setAcquistabile(false);*/
+		//return false;
 	}
 	
 	
@@ -186,11 +187,12 @@ public class GiocatoreImpl implements Dado, Operazioni{
 					"Il giocatore " + g.getNome() + " ha pagato " + costo + " e ora ha " + g.getPortafoglio());
 		} else {
 			System.out.println(
-					"Il giocatore " + g.getNome() + " non ha abbastanza soldi e deve ipotecare delle proprietà");
+					"Il giocatore " + g.getNome() + " non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa \n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)");
 			try {
 				getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
 			}
 			catch(NoProprietàException e) {
+				System.out.println(e.getMessage());
 				bancarotta(gimpl, g);
 			}
 		}
