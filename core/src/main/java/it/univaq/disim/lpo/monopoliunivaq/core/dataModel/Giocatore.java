@@ -4,8 +4,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("serial")	// Per serialVersionUID
-public abstract class Giocatore implements Serializable{
+@SuppressWarnings("serial") // Per serialVersionUID
+public abstract class Giocatore implements Serializable {
 
 	private String nome;
 	private int posizione;
@@ -28,61 +28,61 @@ public abstract class Giocatore implements Serializable{
 		myStazioni = new ArrayList<>();
 		myServizi = new ArrayList<>();
 	}
-	
+
 	public String getNome() {
 		return nome;
 	}
-	
+
 	public int getPosizione() {
 		return posizione;
 	}
-	
+
 	public void setPosizione(int p) {
-		posizione=p;
+		posizione = p;
 	}
-	
+
 	public int getPortafoglio() {
 		return portafoglio;
 	}
-	
+
 	public void setPortafoglio(int p) {
-		portafoglio=p;
+		portafoglio = p;
 	}
-	
+
 	public boolean getInPrigione() {
 		return inPrigione;
 	}
-	
+
 	public void setInPrigione(boolean p) {
-		inPrigione=p;
+		inPrigione = p;
 	}
-	
+
 	public int getTurniInPrigione() {
 		return turniInPrigione;
 	}
-	
+
 	public void setTurniInPrigione(int t) {
-		turniInPrigione=t;
+		turniInPrigione = t;
 	}
-	
-	public List<Proprietà> getMyProprietà(){
+
+	public List<Proprietà> getMyProprietà() {
 		return myProprietà;
 	}
-	
-	public List<Stazioni> getMyStazioni(){
+
+	public List<Stazioni> getMyStazioni() {
 		return myStazioni;
 	}
-	
-	public List<Servizi> getMyServizi(){
+
+	public List<Servizi> getMyServizi() {
 		return myServizi;
 	}
-	
+
 	public boolean getIsVirtuale() {
 		return isVirtuale;
 	}
 
 	@Override
 	public String toString() {
-		return "Nome: " + this.nome + " - Soldi: " + this.portafoglio + " - Posizione: " + this.posizione;
+		return String.format("Nome: %s - Soldi: %d - Posizione: %d", this.nome, this.portafoglio, this.posizione);
 	}
 }

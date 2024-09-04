@@ -6,7 +6,6 @@ import java.util.List;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
@@ -51,10 +50,10 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			for (Proprietà pr : g.getMyProprietà())
 				if (pr.getColor().equals(proprietà.getColor()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
-			TastieraSingleton.aggiornaLog(g.getNome() + " ha completato la terzina di " + proprietà.getNome() + "!");
-			TastieraSingleton.aggiornaLog(
-					"Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di "
-							+ proprietà.getPrezzoPagamento());
+			TastieraSingleton.aggiornaLog(String.format("%s ha completato la terzina di %s!", g.getNome(), proprietà.getNome()));
+			TastieraSingleton.aggiornaLog(String.format(
+					"Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d",
+							proprietà.getPrezzoPagamento()));
 		} else { // Se non ho la terzina non ho neanche le case, quindi ogni prezzo torna a
 					// quello originale
 			for (Proprietà pr : g.getMyProprietà())
@@ -71,8 +70,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
 																// con terzina, che devi implicitamente avere per
 																// costruire una casa
-		TastieraSingleton.aggiornaLog("Grazie alla costruzione di case, la proprietà " + p.getNome()
-				+ " riceve un bonus sull'affitto di " + bonus + ", per un affitto totale di " + p.getPrezzoPagamento());
+		TastieraSingleton.aggiornaLog(String.format("Grazie alla costruzione di case, la proprietà %s riceve un bonus sull'affitto di %d, per un affitto totale di %d", p.getNome(), bonus, p.getPrezzoPagamento()));
 	}
 
 	/**
@@ -83,7 +81,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
 		// SE SI PUò TOGLIERE IL CAST
 		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g);
-		TastieraSingleton.aggiornaLog("\n" + g.getNome() + " è finito su " + proprietà);
+		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), proprietà));
 		GiocatoreImpl gi = new GiocatoreImpl();
 
 		// Verifica se la proprietà è acquistabile
@@ -131,14 +129,13 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				throw new NoTerzinaException("Non hai la terzina di questa proprietà!");
 			// Controlla il numero di case sulla proprietà
 			if (proprietà.getNumCase() >= 4) {
-				throw new ProprietàCompletaException("Hai già costruito il numero massimo di case su " + proprietà.getNome());
+				throw new ProprietàCompletaException(String.format("Hai già costruito il numero massimo di case su %s", proprietà.getNome()));
 			} else {
 				// Incrementa il numero di case sulla proprietà
 				GiocatoreImpl gi=new GiocatoreImpl();
 				gi.paga(g, proprietà.getPrezzoCase(), gimpl);
 				proprietà.setNumCase(proprietà.getNumCase() + 1);
-				TastieraSingleton.aggiornaLog(g.getNome() + " ha costruito una casa su " + proprietà.getNome()
-						+ ". Numero di case: " + proprietà.getNumCase());
+				TastieraSingleton.aggiornaLog(String.format("%s ha costruito una casa su %s. Numero di case: %d", g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
 				casaAggiunta(proprietà);
 			}
 

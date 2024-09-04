@@ -12,9 +12,6 @@ import java.util.TreeMap;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaNomiGiocatoriVirtuali;
@@ -77,8 +74,7 @@ public class GiocoImpl implements SalvataggioFile {
 			System.out.println("");
 
 			tabImpl.creaTabellone(n);
-			TastieraSingleton.aggiornaLog("Tabellone: ");
-			TastieraSingleton.aggiornaLog(gioco.getTabellone().toString() + "\n");
+			TastieraSingleton.aggiornaLog(gioco.getTabellone().toString());
 
 			ImprevistiImpl ii = new ImprevistiImpl();
 			ii.creaMazzo(tabImpl, this);
@@ -162,7 +158,7 @@ public class GiocoImpl implements SalvataggioFile {
 			int lancio1 = gi.lancioDadi();
 			int lancio2 = gi.lancioDadi();
 			int lancioS = lancio1 + lancio2; // Il giocatore esegue un lancio
-			System.out.println("Lancio di " + elem.getNome() + ": " + lancio1 + ", " + lancio2 + " = " + lancioS);
+			System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
 
 			if (!mappa.containsKey(lancioS)) { // Se il lancio non è stato già registrato, aggiungo il giocatore alla
 												// mappa
@@ -196,10 +192,9 @@ public class GiocoImpl implements SalvataggioFile {
 			if (!mappaPareggi.containsKey(prima)) { // Se il lancio non è oggetto di un pareggio, aggiungo il giocatore
 													// alla classifica finale
 				classifica.add(ordinato.get(prima));
-			} else {
-				System.out.println(""); // Altrimenti, aggiungo alla classifica la lista dopo lo spareggio, cioè la
+			} else {					 // Altrimenti, aggiungo alla classifica la lista dopo lo spareggio, cioè la
 										// lista risultante dal richiamare il metodo stesso su quella sotto-lista
-				System.out.println("C'è stato un pareggio!");
+				System.out.println("\nC'è stato un pareggio!");
 				classifica.addAll(ordinaGiocatori(mappaPareggi.get(prima)));
 			}
 			ordinato.remove(prima);
@@ -224,7 +219,7 @@ public class GiocoImpl implements SalvataggioFile {
 		while (continuaGioco()) {
 			gioco.setGTurno(
 					(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
-			TastieraSingleton.aggiornaLog("\n- - - - - Turno di " + gioco.getGTurno().getNome() + " - - - - -");
+			TastieraSingleton.aggiornaLog(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
 			gi.spostamento(gioco.getGTurno(), tab, this);
 		}
 
@@ -256,39 +251,12 @@ public class GiocoImpl implements SalvataggioFile {
 
 	}
 
-	// Ottimizzare????????
-	/**
-	 * Restituisce lo stato corrente della partita, visualizzando tutti i giocatori
-	 * con i propri soldi, la posizione e le proprietà possedute
-	 */
-	public void statoGioco() {
-
-		System.out.println("");
-		System.out.println("Stato del gioco: ");
-		for (Giocatore elem : gioco.getGiocatori()) {
-			System.out.print(elem);
-
-			System.out.print(" - Proprietà: ");
-			for (Proprietà prop : elem.getMyProprietà())
-				System.out.print(prop.getNome() + " ");
-
-			System.out.print(" - Stazioni: ");
-			for (Stazioni prop : elem.getMyStazioni())
-				System.out.print(prop.getNome() + " ");
-
-			System.out.println(" - Servizi: ");
-			for (Servizi prop : elem.getMyServizi())
-				System.out.print(prop.getNome() + " ");
-		}
-
-	}
-
 	/**
 	 * Restituisce il vincitore della partita
 	 */
 	public void finePartita() {
 
-		System.out.print("\nIl vincitore della partita è " + gioco.getGiocatori().get(0).getNome());
+		System.out.print(String.format("\nIl vincitore della partita è %s", gioco.getGiocatori().get(0).getNome()));
 
 	}
 

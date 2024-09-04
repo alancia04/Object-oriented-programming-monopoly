@@ -81,14 +81,15 @@ public class TabelloneSingleton {
 		return corrispondenza;
 	}
 
-	// String builder???
 	@Override
 	public String toString() {
-		String s = "";
+		StringBuilder sb = new StringBuilder();
+		sb.append("Tabellone: ");
 		for (int i = 0; i < corrispondenza.size(); i++) {
-			s += i + "=" + corrispondenza.get(i) + " - ";
+			sb.append(String.format("%d=%s - ", i, corrispondenza.get(i)));
 		}
-		return s;
+		sb.append("\n");
+		return sb.toString();
 	}
 
 }

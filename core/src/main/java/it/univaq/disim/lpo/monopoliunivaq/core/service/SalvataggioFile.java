@@ -2,8 +2,6 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import java.io.IOException;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-
 /**
  * Interfaccia con metodi per il salvataggio/caricamento di una partita
  */

@@ -1,7 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 
 public class PrigioniImpl implements CasellaService{
@@ -15,14 +14,14 @@ public class PrigioniImpl implements CasellaService{
 		
 		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {
-	        System.out.println(g.getNome() + " è in prigione.");
+	    	TastieraSingleton.aggiornaLog(String.format("%s è in prigione!", g.getNome()));
 	        
 	        // Controlla se il giocatore può uscire dalla prigione
 	        boolean esce = controllaTurno(g, gimpl);
 	        if (esce) {
-	            System.out.println(g.getNome() + " è uscito di prigione!");
+	        	TastieraSingleton.aggiornaLog(String.format("%s è uscito di prigione!", g.getNome()));
 	        } else {
-	            System.out.println(g.getNome() + " rimane in prigione. Turni in prigione: " + g.getTurniInPrigione());
+	        	TastieraSingleton.aggiornaLog(String.format("%s rimane in prigione. Turni in prigione: %d", g.getNome(), g.getTurniInPrigione()));
 	        }
 	    }
 	}

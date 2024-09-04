@@ -43,6 +43,31 @@ public class Gioco implements Serializable{
 	public File getLog(){
 		return log;
 	}
+	
+	// Visualizza lo stato della partita
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("\nStato del gioco: ");
+		for (Giocatore elem : giocatori) {
+			sb.append("\n" + elem);
+
+			sb.append(" - Proprietà: ");
+			for (Proprietà prop : elem.getMyProprietà())
+				sb.append(prop.getNome() + ", ");
+
+			sb.append(" - Stazioni: ");
+			for (Stazioni prop : elem.getMyStazioni())
+				sb.append(prop.getNome() + ", ");
+
+			sb.append(" - Servizi: ");
+			for (Servizi prop : elem.getMyServizi())
+				sb.append(prop.getNome() + ", ");
+		}
+		sb.append("\n");
+		sb.append("\n" + tabellone);
+		return sb.toString();
+	}
 
 
 }
