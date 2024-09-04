@@ -7,35 +7,44 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
  * Interfaccia con metodi comuni a UmanoImpl e VirtualeImpl
- * ma con diversa implementazione
+ * ma con diverse implementazioni
  */
 public interface GiocatoreService{
 	
 	/**
-	 * Mosse che il giocatore di turno può effettuare dopo essersi spostato
-	 * sul tabellone
-	 * @param gGiocatore di turno
-	 * @param tabImplementazione del Tabellone
+	 * 
+	 * @param g
+	 * @param tab
+	 * @param gimpl
 	 */
 	public void mosseTurno(Giocatore g, TabelloneImpl tab, GiocoImpl gimpl);
 	// ??? Parametro <T extends CasellaProprietà> ???
 	
 	/**
-	 * Se il giocatore non ha abbastanza soldi per pagare (costo), dovrà vendere 
-	 * una delle sue proprietà finché non avrà abbastanza soldi; se non riuscirà
-	 * comunque a pagare perché non ha abbastanza proprietà, il giocatore
-	 * andrà in bancarotta
-	 * @param gGiocatore di turno
-	 * @param costoSoldi da pagare
+	 * 
+	 * @param g
+	 * @param costo
+	 * @param gimpl
+	 * @throws NoProprietàException
 	 */
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
-	 /** 
-	 * @param g
-	 */
+	 /**
+	  * 
+	  * @param g
+	  * @param gimpl
+	  * @throws NoProprietàException
+	  */
 	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException;
 	/**
 	 * 
-	 * @param g
+	 * @param mod
+	 * @param mittente
+	 * @param destinatario
+	 * @param sProposta
+	 * @param sRichiesta
+	 * @param pProposta
+	 * @param pRichiesta
+	 * @param gimpl
 	 */
 	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl);

@@ -19,14 +19,18 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	/**
 	 * Questo metodo controlla se un giocatore ha la quantità di soldi 
 	 * necessaria prima di pagare
-	 * @param gGiocatore che deve pagare
-	 * @param costoSoldi da pagare
+	 * @param g Giocatore che deve pagare
+	 * @param costo Soldi da pagare
 	 * @return Vero se ha abbastanza soldi, Falso altrimenti
 	 */
 	public boolean controlloSoldi(Giocatore g, int costo) {
 		return (g.getPortafoglio() >= costo);
 	}
 	
+	/**
+	 * Questo metodo stampa le Proprietà di un giocatore
+	 * @param g Giocatore del quale verranno stampate le proprietà
+	 */
 	public void stampaProprietà (Giocatore g) {
 		if (g.getMyProprietà().isEmpty()) {
 			System.out.println("Non hai proprietà");
@@ -39,7 +43,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		if (g.getMyServizi().isEmpty()) {
 			System.out.println("Non hai servizi");
 		} else {
-			System.out.println("Queste sono i tuoi Servizi: ");
+			System.out.println("Queste sono i tuoi Servizi: \n");
 			for (Servizi p : g.getMyServizi()) {
 				System.out.println(p.getNome() + " , ");
 			}
@@ -47,7 +51,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		if (g.getMyStazioni().isEmpty()) {
 			System.out.println("Non hai stazioni");
 		} else {
-			System.out.println("Queste sono le tue Stazioni: ");
+			System.out.println("Queste sono le tue Stazioni: \n");
 			for (Stazioni p : g.getMyStazioni()) {
 				System.out.println(p.getNome() + " , ");
 			}
@@ -55,7 +59,10 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	}
 	
 	/**
-	 * 
+	 * Questo metodo manda in bancarotta un giocatore eliminandolo dalla lista di giocatori
+	 * e facendo tornare acquistabili le sue proprietà
+	 * @param gimpl
+	 * @param g
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
 		gimpl.getGioco().getGiocatori().remove(g);
@@ -73,8 +80,15 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	}
 	
 	/**
-	 * 
-	 * @return
+	 * Questo metodo permette di concludere lo scambio tra 2 giocatori
+	 * @param mod
+	 * @param mittente
+	 * @param destinatario
+	 * @param sProposta
+	 * @param sRichiesta
+	 * @param pProposta
+	 * @param pRichiesta
+	 * @param gimpl
 	 */
 	public void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl) {
@@ -135,8 +149,13 @@ public class GiocatoreImpl implements Dado, Operazioni{
 
 	
 	/**
-     * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un giocatore
-     */
+	 * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un giocatore
+	 * aggiungendola alla sua lista di proprietà e rendendola non più acquistabile
+	 * @param <T>
+	 * @param g
+	 * @param c
+	 * @param gimpl
+	 */
 	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T c, GiocoImpl gimpl)  {
 		
         // DA RISCRIVERE CON IL METODO DI AGGIUNTA PROPRIETà
@@ -156,6 +175,33 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	            c.setAcquistabile(false);
 	}
 	
+	/**
+	 * 
+	 * @param g
+	 * @return
+	 */
+	public static GiocatoreService getUmanoVirtualeImpl(Giocatore g) {
+		return (g.getIsVirtuale()) ? new VirtualeImpl() : new UmanoImpl();
+	}
+
+	/**
+	 * Questo metodo permette lo scambio di proprietà tra 2 giocatori
+	 * @param proprietario
+	 * @param destinatario
+	 * @param p
+	 */
+	public static void scambioProprietà(Giocatore proprietario, Giocatore destinatario, CaselleProprietà p) {
+		if (proprietario.getMyProprietà().contains(p)) {
+			proprietario.getMyProprietà().remove(p);
+			destinatario.getMyProprietà().add((Proprietà) p); // Non penso si possa fare a meno del cast
+		} else if (proprietario.getMyStazioni().contains(p)) {
+			proprietario.getMyStazioni().remove(p);
+			destinatario.getMyStazioni().add((Stazioni) p); // Non penso si possa fare a meno del cast
+		} else if (proprietario.getMyServizi().contains(p)) {
+			proprietario.getMyServizi().remove(p);
+			destinatario.getMyServizi().add((Servizi) p); // Non penso si possa fare a meno del cast
+		}
+	}
 	
 	// Dado
 	
@@ -209,24 +255,4 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
 		System.out.println(String.format("Il giocatore %s ha incassato %d e ora ha %d", g.getNome(), guadagno, g.getPortafoglio()));
 	}
-	
-	
-	public static GiocatoreService getUmanoVirtualeImpl(Giocatore g) {
-		return (g.getIsVirtuale()) ? new VirtualeImpl() : new UmanoImpl();
-	}
-
-	public static void scambioProprietà(Giocatore proprietario, Giocatore destinatario, CaselleProprietà p) {
-		if (proprietario.getMyProprietà().contains(p)) {
-			proprietario.getMyProprietà().remove(p);
-			destinatario.getMyProprietà().add((Proprietà) p); // Non penso si possa fare a meno del cast
-		} else if (proprietario.getMyStazioni().contains(p)) {
-			proprietario.getMyStazioni().remove(p);
-			destinatario.getMyStazioni().add((Stazioni) p); // Non penso si possa fare a meno del cast
-		} else if (proprietario.getMyServizi().contains(p)) {
-			proprietario.getMyServizi().remove(p);
-			destinatario.getMyServizi().add((Servizi) p); // Non penso si possa fare a meno del cast
-		}
-	}
-
-
 }

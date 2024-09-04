@@ -17,7 +17,8 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 
 	/**
-	 * 
+	 * Questo metodo permette ad un giocatore umano di decidere cosa fare dopo aver 
+	 * lanciato i dadi
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, TabelloneImpl tab, GiocoImpl gimpl) {
@@ -133,7 +134,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	}
 
 	/**
-	 * 
+	 * Questo metodo permette ad un giocatore umano di proporre uno scambio ad un altro giocatore
 	 */
 	@Override
 	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
@@ -208,11 +209,11 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			GiocatoreImpl.getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, 0, 0, pProposta, pRichiesta,
 					gimpl);
 		}
-
 	}
 
 	/**
-	 * 
+	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che gli è stato 
+	 * proposto da un altro giocatore
 	 */
 	@Override
 	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,

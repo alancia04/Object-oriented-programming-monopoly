@@ -1,6 +1,8 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Random;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
@@ -14,35 +16,31 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
 public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
 	/**
-	 * 
+	 * Questo metodo permette ad un giocatore virtuale di decidere cosa fare dopo aver 
+	 * lanciato i dadi
 	 */
 	@Override
 	public void mosseTurno(Giocatore g,TabelloneImpl tab, GiocoImpl gimpl) {
-		boolean bool = true;
-		while (bool) {
-			Random random = new Random();
-			int scelta = random.nextInt(5);
-			switch (scelta) {
-				case 0: {
-					// scambi
-					break;
-				}
-				case 1: {
-					// costruire case
-					break;
-				}
-				case 2: {
-					// vedere il portafoglio		(forse eliminerei dato che è il computer)
-					break;
-				}
-				case 3: {
-					// vedere la lista di proprietà	(forse eliminerei dato che è il computer)
-					break;
-				}
-				case 4: {
-					bool = false;
-				}
+		List <Proprietà> terzine = new ArrayList<>();
+		for (Proprietà p : g.getMyProprietà()) {
+			ProprietàImpl pI = new ProprietàImpl();
+			if (pI.controllaGruppo(g, p)) {
+				terzine.add(p);
 			}
+		}
+		
+		if (terzine.isEmpty()) {
+			// passi il turno o fai lo scambio (fai lo scambio se qualcuno ha una proprietà 
+			// del tuo stesso colore)
+			
+		} else if (g.getPortafoglio() <= 200) {
+			gimpl.passaggioTurno(g);		// passi il turno perchè hai la tezina ma hai pochi
+											// soldi
+			
+		} else {
+			//costruisci le case facendo sciegliere al computer in modo randomico su quale terzina
+			// e quale proprietà
+			
 		}
 	}
 
@@ -72,7 +70,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				}
 				Random random = new Random();
 				int n = random.nextInt(cont+1);
-				if (n <= casoProp) {							//vedere forse uno switch
+				if (n <= casoProp) {
 					g.getMyProprietà().remove(mappa.get(n));
 				} else if (n > casoProp && n <= casoServ) {
 					g.getMyServizi().remove(mappa.get(n));
@@ -87,7 +85,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	}
 
 	/**
-	 * 
+	 * Questo metodo permette ad un giocatore virtuale di proporre uno scambio ad 
+	 * un altro giocatore
 	 */
 	@Override
 	public void propostaScambio(Giocatore g, GiocoImpl gimpl) {
@@ -95,7 +94,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	}
 
 	/**
-	 * 
+	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che gli è stato 
+	 * proposto da un altro giocatore
 	 */
 	@Override
 	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
