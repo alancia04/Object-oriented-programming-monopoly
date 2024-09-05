@@ -140,18 +140,17 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
 
 		System.out.println(String.format("%s, scegli con chi effettuare lo scambio", g.getNome()));
-		List<String> list = new ArrayList<>();
-		for (Giocatore p : gimpl.getGioco().getGiocatori())
-			list.add(p.getNome());
-		list.remove(g.getNome()); // Non si possono fare scambi con se stessi
+		List <Giocatore> list = new ArrayList<>();
+		list.addAll(gimpl.getGioco().getGiocatori());
+		list.remove(g); // Non si possono fare scambi con se stessi
 		int n = TastieraSingleton.inputMultiplo(list);
-		Giocatore gScambio = gimpl.getGioco().getGiocatori().get(n);
+		Giocatore gScambio = list.get(n);
 
 		System.out.println("Cosa vuoi fare?");
-		list.clear();
+		List <String> listaMod = new ArrayList<>();
 		for (ModScambi m : ModScambi.values())
-			list.add(m.toString());
-		n = TastieraSingleton.inputMultiplo(list);
+			listaMod.add(m.toString());
+		n = TastieraSingleton.inputMultiplo(listaMod);
 		ModScambi mod = ModScambi.values()[n];
 
 		// Eccezione se gScambio non ha proprietà e vuoi comprare o scambiare da lui

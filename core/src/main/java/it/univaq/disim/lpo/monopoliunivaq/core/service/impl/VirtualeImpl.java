@@ -1,9 +1,11 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -12,6 +14,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 
 public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
@@ -22,6 +25,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void mosseTurno(Giocatore g,TabelloneImpl tab, GiocoImpl gimpl) {
 		List <Proprietà> terzine = new ArrayList<>();
+		// forse con uno Stream
 		for (Proprietà p : g.getMyProprietà()) {
 			ProprietàImpl pI = new ProprietàImpl();
 			if (pI.controllaGruppo(g, p)) {
@@ -30,17 +34,18 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		}
 		
 		if (terzine.isEmpty()) {
-			// passi il turno o fai lo scambio (fai lo scambio se qualcuno ha una proprietà 
-			// del tuo stesso colore)
+			try {
+				propostaScambio(g, gimpl);
+			} catch (NoProprietàException e) {
+				System.out.println(e.getMessage());
+			}
 			
-		} else if (g.getPortafoglio() <= 200) {
-			gimpl.passaggioTurno(g);		// passi il turno perchè hai la tezina ma hai pochi
-											// soldi
-			
-		} else {
-			//costruisci le case facendo sciegliere al computer in modo randomico su quale terzina
-			// e quale proprietà
-			
+		} else if (g.getPortafoglio() >= 250){
+			int numProp = terzine.size();
+			Random random = new Random();
+			int scelta = random.nextInt(numProp);
+			ProprietàImpl pI = new ProprietàImpl();
+			pI.casaAggiunta(terzine.get(scelta));
 		}
 	}
 
@@ -83,16 +88,37 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		}
 		gI.paga(g, costo, gimpl);
 	}
-
+	
 	/**
-	 * Questo metodo permette ad un giocatore virtuale di proporre uno scambio ad 
-	 * un altro giocatore
+	 * 
 	 */
 	@Override
-	public void propostaScambio(Giocatore g, GiocoImpl gimpl) {
-		
+	public void propostaScambio (Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
+		for (int i=0; i<g.getMyProprietà().size()-1; i++) {
+			if (g.getMyProprietà().get(i).getColor().equals(g.getMyProprietà().get(i+1).getColor())) {
+				Color colore = g.getMyProprietà().get(i).getColor();
+				List <Giocatore> nuovaListaGiocatori = new ArrayList<>();
+				nuovaListaGiocatori.addAll(gimpl.getGioco().getGiocatori());
+				nuovaListaGiocatori.remove(g);
+				for (Giocatore gioc : nuovaListaGiocatori) {
+					List <Color> coloriProp = gioc.getMyProprietà().stream().map(Proprietà::getColor).collect(Collectors.toList());
+					if (coloriProp.contains(colore)) {
+						Proprietà pRichiesta = gioc.getMyProprietà().stream().filter(proprietà->proprietà.getColor().equals(colore)).collect(Collectors.toList()).get(0);
+						if (g.getMyProprietà().size() >= 3) {
+							Proprietà pProposta = g.getMyProprietà().stream().filter(proprietà->!(proprietà.getColor().equals(colore))).collect(Collectors.toList()).get(0);
+							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.SCAMBIARE, g, gioc, 0, 0, pProposta, pRichiesta, gimpl);
+							
+						} else if (g.getPortafoglio() >= 150) {
+							int sProposta = pRichiesta.getPrezzoAcquisto() - 20;
+							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.COMPRARE, g, gioc, sProposta, 0, null, pRichiesta, gimpl);
+						}
+						return;
+					}
+				}
+			}
+		}
 	}
-
+	
 	/**
 	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che gli è stato 
 	 * proposto da un altro giocatore
@@ -100,7 +126,37 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl) {
+		StringBuilder sb = new StringBuilder();
+		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
+		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
+		sb.append(String.format("\nProposta: %s \nRichiesta: %s",
+				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
+				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
+		TastieraSingleton.aggiornaLog(sb.toString());
 		
+		GiocatoreImpl gI = new GiocatoreImpl();
+		if ( mod == ModScambi.VENDERE ) {	// il virtuale acquista una proprietà
+			if (destinatario.getPortafoglio() >= 300 && (pProposta.getPrezzoAcquisto()+70) - sRichiesta >= 0) { //il virtuale accetta se massimo la proprietà la paga 70 in più del prezzo di acquisto
+				gI.risoluzioneScambio(ModScambi.COMPRARE, destinatario, mittente, sRichiesta, 0, null, pProposta, gimpl);
+				return;
+			}
+		}
+		
+		if ( mod == ModScambi.COMPRARE ) {	// il virtuale vende una proprietà
+			ProprietàImpl pI = new ProprietàImpl();
+			if (!pI.controllaGruppo(destinatario, (Proprietà) pRichiesta) && (sProposta - (pRichiesta.getPrezzoAcquisto() - 20)) >= 0) {
+				gI.risoluzioneScambio(ModScambi.VENDERE, destinatario, mittente, 0, sProposta, pRichiesta, null, gimpl);
+				return;
+			} 
+		}
+		
+		if ( mod == ModScambi.SCAMBIARE ) {	// scambio di proprietà
+			ProprietàImpl pI = new ProprietàImpl();
+			if (!pI.controllaGruppo(destinatario, (Proprietà) pRichiesta) && pRichiesta.getPrezzoAcquisto()-pProposta.getPrezzoAcquisto() < 80) {
+				gI.risoluzioneScambio(ModScambi.SCAMBIARE, mittente, destinatario, 0, 0, pProposta, pRichiesta, gimpl);
+				return;
+			}
+		}
+		TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", destinatario.getNome()));
 	}
-
 }

@@ -23,18 +23,20 @@ public interface GiocatoreService{
 	/**
 	 * 
 	 * @param g
+	 * @param gimpl
+	 * @throws NoProprietàException
+	 */
+	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException; 
+	
+	/**
+	 * 
+	 * @param g
 	 * @param costo
 	 * @param gimpl
 	 * @throws NoProprietàException
 	 */
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
-	 /**
-	  * 
-	  * @param g
-	  * @param gimpl
-	  * @throws NoProprietàException
-	  */
-	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException;
+	
 	/**
 	 * 
 	 * @param mod

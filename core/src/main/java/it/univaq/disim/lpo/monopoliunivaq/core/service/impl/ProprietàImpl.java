@@ -96,7 +96,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			}
 		} else {
 			gi.paga(g, proprietà.getPrezzoPagamento(), gimpl); // Se la proprietà non è acquistabile, il giocatore paga
-																// l'affitto
+			// aggiungere che il proprietario della proprietà incassa													// l'affitto
 		}
 	}
 
