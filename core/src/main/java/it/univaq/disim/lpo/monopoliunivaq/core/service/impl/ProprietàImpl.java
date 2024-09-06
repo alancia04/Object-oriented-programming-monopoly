@@ -7,13 +7,12 @@ import java.util.List;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
 
-public class ProprietàImpl implements CasellaService, CaselleProprietàService {
+public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProprietàService {
 
 	/**
 	 * Controlla se il giocatore possiede tutte le proprietà di quel colore
@@ -71,33 +70,6 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 																// con terzina, che devi implicitamente avere per
 																// costruire una casa
 		TastieraSingleton.aggiornaLog(String.format("Grazie alla costruzione di case, la proprietà %s riceve un bonus sull'affitto di %d, per un affitto totale di %d", p.getNome(), bonus, p.getPrezzoPagamento()));
-	}
-
-	/**
-	 * Metodo che viene eseguito quando un giocatore passa su una proprietà
-	 * acquistabile
-	 */
-	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
-		// SE SI PUò TOGLIERE IL CAST
-		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g);
-		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), proprietà));
-		GiocatoreImpl gi = new GiocatoreImpl();
-
-		// Verifica se la proprietà è acquistabile
-		if (proprietà.getAcquistabile()) {
-			System.out.println("\nVuoi comprare la proprietà? (0 = Sì, 1 = No)");
-			int scelta = TastieraSingleton.prendiInput(0, 1);
-
-			if (scelta == 0) {
-				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e
-				// l'assegnazione della proprietà
-				gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
-			}
-		} else {
-			gi.paga(g, proprietà.getPrezzoPagamento(), gimpl); // Se la proprietà non è acquistabile, il giocatore paga
-			// aggiungere che il proprietario della proprietà incassa													// l'affitto
-		}
 	}
 
 	/**

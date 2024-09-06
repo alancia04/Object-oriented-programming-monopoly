@@ -4,11 +4,11 @@ import java.util.Random;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CarteService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
-public class ProbabilitàImpl implements CasellaService, CarteService{
+public class ProbabilitàImpl implements CasellaService{
 
 	/**
 	 * Variabile per la pescata casuale di una carta Probabilità
@@ -18,73 +18,65 @@ public class ProbabilitàImpl implements CasellaService, CarteService{
 	public ProbabilitàImpl() {
 		cartaPescata=new Random();
 	}
-	
-	//Ottimizza con metodo static (?)
-	/**
-	 * Crea il mazzo delle carte Probabilità, assegnando a ogni carta
-	 * (identificata con una stringa) un effetto da eseguire per
-	 * il giocatore che l'ha pescata
-	 */
-	@Override
-	public void creaMazzo(TabelloneImpl ti, GiocoImpl gimpl) {
-
-		GiocatoreImpl gi=new GiocatoreImpl();
-		TabelloneSingleton tab=TabelloneSingleton.getIstanza();
-		int i = 0;
-		// GUADAGNA50
-		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Guadagni 50$. ");
-			gi.incassa(g, 50);
-		});
-		// PAGA50
-		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Paga 50$ alla banca. ");
-			gi.paga(g, 50, gimpl);
-		});
-		// GUADAGNA100
-		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Guadagni 100$. ");
-			gi.incassa(g, 100);
-		});
-		// PAGA100
-		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Paga 100$ alla banca. ");
-			gi.paga(g, 100, gimpl);
-		});
-		// VAIAP12
-		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Vai a P12. ");
-			int j = 0;
-			while (!(tab.getCorrispondenza().get(j).getNome().equals("P12")))
-				j++;
-			g.setPosizione(j);
-			ti.attivaCasella(g, ti, gimpl);
-		});
-		//VAIALLULTIMAPROPRIETà
-		tab.getProbabilità().getMappaProbabilità().put(ListaProbabilità.values()[i++].name(), (Giocatore g) -> {
-			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();
-			TastieraSingleton.aggiornaLog(String.format("Vai a %s", ultimaProprietà));
-			int j=tab.getCorrispondenza().size()-1;
-			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà)))
-				j--;
-			g.setPosizione(j);
-			ti.attivaCasella(g, ti, gimpl);
-		});
-		
-	}
 
 	/**
 	 * Pesca casualmente una carta dal mazzo delle carte Probabilità e
 	 * la esegue
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		
+		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
+		TabelloneImpl ti = new TabelloneImpl();
+		GiocatoreImpl gi=new GiocatoreImpl();
 		TastieraSingleton.aggiornaLog(String.format("%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
-		int n = cartaPescata.nextInt(TabelloneSingleton.getIstanza().getProbabilità().getMappaProbabilità().size());
-		String probabilità = ListaProbabilità.values()[n].name();
-		TabelloneSingleton.getIstanza().getProbabilità().getMappaProbabilità().get(probabilità).eseguiCarta(g);
-
+		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
+		ListaProbabilità probabilità = ListaProbabilità.values()[n];
+		
+		switch(probabilità) {
+		
+		case GUADAGNA50:{
+			TastieraSingleton.aggiornaLog("\nGuadagni 50$. ");
+			gi.incassa(g, 50);
+			break;
+		}
+		case PAGA50:{
+			TastieraSingleton.aggiornaLog("\nPaga 50$ alla banca. ");
+			gi.paga(g, 50, gimpl);
+			break;
+		}
+		case GUADAGNA100:{
+			TastieraSingleton.aggiornaLog("\nGuadagni 100$. ");
+			gi.incassa(g, 100);
+			break;
+		}
+		case PAGA100:{
+			TastieraSingleton.aggiornaLog("\nPaga 100$ alla banca. ");
+			gi.paga(g, 100, gimpl);
+			break;
+		}
+		case VAIAP12:{
+			TastieraSingleton.aggiornaLog("\nVai a P12. ");
+			int j = 0;
+			while (!(tab.getCorrispondenza().get(j).getNome().equals(ListaProprietà.P12.name())))
+				j++;
+			g.setPosizione(j);
+			ti.attivaCasella(g, gimpl);
+			break;
+		}
+		case VAIALLULTIMAPROPRIETà:{
+			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();
+			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà));
+			int j=tab.getCorrispondenza().size()-1;
+			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà)))
+				j--;
+			g.setPosizione(j);
+			ti.attivaCasella(g, gimpl);
+		}
+		
+		
+		}
+		
 	}
 
 }

@@ -6,7 +6,7 @@ import java.awt.Color;
  * Lista dei nomi delle proprietà che possono essere presenti sul tabellone,
  * ogni terzina è identificata da un colore
  */
-public enum ListaProprietà {
+public enum ListaProprietà{
 		
 	// Associazione dei colori alle Proprietà
 	

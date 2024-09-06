@@ -7,7 +7,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
@@ -124,26 +123,28 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param gGiocatore di turno
 	 * @param tImplementazione del Tabellone
 	 */
-	public void spostamento(Giocatore g, TabelloneImpl t, GiocoImpl gimpl) {
-		TabelloneSingleton.getIstanza().getVia().setPosizionePartenza(g.getPosizione());
+	public void spostamento(Giocatore g, GiocoImpl gimpl) {
+		gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
 		int dado1, dado2;
 		dado1 = lancioDadi();
 		dado2 = lancioDadi();
 		TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
-		g.setPosizione((g.getPosizione() + dado1 + dado2) % TabelloneSingleton.getIstanza().getCorrispondenza().size());
-		TabelloneSingleton.getIstanza().getVia().setPosizioneArrivo(g.getPosizione());
+		g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
+		gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
 		// Controlla se il giocatore ha passato il Via dopo essersi mosso
-		t.getMappaImpl().get(0).azioni(g, t, gimpl);
+		ViaImpl vi = new ViaImpl();
+		vi.azioni(g, gimpl);
 		
-		t.attivaCasella(g, t, gimpl);
+		TabelloneImpl ti = new TabelloneImpl();
+		ti.attivaCasella(g, gimpl);
 		// Se con l'ultimo spostamento il giocatore è stato eliminato, non continua il turno
 		if (!gimpl.getGioco().getGiocatori().contains(g))
 			return;
 		if (controllaDadi(dado1, dado2)) {
 			System.out.println(String.format("Il giocatore %s può lanciare nuovamente i dadi", g.getNome()));
-			spostamento(g, t, gimpl);
+			spostamento(g, gimpl);
 		} else {
-			getUmanoVirtualeImpl(g).mosseTurno(g, t, gimpl);
+			getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
 		}
 	}
 

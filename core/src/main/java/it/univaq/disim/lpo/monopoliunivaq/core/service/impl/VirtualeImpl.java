@@ -23,7 +23,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * lanciato i dadi
 	 */
 	@Override
-	public void mosseTurno(Giocatore g,TabelloneImpl tab, GiocoImpl gimpl) {
+	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
 		List <Proprietà> terzine = new ArrayList<>();
 		// forse con uno Stream
 		for (Proprietà p : g.getMyProprietà()) {

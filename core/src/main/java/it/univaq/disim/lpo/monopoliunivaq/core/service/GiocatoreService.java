@@ -3,7 +3,6 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
  * Interfaccia con metodi comuni a UmanoImpl e VirtualeImpl
@@ -17,7 +16,7 @@ public interface GiocatoreService{
 	 * @param tab
 	 * @param gimpl
 	 */
-	public void mosseTurno(Giocatore g, TabelloneImpl tab, GiocoImpl gimpl);
+	public void mosseTurno(Giocatore g, GiocoImpl gimpl);
 	// ??? Parametro <T extends CasellaProprietà> ???
 	
 	/**

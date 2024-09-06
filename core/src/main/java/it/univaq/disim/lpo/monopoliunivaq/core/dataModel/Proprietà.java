@@ -22,7 +22,7 @@ public class Proprietà extends CaselleProprietà {
 
 	@Override
 	public String getNome() {
-		ListaProprietà proprietà = ListaProprietà.valueOf(super.getNome().toUpperCase());
+		ListaProprietà proprietà = ListaProprietà.valueOf(super.getNome());
 		String coloreAnsi = proprietà.getAnsiColor();
 		String resetAnsi = "\u001B[0m";
 		return coloreAnsi + proprietà + resetAnsi;

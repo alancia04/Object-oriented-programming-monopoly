@@ -5,13 +5,13 @@ import java.awt.Color;
 /**
  * Lista dei nomi dei servizi che possono essere presenti sul tabellone
  */
-public enum ListaServizi {
+public enum ListaServizi{
 	
 	// Associazione dei colori ai servizi
 	
-	Acqua(new Color(37,109,123)), // Blu acqua
-	Luce(new Color(37,109,123)),
-	Gas(new Color(37,109,123));
+	ACQUA(new Color(37,109,123)), // Blu acqua
+	LUCE(new Color(37,109,123)),
+	GAS(new Color(37,109,123));
 	
 	private final Color color;
 	

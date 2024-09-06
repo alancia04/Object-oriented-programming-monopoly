@@ -1,10 +1,14 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class TabelloneSingleton {
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
+
+@SuppressWarnings("serial")	// Per serialVersionUID
+public class TabelloneSingleton implements Serializable{
 
 	private static TabelloneSingleton istanza;
 	private List<Proprietà> listaProprietà;
@@ -31,11 +35,11 @@ public class TabelloneSingleton {
 		listaProprietà = new ArrayList<>();
 		listaStazioni = new ArrayList<>();
 		listaServizi = new ArrayList<>();
-		via = new Via("Via");
-		imprevisti = new Imprevisti("Imprevisto");
-		probabilità = new Probabilità("Probabilità");
-		tasse = new Tasse("Tassa");
-		prigioni = new Prigioni("Prigione");
+		via = new Via(ListaCaselleAzioni.VIA.name());
+		imprevisti = new Imprevisti(ListaCaselleAzioni.IMPREVISTO.name());
+		probabilità = new Probabilità(ListaCaselleAzioni.PROBABILITà.name());
+		tasse = new Tasse(ListaCaselleAzioni.TASSA.name());
+		prigioni = new Prigioni(ListaCaselleAzioni.PRIGIONE.name());
 		corrispondenza = new HashMap<>();
 	}
 

@@ -1,12 +1,46 @@
 La partita è iniziata!
-Tabellone: 0=Via - 1=Tassa - 2=[1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 3=[1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 4=[1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 5= Imprevisti  - 6=[1m[30mNORD[0m, Prezzo: 200, Affitto: 50 - 7=[1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 8=[1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 9=[1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 10= Probabilità  - 11=[1m[38;5;6mAcqua[0m, Prezzo: 150, Affitto: 20 - 12= Prigione  - 13=Tassa - 14=[1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 15=[1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 16=[1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 17= Imprevisti  - 18=[1m[30mSUD[0m, Prezzo: 200, Affitto: 50 - 19=[1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 20=[1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 21=[1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 22= Probabilità  - 
+Tabellone: 0=VIA - 1=TASSA - 2=[1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 3=[1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 4=[1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 5=IMPREVISTO - 6=[1m[30mSUD[0m, Prezzo: 200, Affitto: 50 - 7=[1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 8=[1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 9=[1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 10=PROBABILITà - 11=[1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20 - 12=PRIGIONE - 13=TASSA - 14=[1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 15=[1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 16=[1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 17=IMPREVISTO - 18=[1m[30mSUD[0m, Prezzo: 200, Affitto: 50 - 19=[1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 20=[1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 21=[1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 22=PROBABILITà - 23=TASSA - 24=[1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300 - 25=[1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300 - 26=[1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300 - 27=IMPREVISTO - 28=[1m[30mSUD[0m, Prezzo: 200, Affitto: 50 - 29=[1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350 - 30=[1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350 - 31=[1m[38;5;215mP18[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350 - 32=PROBABILITà - 33=[1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20 - 34=PRIGIONE - 
 
 Ordine dei giocatori: 
-Andrea
-Spin
-- - - - - Turno di Andrea - - - - -
-Andrea ha fatto 1 e 5
-Andrea è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50Il giocatore Andrea ha pagato 200 e ora ha 300$
-- - - - - Turno di Spin - - - - -
-Spin ha fatto 2 e 4
-Spin è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50Il giocatore Spin ha pagato 50 e ora ha 450$
+spin
+Giz
+Antonino
+- - - - - Turno di spin - - - - -
+spin ha fatto 1 e 3
+- - - - - Turno di Giz - - - - -
+Giz ha fatto 1 e 2
+- - - - - Turno di Antonino - - - - -
+Antonino ha fatto 5 e 3
+- - - - - Turno di spin - - - - -
+spin ha fatto 5 e 5
+spin ha fatto 2 e 3
+- - - - - Turno di Giz - - - - -
+Giz ha fatto 2 e 4
+- - - - - Turno di Antonino - - - - -
+Antonino ha fatto 1 e 6
+- - - - - Turno di spin - - - - -
+spin ha fatto 1 e 6
+- - - - - Turno di Giz - - - - -
+Giz ha fatto 4 e 5
+- - - - - Turno di Antonino - - - - -
+Antonino ha fatto 2 e 6Il giocatore Antonino ha pagato 100 e ora ha 400$
+- - - - - Turno di spin - - - - -
+spin ha fatto 1 e 2
+- - - - - Turno di Giz - - - - -
+Giz ha fatto 6 e 5
+- - - - - Turno di Antonino - - - - -
+Antonino ha fatto 3 e 3
+Antonino ha fatto 6 e 5Antonino è finito su un Imprevisto! La carta pescata è: 
+Vai al via. 
+- - - - - Turno di spin - - - - -
+spin ha fatto 2 e 2
+spin ha fatto 4 e 3spin è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+- - - - - Turno di Giz - - - - -
+Giz ha fatto 1 e 1
+Giz ha fatto 4 e 2
+- - - - - Turno di Antonino - - - - -
+Antonino ha fatto 3 e 5
+- - - - - Turno di spin - - - - -
+spin ha fatto 4 e 1spin è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. Il giocatore spin ha pagato 0 e ora ha 700$

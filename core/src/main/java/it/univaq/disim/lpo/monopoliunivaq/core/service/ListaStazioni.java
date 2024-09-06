@@ -5,7 +5,7 @@ import java.awt.Color;
 /**
  * Lista dei nomi delle stazioni che possono essere presenti sul tabellone
  */
-public enum ListaStazioni {
+public enum ListaStazioni{
 
 	// Associazione dei colori alle stazioni
 	

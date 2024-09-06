@@ -9,7 +9,7 @@ public class Prigioni extends CaselleAzioni {
 	
 	@Override
 	public String toString() {
-		return " Prigione ";
+		return getNome().toString();
 	}
 
 }

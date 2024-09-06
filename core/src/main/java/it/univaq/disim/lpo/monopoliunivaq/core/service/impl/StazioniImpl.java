@@ -4,10 +4,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
-public class StazioniImpl implements CasellaService, CaselleProprietàService {
+public class StazioniImpl extends CaselleProprietàImpl implements CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute Il prezzo
@@ -27,35 +26,6 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 		TastieraSingleton.aggiornaLog(String.format(
 				"Con una combo di %d stazioni, ora le stazioni di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$",
 				g.getMyStazioni().size(), g.getNome(), bonus, stazione.getPrezzoPagamento()));
-	}
-
-	/**
-	 * Metodo che viene eseguito quando un giocatore passa su una stazione
-	 * acquistabile
-	 * 
-	 * @param g
-	 * @param ti
-	 */
-	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
-		// SE SI PUò TOGLIERE IL CAST
-		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g);
-		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), stazioni));
-		GiocatoreImpl gi = new GiocatoreImpl();
-
-		// Verifica se la stazione è acquistabile
-		if (stazioni.getAcquistabile()) {
-			System.out.println("\nVuoi comprare la stazione? (0 = Sì, 1 = No)");
-			int scelta = TastieraSingleton.prendiInput(0, 1);
-
-			if (scelta == 0) {
-				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e
-				// l'assegnazione della stazione
-				gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
-			}
-		} else {
-			gi.paga(g, stazioni.getPrezzoPagamento(), gimpl); // Se la stazione non è acquistabile, il giocatore paga
-		}
 	}
 
 }

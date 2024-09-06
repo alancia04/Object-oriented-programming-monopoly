@@ -10,7 +10,7 @@ public class PrigioniImpl implements CasellaService{
 	 * Verifica se il giocatore è già in prigione e se può uscire
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		
 		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {

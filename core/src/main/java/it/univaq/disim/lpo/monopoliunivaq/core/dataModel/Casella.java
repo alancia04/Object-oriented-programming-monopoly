@@ -12,7 +12,7 @@ public abstract class Casella implements Serializable{
 	}
 
 	public String getNome() {
-		return nome;
+		return nome.toString();
 	}
 
 }

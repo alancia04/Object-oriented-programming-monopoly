@@ -26,12 +26,14 @@ public class GiocoImpl implements SalvataggioFile {
 	 * Istanza di TastieraSingleton per operazioni di input ecc.
 	 */
 	private TastieraSingleton tastiera;
+	private boolean partitaCaricata;
 
 	public GiocoImpl(Gioco g) {
 		gioco = g;
 		tastiera = TastieraSingleton.getIstanza();
+		partitaCaricata = false;
 	}
-	
+
 	public Gioco getGioco() {
 		return gioco;
 	}
@@ -45,7 +47,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 * 
 	 * @param tabImplImplementazione del Tabellone
 	 */
-	public void iniziaPartita(TabelloneImpl tabImpl) {
+	public void iniziaPartita() {
 
 		System.out.println("Benvenuto a MonopoliUnivaq!");
 
@@ -55,7 +57,7 @@ public class GiocoImpl implements SalvataggioFile {
 		list.add("Carica partita");
 		list.add("Abbandona");
 		int m = TastieraSingleton.inputMultiplo(list);
-		
+
 		if (m == 0) {
 
 			// Pulizia del log della partita precedente
@@ -73,45 +75,26 @@ public class GiocoImpl implements SalvataggioFile {
 				System.out.println(elem);
 			System.out.println("");
 
-			tabImpl.creaTabellone(n);
+			TabelloneImpl ti = new TabelloneImpl();
+			ti.creaTabellone(n, this);
 			TastieraSingleton.aggiornaLog(gioco.getTabellone().toString());
-
-			ImprevistiImpl ii = new ImprevistiImpl();
-			ii.creaMazzo(tabImpl, this);
-			ProbabilitàImpl pi = new ProbabilitàImpl();
-			pi.creaMazzo(tabImpl, this);
 
 			gioco.setGiocatori(ordinaGiocatori(gioco.getGiocatori()));
 			TastieraSingleton.aggiornaLog("\nOrdine dei giocatori: ");
 			for (Giocatore elem : gioco.getGiocatori())
 				TastieraSingleton.aggiornaLog("\n" + elem.getNome());
-
-			// TEST PER SALVA------------------------------------------
-			/*
-			 * System.out.println("\nScegli un nome per il tuo salvataggio"); try { String
-			 * nomeFile = TastieraSingleton.getIstanza().leggiStringa(); salvaPartita(gioco,
-			 * nomeFile); } catch (ClassNotFoundException | CloneNotSupportedException |
-			 * IOException e) {
-			 * System.out.println("C'è stato un errore nel salvare la partita");
-			 * e.printStackTrace(); } System.out.println("\nSalvataggio in corso...");
-			 * System.out.println("Partita salvata!");
-			 */
-			// ------------------------------------------------------------
-
 		} else if (m == 1) {
 			caricaPartita();
+			partitaCaricata = true;
 
 			System.out.println("Partita caricata!");
-			for (Giocatore elem : gioco.getGiocatori())
-				System.out.println(elem.getNome() + "\n");
-
-			System.out.println(gioco.getTabellone().getCorrispondenza());
+			System.out.println(gioco);
 		} else { // if(m==2)
 			System.out.println("Alla prossima!");
 			return;
 		}
 
-		gioco(tabImpl);
+		gioco();
 
 	}
 
@@ -192,8 +175,8 @@ public class GiocoImpl implements SalvataggioFile {
 			if (!mappaPareggi.containsKey(prima)) { // Se il lancio non è oggetto di un pareggio, aggiungo il giocatore
 													// alla classifica finale
 				classifica.add(ordinato.get(prima));
-			} else {					 // Altrimenti, aggiungo alla classifica la lista dopo lo spareggio, cioè la
-										// lista risultante dal richiamare il metodo stesso su quella sotto-lista
+			} else { // Altrimenti, aggiungo alla classifica la lista dopo lo spareggio, cioè la
+						// lista risultante dal richiamare il metodo stesso su quella sotto-lista
 				System.out.println("\nC'è stato un pareggio!");
 				classifica.addAll(ordinaGiocatori(mappaPareggi.get(prima)));
 			}
@@ -213,14 +196,21 @@ public class GiocoImpl implements SalvataggioFile {
 	 * 
 	 * @param tabImplementazione del Tabellone
 	 */
-	public void gioco(TabelloneImpl tab) {
+	public void gioco() {
 
 		GiocatoreImpl gi = new GiocatoreImpl();
 		while (continuaGioco()) {
-			gioco.setGTurno(
-					(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
-			TastieraSingleton.aggiornaLog(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
-			gi.spostamento(gioco.getGTurno(), tab, this);
+			if (partitaCaricata) { //Se hai appena caricato una partita, rinizi da mosseTurno 
+				partitaCaricata=false; // del giocatore che stava giocando
+				System.out.println(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
+				GiocatoreImpl.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), this);
+			} else {
+				gioco.setGTurno(
+						(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
+				TastieraSingleton
+						.aggiornaLog(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
+				gi.spostamento(gioco.getGTurno(), this);
+			}
 		}
 
 		finePartita();
@@ -301,6 +291,7 @@ public class GiocoImpl implements SalvataggioFile {
 				System.out.println("Il file non è stato trovato");
 			} catch (IOException e) {
 				System.out.println("Inserisci un nome valido");
+				System.out.println(e.fillInStackTrace());
 			}
 
 		}

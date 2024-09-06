@@ -9,7 +9,7 @@ public class TasseImpl implements CasellaService {
 	 * 
 	 */
 	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		int importoTassa = 100; // Importo della tassa
 		GiocatoreImpl gi = new GiocatoreImpl();
 

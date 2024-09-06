@@ -21,7 +21,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	 * lanciato i dadi
 	 */
 	@Override
-	public void mosseTurno(Giocatore g, TabelloneImpl tab, GiocoImpl gimpl) {
+	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
 		UmanoImpl uI = new UmanoImpl();
 		boolean bool = true;
 		while (bool) {

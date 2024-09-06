@@ -7,12 +7,11 @@ import java.util.Random;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CarteService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaImprevisti;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 
-public class ImprevistiImpl implements CasellaService, CarteService {
+public class ImprevistiImpl implements CasellaService {
 
 	/**
 	 * Variabile per la pescata casuale di una carta Imprevisto
@@ -23,54 +22,58 @@ public class ImprevistiImpl implements CasellaService, CarteService {
 		cartaPescata = new Random();
 	}
 
-	// Ottimizza con metodo static (?)
 	/**
-	 * Crea il mazzo delle carte Imprevisto, assegnando a ogni carta (identificata
-	 * con una stringa) un effetto da eseguire per il giocatore che l'ha pescata
+	 * Pesca casualmente una carta dal mazzo delle carte Imprevisto e la esegue
 	 */
 	@Override
-	public void creaMazzo(TabelloneImpl ti, GiocoImpl gimpl) {
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
 
-		GiocatoreImpl gi = new GiocatoreImpl();
-		TabelloneSingleton tab = TabelloneSingleton.getIstanza();
-		int i = 0;
-		// VAIINPRIGIONE
-		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Avanza fino alla Prigione più vicina. ");
+		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
+		TabelloneImpl ti = new TabelloneImpl();
+		TastieraSingleton.aggiornaLog(String.format("%s è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
+		int n = cartaPescata.nextInt(ListaImprevisti.values().length);
+		ListaImprevisti imprevisto = ListaImprevisti.values()[n];
+		
+		switch(imprevisto) {
+		
+		case VAIINPRIGIONE:{
+			TastieraSingleton.aggiornaLog("\nAvanza fino alla Prigione più vicina. ");
 			while (!(tab.getCorrispondenza().get(g.getPosizione()).getNome().equals(tab.getPrigioni().getNome())))
 				g.setPosizione((g.getPosizione() + 1) % tab.getCorrispondenza().size());
-			ti.attivaCasella(g, ti, gimpl);
-		});
-		// AVANTI3
-		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Vai avanti di 3 caselle. ");
-			g.setPosizione(g.getPosizione() + 3); // Metodo movimento?
-			ti.attivaCasella(g, ti, gimpl);
-		});
-		// DIETRO3
-		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Vai indietro di 3 caselle. ");
+			ti.attivaCasella(g, gimpl);
+			break;
+		}
+		case AVANTI3:{
+			TastieraSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
+			g.setPosizione(g.getPosizione() + 3);
+			ti.attivaCasella(g, gimpl);
+			break;
+		}
+		case DIETRO3:{
+			TastieraSingleton.aggiornaLog("\nVai indietro di 3 caselle. ");
 			g.setPosizione(g.getPosizione() - 3);
-			ti.attivaCasella(g, ti, gimpl);
-		});
-		// VAIALVIA
-		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Vai al via. ");
+			ti.attivaCasella(g, gimpl);
+			break;
+		}
+		case VAIALVIA:{
+			TastieraSingleton.aggiornaLog("\nVai al via. ");
 			g.setPosizione(0);
 			// Il metodo di controllo del Via viene richiamato a prescindere
 			// nel metodo di Giocatore
-		});
-		// PAGAPEROGNICASA
-		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Paga 20$ per ogni casa in tuo possesso. ");
-			int n = 0;
+			break;
+		}
+		case PAGAPEROGNICASA:{
+			TastieraSingleton.aggiornaLog("\nPaga 20$ per ogni casa in tuo possesso. ");
+			n = 0;
 			for (Proprietà p : g.getMyProprietà())
 				n += p.getNumCase();
+			GiocatoreImpl gi= new GiocatoreImpl();
 			gi.paga(g, n * 20, gimpl);
-		});
-		// COMPRAPROPRIETàLIBERA
-		tab.getImprevisti().getMappaImprevisti().put(ListaImprevisti.values()[i++].name(), (Giocatore g) -> {
-			TastieraSingleton.aggiornaLog("Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
+			break;
+		}
+		case COMPRAPROPRIETàLIBERA:{
+			TastieraSingleton.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
+			GiocatoreImpl gi= new GiocatoreImpl();
 			try {
 				List<Proprietà> propLibere = new ArrayList<>();
 				for (Proprietà p : tab.getListaProprietà())
@@ -78,28 +81,19 @@ public class ImprevistiImpl implements CasellaService, CarteService {
 						propLibere.add(p);
 				if (propLibere.size() == 0)
 					// NULL
-					throw new NoProprietàException(null);
+					throw new NoProprietàException("\nNon ci sono proprietà libere, quindi incassi 100$");
 
-				int n = TastieraSingleton.inputMultiplo(propLibere);
+				n = TastieraSingleton.inputMultiplo(propLibere);
 				gi.conseguenzaAcquistoProprietà(g, propLibere.get(n), gimpl);
 			} catch (NoProprietàException e) {
+				TastieraSingleton.aggiornaLog(e.getMessage());
 				gi.incassa(g, 100);
 			}
-		});
-
-	}
-
-	/**
-	 * Pesca casualmente una carta dal mazzo delle carte Imprevisto e la esegue
-	 */
-	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
-
-		TastieraSingleton.aggiornaLog(String.format("%s è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
-		int n = cartaPescata.nextInt(TabelloneSingleton.getIstanza().getImprevisti().getMappaImprevisti().size());
-		String imprevisto = ListaImprevisti.values()[n].name();
-		TabelloneSingleton.getIstanza().getImprevisti().getMappaImprevisti().get(imprevisto).eseguiCarta(g);
-
+			break;
+		}
+		
+		}
+		
 	}
 
 }

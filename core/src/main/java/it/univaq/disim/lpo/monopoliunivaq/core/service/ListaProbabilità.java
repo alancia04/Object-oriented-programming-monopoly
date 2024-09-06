@@ -5,10 +5,10 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
  */
 public enum ListaProbabilità {
 	
-	GUADAGNA50,
 	PAGA50,
-	GUADAGNA100,
+	GUADAGNA50,
 	PAGA100,
+	GUADAGNA100,
 	VAIAP12,
 	VAIALLULTIMAPROPRIETà
 

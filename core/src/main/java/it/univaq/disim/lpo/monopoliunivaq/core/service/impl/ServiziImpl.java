@@ -4,10 +4,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
-public class ServiziImpl implements CasellaService, CaselleProprietàService {
+public class ServiziImpl extends CaselleProprietàImpl implements CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti Il prezzo base
@@ -27,36 +26,6 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 		TastieraSingleton.aggiornaLog(String.format(
 				"Con una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
 				g.getMyServizi().size(), g.getNome(), bonus, servizio.getPrezzoPagamento()));
-	}
-
-	/**
-	 * Metodo che viene eseguito quando un giocatore passa su un servizio
-	 * acquistabile
-	 * 
-	 * @param g
-	 * @param ti
-	 */
-	@Override
-	public void azioni(Giocatore g, TabelloneImpl ti, GiocoImpl gimpl) {
-		// SE SI PUò TOGLIERE IL CAST
-		Servizi servizi = (Servizi) ti.controllaPosizione(g);
-		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), servizi));
-		GiocatoreImpl gi = new GiocatoreImpl();
-
-		// Verifica se il servizio è acquistabile
-		if (servizi.getAcquistabile()) {
-			System.out.println("\nVuoi comprare il servizio? (0 = Sì, 1 = No)");
-			int scelta = TastieraSingleton.prendiInput(0, 1);
-
-			if (scelta == 0) {
-				// Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e
-				// l'assegnazione del servizio
-				gi.conseguenzaAcquistoProprietà(g, servizi, gimpl);
-			}
-		} else {
-			gi.paga(g, servizi.getPrezzoPagamento(), gimpl); // Se il servizio non è acquistabile, il giocatore paga
-		}
-
 	}
 
 }

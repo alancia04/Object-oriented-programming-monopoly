@@ -9,7 +9,7 @@ public class Tasse extends CaselleAzioni {
 	
 	@Override
 	public String toString() {
-		return "Tassa";
+		return getNome().toString();
 	}
 
 
