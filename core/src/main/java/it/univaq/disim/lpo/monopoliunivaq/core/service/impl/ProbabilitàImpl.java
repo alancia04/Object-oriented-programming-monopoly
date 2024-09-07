@@ -1,13 +1,11 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.Random;
-import java.util.stream.Stream;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 public class ProbabilitàImpl implements CasellaService{
 
@@ -57,26 +55,11 @@ public class ProbabilitàImpl implements CasellaService{
 			break;
 		}
 		case VAIAP12: {
-			// Il giocatore va alla proprietà P12
-            TastieraSingleton.aggiornaLog("\nVai a P12. ");
-            // Trova l'indice della proprietà P12 nel tabellone
-            int p12Index = -1;
-            for (int i = 0; i < tab.getCorrispondenza().size(); i++) {
-                if (ListaProprietà.P12.name().equals(tab.getCorrispondenza().get(i).getNome())) {
-                    p12Index = i;
-                    break;
-                }
-            }
-            // Sposta il giocatore alla posizione trovata e attiva la casella
-            if (p12Index != -1) {
-                g.setPosizione(p12Index);
-                ti.attivaCasella(g, gimpl);
-            } else {
-            	// Registra un errore se P12 non è trovato
-                TastieraSingleton.aggiornaLog("\nErrore: P12 non trovato nel tabellone.");
-            }
-            break;
-        }
+		    TastieraSingleton.aggiornaLog("\nVai a P12. ");
+		    g.setPosizione(TabelloneSingleton.P12_INDEX);
+		    ti.attivaCasella(g, gimpl);
+		    break;
+		}
 		case VAIALLULTIMAPROPRIETà:{
 			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();
 			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà));

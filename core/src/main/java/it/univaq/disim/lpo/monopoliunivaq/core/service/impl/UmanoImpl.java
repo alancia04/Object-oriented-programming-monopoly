@@ -25,7 +25,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		UmanoImpl uI = new UmanoImpl();
 		boolean bool = true;
 		while (bool) {
-			System.out.print("\nQuale mossa vuoi fare?");
+			System.out.println("\nQuale mossa vuoi fare?");
 			List<String> list = new ArrayList<>();
 			list.add("Costruire una casa su una proprietà");
 			list.add("Proporre uno scambio");
@@ -169,9 +169,11 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			n = TastieraSingleton.inputMultiplo(listaTot);
 			CaselleProprietà pProposta = listaTot.get(n);
 
-			System.out.println("Quanti soldi vuoi richiedere?");
-			int sRichiesti = TastieraSingleton.prendiInput(0, gScambio.getPortafoglio());
-
+			int sRichiesti;
+		    do {
+		        System.out.println("Quanti soldi vuoi richiedere? (Inserisci un valore maggiore di 0)");
+		        sRichiesti = TastieraSingleton.prendiInput(0, gScambio.getPortafoglio());
+		    } while (sRichiesti == 0);  // Ripete la richiesta finché l'importo non è maggiore di 0
 			GiocatoreImpl.getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, 0, sRichiesti, pProposta,
 					null, gimpl);
 		} else if (mod == ModScambi.COMPRARE) {
@@ -183,9 +185,11 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			n = TastieraSingleton.inputMultiplo(listaTot);
 			CaselleProprietà pRichiesta = listaTot.get(n);
 
-			System.out.println("Quanti soldi offri?");
-			int sProposti = TastieraSingleton.prendiInput(0, g.getPortafoglio());
-
+			int sProposti;
+		    do {
+		        System.out.println("Quanti soldi offri? (Inserisci un valore maggiore di 0)");
+		        sProposti = TastieraSingleton.prendiInput(0, g.getPortafoglio());
+		    } while (sProposti == 0);  // Ripete la richiesta finché l'importo non è maggiore di 0
 			GiocatoreImpl.getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, sProposti, 0, null,
 					pRichiesta, gimpl);
 		} else if (mod == ModScambi.SCAMBIARE) {

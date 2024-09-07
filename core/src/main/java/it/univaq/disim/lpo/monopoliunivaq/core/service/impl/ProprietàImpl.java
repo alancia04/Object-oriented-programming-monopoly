@@ -1,8 +1,8 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.awt.Color;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -24,14 +24,11 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 	public boolean controllaGruppo(Giocatore g, Proprietà proprietà) {
 		// Recupera il colore della proprietà di riferimento
 		Color coloreProprietà = proprietà.getColor();
-		int contatore = 0;
+	    // Usa uno stream per contare quante proprietà dello stesso colore possiede il giocatore
+	    long contatore = g.getMyProprietà().stream()
+	        .filter(p -> p.getColor().equals(coloreProprietà))
+	        .count();
 
-		// Conta quante proprietà dello stesso colore possiede il giocatore
-		for (Proprietà p : g.getMyProprietà()) {
-			if (p.getColor().equals(coloreProprietà)) {
-				contatore++;
-			}
-		}
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
 		return contatore == 3; // >= 3
 	}
@@ -77,24 +74,21 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 	                if (scelta == 0) {
 	                    gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
 	                }
-	            } else { 
-	                // Giocatore virtuale
-	                Color coloreProprietà = proprietà.getColor();
-	                int contatore = 0;
+	            } else {
+	            	Color coloreProprietà = proprietà.getColor();
+		    		int contatore = 0;
 
-	                // Controllo quante proprietà dello stesso colore possiede il giocatore
-	                for (Proprietà p : g.getMyProprietà()) {
-	                    if (p.getColor().equals(coloreProprietà)) {
-	                        contatore++;
-	                    }
-	                }
-
-	                // Acquisto automatico se ha abbastanza denaro o se possiede già due proprietà dello stesso colore
-	                if (g.getPortafoglio() >= 300 || contatore == 2) {
-	                    gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
-	                }
-	            }
-	        } else {
+		    		for (Proprietà p : g.getMyProprietà()) {
+		    			if (p.getColor().equals(coloreProprietà)) {
+		    				contatore++;
+		    			}
+		    		} 
+		            // Se il giocatore virtuale ha quasi tutte le proprietà dello stesso colore o ha abbastanza soldi, acquista
+		            if (g.getPortafoglio() >= 300 || contatore == 2) {
+		                gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+		            }
+		        }
+	        }  else {
 	            // Pagamento dell'affitto
 	            if (!g.getMyProprietà().contains(proprietà)) {
 	                Giocatore proprietario = gimpl.trovaProprietario(proprietà);
@@ -102,7 +96,7 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 	                gi.incassa(proprietario, proprietà.getPrezzoPagamento());
 	            }
 	        }
-	    }
+	}
 	
 
 	// Da richiamare solo quando si costruiscono case
@@ -124,12 +118,13 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
 		if(g.getMyProprietà().isEmpty())
 			throw new NoProprietàException("Non hai proprietà su cui costruire case!");
-		
+	    // Usa uno stream per ottenere i nomi delle proprietà
+	    List<String> list = g.getMyProprietà().stream()
+	        .map(Proprietà::getNome) // Ottieni solo i nomi delle proprietà
+	        .collect(Collectors.toList());
+
 		//Scegli la proprietà su cui costruire casa
 		System.out.println("Su quale proprietà vuoi costruire una casa?");
-		List<String> list = new ArrayList<>();
-		for(Proprietà p : g.getMyProprietà())
-			list.add(p.getNome());
 		int n=TastieraSingleton.inputMultiplo(list);
 		Proprietà proprietà=g.getMyProprietà().get(n);
 		

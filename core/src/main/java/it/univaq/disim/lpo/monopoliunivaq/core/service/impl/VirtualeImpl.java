@@ -24,29 +24,24 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
-		List <Proprietà> terzine = new ArrayList<>();
-		// forse con uno Stream
-		for (Proprietà p : g.getMyProprietà()) {
-			ProprietàImpl pI = new ProprietàImpl();
-			if (pI.controllaGruppo(g, p)) {
-				terzine.add(p);
-			}
-		}
-		
-		if (terzine.isEmpty()) {
-			try {
-				propostaScambio(g, gimpl);
-			} catch (NoProprietàException e) {
-				System.out.println(e.getMessage());
-			}
-			
-		} else if (g.getPortafoglio() >= 250){
-			int numProp = terzine.size();
-			Random random = new Random();
-			int scelta = random.nextInt(numProp);
-			ProprietàImpl pI = new ProprietàImpl();
-			pI.casaAggiunta(terzine.get(scelta));
-		}
+	    ProprietàImpl pI = new ProprietàImpl();
+	    
+	    // Filtra le proprietà che appartengono a terzine
+	    List<Proprietà> terzine = g.getMyProprietà().stream()
+	            .filter(p -> pI.controllaGruppo(g, p))
+	            .collect(Collectors.toList());
+
+	    if (terzine.isEmpty()) {
+	        try {
+	            propostaScambio(g, gimpl);
+	        } catch (NoProprietàException e) {
+	            System.out.println(e.getMessage());
+	        }
+	    } else if (g.getPortafoglio() >= 250) {
+	        // Se ci sono terzine, scegli una proprietà casuale e aggiungi una casa
+	        int scelta = new Random().nextInt(terzine.size());
+	        pI.casaAggiunta(terzine.get(scelta));
+	    }
 	}
 
 	/**

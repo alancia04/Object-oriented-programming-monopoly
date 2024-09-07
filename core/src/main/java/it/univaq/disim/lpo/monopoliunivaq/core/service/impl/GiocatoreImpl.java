@@ -1,9 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.Comparator;
-import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -34,34 +32,28 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param g Giocatore del quale verranno stampate le proprietà
 	 */
 	public void stampaProprietà (Giocatore g) {
-		List<Proprietà> proprietàOrdinata = g.getMyProprietà().stream()
-		        .sorted(Comparator.comparingInt(Proprietà::getNumero))
-		        .collect(Collectors.toList());
 		if (g.getMyProprietà().isEmpty()) {
 			System.out.println("Non hai proprietà");
 		} else {
 			System.out.println("Queste sono le tue Proprietà:");
-			for (Proprietà p : proprietàOrdinata) {
-				System.out.println(p.getNome() + " , ");
-			}
+	        g.getMyProprietà().stream()
+            .sorted(Comparator.comparingInt(Proprietà::getNumero))
+            .forEach(p -> System.out.println(p.getNome() + " , "));
 		}
 		if (g.getMyServizi().isEmpty()) {
 			System.out.println("Non hai servizi");
 		} else {
 			System.out.println("Queste sono i tuoi Servizi:");
-			for (Servizi p : g.getMyServizi()) {
-				System.out.println(p.getNome() + " , ");
-			}
+	        g.getMyServizi().stream()
+            .forEach(s -> System.out.println(s.getNome() + " , "));
 		}
 		if (g.getMyStazioni().isEmpty()) {
 			System.out.println("Non hai stazioni");
 		} else {
 			System.out.println("Queste sono le tue Stazioni:");
-			for (Stazioni p : g.getMyStazioni()) {
-				System.out.println(p.getNome() + " , ");
-			}
+	        g.getMyStazioni().stream()
+            .forEach(st -> System.out.println(st.getNome() + " , "));}
 		}
-	}
 	
 	/**
 	 * Questo metodo manda in bancarotta un giocatore eliminandolo dalla lista di giocatori
@@ -71,16 +63,15 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
 		gimpl.getGioco().getGiocatori().remove(g);
-		for ( Proprietà p : g.getMyProprietà()) {
-			p.setAcquistabile(true);
-			p.setNumCase(0);
-		}
-		for ( Servizi s : g.getMyServizi()) {
-			s.setAcquistabile(true);
-		}
-		for ( Stazioni s : g.getMyStazioni()) {
-			s.setAcquistabile(true);
-		}
+		g.getMyProprietà().forEach(p -> {
+	        p.setAcquistabile(true);
+	        p.setNumCase(0);
+	    });
+
+	    g.getMyServizi().forEach(s -> s.setAcquistabile(true));
+
+	    g.getMyStazioni().forEach(st -> st.setAcquistabile(true));
+
 		TastieraSingleton.aggiornaLog(String.format("Il giocatore %s è stato eliminato", g.getNome()));
 	}
 	
@@ -131,6 +122,12 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 */
 	public void spostamento(Giocatore g, GiocoImpl gimpl) {
 			gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
+		    // Verifica se il giocatore è in prigione
+		    if (g.getInPrigione() ) {
+		    	TabelloneImpl tip = new TabelloneImpl();
+		    	tip.attivaCasella(g, gimpl);
+		        return; // Interrompe l'esecuzione del metodo se il giocatore è in prigione
+		    }
 			int dado1, dado2;
 			dado1 = lancioDadi();
 			dado2 = lancioDadi();
@@ -140,10 +137,9 @@ public class GiocatoreImpl implements Dado, Operazioni{
 			// Controlla se il giocatore ha passato il Via dopo essersi mosso
 			ViaImpl vi = new ViaImpl();
 			vi.azioni(g, gimpl);
-		
+			
 			TabelloneImpl ti = new TabelloneImpl();
 			ti.attivaCasella(g, gimpl);
-			
 			// Se con l'ultimo spostamento il giocatore è stato eliminato, non continua il turno
 			if (!gimpl.getGioco().getGiocatori().contains(g))
 				return;
@@ -198,16 +194,13 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param p
 	 */
 	public static void scambioProprietà(Giocatore proprietario, Giocatore destinatario, CaselleProprietà p) {
-		if (proprietario.getMyProprietà().contains(p)) {
-			proprietario.getMyProprietà().remove(p);
-			destinatario.getMyProprietà().add((Proprietà) p); // Non penso si possa fare a meno del cast
-		} else if (proprietario.getMyStazioni().contains(p)) {
-			proprietario.getMyStazioni().remove(p);
-			destinatario.getMyStazioni().add((Stazioni) p); // Non penso si possa fare a meno del cast
-		} else if (proprietario.getMyServizi().contains(p)) {
-			proprietario.getMyServizi().remove(p);
-			destinatario.getMyServizi().add((Servizi) p); // Non penso si possa fare a meno del cast
-		}
+		if (proprietario.getMyProprietà().removeIf(prop -> prop.equals(p))) {
+	        destinatario.getMyProprietà().add((Proprietà) p);
+	    } else if (proprietario.getMyStazioni().removeIf(st -> st.equals(p))) {
+	        destinatario.getMyStazioni().add((Stazioni) p);
+	    } else if (proprietario.getMyServizi().removeIf(serv -> serv.equals(p))) {
+	        destinatario.getMyServizi().add((Servizi) p);
+	    }
 	}
 	
 	// Dado

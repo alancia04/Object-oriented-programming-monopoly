@@ -53,8 +53,8 @@ public abstract class Giocatore implements Serializable {
 		return inPrigione;
 	}
 
-	public void setInPrigione(boolean p) {
-		inPrigione = p;
+	public boolean setInPrigione(boolean p) {
+		return inPrigione = p;
 	}
 
 	public int getTurniInPrigione() {

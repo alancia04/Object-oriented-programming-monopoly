@@ -52,7 +52,6 @@ public class TabelloneImpl {
 		} else {	// La casella è una CasellaProprietà
 			CasellaService casellaService = null;
 		    Casella casella = controllaPosizione(g, gimpl);
-
 		    if (casella instanceof Stazioni) {
 		        casellaService = new StazioniImpl();
 		    } else if (casella instanceof Servizi) {
