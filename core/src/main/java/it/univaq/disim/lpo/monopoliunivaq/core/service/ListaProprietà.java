@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import java.awt.Color;
+import java.util.stream.Stream;
 
 /**
  * Lista dei nomi delle proprietà che possono essere presenti sul tabellone,
@@ -10,52 +11,54 @@ public enum ListaProprietà{
 		
 	// Associazione dei colori alle Proprietà
 	
-	P1(new Color (128, 0, 128)), // Viola
-	P2(new Color (128, 0, 128)), // Viola
-	P3(new Color (128, 0, 128)), // Viola
-	P4(Color.CYAN),
-	P5(Color.CYAN),
-	P6(Color.CYAN),
-	P7(Color.GREEN),
-	P8(Color.GREEN),
-	P9(Color.GREEN),
-	P10(new Color (255, 165, 0)), // Arancione
-	P11(new Color (255, 165, 0)), // Arancione
-	P12(new Color (255, 165, 0)), // Arancione
-	P13(Color.RED),
-	P14(Color.RED),
-	P15(Color.RED),
-	P16(new Color (184, 115, 51)), // Rame
-	P17(new Color (184, 115, 51)), // Rame
-	P18(new Color (184, 115, 51)), // Rame
-	P19(Color.MAGENTA),
-	P20(Color.MAGENTA),
-	P21(Color.MAGENTA),
-	P22(Color.BLUE),
-	P23(Color.BLUE),
-	P24(Color.BLUE),
-	P25(new Color (255, 215, 0)), // Oro
-	P26(new Color (255, 215, 0)), // Oro
-	P27(new Color (255, 215, 0)), // Oro
-	P28(new Color (255, 192, 203)), // Rosa
-	P29(new Color (255, 192, 203)), // Rosa
-	P30(new Color (255, 192, 203)), // Rosa
-	P31(Color.GRAY), 
-	P32(Color.GRAY), 
-	P33(Color.GRAY), 
-	P34(new Color (123, 27, 2)), // Granata     
-	P35(new Color (123, 27, 2)), // Granata
-	P36(new Color (123, 27, 2)); // Granata
+	P1(new Color (128, 0, 128), 1), // Viola
+	P2(new Color (128, 0, 128), 2), // Viola
+	P3(new Color (128, 0, 128), 3), // Viola
+	P4(Color.CYAN, 4) ,
+	P5(Color.CYAN, 5),
+	P6(Color.CYAN, 6),
+	P7(Color.GREEN, 7),
+	P8(Color.GREEN, 8),
+	P9(Color.GREEN, 9),
+	P10(new Color (255, 165, 0), 10), // Arancione
+	P11(new Color (255, 165, 0), 11), // Arancione
+	P12(new Color (255, 165, 0), 12), // Arancione
+	P13(Color.RED, 13),
+	P14(Color.RED, 14),
+	P15(Color.RED, 15),
+	P16(new Color (184, 115, 51), 16), // Rame
+	P17(new Color (184, 115, 51), 17), // Rame
+	P18(new Color (184, 115, 51), 18), // Rame
+	P19(Color.MAGENTA, 19),
+	P20(Color.MAGENTA, 20),
+	P21(Color.MAGENTA, 21),
+	P22(Color.BLUE, 22),
+	P23(Color.BLUE, 23),
+	P24(Color.BLUE, 24),
+	P25(new Color (255, 215, 0), 25), // Oro
+	P26(new Color (255, 215, 0), 26), // Oro
+	P27(new Color (255, 215, 0), 27), // Oro
+	P28(new Color (255, 192, 203), 28), // Rosa
+	P29(new Color (255, 192, 203), 29), // Rosa
+	P30(new Color (255, 192, 203), 30), // Rosa
+	P31(Color.GRAY, 31), 
+	P32(Color.GRAY, 32), 
+	P33(Color.GRAY, 33), 
+	P34(new Color (123, 27, 2), 34), // Granata     
+	P35(new Color (123, 27, 2), 35), // Granata
+	P36(new Color (123, 27, 2), 36); // Granata
 	
 	private final Color color;
+	private final int numero;
 	
 	/**
      * Costruttore per l'enum ListaProprietà
      * 
      * @param color
      */
-	ListaProprietà(Color color) {
+	ListaProprietà(Color color, int numero) {
 		this.color = color;
+		this.numero =numero;
 	}
 	
 	/**
@@ -66,15 +69,18 @@ public enum ListaProprietà{
 		return color;
 	}
 	
-	// Metodo per ottenere il colore basato sul nome della proprietà
-	public static Color getColorByName(String nomeProprieta) {
-	    for (ListaProprietà lp : values()) {
-	        if (lp.name().equals(nomeProprieta)) {
-	            return lp.getColor();
-				}
-			}
-			return null; // Colore non trovato
-		}
+	public int getNumero() {
+		return numero;
+	}
+	
+    // Metodo per ottenere il colore basato sul nome della proprietà
+    public static Color getColorByName(String nomeProprieta) {
+        return Stream.of(values())
+                     .filter(lp -> lp.name().equals(nomeProprieta))
+                     .map(ListaProprietà::getColor)
+                     .findFirst()
+                     .orElse(null);
+    }
 	
 	/**
 	 * Restituisce il codice ANSI per il colore della proprietà

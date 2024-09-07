@@ -21,7 +21,7 @@ public class PrigioniImpl implements CasellaService{
 	        if (esce) {
 	        	TastieraSingleton.aggiornaLog(String.format("%s è uscito di prigione!", g.getNome()));
 	        } else {
-	        	TastieraSingleton.aggiornaLog(String.format("%s rimane in prigione. Turni in prigione: %d", g.getNome(), g.getTurniInPrigione()));
+	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getNome(), g.getTurniInPrigione()-1));
 	        }
 	    }
 	}
@@ -50,11 +50,9 @@ public class PrigioniImpl implements CasellaService{
 			gi.paga(g, 125, gimpl);
 			return true; // Il giocatore esce dalla prigione
 		} else {
-			
 			// Il giocatore tenta di uscire lanciando i dadi
 			int primoLancio = gi.lancioDadi();
 			int secondoLancio = gi.lancioDadi();
-			
 			// Verifica se i due lanci dei dadi sono uguali
 			if (gi.controllaDadi(primoLancio, secondoLancio)) {
 				esciPrigione(g); // Il giocatore esce dalla prigione
@@ -64,6 +62,5 @@ public class PrigioniImpl implements CasellaService{
 		// Incrementa i turni in prigione se il giocatore non riesce ad uscire
 		g.setTurniInPrigione(g.getTurniInPrigione() + 1);
 		return false; // Il giocatore rimane in prigione
-	}
-	
+	}	
 }

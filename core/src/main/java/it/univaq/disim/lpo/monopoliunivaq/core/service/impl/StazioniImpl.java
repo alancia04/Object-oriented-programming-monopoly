@@ -6,7 +6,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
-public class StazioniImpl extends CaselleProprietàImpl implements CaselleProprietàService {
+public class StazioniImpl extends CaselleProprietàImpl<Stazioni> implements CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute Il prezzo
@@ -27,5 +27,34 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellePropri
 				"Con una combo di %d stazioni, ora le stazioni di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$",
 				g.getMyStazioni().size(), g.getNome(), bonus, stazione.getPrezzoPagamento()));
 	}
+	
+	@Override
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	    // Recupera la stazione sulla casella basata sulla posizione
+	    Stazioni stazioni = (Stazioni) gimpl.controllaPosizione(g);
+        TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), stazioni));
+        GiocatoreImpl gi = new GiocatoreImpl();
+	    // Verifica se la stazione è stata trovata e gestisce il caso in cui non lo sia
+	    if (stazioni.getAcquistabile()) {
+	    	if (!g.getIsVirtuale()) {
+	            System.out.println("\nVuoi comprare la stazione? (0 = Sì, 1 = No)");
+	            int scelta = TastieraSingleton.prendiInput(0, 1);
 
+	            if (scelta == 0) {
+	                // Applica le conseguenze dell'acquisto, inclusa la deduzione del denaro e
+	                // l'assegnazione della stazione
+	                gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
+	            }
+	        } else {
+	        	if (g.getPortafoglio() >= 300 || g.getMyStazioni().size()>=2) {
+	        		gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
+	        	}
+	        }
+	    } else {
+    		// Se la stazione non è acquistabile, il giocatore paga l'affitto
+            Giocatore proprietario = gimpl.trovaProprietario(stazioni);  // Trova il proprietario della stazione
+            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl);  // Il giocatore paga
+            gi.incassa(proprietario, stazioni.getPrezzoPagamento()); // Il proprietario incassa
+	}
+}
 }

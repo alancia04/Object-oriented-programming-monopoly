@@ -75,7 +75,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-clean-plugin</artifactId>
-				<version>4.0.0-beta-1</version>
+				<version>3.4.0</version>
 			</plugin>
 			<!-- Genera il sito del progetto -->
 			<plugin>

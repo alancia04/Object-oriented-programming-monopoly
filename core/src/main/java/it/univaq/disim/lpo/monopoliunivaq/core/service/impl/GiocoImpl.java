@@ -6,10 +6,14 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
@@ -27,7 +31,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	private TastieraSingleton tastiera;
 	private boolean partitaCaricata;
-
+	
 	public GiocoImpl(Gioco g) {
 		gioco = g;
 		tastiera = TastieraSingleton.getIstanza();
@@ -121,7 +125,6 @@ public class GiocoImpl implements SalvataggioFile {
 
 	}
 
-	// CAMBIA E USA GLI STREAM PER ORDINARE LA LISTA
 	/**
 	 * Data una lista di giocatori, ognuno lancia 2 dadi, chi esegue il lancio
 	 * maggiore viene posizionato più in alto nella classifica. In caso di pareggio,
@@ -135,56 +138,38 @@ public class GiocoImpl implements SalvataggioFile {
 
 		GiocatoreImpl gi = new GiocatoreImpl();
 		System.out.println("\nLanciate i dadi per stabilire l'ordine. ");
-		HashMap<Integer, Giocatore> mappa = new HashMap<>();
-		HashMap<Integer, List<Giocatore>> mappaPareggi = new HashMap<>();
-		for (Giocatore elem : lista) {
-			int lancio1 = gi.lancioDadi();
-			int lancio2 = gi.lancioDadi();
-			int lancioS = lancio1 + lancio2; // Il giocatore esegue un lancio
-			System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
+		// Creazione della mappa per registrare i lanci e i giocatori
+	    Map<Integer, List<Giocatore>> mappaLanci = new HashMap<>();
 
-			if (!mappa.containsKey(lancioS)) { // Se il lancio non è stato già registrato, aggiungo il giocatore alla
-												// mappa
-				mappa.put(lancioS, elem);
-			} else {
-				if (!mappaPareggi.containsKey(lancioS)) { // Altrimenti vuol dire che 2 giocatori hanno effettuato lo
-															// stesso lancio e saranno quindi a pari merito nella
-															// classifica, dovranno quindi disputare uno spareggio
-					List<Giocatore> listaPareggi = new ArrayList<>();
-					listaPareggi.add(mappa.get(lancioS)); // Aggiungo il giocatore già mappato da quel lancio
-					listaPareggi.add(elem); // Aggiungo il giocatore corrente che è in pareggio
-					mappaPareggi.put(lancioS, listaPareggi); // Associo al lancio comune la lista dei giocatori in
-																// pareggio
-				} else {
-					mappaPareggi.get(lancioS).add(elem); // Se esiste già una lista di giocatori in spareggio su quel
-															// lancio, dovrò solo aggiungere il nuovo giocatore a quella
-															// lista già esistente
-				}
-			}
+	    // Esecuzione dei lanci e popolamento della mappa
+	    lista.forEach(elem -> {
+	        int lancio1 = gi.lancioDadi();
+	        int lancio2 = gi.lancioDadi();
+	        int lancioS = lancio1 + lancio2;
+	        System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
 
-		}
+	        mappaLanci.computeIfAbsent(lancioS, k -> new ArrayList<>()).add(elem);
+	    });
 
-		TreeMap<Integer, Giocatore> ordinato = new TreeMap<>();
-		ordinato.putAll(mappa); // Mappa ordinata in ordine crescente
+	    // Ordinamento dei lanci in ordine decrescente
+	    List<Integer> lanciOrdinati = mappaLanci.keySet().stream()
+	                                             .sorted(Comparator.reverseOrder())
+	                                             .collect(Collectors.toList());
 
-		List<Giocatore> classifica = new ArrayList<>();
+	    List<Giocatore> classifica = new ArrayList<>();
 
-		while (!ordinato.isEmpty()) {
-			int prima = ordinato.lastKey(); // Prendo il lancio maggiore della classifica
+	    // Gestione dei pareggi
+	    for (Integer lancio : lanciOrdinati) {
+	        List<Giocatore> giocatoriConLancio = mappaLanci.get(lancio);
+	        if (giocatoriConLancio.size() > 1) {
+	            System.out.println("\nC'è stato un pareggio!");
+	            classifica.addAll(ordinaGiocatori(giocatoriConLancio));
+	        } else {
+	            classifica.add(giocatoriConLancio.get(0));
+	        }
+	    }
 
-			if (!mappaPareggi.containsKey(prima)) { // Se il lancio non è oggetto di un pareggio, aggiungo il giocatore
-													// alla classifica finale
-				classifica.add(ordinato.get(prima));
-			} else { // Altrimenti, aggiungo alla classifica la lista dopo lo spareggio, cioè la
-						// lista risultante dal richiamare il metodo stesso su quella sotto-lista
-				System.out.println("\nC'è stato un pareggio!");
-				classifica.addAll(ordinaGiocatori(mappaPareggi.get(prima)));
-			}
-			ordinato.remove(prima);
-		}
-
-		return classifica;
-
+	    return classifica;
 	}
 
 	// Magari da ottimizzare con generics (?)
@@ -297,4 +282,26 @@ public class GiocoImpl implements SalvataggioFile {
 		}
 
 	}
+	
+	public <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà) {
+	    for (Giocatore giocatore : this.gioco.getGiocatori()) {
+	        if (giocatore.getMyProprietà().contains(proprietà) ||
+	            giocatore.getMyStazioni().contains(proprietà) ||
+	            giocatore.getMyServizi().contains(proprietà)) {
+	            return giocatore; // Restituisce il proprietario della proprietà
+	        }
+	    }
+	    return null; // Se nessun giocatore possiede la proprietà
+	}
+	
+	/**
+     * Questo metodo controlla la posizione del giocatore sul tabellone e restituisce
+     * la casella corrispondente.
+     * @param g Giocatore di cui controllare la posizione
+     * @return La casella sulla quale si trova il giocatore
+     */
+    public CaselleProprietà controllaPosizione(Giocatore g) {
+        int posizione = g.getPosizione();
+        return (CaselleProprietà) this.getGioco().getTabellone().getCorrispondenza().get(posizione);
+    }
 }

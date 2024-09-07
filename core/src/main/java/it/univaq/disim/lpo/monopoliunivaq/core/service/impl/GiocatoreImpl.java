@@ -1,6 +1,9 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -31,18 +34,21 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param g Giocatore del quale verranno stampate le proprietà
 	 */
 	public void stampaProprietà (Giocatore g) {
+		List<Proprietà> proprietàOrdinata = g.getMyProprietà().stream()
+		        .sorted(Comparator.comparingInt(Proprietà::getNumero))
+		        .collect(Collectors.toList());
 		if (g.getMyProprietà().isEmpty()) {
 			System.out.println("Non hai proprietà");
 		} else {
-			System.out.println("Queste sono le tue Proprietà: \n");
-			for (Proprietà p : g.getMyProprietà()) {
+			System.out.println("Queste sono le tue Proprietà:");
+			for (Proprietà p : proprietàOrdinata) {
 				System.out.println(p.getNome() + " , ");
 			}
 		}
 		if (g.getMyServizi().isEmpty()) {
 			System.out.println("Non hai servizi");
 		} else {
-			System.out.println("Queste sono i tuoi Servizi: \n");
+			System.out.println("Queste sono i tuoi Servizi:");
 			for (Servizi p : g.getMyServizi()) {
 				System.out.println(p.getNome() + " , ");
 			}
@@ -50,7 +56,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 		if (g.getMyStazioni().isEmpty()) {
 			System.out.println("Non hai stazioni");
 		} else {
-			System.out.println("Queste sono le tue Stazioni: \n");
+			System.out.println("Queste sono le tue Stazioni:");
 			for (Stazioni p : g.getMyStazioni()) {
 				System.out.println(p.getNome() + " , ");
 			}
@@ -124,31 +130,31 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param tImplementazione del Tabellone
 	 */
 	public void spostamento(Giocatore g, GiocoImpl gimpl) {
-		gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
-		int dado1, dado2;
-		dado1 = lancioDadi();
-		dado2 = lancioDadi();
-		TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
-		g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
-		gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
-		// Controlla se il giocatore ha passato il Via dopo essersi mosso
-		ViaImpl vi = new ViaImpl();
-		vi.azioni(g, gimpl);
+			gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
+			int dado1, dado2;
+			dado1 = lancioDadi();
+			dado2 = lancioDadi();
+			TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
+			g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
+			gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
+			// Controlla se il giocatore ha passato il Via dopo essersi mosso
+			ViaImpl vi = new ViaImpl();
+			vi.azioni(g, gimpl);
 		
-		TabelloneImpl ti = new TabelloneImpl();
-		ti.attivaCasella(g, gimpl);
-		// Se con l'ultimo spostamento il giocatore è stato eliminato, non continua il turno
-		if (!gimpl.getGioco().getGiocatori().contains(g))
-			return;
-		if (controllaDadi(dado1, dado2)) {
-			System.out.println(String.format("Il giocatore %s può lanciare nuovamente i dadi", g.getNome()));
-			spostamento(g, gimpl);
-		} else {
-			getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
-		}
+			TabelloneImpl ti = new TabelloneImpl();
+			ti.attivaCasella(g, gimpl);
+			
+			// Se con l'ultimo spostamento il giocatore è stato eliminato, non continua il turno
+			if (!gimpl.getGioco().getGiocatori().contains(g))
+				return;
+			// Controlla se il giocatore può lanciare nuovamente i dadi
+			if (controllaDadi(dado1, dado2)) {
+				System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
+				spostamento(g, gimpl);
+			} else {
+				getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
+			}
 	}
-
-	
 	/**
 	 * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un giocatore
 	 * aggiungendola alla sua lista di proprietà e rendendola non più acquistabile
@@ -234,9 +240,9 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	public void paga(Giocatore g, int costo, GiocoImpl gimpl) {
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
-			TastieraSingleton.aggiornaLog(String.format("Il giocatore %s ha pagato %d e ora ha %d$", g.getNome(), costo, g.getPortafoglio()));
+			TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d e ora ha %d$\n", g.getNome(), costo, g.getPortafoglio()));
 		} else {
-			System.out.println(String.format("Il giocatore %s non ha abbastanza soldi e deve ipotecare delle propreità finché non riuscirà a pagare la tassa \\n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)", g.getNome()));
+			System.out.println(String.format("\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa \n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)", g.getNome()));
 			try {
 				getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
 			}
@@ -254,6 +260,6 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		System.out.println(String.format("Il giocatore %s ha incassato %d e ora ha %d", g.getNome(), guadagno, g.getPortafoglio()));
+		System.out.print(String.format("\nIl giocatore %s ha incassato %d e ora ha %d", g.getNome(), guadagno, g.getPortafoglio()));
 	}
 }

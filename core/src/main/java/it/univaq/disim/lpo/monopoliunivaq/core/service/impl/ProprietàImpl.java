@@ -12,8 +12,8 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
 
-public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProprietàService {
-
+public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements CaselleProprietàService {
+	
 	/**
 	 * Controlla se il giocatore possiede tutte le proprietà di quel colore
 	 * 
@@ -62,6 +62,48 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 				}
 		}
 	}
+	
+	@Override
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	        Proprietà proprietà = (Proprietà) gimpl.controllaPosizione(g);
+	        TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), proprietà));
+	        GiocatoreImpl gi = new GiocatoreImpl();
+
+	        if (proprietà.getAcquistabile()) {
+	            // Giocatore umano
+	            if (!g.getIsVirtuale()) {
+	                System.out.println("\nVuoi comprare la proprietà? (0 = Sì, 1 = No)");
+	                int scelta = TastieraSingleton.prendiInput(0, 1);
+	                if (scelta == 0) {
+	                    gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+	                }
+	            } else { 
+	                // Giocatore virtuale
+	                Color coloreProprietà = proprietà.getColor();
+	                int contatore = 0;
+
+	                // Controllo quante proprietà dello stesso colore possiede il giocatore
+	                for (Proprietà p : g.getMyProprietà()) {
+	                    if (p.getColor().equals(coloreProprietà)) {
+	                        contatore++;
+	                    }
+	                }
+
+	                // Acquisto automatico se ha abbastanza denaro o se possiede già due proprietà dello stesso colore
+	                if (g.getPortafoglio() >= 300 || contatore == 2) {
+	                    gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+	                }
+	            }
+	        } else {
+	            // Pagamento dell'affitto
+	            if (!g.getMyProprietà().contains(proprietà)) {
+	                Giocatore proprietario = gimpl.trovaProprietario(proprietà);
+	                gi.paga(g, proprietà.getPrezzoPagamento(), gimpl);
+	                gi.incassa(proprietario, proprietà.getPrezzoPagamento());
+	            }
+	        }
+	    }
+	
 
 	// Da richiamare solo quando si costruiscono case
 	public void casaAggiunta(Proprietà p) {
@@ -69,7 +111,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
 																// con terzina, che devi implicitamente avere per
 																// costruire una casa
-		TastieraSingleton.aggiornaLog(String.format("Grazie alla costruzione di case, la proprietà %s riceve un bonus sull'affitto di %d, per un affitto totale di %d", p.getNome(), bonus, p.getPrezzoPagamento()));
+		TastieraSingleton.aggiornaLog(String.format("\nGrazie alla costruzione di case, la proprietà %s riceve un bonus sull'affitto di %d, per un affitto totale di %d", p.getNome(), bonus, p.getPrezzoPagamento()));
 	}
 
 	/**

@@ -21,11 +21,11 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	 * lanciato i dadi
 	 */
 	@Override
-	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
+	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {		
 		UmanoImpl uI = new UmanoImpl();
 		boolean bool = true;
 		while (bool) {
-			System.out.println("Quale mossa vuoi fare?");
+			System.out.print("\nQuale mossa vuoi fare?");
 			List<String> list = new ArrayList<>();
 			list.add("Costruire una casa su una proprietà");
 			list.add("Proporre uno scambio");

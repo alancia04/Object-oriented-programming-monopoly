@@ -6,7 +6,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
-public class ServiziImpl extends CaselleProprietàImpl implements CaselleProprietàService {
+public class ServiziImpl extends CaselleProprietàImpl<Servizi> implements CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti Il prezzo base
@@ -27,5 +27,33 @@ public class ServiziImpl extends CaselleProprietàImpl implements CaselleProprie
 				"Con una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
 				g.getMyServizi().size(), g.getNome(), bonus, servizio.getPrezzoPagamento()));
 	}
+	
+	@Override
+	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	    Servizi servizio = (Servizi) gimpl.controllaPosizione(g);
+	    TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), servizio));
+	    GiocatoreImpl gi = new GiocatoreImpl();
+	    
+	    if (servizio.getAcquistabile()) {  
+	        // Se il giocatore è umano
+	        if (!g.getIsVirtuale()) {
+	            System.out.println("\nVuoi comprare il servizio? (0 = Sì, 1 = No)");
+	            int scelta = TastieraSingleton.prendiInput(0, 1);
 
+	            if (scelta == 0) {
+	                gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);  
+	            }
+	        } else {
+	            if (g.getPortafoglio() >= 200 || g.getMyServizi().size() == 2) {
+	                gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);  
+	            }
+	        }
+	    } else {
+            if (!g.getMyServizi().contains(servizio)) {  
+                Giocatore proprietario = gimpl.trovaProprietario(servizio);  
+                gi.paga(g, servizio.getPrezzoPagamento(), gimpl);  
+                gi.incassa(proprietario, servizio.getPrezzoPagamento());  
+            }
+	    }
+	}
 }

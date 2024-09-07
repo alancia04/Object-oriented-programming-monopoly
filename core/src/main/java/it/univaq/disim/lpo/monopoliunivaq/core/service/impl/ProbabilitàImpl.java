@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.Random;
+import java.util.stream.Stream;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
@@ -29,7 +30,7 @@ public class ProbabilitàImpl implements CasellaService{
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreImpl gi=new GiocatoreImpl();
-		TastieraSingleton.aggiornaLog(String.format("%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
+		TastieraSingleton.aggiornaLog(String.format(" %s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
 		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
 		ListaProbabilità probabilità = ListaProbabilità.values()[n];
 		
@@ -55,15 +56,27 @@ public class ProbabilitàImpl implements CasellaService{
 			gi.paga(g, 100, gimpl);
 			break;
 		}
-		case VAIAP12:{
-			TastieraSingleton.aggiornaLog("\nVai a P12. ");
-			int j = 0;
-			while (!(tab.getCorrispondenza().get(j).getNome().equals(ListaProprietà.P12.name())))
-				j++;
-			g.setPosizione(j);
-			ti.attivaCasella(g, gimpl);
-			break;
-		}
+		case VAIAP12: {
+			// Il giocatore va alla proprietà P12
+            TastieraSingleton.aggiornaLog("\nVai a P12. ");
+            // Trova l'indice della proprietà P12 nel tabellone
+            int p12Index = -1;
+            for (int i = 0; i < tab.getCorrispondenza().size(); i++) {
+                if (ListaProprietà.P12.name().equals(tab.getCorrispondenza().get(i).getNome())) {
+                    p12Index = i;
+                    break;
+                }
+            }
+            // Sposta il giocatore alla posizione trovata e attiva la casella
+            if (p12Index != -1) {
+                g.setPosizione(p12Index);
+                ti.attivaCasella(g, gimpl);
+            } else {
+            	// Registra un errore se P12 non è trovato
+                TastieraSingleton.aggiornaLog("\nErrore: P12 non trovato nel tabellone.");
+            }
+            break;
+        }
 		case VAIALLULTIMAPROPRIETà:{
 			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();
 			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà));

@@ -47,6 +47,10 @@ public class Proprietà extends CaselleProprietà {
 	public int getAffittoBase() {
 		return affittoBase;
 	}
+	
+	public int getNumero() {
+		return listaProprietà.getNumero();
+	}
 
 	@Override
 	public String toString() {

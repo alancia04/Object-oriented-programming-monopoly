@@ -58,9 +58,10 @@ public class ImprevistiImpl implements CasellaService {
 		case VAIALVIA:{
 			TastieraSingleton.aggiornaLog("\nVai al via. ");
 			g.setPosizione(0);
-			// Il metodo di controllo del Via viene richiamato a prescindere
-			// nel metodo di Giocatore
-			break;
+	        // Il metodo di controllo del Via viene richiamato a prescindere
+	        // nel metodo di Giocatore, se necessario
+	        ti.attivaCasella(g, gimpl); // Attiva la casella "Via"
+	        break;
 		}
 		case PAGAPEROGNICASA:{
 			TastieraSingleton.aggiornaLog("\nPaga 20$ per ogni casa in tuo possesso. ");

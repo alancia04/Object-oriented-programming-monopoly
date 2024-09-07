@@ -14,7 +14,7 @@ public class ViaImpl implements CasellaService{
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		Via via=gimpl.getGioco().getTabellone().getVia();
 		if (via.getPosizioneArrivo() < via.getPosizionePartenza()) {
-			System.out.println(String.format("%s ha superato il Via!, incassa 200$", g.getNome()));
+			System.out.println(String.format("\n%s ha superato il Via!", g.getNome()));
 			GiocatoreImpl gi = new GiocatoreImpl();
 			gi.incassa(g, 200);
 		}
