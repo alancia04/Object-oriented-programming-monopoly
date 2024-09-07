@@ -54,7 +54,8 @@ public class Gioco implements Serializable{
 
 			sb.append(" - Proprietà: ");
 			for (Proprietà prop : elem.getMyProprietà())
-				sb.append(prop.getNome() + ", ");
+				sb.append(prop.getNome() + ", " + prop.getNumCase() + " case, affitto " + prop.getPrezzoPagamento() + "; ");
+				//sb.append(prop.getNome() + ", ");
 
 			sb.append(" - Stazioni: ");
 			for (Stazioni prop : elem.getMyStazioni())

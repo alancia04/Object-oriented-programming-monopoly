@@ -11,7 +11,6 @@ public class PrigioniImpl implements CasellaService{
 	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
-		GiocatoreImpl gi = new GiocatoreImpl();
 		g.setInPrigione(true);
 		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {
@@ -20,11 +19,10 @@ public class PrigioniImpl implements CasellaService{
 	        // Controlla se il giocatore può uscire dalla prigione
 	        boolean esce = controllaTurno(g, gimpl);
 	        if (esce) {
-	        	TastieraSingleton.aggiornaLog(String.format("%s è uscito di prigione!", g.getNome()));
+	        	TastieraSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
 	        	esciPrigione(g);
-	        	gi.spostamento(g, gimpl);
 	        } else {
-	        	TastieraSingleton.aggiornaLog(String.format("Turni in prigione: %d", g.getTurniInPrigione() - 1));
+	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));
 	        }
 	    }
 	}
@@ -50,17 +48,15 @@ public class PrigioniImpl implements CasellaService{
 		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 4) {
-			gi.paga(g, 125, gimpl);
+			gi.paga(g, 75, gimpl);
 			return true; // Il giocatore esce dalla prigione
 		} else {
-			if (g.getTurniInPrigione() == 1) {
-				return false;
-			} else {
+			if (g.getTurniInPrigione() > 0) {
 				// Il giocatore tenta di uscire lanciando i dadi
 				int primoLancio = gi.lancioDadi();
 				int secondoLancio = gi.lancioDadi();
 				// Mostra il risultato del lancio dei dadi
-		        TastieraSingleton.aggiornaLog(String.format("Lancio dei dadi: %d e %d", primoLancio, secondoLancio));
+		        TastieraSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d", primoLancio, secondoLancio));
 				// Verifica se i due lanci dei dadi sono uguali
 				if (gi.controllaDadi(primoLancio, secondoLancio)) {
 					esciPrigione(g); // Il giocatore esce dalla prigione
@@ -72,4 +68,4 @@ public class PrigioniImpl implements CasellaService{
 			return false; // Il giocatore rimane in prigione
 		}	
 	}
-			}
+}

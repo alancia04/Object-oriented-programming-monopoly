@@ -30,7 +30,7 @@ public class ImprevistiImpl implements CasellaService {
 
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
-		TastieraSingleton.aggiornaLog(String.format("%s è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
+		TastieraSingleton.aggiornaLog(String.format(" ed è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
 		int n = cartaPescata.nextInt(ListaImprevisti.values().length);
 		ListaImprevisti imprevisto = ListaImprevisti.values()[n];
 		

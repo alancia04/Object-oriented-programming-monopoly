@@ -233,7 +233,7 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	public void paga(Giocatore g, int costo, GiocoImpl gimpl) {
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
-			TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d e ora ha %d$\n", g.getNome(), costo, g.getPortafoglio()));
+			TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d$ e ora ha %d$\n", g.getNome(), costo, g.getPortafoglio()));
 		} else {
 			System.out.println(String.format("\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa \n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)", g.getNome()));
 			try {
@@ -253,6 +253,6 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		System.out.print(String.format("\nIl giocatore %s ha incassato %d e ora ha %d", g.getNome(), guadagno, g.getPortafoglio()));
+		System.out.print(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno, g.getPortafoglio()));
 	}
 }

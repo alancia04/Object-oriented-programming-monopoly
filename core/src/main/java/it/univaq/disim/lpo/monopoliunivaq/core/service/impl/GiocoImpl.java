@@ -69,11 +69,11 @@ public class GiocoImpl implements SalvataggioFile {
 			System.out.println("\nIn quanti giocate? (2-6)");
 			int n = TastieraSingleton.prendiInput(2, 6);
 
-			System.out.println("Quanti giocatori virtuali?");
+			System.out.println("\nQuanti giocatori virtuali?");
 			int v = TastieraSingleton.prendiInput(0, n);
 
 			creaGiocatori(n, v);
-			TastieraSingleton.aggiornaLog("La partita è iniziata!\n");
+			TastieraSingleton.aggiornaLog("\nLa partita è iniziata!\n");
 			for (Giocatore elem : gioco.getGiocatori())
 				System.out.println(elem);
 			System.out.println("");
@@ -118,7 +118,7 @@ public class GiocoImpl implements SalvataggioFile {
 		}
 
 		for (int i = 0; i < n - v; i++) {
-			System.out.println("Inserisci nome giocatore: ");
+			System.out.println("\nInserisci nome giocatore: ");
 			gioco.getGiocatori().add(new Umano(tastiera.leggiStringa(), false));
 		}
 
@@ -186,13 +186,13 @@ public class GiocoImpl implements SalvataggioFile {
 		while (continuaGioco()) {
 			if (partitaCaricata) { //Se hai appena caricato una partita, rinizi da mosseTurno 
 				partitaCaricata=false; // del giocatore che stava giocando
-				System.out.println(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
+				System.out.println(String.format("\n\n\n- - - - - - Turno di %s - - - - - -", gioco.getGTurno().getNome()));
 				GiocatoreImpl.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), this);
 			} else {
 				gioco.setGTurno(
 						(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
 				TastieraSingleton
-						.aggiornaLog(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
+						.aggiornaLog(String.format("\n\n\n- - - - - - Turno di %s - - - - - -", gioco.getGTurno().getNome()));
 				gi.spostamento(gioco.getGTurno(), this);
 			}
 		}

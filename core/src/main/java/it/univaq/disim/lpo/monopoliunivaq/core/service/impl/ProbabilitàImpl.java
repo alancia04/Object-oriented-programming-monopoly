@@ -28,7 +28,7 @@ public class ProbabilitàImpl implements CasellaService{
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreImpl gi=new GiocatoreImpl();
-		TastieraSingleton.aggiornaLog(String.format(" %s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
+		TastieraSingleton.aggiornaLog(String.format(" ed è finito su una Probabilità! La carta pescata è: ", g.getNome()));
 		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
 		ListaProbabilità probabilità = ListaProbabilità.values()[n];
 		
