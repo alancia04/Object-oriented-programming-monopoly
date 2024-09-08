@@ -27,7 +27,7 @@ public class Proprietà extends CaselleProprietà {
 		String resetAnsi = "\u001B[0m";
 		return coloreAnsi + proprietà + resetAnsi;
 	}
-
+	
 	public int getNumCase() {
 		return numCase;
 	}

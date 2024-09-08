@@ -183,21 +183,24 @@ public class GiocoImpl implements SalvataggioFile {
 	public void gioco() {
 
 		GiocatoreImpl gi = new GiocatoreImpl();
+		int indice = 0;
 		while (continuaGioco()) {
 			if (partitaCaricata) { //Se hai appena caricato una partita, rinizi da mosseTurno 
 				partitaCaricata=false; // del giocatore che stava giocando
-				System.out.println(String.format("\n\n\n- - - - - - Turno di %s - - - - - -", gioco.getGTurno().getNome()));
+				System.out.println(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
 				GiocatoreImpl.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), this);
 			} else {
 				gioco.setGTurno(
-						(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(gioco.getGTurno()));
+						(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(indice));
+				indice = gioco.getGiocatori().indexOf(gioco.getGTurno());
 				TastieraSingleton
-						.aggiornaLog(String.format("\n\n\n- - - - - - Turno di %s - - - - - -", gioco.getGTurno().getNome()));
+						.aggiornaLog(String.format("\n - - - - - Turno di %s - - - - - ", gioco.getGTurno().getNome()));
 				gi.spostamento(gioco.getGTurno(), this);
 			}
 		}
 
 		finePartita();
+
 
 	}
 
@@ -207,22 +210,26 @@ public class GiocoImpl implements SalvataggioFile {
 	 * @param gTurnoGiocatore che ha appena concluso il turno
 	 * @return Nuovo giocatore di turno
 	 */
-	public Giocatore passaggioTurno(Giocatore gTurno) {
-		List<Giocatore> giocatori = gioco.getGiocatori();
+	public Giocatore passaggioTurno(int indice) {
+		/*List<Giocatore> giocatori = gioco.getGiocatori();
 	    int currentIndex = giocatori.indexOf(gTurno);
 	    int startIndex = currentIndex;
 	    do {
 	        currentIndex = (currentIndex + 1) % giocatori.size();
 	        Giocatore prossimoGiocatore = giocatori.get(currentIndex);
-	        // Verifica che il giocatore non sia in bancarotta (posizione diversa da -1)
-	        if (prossimoGiocatore.getPosizione() != - 1) {
-	            return prossimoGiocatore;
-	        }
 	    } while (currentIndex != startIndex);
 	    
 	 // Se tutti i giocatori sono in bancarotta
 	    System.out.println("Tutti i giocatori sono in bancarotta");
 	    throw new IllegalStateException("Tutti i giocatori sono in bancarotta");
+	    */
+	    
+	    if(gioco.getGiocatori().contains(gioco.getGTurno()))
+			return gioco.getGiocatori().get((indice + 1) % gioco.getGiocatori().size());
+		else
+			return gioco.getGiocatori().get(indice % gioco.getGiocatori().size());
+
+	     
 	}
 
 	/**

@@ -101,14 +101,14 @@ public class TabelloneImpl {
 		}
 
 		for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione
-			int index = i % ListaStazioni.values().length; // Usa l'indice modulo per cicli attraverso le stazioni
-			tabellone.getListaStazioni().add(creaProprietà(() -> new Stazioni(ListaStazioni.values()[index].name(),
+			int cont = i;
+			tabellone.getListaStazioni().add(creaProprietà(() -> new Stazioni(ListaStazioni.values()[cont].name(),
 					TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
 		}
 
 		for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
-			int index = i % ListaServizi.values().length; // Usa l'indice modulo per cicli attraverso i servizi
-			tabellone.getListaServizi().add(creaProprietà(() -> new Servizi(ListaServizi.values()[index].name(),
+			int cont = i;
+			tabellone.getListaServizi().add(creaProprietà(() -> new Servizi(ListaServizi.values()[cont].name(),
 					TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
 		}
 
@@ -117,46 +117,28 @@ public class TabelloneImpl {
 		int iProprietà = 0;
 		int iStazioni = 0;
 		int iServizi = 0;
+		
+		tabellone.getCorrispondenza().put(indice++, tabellone.getVia());
 
 	    for (int i = 0; i < n; i++) {
 	        tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
 
 	        for (int j = 0; j < 3; j++) {
-	            if (iProprietà < tabellone.getListaProprietà().size()) {
-	                tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
-	            } else {
-	                // Gestisci il caso se non ci sono più proprietà
-	                tabellone.getCorrispondenza().put(indice++, new Proprietà("Vuota", 0, 0, 0, null, 0));
-	            }
+	        	tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
 	        }
 
 	        tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
 
-	        if (iStazioni < tabellone.getListaStazioni().size()) {
-	            tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioni++));
-	        } else {
-	            // Gestisci il caso se non ci sono più stazioni
-	            tabellone.getCorrispondenza().put(indice++, new Stazioni("Vuota", 0, 0));
-	        }
+	        tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioni++));
 
 	        for (int j = 0; j < 3; j++) {
-	            if (iProprietà < tabellone.getListaProprietà().size()) {
-	                tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
-	            } else {
-	                // Gestisci il caso se non ci sono più proprietà
-	                tabellone.getCorrispondenza().put(indice++, new Proprietà("Vuota", 0, 0, 0, null, 0));
-	            }
+	        	tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
 	        }
 
 	        tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
 
 	        if (i % 2 == 0) {
-	            if (iServizi < tabellone.getListaServizi().size()) {
-	                tabellone.getCorrispondenza().put(indice++, tabellone.getListaServizi().get(iServizi++));
-	            } else {
-	                // Gestisci il caso se non ci sono più servizi
-	                tabellone.getCorrispondenza().put(indice++, new Servizi("Vuoto", 0, 0));
-	            }
+	        	tabellone.getCorrispondenza().put(indice++, tabellone.getListaServizi().get(iServizi++));
 
 	            tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
 	        }

@@ -4,9 +4,10 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 
-public class ServiziImpl extends CaselleProprietàImpl<Servizi> implements CaselleProprietàService {
+public class ServiziImpl implements CasellaService, CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti Il prezzo base
@@ -30,12 +31,13 @@ public class ServiziImpl extends CaselleProprietàImpl<Servizi> implements Casel
 	
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
+		// Recupera la stazione sulla casella basata sulla posizione
 	    Servizi servizio = (Servizi) gimpl.controllaPosizione(g);
 	    TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), servizio));
 	    GiocatoreImpl gi = new GiocatoreImpl();
 	    
 	    if (servizio.getAcquistabile()) {  
-	        // Se il giocatore è umano
+	        // Giocatore umano
 	        if (!g.getIsVirtuale()) {
 	            System.out.println("\nVuoi comprare il servizio? (0 = Sì, 1 = No)");
 	            int scelta = TastieraSingleton.prendiInput(0, 1);
@@ -44,11 +46,15 @@ public class ServiziImpl extends CaselleProprietàImpl<Servizi> implements Casel
 	                gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);  
 	            }
 	        } else {
-	            if (g.getPortafoglio() >= 200 || g.getMyServizi().size() == 2) {
+	        	// Giocatore virtuale
+	        	// Se il giocatore virtuale ha almeno 2 servizi o ha
+				// abbastanza soldi, acquista
+	            if (g.getPortafoglio() >= 200 || (g.getMyServizi().size() >= 2 && g.getPortafoglio() >= servizio.getPrezzoAcquisto())) {
 	                gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);  
 	            }
 	        }
 	    } else {
+	    	// Pagamento dell'affitto
             if (!g.getMyServizi().contains(servizio)) {  
                 Giocatore proprietario = gimpl.trovaProprietario(servizio);  
                 gi.paga(g, servizio.getPrezzoPagamento(), gimpl);  

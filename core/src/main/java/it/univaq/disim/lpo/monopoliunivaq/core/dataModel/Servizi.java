@@ -16,6 +16,7 @@ public class Servizi extends CaselleProprietà {
         String resetAnsi = "\u001B[0m";
         return coloreAnsi + servizi + resetAnsi;
 	}
+	
 	@Override
 	public String toString() {
         return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
