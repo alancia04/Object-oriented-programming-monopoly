@@ -208,9 +208,21 @@ public class GiocoImpl implements SalvataggioFile {
 	 * @return Nuovo giocatore di turno
 	 */
 	public Giocatore passaggioTurno(Giocatore gTurno) {
-
-		return gioco.getGiocatori().get((gioco.getGiocatori().indexOf(gTurno) + 1) % gioco.getGiocatori().size());
-
+		List<Giocatore> giocatori = gioco.getGiocatori();
+	    int currentIndex = giocatori.indexOf(gTurno);
+	    int startIndex = currentIndex;
+	    do {
+	        currentIndex = (currentIndex + 1) % giocatori.size();
+	        Giocatore prossimoGiocatore = giocatori.get(currentIndex);
+	        // Verifica che il giocatore non sia in bancarotta (posizione diversa da -1)
+	        if (prossimoGiocatore.getPosizione() != - 1) {
+	            return prossimoGiocatore;
+	        }
+	    } while (currentIndex != startIndex);
+	    
+	 // Se tutti i giocatori sono in bancarotta
+	    System.out.println("Tutti i giocatori sono in bancarotta");
+	    throw new IllegalStateException("Tutti i giocatori sono in bancarotta");
 	}
 
 	/**
@@ -284,12 +296,12 @@ public class GiocoImpl implements SalvataggioFile {
 	
 	public <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà) {
 	    for (Giocatore giocatore : this.gioco.getGiocatori()) {
-	        if (giocatore.getMyProprietà().contains(proprietà) ||
-	            giocatore.getMyStazioni().contains(proprietà) ||
-	            giocatore.getMyServizi().contains(proprietà)) {
-	            return giocatore; // Restituisce il proprietario della proprietà
-	        }
-	    }
+	    	if (giocatore.getMyProprietà().contains(proprietà) ||
+    	            giocatore.getMyStazioni().contains(proprietà) ||
+    	            giocatore.getMyServizi().contains(proprietà)) {
+    	            return giocatore; // Restituisce il proprietario della proprietà
+    	        }
+    	    }
 	    return null; // Se nessun giocatore possiede la proprietà
 	}
 	

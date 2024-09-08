@@ -60,7 +60,6 @@ public class ImprevistiImpl implements CasellaService {
 			g.setPosizione(0);
 	        // Il metodo di controllo del Via viene richiamato a prescindere
 	        // nel metodo di Giocatore, se necessario
-	        ti.attivaCasella(g, gimpl); // Attiva la casella "Via"
 	        break;
 		}
 		case PAGAPEROGNICASA:{
@@ -72,7 +71,7 @@ public class ImprevistiImpl implements CasellaService {
 			gi.paga(g, n * 20, gimpl);
 			break;
 		}
-		case COMPRAPROPRIETàLIBERA:{
+		case COMPRAPROPRIETàLIBERA:{ // Da implementare per il bot
 			TastieraSingleton.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
 			GiocatoreImpl gi= new GiocatoreImpl();
 			try {

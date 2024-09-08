@@ -21,26 +21,41 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di decidere cosa fare dopo aver 
 	 * lanciato i dadi
-	 */
+	 * 
+     * Il giocatore virtuale può scegliere di costruire case su proprietà se:
+     * 1. Possiede tutte le proprietà di una terzina e
+     * 2. Non ha raggiunto il numero massimo di case su nessuna delle sue proprietà.
+     * 
+     * Se il giocatore virtuale non possiede tutte le proprietà di una terzina o non ha abbastanza 
+     * denaro per costruire case, il metodo tenta di proporre uno scambio.
+     * 
+     * @param g Giocatore che sta eseguendo il turno. Deve essere un giocatore virtuale.
+     * @param gimpl Istantanea del gioco in corso, necessaria per operazioni come il pagamento e la proposta di scambio
+     */
 	@Override
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
 	    ProprietàImpl pI = new ProprietàImpl();
 	    
-	    // Filtra le proprietà che appartengono a terzine
+	    // Filtra le proprietà del giocatore per trovar quelle che:
+	    // 1. Appartengono a terzine (gruppi di proprietà dello stesso colore)
+	    // 2. Non hanno già il numero massimo di case(4) 
 	    List<Proprietà> terzine = g.getMyProprietà().stream()
-	            .filter(p -> pI.controllaGruppo(g, p))
+	            .filter(p -> pI.controllaGruppo(g, p) && p.getNumCase() < 4)
 	            .collect(Collectors.toList());
-
+	    
+        // Se il giocatore non ha proprietà che soddisfano i criteri per la costruzione di case
 	    if (terzine.isEmpty()) {
 	        try {
+	        	// Proprone uno scambio agli altri giocatori
 	            propostaScambio(g, gimpl);
 	        } catch (NoProprietàException e) {
+	        	// Gestisce l'eccezione
 	            System.out.println(e.getMessage());
 	        }
 	    } else if (g.getPortafoglio() >= 250) {
 	        // Se ci sono terzine, scegli una proprietà casuale e aggiungi una casa
 	        int scelta = new Random().nextInt(terzine.size());
-	        pI.casaAggiunta(terzine.get(scelta));
+	        pI.casaAggiunta(g, terzine.get(scelta));
 	    }
 	}
 
@@ -51,7 +66,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) {
 		GiocatoreImpl gI = new GiocatoreImpl();
-		while (g.getPortafoglio() <= costo) {
+		while (g.getPortafoglio() < costo) {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
 				gI.bancarotta(gimpl, g); 
 			} else {
@@ -69,15 +84,18 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 					mappa.put(cont++, s);
 				}
 				Random random = new Random();
-				int n = random.nextInt(cont+1);
-				if (n <= casoProp) {
+				int n = random.nextInt(cont);
+				CaselleProprietà daVendere = mappa.get(n);
+				
+				if (n <= casoProp && daVendere instanceof Proprietà) {
+					((Proprietà) daVendere).setNumCase(0);
 					g.getMyProprietà().remove(mappa.get(n));
 				} else if (n > casoProp && n <= casoServ) {
 					g.getMyServizi().remove(mappa.get(n));
 				} else {
 					g.getMyStazioni().remove(mappa.get(n));
 				}
-				mappa.get(n).setAcquistabile(true);
+				daVendere.setAcquistabile(true);
 				gI.incassa(g, mappa.get(n).getPrezzoAcquisto()/2);
 			}
 		}

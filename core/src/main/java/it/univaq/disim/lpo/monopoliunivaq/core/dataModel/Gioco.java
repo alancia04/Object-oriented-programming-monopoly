@@ -51,24 +51,26 @@ public class Gioco implements Serializable{
 		sb.append("\nStato del gioco: ");
 		for (Giocatore elem : giocatori) {
 			sb.append("\n" + elem);
-
-			sb.append(" - Proprietà: ");
-			for (Proprietà prop : elem.getMyProprietà())
-				sb.append(prop.getNome() + ", " + prop.getNumCase() + " case, affitto " + prop.getPrezzoPagamento() + "; ");
+		    // Ordina le proprietà del giocatore per numero
+	        List<Proprietà> proprietàOrdinate = new ArrayList<>(elem.getMyProprietà());
+	        proprietàOrdinate.sort((p1, p2) -> Integer.compare(p1.getNumero(), p2.getNumero()));
+	        
+			sb.append("\n - Proprietà: ");
+			for (Proprietà prop : proprietàOrdinate)
+				sb.append( "\n" + prop.getNome() + ", " + prop.getNumCase() + " case, affitto " + prop.getPrezzoPagamento() + "; ");
 				//sb.append(prop.getNome() + ", ");
 
-			sb.append(" - Stazioni: ");
+			sb.append("\n - Stazioni: ");
 			for (Stazioni prop : elem.getMyStazioni())
-				sb.append(prop.getNome() + ", ");
+				sb.append("\n" + prop.getNome() + ", ");
 
-			sb.append(" - Servizi: ");
+			sb.append("\n - Servizi: ");
 			for (Servizi prop : elem.getMyServizi())
-				sb.append(prop.getNome() + ", ");
+				sb.append("\n" + prop.getNome() + ", ");
 		}
 		sb.append("\n");
 		sb.append("\n" + tabellone);
 		return sb.toString();
 	}
-
 
 }

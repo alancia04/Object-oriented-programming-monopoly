@@ -51,10 +51,11 @@ public class StazioniImpl extends CaselleProprietàImpl<Stazioni> implements Cas
 	        	}
 	        }
 	    } else {
-    		// Se la stazione non è acquistabile, il giocatore paga l'affitto
-            Giocatore proprietario = gimpl.trovaProprietario(stazioni);  // Trova il proprietario della stazione
-            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl);  // Il giocatore paga
-            gi.incassa(proprietario, stazioni.getPrezzoPagamento()); // Il proprietario incassa
+	    	if (!g.getMyStazioni().contains(stazioni)) {
+	            Giocatore proprietario = gimpl.trovaProprietario(stazioni);  // Trova il proprietario della stazione
+	            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl);  // Il giocatore paga
+	            gi.incassa(proprietario, stazioni.getPrezzoPagamento()); // Il proprietario incassa
+	    	}
+	    }
 	}
-}
 }

@@ -99,8 +99,20 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 	}
 	
 
-	// Da richiamare solo quando si costruiscono case
-	public void casaAggiunta(Proprietà p) {
+	/**
+	 * Questo metodo gestisce l'aggiunta di una casa su una proprietà e l'aggiornamento del prezzo di pagamento 
+	 * basato sul numero di case costruite. Viene chiamato solo quando si costruiscono case.
+	 * 
+	 * @param g Il giocatore che possiede la casa
+	 * @param p La proprietà su cui viene costruita la casa.
+	 */
+	public void casaAggiunta(Giocatore g, Proprietà p) {
+		// Controlla se il giocatore è virtuale 
+		if (g.getIsVirtuale()) {
+			// Incrementa il numero di case della proprietà di 1
+			p.setNumCase(p.getNumCase()+1);
+		}
+		// Incrementa il numero di case prima di calcolare il bonus
 		int bonus = p.getNumCase() * 50;
 		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
 																// con terzina, che devi implicitamente avere per
@@ -131,7 +143,6 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le
 		// proprietà del gruppo
 		boolean possiedeTutteLeProprietà = controllaGruppo(g, proprietà);
-
 		try {
 			// Veriica se il giocatore posside tutte le proprietà del gruppo
 			if (!possiedeTutteLeProprietà)
@@ -145,12 +156,11 @@ public class ProprietàImpl extends CaselleProprietàImpl<Proprietà> implements
 				gi.paga(g, proprietà.getPrezzoCase(), gimpl);
 				proprietà.setNumCase(proprietà.getNumCase() + 1);
 				TastieraSingleton.aggiornaLog(String.format("%s ha costruito una casa su %s. Numero di case: %d", g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
-				casaAggiunta(proprietà);
+				casaAggiunta(g, proprietà);
 			}
 
 		} catch (NoTerzinaException | ProprietàCompletaException e) {
 			System.out.println(e.getMessage());
 		}
 	}
-
 }

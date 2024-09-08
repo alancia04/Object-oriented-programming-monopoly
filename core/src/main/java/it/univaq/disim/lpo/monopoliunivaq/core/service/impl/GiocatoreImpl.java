@@ -61,17 +61,28 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param gimpl
 	 * @param g
 	 */
-	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
-		gimpl.getGioco().getGiocatori().remove(g);
+	public void bancarotta(GiocoImpl gimpl, Giocatore g) { 
+	    // Passa il turno prima di rimuovere il giocatore
+	    gimpl.passaggioTurno(g);
+	    g.setPosizione(-1);
+	    gimpl.getGioco().getGiocatori().remove(g);
 		g.getMyProprietà().forEach(p -> {
 	        p.setAcquistabile(true);
-	        p.setNumCase(0);
-	    });
-
+	        p.setNumCase(0);    
+	        });
+		
+		// Verifica se tutte le proprietà sono acquistabili
+	    boolean tutteAcquistabili = g.getMyProprietà().stream().allMatch(p -> p.getAcquistabile());
+	    if (tutteAcquistabili) {
+	        System.out.println("\u001b[1m\u001b[38;5;196mPROPRIETÀ INSERITE COME ACQUISTABILI\u001B[0m");
+	    }
+		 // Dimostra che la proprietà rimane nella lista del giocatore
+		 // CONTROLLARE
+		 if (!g.getMyProprietà().isEmpty() || !g.getMyServizi().isEmpty() || !g.getMyStazioni().isEmpty())
+			 System.out.println("\u001b[1m\u001b[38;5;196mLA LISTA DEL GIOCATORE NON È VUOTA\u001B[0m");
+		 
 	    g.getMyServizi().forEach(s -> s.setAcquistabile(true));
-
 	    g.getMyStazioni().forEach(st -> st.setAcquistabile(true));
-
 		TastieraSingleton.aggiornaLog(String.format("Il giocatore %s è stato eliminato", g.getNome()));
 	}
 	
@@ -121,35 +132,47 @@ public class GiocatoreImpl implements Dado, Operazioni{
 	 * @param tImplementazione del Tabellone
 	 */
 	public void spostamento(Giocatore g, GiocoImpl gimpl) {
-			gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
-		    // Verifica se il giocatore è in prigione
-		    if (g.getInPrigione() ) {
-		    	TabelloneImpl tip = new TabelloneImpl();
-		    	tip.attivaCasella(g, gimpl);
-		        return; // Interrompe l'esecuzione del metodo se il giocatore è in prigione
-		    }
-			int dado1, dado2;
-			dado1 = lancioDadi();
-			dado2 = lancioDadi();
-			TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
-			g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
-			gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
-			// Controlla se il giocatore ha passato il Via dopo essersi mosso
-			ViaImpl vi = new ViaImpl();
-			vi.azioni(g, gimpl);
-			
-			TabelloneImpl ti = new TabelloneImpl();
-			ti.attivaCasella(g, gimpl);
-			// Se con l'ultimo spostamento il giocatore è stato eliminato, non continua il turno
-			if (!gimpl.getGioco().getGiocatori().contains(g))
-				return;
-			// Controlla se il giocatore può lanciare nuovamente i dadi
-			if (controllaDadi(dado1, dado2)) {
-				System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
-				spostamento(g, gimpl);
-			} else {
-				getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
-			}
+		gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
+
+	    // Verifica se il giocatore è in prigione
+	    if (g.getInPrigione()) {
+	    	TabelloneImpl tip = new TabelloneImpl();
+	    	tip.attivaCasella(g, gimpl);
+	        // Se è in prigione, esegue solo le mosse ma non si sposta
+	        getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
+	        return; // Interrompe l'esecuzione del metodo se il giocatore è in prigione
+	    }  
+
+	    // Lancia i dadi
+	    int dado1 = lancioDadi();
+	    int dado2 = lancioDadi();
+	    TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
+
+	    // Aggiorna la posizione del giocatore
+	    g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
+	    gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
+
+	    // Verifica se il giocatore ha passato il Via
+	    ViaImpl vi = new ViaImpl();
+	    vi.azioni(g, gimpl);
+
+	    // Attiva la casella su cui il giocatore è arrivato
+	    TabelloneImpl ti = new TabelloneImpl();
+	    ti.attivaCasella(g, gimpl);
+
+	    // Se il giocatore è stato eliminato, interrompe il turno
+	    if (!gimpl.getGioco().getGiocatori().contains(g)) {
+	        return;
+	    }
+
+	    // Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) e che non sia in prigione per rilanciare
+	    if (controllaDadi(dado1, dado2) && !g.getInPrigione()) { 
+	            System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
+	            spostamento(g, gimpl); // Rilancia i dadi
+	    } else {
+	        // Chiamata a mosseTurno solo se non ha già eseguito le mosse
+	        getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
+	    }
 	}
 	/**
 	 * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un giocatore
@@ -235,24 +258,40 @@ public class GiocatoreImpl implements Dado, Operazioni{
 			g.setPortafoglio(g.getPortafoglio() - costo);
 			TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d$ e ora ha %d$\n", g.getNome(), costo, g.getPortafoglio()));
 		} else {
-			System.out.println(String.format("\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa \n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)", g.getNome()));
-			try {
-				getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
+			System.out.println(String.format("\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa", g.getNome()));
+			if (!g.getIsVirtuale()) {
+				System.out.println("(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)");
+	        	System.out.println("1. Vendi proprietà\n2. Rinuncia e perdi");      
+		        int scelta = TastieraSingleton.prendiInput(1, 2); // Metodo che legge l'input del giocatore
+		        if (scelta == 1) {
+		            try {
+		                getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
+		            } catch (NoProprietàException e) {
+		                System.out.println(e.getMessage());
+		                bancarotta(gimpl, g);
+		            }
+		        } else if (scelta == 2) {
+		            bancarotta(gimpl, g);
+		            System.out.println(String.format("\nIl giocatore %s ha rinunciato e ha perso.", g.getNome()));
+		        }
+	        } else {
+	        	try {
+					getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
+				}
+				catch(NoProprietàException e) {
+					System.out.println(e.getMessage());
+					bancarotta(gimpl, g);
+				}
 			}
-			catch(NoProprietàException e) {
-				System.out.println(e.getMessage());
-				bancarotta(gimpl, g);
-			}
-		}
+	    }
 	}
 
-	
 	/**
 	 *  Questo metodo permette ad un giocatore di incassare soldi
 	 */
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		System.out.print(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno, g.getPortafoglio()));
+		System.out.println(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno, g.getPortafoglio()));
 	}
 }

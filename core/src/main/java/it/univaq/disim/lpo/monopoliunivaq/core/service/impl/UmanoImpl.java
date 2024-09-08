@@ -101,7 +101,10 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 				System.out.println("Inserisci il numero associato alla proprietà che vuoi vendere");
 				int cont = 0;
 				HashMap<Integer, CaselleProprietà> mappa = new HashMap<>();
-				for (Proprietà p : g.getMyProprietà()) {
+			    // Ordina le proprietà del giocatore per numero
+		        List<Proprietà> proprietàOrdinate = new ArrayList<>(g.getMyProprietà());
+		        proprietàOrdinate.sort((p1, p2) -> Integer.compare(p1.getNumero(), p2.getNumero()));
+				for (Proprietà p : proprietàOrdinate) {
 					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, p.getNome(),
 							(p.getPrezzoAcquisto() / 2)));
 					mappa.put(cont++, p);
@@ -119,18 +122,27 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					mappa.put(cont++, s);
 				}
 				int n = TastieraSingleton.prendiInput(0, cont);
-				if (n <= casoProp) { // vedere forse uno switch
-					g.getMyProprietà().remove(mappa.get(n));
-				} else if (n > casoProp && n <= casoServ) {
-					g.getMyServizi().remove(mappa.get(n));
-				} else {
-					g.getMyStazioni().remove(mappa.get(n));
-				}
-				mappa.get(n).setAcquistabile(true);
-				gI.incassa(g, mappa.get(n).getPrezzoAcquisto() / 2);
-			}
-		}
-		gI.paga(g, costo, gimpl);
+				CaselleProprietà daVendere = mappa.get(n);
+
+	            // Rimuovi dalla lista corrispondente
+	            if (n < casoProp) {
+	            	// Verifica se è una proprietà e resetta il numero di case
+	                if (daVendere instanceof Proprietà) {
+	                g.getMyProprietà().remove(daVendere);
+	                ((Proprietà) daVendere).setNumCase(0);
+	                }
+	            } else if (n < casoServ) {
+	                g.getMyServizi().remove(daVendere);
+	            } else {
+	                g.getMyStazioni().remove(daVendere);
+	            }
+
+	            // Aggiorna la proprietà venduta
+	            daVendere.setAcquistabile(true);
+	            gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
+	        }
+	    }
+	    gI.paga(g, costo, gimpl);
 	}
 
 	/**

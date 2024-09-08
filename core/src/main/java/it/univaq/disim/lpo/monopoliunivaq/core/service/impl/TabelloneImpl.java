@@ -35,10 +35,11 @@ public class TabelloneImpl {
 	 * @param tiImplementazione del Tabellone
 	 */
 	public void attivaCasella(Giocatore g, GiocoImpl gimpl) {
-		String nomeCasella = controllaPosizione(g, gimpl).getNome();
+	    Casella casella = controllaPosizione(g, gimpl);
+	    String nomeCasella = casella.getNome();
 		CasellaService casellaImpl = null;
 		
-		// Il VIA non viene considerato, non si attiva se ci finisci sopra, ma se lo attrversi
+		// Il VIA non viene considerato, non si attiva se ci finisci sopra, ma se lo attraversi
 		if(nomeCasella.equals(ListaCaselleAzioni.VIA.name())) {
 			return;
 		} else if (nomeCasella.equals(ListaCaselleAzioni.IMPREVISTO.name())) {
@@ -51,7 +52,6 @@ public class TabelloneImpl {
 			casellaImpl = new PrigioniImpl();
 		} else {	// La casella è una CasellaProprietà
 			CasellaService casellaService = null;
-		    Casella casella = controllaPosizione(g, gimpl);
 		    if (casella instanceof Stazioni) {
 		        casellaService = new StazioniImpl();
 		    } else if (casella instanceof Servizi) {
@@ -118,38 +118,49 @@ public class TabelloneImpl {
 		int iStazioni = 0;
 		int iServizi = 0;
 
-		tabellone.getCorrispondenza().put(indice++, tabellone.getVia());
+	    for (int i = 0; i < n; i++) {
+	        tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
 
-		for (int i = 0; i < n; i++) { // Per ogni giocatore ripeto il set di caselle
+	        for (int j = 0; j < 3; j++) {
+	            if (iProprietà < tabellone.getListaProprietà().size()) {
+	                tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
+	            } else {
+	                // Gestisci il caso se non ci sono più proprietà
+	                tabellone.getCorrispondenza().put(indice++, new Proprietà("Vuota", 0, 0, 0, null, 0));
+	            }
+	        }
 
-			tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
-
-			for (int j = 0; j < 3; j++) {
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
-			}
-
-			tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
+	        tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
 
 	        if (iStazioni < tabellone.getListaStazioni().size()) {
 	            tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioni++));
+	        } else {
+	            // Gestisci il caso se non ci sono più stazioni
+	            tabellone.getCorrispondenza().put(indice++, new Stazioni("Vuota", 0, 0));
 	        }
 
-			for (int j = 0; j < 3; j++) {
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
-			}
+	        for (int j = 0; j < 3; j++) {
+	            if (iProprietà < tabellone.getListaProprietà().size()) {
+	                tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
+	            } else {
+	                // Gestisci il caso se non ci sono più proprietà
+	                tabellone.getCorrispondenza().put(indice++, new Proprietà("Vuota", 0, 0, 0, null, 0));
+	            }
+	        }
 
-			tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
+	        tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
 
-			if (i % 2 == 0) { // Ogni 2 giocatori aggiungo un servizio e una prigione
-				if (iServizi < tabellone.getListaServizi().size()) {
+	        if (i % 2 == 0) {
+	            if (iServizi < tabellone.getListaServizi().size()) {
 	                tabellone.getCorrispondenza().put(indice++, tabellone.getListaServizi().get(iServizi++));
+	            } else {
+	                // Gestisci il caso se non ci sono più servizi
+	                tabellone.getCorrispondenza().put(indice++, new Servizi("Vuoto", 0, 0));
 	            }
 
-				tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
-			}
-
-		}
-
+	            tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
+	        }
+	    }
 	}
 
 	/**
