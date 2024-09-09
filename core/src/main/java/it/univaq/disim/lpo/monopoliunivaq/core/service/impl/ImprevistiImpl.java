@@ -1,8 +1,9 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import java.util.ArrayList;
+import java.awt.Color;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
@@ -71,20 +72,39 @@ public class ImprevistiImpl implements CasellaService {
 			gi.paga(g, n * 20, gimpl);
 			break;
 		}
-		case COMPRAPROPRIETàLIBERA:{ // Da implementare per il bot
+		case COMPRAPROPRIETàLIBERA:{ // Non si può rifiutare di comprare
 			TastieraSingleton.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
 			GiocatoreImpl gi= new GiocatoreImpl();
 			try {
-				List<Proprietà> propLibere = new ArrayList<>();
-				for (Proprietà p : tab.getListaProprietà())
-					if (p.getAcquistabile())
-						propLibere.add(p);
+				List<Proprietà> propLibere = tab.getListaProprietà().stream()
+                        .filter(Proprietà::getAcquistabile)
+                        .collect(Collectors.toList());
 				if (propLibere.size() == 0)
-					// NULL
 					throw new NoProprietàException("\nNon ci sono proprietà libere, quindi incassi 100$");
 
-				n = TastieraSingleton.inputMultiplo(propLibere);
-				gi.conseguenzaAcquistoProprietà(g, propLibere.get(n), gimpl);
+				if(!g.getIsVirtuale()) {
+					n = TastieraSingleton.inputMultiplo(propLibere);
+					gi.conseguenzaAcquistoProprietà(g, propLibere.get(n), gimpl);
+				}
+				else {
+					ProprietàImpl pi = new ProprietàImpl();
+					for (int i = 0; i < g.getMyProprietà().size() - 1; i++) {
+						// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
+						// ricerca una proprietà dello stesso colore
+						if (g.getMyProprietà().get(i).getColor().equals(g.getMyProprietà().get(i + 1).getColor()) && !pi.controllaGruppo(g, g.getMyProprietà().get(i))) {
+							Color colore = g.getMyProprietà().get(i).getColor();
+							List<Proprietà> proprietàCercata = propLibere.stream().filter(p -> p.getColor().equals(colore)).collect(Collectors.toList());
+							if(proprietàCercata.size() != 0 && g.getPortafoglio() >= proprietàCercata.get(0).getPrezzoAcquisto()) {
+								gi.conseguenzaAcquistoProprietà(g, proprietàCercata.get(0), gimpl);
+								return;
+							}
+						}
+					}
+					// Se non ha preferenze, ne prende una qualsiasi
+					Random casuale = new Random();
+					n = casuale.nextInt(propLibere.size());
+					gi.conseguenzaAcquistoProprietà(g, propLibere.get(0), gimpl);
+				}
 			} catch (NoProprietàException e) {
 				TastieraSingleton.aggiornaLog(e.getMessage());
 				gi.incassa(g, 100);

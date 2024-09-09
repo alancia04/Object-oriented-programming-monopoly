@@ -56,7 +56,7 @@ public class ProbabilitàImpl implements CasellaService{
 		}
 		case VAIAP12: {
 		    TastieraSingleton.aggiornaLog("\nVai a P12. ");
-            g.setPosizione(21); // Imposta la posizione del giocatore a 12
+            g.setPosizione(21); // Imposta la posizione del giocatore a 21
             ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova ora
             break;
 		}

@@ -158,16 +158,16 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
 
 		// Aggiorna la posizione del giocatore
-		g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
-		gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
-
-		// Verifica se il giocatore ha passato il Via
-		ViaImpl vi = new ViaImpl();
-		vi.azioni(g, gimpl);
+		g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());	
 
 		// Attiva la casella su cui il giocatore è arrivato
 		TabelloneImpl ti = new TabelloneImpl();
 		ti.attivaCasella(g, gimpl);
+		
+		gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
+		// Verifica se il giocatore ha passato il Via
+		ViaImpl vi = new ViaImpl();
+		vi.azioni(g, gimpl);
 
 		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) se
 		// non è in prigione e in bancarotta

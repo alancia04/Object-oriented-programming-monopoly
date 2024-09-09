@@ -30,7 +30,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		long contatore = g.getMyProprietà().stream().filter(p -> p.getColor().equals(coloreProprietà)).count();
 
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
-		return contatore == 3; // >= 3
+		return contatore == 3;
 	}
 
 	/**
