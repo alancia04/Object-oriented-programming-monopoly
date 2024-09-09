@@ -1,8 +1,10 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -108,9 +110,15 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		        List<Proprietà> proprietàOrdinate = new ArrayList<>(g.getMyProprietà());
 		        proprietàOrdinate.sort((p1, p2) -> Integer.compare(p1.getNumero(), p2.getNumero()));
 				for (Proprietà p : proprietàOrdinate) {
-					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, p.getNome(),
+					if (p.getNumCase() == 0 ) {
+						System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, p.getNome(),
 							(p.getPrezzoAcquisto() / 2)));
-					mappa.put(cont++, p);
+						mappa.put(cont++, p);
+					} else {	// p.getNumCase > 0
+						System.out.println(String.format("%d: %s, ha delle case e riceverai %d$", cont, p.getNome(),
+								(p.getPrezzoCase() / 2)));
+							mappa.put(cont++, p);
+					}
 				}
 				int casoProp = cont;
 				for (Servizi s : g.getMyServizi()) {
@@ -129,20 +137,49 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 
 	            // Rimuovi dalla lista corrispondente
 	            if (n < casoProp) {
-	            	// Verifica se è una proprietà e resetta il numero di case
-	                if (daVendere instanceof Proprietà) {
-	                g.getMyProprietà().remove(daVendere);
-	                ((Proprietà) daVendere).setNumCase(0);
-	                }
+	            	
+	            	if ((proprietàOrdinate.get(n).getNumCase() >= 1)) {
+	            		proprietàOrdinate.get(n).setNumCase(proprietàOrdinate.get(n).getNumCase() - 1);
+	            		gI.incassa(g, proprietàOrdinate.get(n).getPrezzoCase() / 2);
+	            		
+	            	} else { 	// numCase == 0
+		                Color colore = proprietàOrdinate.get(n).getColor();
+		                g.getMyProprietà().remove(daVendere);
+		                List <Color> coloriProp = g.getMyProprietà().stream().map(Proprietà::getColor).collect(Collectors.toList());
+						if (coloriProp.contains(colore)) {
+							List <Proprietà> propStessoColore = g.getMyProprietà().stream().filter(proprietà->proprietà.getColor().equals(colore)).collect(Collectors.toList());
+							if (propStessoColore.size() == 2) {
+								Proprietà p1 = propStessoColore.get(0);
+								Proprietà p2 = propStessoColore.get(1);
+								ProprietàImpl pI = new ProprietàImpl();
+								p1.setNumCase(0);
+								pI.aggiornaPrezzo(g, p1);
+								p2.setNumCase(0);
+								pI.aggiornaPrezzo(g, p2);
+								daVendere.setAcquistabile(true);
+			            		gI.incassa(g, proprietàOrdinate.get(n).getPrezzoAcquisto() / 2);
+							} else {
+								daVendere.setAcquistabile(true);
+								gI.incassa(g, proprietàOrdinate.get(n).getPrezzoAcquisto() / 2);
+							}
+							
+						} else {
+							daVendere.setAcquistabile(true);
+							gI.incassa(g, proprietàOrdinate.get(n).getPrezzoAcquisto() / 2);
+						}
+					}
+	            
 	            } else if (n < casoServ) {
 	                g.getMyServizi().remove(daVendere);
+	                daVendere.setAcquistabile(true);
+		            gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
+		            
 	            } else {
 	                g.getMyStazioni().remove(daVendere);
+	                daVendere.setAcquistabile(true);
+		            gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
+	            
 	            }
-
-	            // Aggiorna la proprietà venduta
-	            daVendere.setAcquistabile(true);
-	            gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
 	        }
 	    }
 	    gI.paga(g, costo, gimpl);

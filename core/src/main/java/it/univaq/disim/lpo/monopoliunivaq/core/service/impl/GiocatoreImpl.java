@@ -171,7 +171,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) se
 		// non è in prigione e in bancarotta
-		if (controllaDadi(dado1, dado2) && !g.getInPrigione() && g.getPortafoglio() == -1) {
+		if (controllaDadi(dado1, dado2) && !g.getInPrigione() && g.getPortafoglio() != -1) {
 			System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
 			spostamento(g, gimpl); // Rilancia i dadi
 		} else {
