@@ -39,10 +39,10 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	    if (stazioni.getAcquistabile()) {
 	    	// Giocatore umano
 	    	if (!g.getIsVirtuale()) {
-	            System.out.println("\nVuoi comprare la stazione? \n0: Sì, 1: No");
-	            int scelta = TastieraSingleton.prendiInput(0, 1);
+	            System.out.println("\nVuoi comprare la stazione? \n1: Sì, 2: No");
+	            int scelta = TastieraSingleton.prendiInput(1, 2);
 
-	            if (scelta == 0) {
+	            if (scelta == 1) {
 	                gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
 	            }
 	        } else {
@@ -58,7 +58,10 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	    	if (!g.getMyStazioni().contains(stazioni)) {
 	            Giocatore proprietario = gimpl.trovaProprietario(stazioni);  // Trova il proprietario della stazione
 	            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl);  // Il giocatore paga
-	            gi.incassa(proprietario, stazioni.getPrezzoPagamento()); // Il proprietario incassa
+	            // Controlla che sia il proprietario che l'ospite non stiano in bancarotta
+	            if (gimpl.trovaProprietario(stazioni).getPortafoglio() != -1 && g.getPortafoglio() != -1) {
+	            	gi.incassa(proprietario, stazioni.getPrezzoPagamento()); // Il proprietario incassa
+	            }
 	    	}
 	    }
 	}

@@ -11,6 +11,7 @@ public class PrigioniImpl implements CasellaService{
 	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
+		GiocatoreImpl gi = new GiocatoreImpl();
 		g.setInPrigione(true);
 		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {
@@ -21,6 +22,7 @@ public class PrigioniImpl implements CasellaService{
 	        if (esce) {
 	        	TastieraSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
 	        	esciPrigione(g);
+	        	gi.spostamento(g, gimpl);
 	        } else {
 	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));
 	        }

@@ -64,25 +64,22 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param g
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
+		// Rimuove il giocatore dalla lista
 		gimpl.getGioco().getGiocatori().remove(g);
 		g.getMyProprietà().forEach(p -> {
 			p.setAcquistabile(true);
 			p.setNumCase(0);
 		});
-
-		// Verifica se tutte le proprietà sono acquistabili
-		boolean tutteAcquistabili = g.getMyProprietà().stream().allMatch(p -> p.getAcquistabile());
-		if (tutteAcquistabili) {
-			System.out.println("\u001b[1m\u001b[38;5;196mPROPRIETÀ INSERITE COME ACQUISTABILI\u001B[0m");
-		}
-		// Dimostra che la proprietà rimane nella lista del giocatore
-		// CONTROLLARE
-		if (!g.getMyProprietà().isEmpty() || !g.getMyServizi().isEmpty() || !g.getMyStazioni().isEmpty())
-			System.out.println("\u001b[1m\u001b[38;5;196mLA LISTA DEL GIOCATORE NON È VUOTA\u001B[0m");
-
 		g.getMyServizi().forEach(s -> s.setAcquistabile(true));
 		g.getMyStazioni().forEach(st -> st.setAcquistabile(true));
-		TastieraSingleton.aggiornaLog(String.format("Il giocatore %s è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone", g.getNome()));
+		
+		g.setPortafoglio(-1); // Imposta il protafoglio del giocatore
+
+		// CONTROLL0
+		if (!g.getMyProprietà().isEmpty() || !g.getMyServizi().isEmpty() || !g.getMyStazioni().isEmpty())
+			System.out.println("\u001b[1m\u001b[38;5;196mLA LISTA DEL GIOCATORE NON È VUOTA\u001B[0m");	
+		TastieraSingleton.aggiornaLog(String.format(
+				"Il giocatore %s è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone", g.getNome()));
 	}
 
 	/**
@@ -149,6 +146,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
 			return; // Interrompe l'esecuzione del metodo se il giocatore è in prigione
 		}
+		
+		// Se il giocatore è stato eliminato, interrompe il turno
+		if (!gimpl.getGioco().getGiocatori().contains(g)) {
+			return;
+		}
 
 		// Lancia i dadi
 		int dado1 = lancioDadi();
@@ -167,14 +169,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		TabelloneImpl ti = new TabelloneImpl();
 		ti.attivaCasella(g, gimpl);
 
-		// Se il giocatore è stato eliminato, interrompe il turno
-		if (!gimpl.getGioco().getGiocatori().contains(g)) {
-			return;
-		}
-
-		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) e che
-		// non sia in prigione per rilanciare
-		if (controllaDadi(dado1, dado2) && !g.getInPrigione()) {
+		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) se
+		// non è in prigione e in bancarotta
+		if (controllaDadi(dado1, dado2) && !g.getInPrigione() && g.getPortafoglio() == -1) {
 			System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
 			spostamento(g, gimpl); // Rilancia i dadi
 		} else {
@@ -194,15 +191,34 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param gimpl
 	 */
 	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T proprietà, GiocoImpl gimpl) {
-
-		// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
-		paga(g, proprietà.getPrezzoAcquisto(), gimpl);
-
+		if (!g.getIsVirtuale()) {
+			System.out.println("\n1: Paga, 2: Abbandona");
+			int scelta = TastieraSingleton.prendiInput(1, 2); // Metodo che legge l'input del giocatore
+			if (scelta == 1) {
+				// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
+				paga(g, proprietà.getPrezzoAcquisto(), gimpl);
+				} else 
+					if (scelta == 2) {
+				bancarotta(gimpl, g);
+				System.out.println(String.format("\nIl giocatore %s ha rinunciato e ha perso.", g.getNome()));
+				return;
+			}
+		} else {
+			paga(g, proprietà.getPrezzoAcquisto(), gimpl);
+		} 
+		if (g.getPortafoglio() == -1) {
+			// Contrassegna la proprietà come non più acquistabile
+			proprietà.setAcquistabile(true);
+			// Aggiunge la proprietà alla collezione del giocatore
+			aggiungiProprietà(g, proprietà, false);
+			return;
+		}
+		
+		// Contrassegna la proprietà come non più acquistabile
+		proprietà.setAcquistabile(false);
 		// Aggiunge la proprietà alla collezione del giocatore
 		aggiungiProprietà(g, proprietà, true);
 
-		// Contrassegna la proprietà come non più acquistabile
-		proprietà.setAcquistabile(false);
 	}
 
 	public <T extends CaselleProprietà> void aggiungiProprietà(Giocatore g, T proprietà, boolean aggiungi) {
@@ -270,29 +286,14 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			System.out.println(String.format(
 					"\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa",
 					g.getNome()));
-			if (!g.getIsVirtuale()) {
-				System.out.println(
-						"(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)");
-				System.out.println("1. Vendi proprietà\n2. Rinuncia e perdi");
-				int scelta = TastieraSingleton.prendiInput(1, 2); // Metodo che legge l'input del giocatore
-				if (scelta == 1) {
-					try {
-						getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
-					} catch (NoProprietàException e) {
-						System.out.println(e.getMessage());
-						bancarotta(gimpl, g);
-					}
-				} else if (scelta == 2) {
-					bancarotta(gimpl, g);
-					System.out.println(String.format("\nIl giocatore %s ha rinunciato e ha perso.", g.getNome()));
-				}
-			} else {
-				try {
-					getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
-				} catch (NoProprietàException e) {
-					System.out.println(e.getMessage());
-					bancarotta(gimpl, g);
-				}
+			System.out.println(
+					"(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)");
+			try {
+				getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gimpl);
+			}
+			catch(NoProprietàException e) {
+				System.out.println(e.getMessage());
+				bancarotta(gimpl, g);
 			}
 		}
 	}

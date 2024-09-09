@@ -71,9 +71,9 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		if (proprietà.getAcquistabile()) {
 			// Giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare la proprietà? \n0: Sì, 1: No");
-				int scelta = TastieraSingleton.prendiInput(0, 1);
-				if (scelta == 0) {
+				System.out.println("\nVuoi comprare la proprietà? \n1: Sì, 2: No");
+				int scelta = TastieraSingleton.prendiInput(1, 2);
+				if (scelta == 1) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
 				}
 			} else {
@@ -93,7 +93,10 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			if (!g.getMyProprietà().contains(proprietà)) {
 				Giocatore proprietario = gimpl.trovaProprietario(proprietà);
 				gi.paga(g, proprietà.getPrezzoPagamento(), gimpl);
-				gi.incassa(proprietario, proprietà.getPrezzoPagamento());
+				// Controlla che sia il proprietario che l'ospite non stiano in bancarotta
+				if (proprietario.getPortafoglio() != -1 && g.getPortafoglio() != -1) {
+					gi.incassa(proprietario, proprietà.getPrezzoPagamento());
+				}
 			}
 		}
 	}

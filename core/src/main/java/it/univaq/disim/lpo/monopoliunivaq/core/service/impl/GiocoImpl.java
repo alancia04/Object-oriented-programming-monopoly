@@ -211,25 +211,12 @@ public class GiocoImpl implements SalvataggioFile {
 	 * @return Nuovo giocatore di turno
 	 */
 	public Giocatore passaggioTurno(int indice) {
-		/*List<Giocatore> giocatori = gioco.getGiocatori();
-	    int currentIndex = giocatori.indexOf(gTurno);
-	    int startIndex = currentIndex;
-	    do {
-	        currentIndex = (currentIndex + 1) % giocatori.size();
-	        Giocatore prossimoGiocatore = giocatori.get(currentIndex);
-	    } while (currentIndex != startIndex);
-	    
-	 // Se tutti i giocatori sono in bancarotta
-	    System.out.println("Tutti i giocatori sono in bancarotta");
-	    throw new IllegalStateException("Tutti i giocatori sono in bancarotta");
-	    */
 	    
 	    if(gioco.getGiocatori().contains(gioco.getGTurno()))
 			return gioco.getGiocatori().get((indice + 1) % gioco.getGiocatori().size());
 		else
-			return gioco.getGiocatori().get(indice % gioco.getGiocatori().size());
-
-	     
+			return gioco.getGiocatori().get(indice % gioco.getGiocatori().size());	 
+	    
 	}
 
 	/**

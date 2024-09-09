@@ -56,9 +56,9 @@ public class ProbabilitàImpl implements CasellaService{
 		}
 		case VAIAP12: {
 		    TastieraSingleton.aggiornaLog("\nVai a P12. ");
-		    g.setPosizione(TabelloneSingleton.P12_INDEX);
-		    ti.attivaCasella(g, gimpl);
-		    break;
+            g.setPosizione(21); // Imposta la posizione del giocatore a 12
+            ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova ora
+            break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
 			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();

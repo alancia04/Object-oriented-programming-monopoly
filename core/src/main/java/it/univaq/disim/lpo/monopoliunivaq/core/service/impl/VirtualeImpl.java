@@ -35,7 +35,6 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
 	    ProprietàImpl pI = new ProprietàImpl();
-	    
 	    // Filtra le proprietà del giocatore per trovar quelle che:
 	    // 1. Appartengono a terzine (gruppi di proprietà dello stesso colore)
 	    // 2. Non hanno già il numero massimo di case(4) 
@@ -66,9 +65,10 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) {
 		GiocatoreImpl gI = new GiocatoreImpl();
-		while (g.getPortafoglio() < costo) {
+		while (g.getPortafoglio() <= costo) {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				gI.bancarotta(gimpl, g); 
+				gI.bancarotta(gimpl, g);
+				return;
 			} else {
 				int cont = 0;
 				HashMap<Integer, CaselleProprietà> mappa = new HashMap<>();
@@ -90,13 +90,26 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				if (n <= casoProp && daVendere instanceof Proprietà) {
 					((Proprietà) daVendere).setNumCase(0);
 					g.getMyProprietà().remove(mappa.get(n));
-				} else if (n > casoProp && n <= casoServ) {
+				} else if (n > casoProp && n <= casoServ && daVendere instanceof Servizi) {
 					g.getMyServizi().remove(mappa.get(n));
 				} else {
 					g.getMyStazioni().remove(mappa.get(n));
 				}
-				daVendere.setAcquistabile(true);
+				
+//	            // Vendi la proprietà
+//	            if (n < casoProp && daVendere instanceof Proprietà) {
+//	                ((Proprietà) daVendere).setNumCase(0); // Resetta il numero di case
+//	                g.getMyProprietà().remove(daVendere); // Rimuove dalla lista delle proprietà
+//	            } else if (n >= casoProp && n < casoServ && daVendere instanceof Servizi) {
+//	                g.getMyServizi().remove(daVendere); // Rimuove dalla lista dei servizi
+//	            } else if (daVendere instanceof Stazioni) {
+//	                g.getMyStazioni().remove(daVendere); // Rimuove dalla lista delle stazioni
+//	            }
+//				gI.incassa(g, mappa.get(n).getPrezzoAcquisto()/2);
+//				daVendere.setAcquistabile(true);
+				
 				gI.incassa(g, mappa.get(n).getPrezzoAcquisto()/2);
+				daVendere.setAcquistabile(true);
 			}
 		}
 		gI.paga(g, costo, gimpl);

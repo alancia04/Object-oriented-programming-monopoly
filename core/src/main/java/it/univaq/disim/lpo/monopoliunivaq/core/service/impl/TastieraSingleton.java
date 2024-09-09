@@ -62,6 +62,7 @@ public class TastieraSingleton {
 	 * Dato un minimo e un massimo, prende in input un Integer valido
 	 * nell'intervallo definito; se l'input non è valido, viene chiesto di
 	 * reinserire un altro valore (gstione tramite eccezioni)
+	 * @param i 
 	 * @param minMinimo dell'intervallo
 	 * @param maxMassimo dell'intervallo
 	 * @return L'Integer preso correttamente

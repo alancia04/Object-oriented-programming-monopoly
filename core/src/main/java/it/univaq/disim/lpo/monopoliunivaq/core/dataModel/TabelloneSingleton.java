@@ -30,7 +30,6 @@ public class TabelloneSingleton implements Serializable{
 
 	public static final int PREZZO_SERVIZI_COST = 150;
 	public static final int PREZZO_PAGAMENTO_SERVIZI_COST = 20;
-	public static final int P12_INDEX = 20;
 	private TabelloneSingleton() {
 		listaProprietà = new ArrayList<>();
 		listaStazioni = new ArrayList<>();

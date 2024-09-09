@@ -25,6 +25,9 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		UmanoImpl uI = new UmanoImpl();
 		boolean bool = true;
 		while (bool) {
+			if (g.getPortafoglio() == -1) {
+				return;
+			}
 			System.out.println("\nQuale mossa vuoi fare?");
 			List<String> list = new ArrayList<>();
 			list.add("Costruire una casa su una proprietà");
