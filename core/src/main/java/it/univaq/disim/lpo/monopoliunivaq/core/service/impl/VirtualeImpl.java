@@ -43,7 +43,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		// 1. Appartengono a terzine (gruppi di proprietà dello stesso colore)
 		// 2. Non hanno già il numero massimo di case(4)
 		List<Proprietà> terzine = g.getMyProprietà().stream()
-				.filter(p -> pI.controllaGruppo(g, p) && p.getNumCase() < 4).collect(Collectors.toList());
+				.filter(p -> pI.controllaGruppo(g, p)).collect(Collectors.toList());
 
 		// Se il giocatore non ha proprietà che soddisfano i criteri per la costruzione
 		// di case
@@ -57,9 +57,18 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			}
 		} else if (g.getPortafoglio() >= 250) {
 			// Se ci sono terzine, scegli una proprietà casuale e aggiungi una casa
-			int scelta = new Random().nextInt(terzine.size());
-			pI.casaAggiunta(g, terzine.get(scelta));
-		}
+			while (g.getPortafoglio() >= 250) {
+				for (int i=0; i<terzine.size(); i++) {
+					if (terzine.get(i).getNumCase() == 4) {
+						terzine.remove(i);
+					}
+				}
+				int scelta = new Random().nextInt(terzine.size());
+				pI.casaAggiunta(g, terzine.get(scelta));
+				GiocatoreImpl gI = new GiocatoreImpl();
+				gI.paga(g, terzine.get(scelta).getPrezzoCase(), gimpl);
+			}
+		}	
 	}
 
 	/**
@@ -74,47 +83,109 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
 				gI.bancarotta(gimpl, g);
 				return;
-			} else {
-				int cont = 0;
-				HashMap<Integer, CaselleProprietà> mappa = new HashMap<>();
-				for (Proprietà p : g.getMyProprietà()) {
-					mappa.put(cont++, p);
-				}
-				int casoProp = cont;
-				for (Servizi s : g.getMyServizi()) {
-					mappa.put(cont++, s);
-				}
-				int casoServ = cont;
-				for (Stazioni s : g.getMyStazioni()) {
-					mappa.put(cont++, s);
-				}
-				Random random = new Random();
-				int n = random.nextInt(cont);
-				CaselleProprietà daVendere = mappa.get(n);
-
-				if (n <= casoProp && daVendere instanceof Proprietà) {
-					((Proprietà) daVendere).setNumCase(0);
-					g.getMyProprietà().remove(mappa.get(n));
-				} else if (n > casoProp && n <= casoServ && daVendere instanceof Servizi) {
-					g.getMyServizi().remove(mappa.get(n));
-				} else {
-					g.getMyStazioni().remove(mappa.get(n));
-				}
-
-//	            // Vendi la proprietà
-//	            if (n < casoProp && daVendere instanceof Proprietà) {
-//	                ((Proprietà) daVendere).setNumCase(0); // Resetta il numero di case
-//	                g.getMyProprietà().remove(daVendere); // Rimuove dalla lista delle proprietà
-//	            } else if (n >= casoProp && n < casoServ && daVendere instanceof Servizi) {
-//	                g.getMyServizi().remove(daVendere); // Rimuove dalla lista dei servizi
-//	            } else if (daVendere instanceof Stazioni) {
-//	                g.getMyStazioni().remove(daVendere); // Rimuove dalla lista delle stazioni
-//	            }
-//				gI.incassa(g, mappa.get(n).getPrezzoAcquisto()/2);
-//				daVendere.setAcquistabile(true);
-
-				gI.incassa(g, mappa.get(n).getPrezzoAcquisto() / 2);
+			
+			} else if (!g.getMyServizi().isEmpty()) {
+				Servizi daVendere = g.getMyServizi().get(0);
+				g.getMyServizi().remove(0);
+				gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
 				daVendere.setAcquistabile(true);
+				
+			} else if (!g.getMyStazioni().isEmpty()) {
+				Stazioni daVendere = g.getMyStazioni().get(0);
+				g.getMyStazioni().remove(0);
+				gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
+				daVendere.setAcquistabile(true);
+				
+			} else {	// non ha ne stazioni ne servizi
+				ProprietàImpl pI = new ProprietàImpl();
+				List<Proprietà> terzine = g.getMyProprietà().stream()
+						.filter(p -> pI.controllaGruppo(g, p)).collect(Collectors.toList());
+				List <Proprietà> nonTerzine = g.getMyProprietà();
+				for (int i = 0; i<terzine.size(); i++) {
+					nonTerzine.remove(terzine.get(i));
+				}
+				if (nonTerzine.isEmpty()) {		// si hanno solo terzine
+					Random random = new Random();
+					List <Proprietà> zeroCase = g.getMyProprietà().stream()
+							.filter(p -> (p.getNumCase() == 0)).collect(Collectors.toList());
+					
+					if (!zeroCase.isEmpty() ) {	// 0 case non è vuoto
+						int scelta = random.nextInt(zeroCase.size());
+						Proprietà p = zeroCase.get(scelta);
+						g.getMyProprietà().remove(p);
+						Color colore = p.getColor();
+						List <Proprietà> propStessoColore = g.getMyProprietà().stream()
+								.filter(proprietà->proprietà.getColor().equals(colore)).collect(Collectors.toList());
+						Proprietà p1 = propStessoColore.get(0);
+						Proprietà p2 = propStessoColore.get(1);
+						p1.setNumCase(0);
+						pI.aggiornaPrezzo(g, p1);
+						p2.setNumCase(0);
+						pI.aggiornaPrezzo(g, p2);
+						gI.incassa(g, p.getPrezzoAcquisto() / 2);
+						p.setAcquistabile(true);
+						
+					} else {	// 0 case è vuoto
+						List <Proprietà> unaCasa = g.getMyProprietà().stream()
+								.filter(p -> (p.getNumCase() == 1)).collect(Collectors.toList());
+						
+						if (!unaCasa.isEmpty()) {	// 1 casa non è vuoto
+							int scelta = random.nextInt(unaCasa.size());
+							Proprietà p = unaCasa.get(scelta);
+							g.getMyProprietà().remove(p);
+							gI.incassa(g, p.getPrezzoCase() / 2);
+							p.setNumCase(0);
+							p.setAcquistabile(true);
+							
+						} else {	// 1 casa è vuoto
+							List <Proprietà> dueCase = g.getMyProprietà().stream()
+									.filter(p -> (p.getNumCase() == 2)).collect(Collectors.toList());
+							
+							if (!dueCase.isEmpty()) {	// 2 casa non è vuoto
+								int scelta = random.nextInt(dueCase.size());
+								Proprietà p = dueCase.get(scelta);
+								g.getMyProprietà().remove(p);
+								gI.incassa(g, p.getPrezzoCase() / 2);
+								p.setNumCase(1);
+								p.setAcquistabile(true);
+								
+							} else {		// 2 case è vuoto
+								List <Proprietà> treCase = g.getMyProprietà().stream()
+										.filter(p -> (p.getNumCase() == 3)).collect(Collectors.toList());
+								
+								if (!treCase.isEmpty()) { 	//3 case non è vuoto
+									int scelta = random.nextInt(treCase.size());
+									Proprietà p = treCase.get(scelta);
+									g.getMyProprietà().remove(p);
+									gI.incassa(g, p.getPrezzoCase() / 2);
+									p.setNumCase(2);
+									p.setAcquistabile(true);
+									
+								} else {		// 3 case è vuoto quindi 4 non sarà vuoto
+									List <Proprietà> quattroCase = g.getMyProprietà().stream()
+											.filter(p -> (p.getNumCase() == 4)).collect(Collectors.toList());
+									int scelta = random.nextInt(quattroCase.size());
+									Proprietà p = quattroCase.get(scelta);
+									g.getMyProprietà().remove(p);
+									gI.incassa(g, p.getPrezzoCase() / 2);
+									p.setNumCase(3);
+									p.setAcquistabile(true);
+								}
+								
+							}
+						}
+						
+					}
+					
+				} else {	// si hanno anche non terzine
+					Random random = new Random();
+					int scelta = random.nextInt(nonTerzine.size());
+					Proprietà p = nonTerzine.get(scelta);
+					g.getMyProprietà().remove(p);
+					gI.incassa(g, p.getPrezzoAcquisto() / 2);
+					p.setAcquistabile(true);
+					
+				}
 			}
 		}
 		gI.paga(g, costo, gimpl);
@@ -215,6 +286,6 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				}
 			}
 		}
-		TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", destinatario.getNome()));
+		TastieraSingleton.aggiornaLog(String.format(" %s ha rifiutato lo scambio!", destinatario.getNome()));
 	}
 }
