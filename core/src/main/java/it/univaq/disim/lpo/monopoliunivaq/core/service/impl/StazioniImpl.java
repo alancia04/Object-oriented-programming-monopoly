@@ -31,8 +31,9 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
+		TabelloneImpl ti =new TabelloneImpl();
 	    // Recupera la stazione sulla casella basata sulla posizione
-	    Stazioni stazioni = (Stazioni) gimpl.controllaPosizione(g);
+	    Stazioni stazioni = (Stazioni) ti.controllaPosizione(g, gimpl);
         TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), stazioni));
         GiocatoreImpl gi = new GiocatoreImpl();
 	    // Verifica se la stazione è stata trovata e gestisce il caso in cui non lo sia

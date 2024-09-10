@@ -19,10 +19,10 @@ public class Proprietà extends CaselleProprietà {
 		listaProprietà = lp;
 		affittoBase = aB;
 	}
-
+	
 	@Override
-	public String getNome() {
-		ListaProprietà proprietà = ListaProprietà.valueOf(super.getNome());
+	public String getNomeColorato() {
+		ListaProprietà proprietà = ListaProprietà.valueOf(getNome());
 		String coloreAnsi = proprietà.getAnsiColor();
 		String resetAnsi = "\u001B[0m";
 		return coloreAnsi + proprietà + resetAnsi;
@@ -54,7 +54,7 @@ public class Proprietà extends CaselleProprietà {
 
 	@Override
 	public String toString() {
-		return String.format("%s - Prezzo: %d - Affitto: %d - Prezzo case: %d", getNome(), getPrezzoAcquisto(),
+		return String.format("%s - Prezzo: %d - Affitto: %d - Prezzo case: %d", getNomeColorato(), getPrezzoAcquisto(),
 				getPrezzoPagamento(), prezzoCase);
 
 	}

@@ -10,8 +10,8 @@ public class Stazioni extends CaselleProprietà {
 	}
 
 	@Override
-	public String getNome() {
-		ListaStazioni stazioni = ListaStazioni.valueOf(super.getNome());
+	public String getNomeColorato() {
+		ListaStazioni stazioni = ListaStazioni.valueOf(getNome());
 		String coloreAnsi = stazioni.getAnsiColor();
 		String resetAnsi = "\u001B[0m";
 		return coloreAnsi + stazioni + resetAnsi;
@@ -19,7 +19,7 @@ public class Stazioni extends CaselleProprietà {
 
 	@Override
 	public String toString() {
-		return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+		return getNomeColorato() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 }

@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Classe per gestire operazioni di input/output e lettura/scrittura del
- * file di log
+ * Classe per gestire operazioni di input/output e lettura/scrittura del file di
+ * log
  */
 public class TastieraSingleton {
 
@@ -19,11 +19,13 @@ public class TastieraSingleton {
 	private static TastieraSingleton istanza;
 	private Scanner keyboard = new Scanner(System.in);
 
-	private TastieraSingleton() {}
+	private TastieraSingleton() {
+	}
 
 	/**
-	 * Se TastieraSingleton non è stato ancora istanziato, crea una nuova
-	 * istanza, altrimenti restituisce quella già creata
+	 * Se TastieraSingleton non è stato ancora istanziato, crea una nuova istanza,
+	 * altrimenti restituisce quella già creata
+	 * 
 	 * @return La sola istanza di TastieraSingleton
 	 */
 	public static TastieraSingleton getIstanza() {
@@ -44,6 +46,7 @@ public class TastieraSingleton {
 
 	/**
 	 * Legge un Integer da console
+	 * 
 	 * @return L'Integer letto
 	 */
 	public Integer leggiInteger() {
@@ -52,6 +55,7 @@ public class TastieraSingleton {
 
 	/**
 	 * Legge una stringa da console
+	 * 
 	 * @return La stringa letta
 	 */
 	public String leggiStringa() {
@@ -62,8 +66,9 @@ public class TastieraSingleton {
 	 * Dato un minimo e un massimo, prende in input un Integer valido
 	 * nell'intervallo definito; se l'input non è valido, viene chiesto di
 	 * reinserire un altro valore (gstione tramite eccezioni)
-	 * @param i 
-	 * @param minMinimo dell'intervallo
+	 * 
+	 * @param i
+	 * @param minMinimo  dell'intervallo
 	 * @param maxMassimo dell'intervallo
 	 * @return L'Integer preso correttamente
 	 */
@@ -86,23 +91,23 @@ public class TastieraSingleton {
 		}
 		return n;
 	}
-	
+
 	public static <T> int inputMultiplo(List<T> lista) {
 		System.out.println(" - Scegli un numero corrispondente ad una scelta - ");
 		int cont = 0;
-		for(T elem : lista)
+		for (T elem : lista)
 			System.out.println(cont++ + ": " + elem);
-		int n = prendiInput(0, cont-1);
-		
+		int n = prendiInput(0, cont - 1);
+
 		return n;
 	}
 
-	
 	// Gestione log di gioco
-	
+
 	/**
-	 * Mette in output su console messaggio e lo scrive in una nuova riga
-	 * nel file log.txt
+	 * Mette in output su console messaggio e lo scrive in una nuova riga nel file
+	 * log.txt
+	 * 
 	 * @param messaggioStringa da scrivere nel log
 	 */
 	public static void aggiornaLog(String messaggio) {
@@ -132,8 +137,8 @@ public class TastieraSingleton {
 		} catch (IOException e) {
 			System.out.println("Errore nella lettura del log. ");
 		}
-			System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % ");
-			System.out.println("Fine del log");
+		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % ");
+		System.out.println("Fine del log");
 	}
 
 	/**
@@ -146,6 +151,13 @@ public class TastieraSingleton {
 		} catch (IOException e) {
 			System.out.println("Errore durante la creazione del log.");
 		}
+	}
+
+	public static void cooldown() {
+		System.out.println(" - Premi invio per continuare - ");
+		try {
+			System.in.read();
+		} catch (IOException e) {}
 	}
 
 }

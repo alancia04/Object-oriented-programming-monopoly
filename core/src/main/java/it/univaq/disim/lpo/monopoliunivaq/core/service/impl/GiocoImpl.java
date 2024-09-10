@@ -289,7 +289,7 @@ public class GiocoImpl implements SalvataggioFile {
 	}
 	
 	public <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà) {
-	    for (Giocatore giocatore : this.gioco.getGiocatori()) {
+	    for (Giocatore giocatore : gioco.getGiocatori()) {
 	    	if (giocatore.getMyProprietà().contains(proprietà) ||
     	            giocatore.getMyStazioni().contains(proprietà) ||
     	            giocatore.getMyServizi().contains(proprietà)) {
@@ -298,15 +298,5 @@ public class GiocoImpl implements SalvataggioFile {
     	    }
 	    return null; // Se nessun giocatore possiede la proprietà
 	}
-	
-	/**
-     * Questo metodo controlla la posizione del giocatore sul tabellone e restituisce
-     * la casella corrispondente.
-     * @param g Giocatore di cui controllare la posizione
-     * @return La casella sulla quale si trova il giocatore
-     */
-    public CaselleProprietà controllaPosizione(Giocatore g) {
-        int posizione = g.getPosizione();
-        return (CaselleProprietà) this.getGioco().getTabellone().getCorrispondenza().get(posizione);
-    }
+
 }

@@ -1,258 +1,1466 @@
 
 La partita è iniziata!
-Tabellone: 0=VIA - 1=TASSA - 2=[1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 3=[1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 4=[1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 5=IMPREVISTO - 6=[1m[30mNORD[0m, Prezzo: 200, Affitto: 50 - 7=[1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 8=[1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 9=[1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 10=PROBABILITà - 11=[1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20 - 12=PRIGIONE - 13=TASSA - 14=[1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 15=[1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 16=[1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 17=IMPREVISTO - 18=[1m[30mSUD[0m, Prezzo: 200, Affitto: 50 - 19=[1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 20=[1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 21=[1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 22=PROBABILITà - 
+Tabellone: 0=VIA - 1=TASSA - 2=[1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 3=[1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 4=[1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100 - 5=IMPREVISTO - 6=[1m[30mNORD[0m, Prezzo: 200, Affitto: 50 - 7=[1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 8=[1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 9=[1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150 - 10=PROBABILITà - 11=[1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20 - 12=PRIGIONE - 13=TASSA - 14=[1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 15=[1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 16=[1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200 - 17=IMPREVISTO - 18=[1m[30mSUD[0m, Prezzo: 200, Affitto: 50 - 19=[1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 20=[1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 21=[1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250 - 22=PROBABILITà - 23=TASSA - 24=[1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300 - 25=[1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300 - 26=[1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300 - 27=IMPREVISTO - 28=[1m[30mEST[0m, Prezzo: 200, Affitto: 50 - 29=[1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350 - 30=[1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350 - 31=[1m[38;5;215mP18[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350 - 32=PROBABILITà - 33=[1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20 - 34=PRIGIONE - 35=TASSA - 36=[1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400 - 37=[1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400 - 38=[1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400 - 39=IMPREVISTO - 40=[1m[30mOVEST[0m, Prezzo: 200, Affitto: 50 - 41=[1m[34mP22[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450 - 42=[1m[34mP23[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450 - 43=[1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450 - 44=PROBABILITà - 45=TASSA - 46=[1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500 - 47=[1m[38;5;221mP26[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500 - 48=[1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500 - 49=IMPREVISTO - 50=[1m[30mNORDOVEST[0m, Prezzo: 200, Affitto: 50 - 51=[1m[38;5;225mP28[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550 - 52=[1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550 - 53=[1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550 - 54=PROBABILITà - 55=[1m[38;5;6mGAS[0m, Prezzo: 150, Affitto: 20 - 56=PRIGIONE - 57=TASSA - 58=[1m[38;5;243mP31[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600 - 59=[1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600 - 60=[1m[38;5;243mP33[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600 - 61=IMPREVISTO - 62=[1m[30mNORDEST[0m, Prezzo: 200, Affitto: 50 - 63=[1m[38;5;88mP34[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650 - 64=[1m[38;5;88mP35[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650 - 65=[1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650 - 66=PROBABILITà  
 
 Ordine dei giocatori: 
-Giz
+Cocco
+Gigi
 Antonino
+Alancia
+Raimondo
+Giz
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Cocco è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Cocco ha pagato 50$ e ora ha 450$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 1 e 1
+Gigi è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Gigi ha pagato 20$ e ora ha 480$
+
+Gigi ha fatto 4 e 5
+Gigi è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Gigi ha pagato 150$ e ora ha 330$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 5 e 6
+Antonino è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Antonino ha pagato 20$ e ora ha 480$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 6 e 4 ed è finito su una Probabilità! La carta pescata è: 
+Paga 100$ alla banca. 
+Il giocatore Alancia ha pagato 100$ e ora ha 400$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 2
+Raimondo è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Raimondo ha pagato 100$ e ora ha 400$
+
  - - - - - Turno di Giz - - - - - 
-Giz ha fatto 1 e 1
-Giz è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Giz ha fatto 3 e 1
+Giz è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
 Il giocatore Giz ha pagato 50$ e ora ha 450$
 
-Giz ha fatto 1 e 3
-Giz è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
-Il giocatore Giz ha pagato 200$ e ora ha 250$
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 3
+Cocco è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Cocco ha pagato 40$ e ora ha 430$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 4
+Gigi è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Gigi ha pagato 200$ e ora ha 150$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Antonino è in prigione! Turni in prigione: 0
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 2 e 6
+Alancia è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
+Il giocatore Alancia ha pagato 200$ e ora ha 200$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 3
+Raimondo è in prigione! Turni in prigione: 0
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 3 e 4
+Giz è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Giz ha pagato 20$ e ora ha 430$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 5
+Cocco è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Cocco ha pagato 150$ e ora ha 280$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Gigi è in prigione! Turni in prigione: 0
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 2 e 2
+Antonino è uscito di prigione!
+Antonino ha fatto 4 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Antonino è finito su [1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Il giocatore Antonino ha pagato 350$ e ora ha 130$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 4 e 3
+Alancia è finito su [1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 1 e 6 Turni in prigione: 1
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 6 e 1
+Giz è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
+Il giocatore Giz ha pagato 50$ e ora ha 380$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 5
+Cocco è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 2 e 3 Turni in prigione: 1
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 6
+Antonino è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 5 e 5
+Il giocatore Alancia ha pagato 100$ e ora ha 150$
+
+Alancia ha fatto 2 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Alancia è finito su [1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Il giocatore Alancia ha pagato 140$ e ora ha 10$
+
+Alancia ha fatto 6 e 4
+Alancia è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 2 e 6 Turni in prigione: 2
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 2 e 6
+Giz è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Giz ha pagato 250$ e ora ha 130$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Paga 100$ alla banca. 
+Il giocatore Cocco ha pagato 100$ e ora ha 180$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 5 e 3 Turni in prigione: 2
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Antonino è in prigione! Turni in prigione: 0
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 3 e 1
+Alancia è finito su [1m[30mNORDOVEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 3 e 3
+Raimondo è uscito di prigione!
+Raimondo ha fatto 1 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. 
+Il giocatore Raimondo ha pagato 0$ e ora ha 440$
+
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 5 e 3
+Giz è in prigione! Turni in prigione: 0
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Cocco ha pagato 50$ e ora ha 130$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 4 e 2 Turni in prigione: 3
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 4 e 6 Turni in prigione: 1
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 5 e 4
+Alancia è finito su [1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 4
+Raimondo è finito su [1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Raimondo ha pagato 250$ e ora ha 190$
+
+Raimondo ha fatto 5 e 5
+Il giocatore Raimondo ha pagato 100$ e ora ha 90$
+
+Raimondo ha fatto 6 e 5
+Raimondo è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Lancio dei dadi: 1 e 6 Turni in prigione: 1
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 5
+Cocco è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Il giocatore Gigi ha pagato 75$ e ora ha 95$
+
+Gigi è uscito di prigione!
+Gigi ha fatto 5 e 4
+Gigi è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 4 e 2 Turni in prigione: 2
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 1 e 6 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 1
+Raimondo è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+Raimondo ha fatto 4 e 3
+Raimondo è finito su [1m[38;5;6mGAS[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Lancio dei dadi: 5 e 3 Turni in prigione: 2
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 3
+Cocco è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 3
+Gigi è finito su [1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 2 e 3 Turni in prigione: 3
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 1 e 3
+Alancia è finito su [1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Alancia ha pagato 20$ e ora ha 240$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 4
+Raimondo è finito su [1m[38;5;88mP34[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+Raimondo ha fatto 6 e 2
+Raimondo è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Raimondo ha pagato 20$ e ora ha 270$
+
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Lancio dei dadi: 2 e 2
+Giz è uscito di prigione!
+Giz ha fatto 2 e 2
+Giz è finito su [1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Giz ha fatto 2 e 6
+Giz è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 5
+Cocco è finito su [1m[38;5;243mP33[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 5 e 2
+Gigi è finito su [1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Il giocatore Antonino ha pagato 75$ e ora ha 195$
+
+Antonino è uscito di prigione!
+Antonino ha fatto 2 e 1
+Antonino è finito su [1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 3 e 3
+Alancia è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Alancia ha fatto 4 e 1
+Alancia è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 3
+Raimondo è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 2 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Giz è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 1 ed è finito su una Probabilità! La carta pescata è: 
+Vai a P12. 
+Gigi è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 2 e 1
+Antonino è finito su [1m[30mNORDEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 6 e 1
+Alancia è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Alancia ha pagato 80$ e ora ha 160$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 4
+Raimondo è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Raimondo ha fatto 2 e 4 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 4 e 2
+Giz è finito su [1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Cocco è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 3
+Gigi è finito su [1m[30mEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 3
+Il giocatore Antonino ha pagato 100$ e ora ha 295$
+
+Antonino ha fatto 6 e 1
+Antonino è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 5 e 2
+Alancia è finito su [1m[30mEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 1
+Raimondo è finito su [1m[30mEST[0m, Prezzo: 200, Affitto: 50
+Il giocatore Raimondo ha pagato 200$ e ora ha 170$
+
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 1 e 2
+Giz è finito su [1m[38;5;6mGAS[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 2
+Cocco è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Cocco ha pagato 100$ e ora ha 350$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 6
+Gigi è finito su [1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Il giocatore Gigi ha pagato 140$ e ora ha 35$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 6 e 5
+Antonino è finito su [1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Antonino ha pagato 200$ e ora ha 235$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 3 e 5
+Alancia è finito su [1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Il giocatore Alancia ha pagato 140$ e ora ha 20$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 5
+Raimondo è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 3 e 6
+Giz è finito su [1m[38;5;88mP35[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Cocco è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Cocco ha pagato 150$ e ora ha 200$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 2
+Gigi è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
+Gigi ha fatto 3 e 5
+Gigi è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 1
+Il giocatore Antonino ha pagato 100$ e ora ha 275$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 3 e 3
+Alancia è finito su [1m[34mP23[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Alancia ha fatto 1 e 1 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+Alancia ha fatto 1 e 3
+Alancia è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Raimondo è in prigione! Turni in prigione: 0
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 3 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Giz è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Giz ha pagato 20$ e ora ha 330$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 3
+Il giocatore Cocco ha pagato 100$ e ora ha 120$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 6
+Gigi è finito su [1m[38;5;243mP33[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+Gigi ha fatto 1 e 1
+Gigi è finito su [1m[30mNORDEST[0m, Prezzo: 200, Affitto: 50
+Gigi ha fatto 2 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+Gigi ha fatto 4 e 4
+Gigi è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Gigi ha pagato 40$ e ora ha 295$
+
+Gigi ha fatto 1 e 5
+Il giocatore Gigi ha pagato 100$ e ora ha 195$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 6
+Antonino è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 5 e 2
+Alancia è finito su [1m[38;5;6mGAS[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 3 e 5 Turni in prigione: 1
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 2 e 5
+Giz è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Giz ha pagato 40$ e ora ha 290$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 4 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 1
+Gigi è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 6 e 4
+Antonino è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 1 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Alancia è in prigione! Turni in prigione: 0
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 5 e 4 Turni in prigione: 2
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 3 e 6
+Giz è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
+Il giocatore Giz ha pagato 50$ e ora ha 240$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 2
+Cocco è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 4
+Gigi è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Gigi ha pagato 100$ e ora ha 95$
 
  - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 3 e 3
-Antonino è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
-Il giocatore Antonino ha pagato 50$ e ora ha 450$
+Antonino è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+Antonino ha fatto 3 e 1
+Antonino è finito su [1m[30mNORDOVEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Alancia - - - - - 
+Alancia è in prigione!
+Lancio dei dadi: 6 e 3 Turni in prigione: 1
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 2 e 1 Turni in prigione: 3
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 6 e 5
+Giz è finito su [1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+Il giocatore Giz ha pagato 300$ e ora ha 40$
 
-Antonino ha fatto 2 e 2 ed è finito su una Probabilità! La carta pescata è: 
-Guadagni 100$. 
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Vai a [1m[38;5;88mP36[0m
+Cocco è finito su [1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 1
+Gigi è finito su [1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 2 e 5
+Il giocatore Antonino ha pagato 100$ e ora ha 175$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia è in prigione!
+Lancio dei dadi: 5 e 2 Turni in prigione: 2
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Il giocatore Raimondo ha pagato 75$ e ora ha 135$
+
+Raimondo è uscito di prigione!
+Raimondo ha fatto 3 e 1
+Raimondo è finito su [1m[38;5;243mP33[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 5 e 6
+Giz è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 4
+Cocco è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Cocco ha pagato 100$ e ora ha 360$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 3 e 1
+Gigi è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 1 e 5
-Antonino è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
-Il giocatore Antonino ha pagato 150$ e ora ha 400$
+Antonino è finito su [1m[38;5;88mP34[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Alancia - - - - - 
+Alancia è in prigione!
+Lancio dei dadi: 3 e 3
+Alancia è uscito di prigione!
+Alancia ha fatto 6 e 5
+Il giocatore Alancia ha pagato 100$ e ora ha 70$
 
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 1
  - - - - - Turno di Giz - - - - - 
-Giz ha fatto 2 e 2 ed è finito su una Probabilità! La carta pescata è: 
-Vai a P12. 
-Giz è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
-Il giocatore Giz ha pagato 200$ e ora ha 100$
+Giz ha fatto 5 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Vai avanti di 3 caselle. 
+Giz è finito su [1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 6
+Cocco è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
+Il giocatore Cocco ha pagato 50$ e ora ha 310$
 
-Giz ha fatto 4 e 1
-Giz è finito su [1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 1 e 2
+Gigi è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
  - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 5 e 3
-Il giocatore Antonino ha pagato 100$ e ora ha 300$
+Antonino ha fatto 1 e 4
+Il giocatore Antonino ha pagato 100$ e ora ha 275$
 
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 2 e 2
-Giz è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
-Il giocatore Giz ha pagato 100$ e ora ha 200$
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 2 e 6
+Alancia è finito su [1m[38;5;215mP18[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Raimondo è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Raimondo ha pagato 20$ e ora ha 315$
 
-Giz ha fatto 3 e 2
-Giz è in prigione! Turni in prigione: 0
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 1 e 6
-Antonino è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
-Il giocatore Antonino ha pagato 100$ e ora ha 400$
-
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 5 e 4 Turni in prigione: 1
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 5 e 1
-Antonino è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
-Il giocatore Antonino ha pagato 150$ e ora ha 250$
-
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 3 e 4 Turni in prigione: 2
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 4 e 2
-Antonino è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 1 e 6 Turni in prigione: 3
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 2 e 1
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Il giocatore Giz ha pagato 75$ e ora ha 125$
-
-Giz è uscito di prigione!
-Giz ha fatto 2 e 6
-Giz è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 2 e 3 ed è finito su un Imprevisto! La carta pescata è: 
-Avanza fino alla Prigione più vicina. 
-Antonino è in prigione! Turni in prigione: 0
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 3 e 3
-Giz è finito su [1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
-Giz ha fatto 4 e 6
-Il giocatore Giz ha pagato 100$ e ora ha 225$
-
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 3 e 4 Turni in prigione: 1
  - - - - - Turno di Giz - - - - - 
 Giz ha fatto 2 e 3
-Giz è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
+Il giocatore Giz ha pagato 100$ e ora ha 90$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 2
+Cocco è finito su [1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Cocco ha pagato 100$ e ora ha 230$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 1
+Il giocatore Gigi ha pagato 100$ e ora ha 70$
+
  - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 3 e 1 Turni in prigione: 2
+Antonino ha fatto 3 e 2
+Antonino è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 3 e 4
+Alancia è finito su [1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 2
+Raimondo è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
  - - - - - Turno di Giz - - - - - 
-Giz ha fatto 4 e 3
+Giz ha fatto 4 e 4
+Giz è finito su [1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+Giz ha fatto 1 e 3
 Giz è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 5 e 2 Turni in prigione: 3
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 3 e 1
-Giz è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Il giocatore Antonino ha pagato 75$ e ora ha 375$
+Il giocatore Giz ha pagato 20$ e ora ha 270$
 
-Antonino è uscito di prigione!
-Antonino ha fatto 4 e 1 ed è finito su un Imprevisto! La carta pescata è: 
-Paga 20$ per ogni casa in tuo possesso. 
-Il giocatore Antonino ha pagato 0$ e ora ha 375$
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 1
+Cocco è finito su [1m[38;5;215mP18[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 5 ed è finito su una Probabilità! La carta pescata è: 
+Vai a [1m[38;5;88mP36[0m
+Gigi è finito su [1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 2 e 3
+Antonino è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Antonino ha pagato 150$ e ora ha 125$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 5 e 5
+Alancia è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+Alancia ha fatto 1 e 5 ed è finito su una Probabilità! La carta pescata è: 
+Vai a P12. 
+Alancia è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Alancia ha pagato 80$ e ora ha 40$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 4
+Raimondo è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Raimondo ha pagato 150$ e ora ha 265$
 
  - - - - - Turno di Giz - - - - - 
-Giz ha fatto 3 e 2
+Giz ha fatto 1 e 1
+Giz è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Giz ha fatto 3 e 4
 Giz è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
-Il giocatore Giz ha pagato 150$ e ora ha 275$
+Il giocatore Giz ha pagato 20$ e ora ha 250$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 6
+Cocco è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Cocco ha fatto 6 e 2
+Cocco è finito su [1m[38;5;225mP28[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 5
+Gigi è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Gigi ha pagato 40$ e ora ha 310$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 5
+Antonino è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 6 e 2
+Alancia è finito su [1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 3
+Raimondo è finito su [1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Raimondo ha pagato 250$ e ora ha 55$
+
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 5 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Giz è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Giz ha pagato 60$ e ora ha 190$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 1 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 6 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Gigi è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Gigi ha pagato 60$ e ora ha 250$
 
  - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 5 e 5
-Antonino è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
-Il giocatore Antonino ha pagato 50$ e ora ha 325$
-
-Antonino ha fatto 2 e 4 ed è finito su una Probabilità! La carta pescata è: 
-Paga 100$ alla banca. 
-Il giocatore Antonino ha pagato 100$ e ora ha 425$
-
+Antonino è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+Antonino ha fatto 2 e 5
+Antonino è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 4 e 6 ed è finito su un Imprevisto! La carta pescata è: 
+Vai al via. 
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 3
+Raimondo è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+Raimondo ha fatto 5 e 6
+Raimondo è finito su [1m[34mP22[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
  - - - - - Turno di Giz - - - - - 
-Giz ha fatto 6 e 4
+Giz ha fatto 3 e 5 ed è finito su una Probabilità! La carta pescata è: 
+Vai a P12. 
 Giz è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 1 e 1
-Antonino è in prigione! Turni in prigione: 0
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 6 e 1 ed è finito su un Imprevisto! La carta pescata è: 
-Vai indietro di 3 caselle. 
-Giz è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 1 e 5 Turni in prigione: 1
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 5 e 2
-Giz è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
-Il giocatore Giz ha pagato 100$ e ora ha 375$
+Il giocatore Giz ha pagato 80$ e ora ha 110$
 
- ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Vai al via. 
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 5
+Gigi è finito su [1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Gigi ha pagato 100$ e ora ha 230$
 
-Mittente: Giz 
-Destinatario: Antonino
-Proposta: [1m[38;5;177mP1[0m 
-Richiesta: [1m[38;5;51mP5[0m
-~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~
  - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 1 e 1
-Antonino è uscito di prigione!
+Antonino ha fatto 3 e 5
+Il giocatore Antonino ha pagato 100$ e ora ha 45$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 5 e 1
+Alancia è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 2
+Raimondo è finito su [1m[38;5;221mP26[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 1 e 2
+Giz è finito su [1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Giz ha pagato 100$ e ora ha 10$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 1
+Cocco è finito su [1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 3
+Gigi è in prigione! Turni in prigione: 0
+ - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 2 e 1
-Antonino è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
-Il giocatore Antonino ha pagato 150$ e ora ha 275$
+Antonino è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 2 e 1
+Alancia è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Alancia ha pagato 40$ e ora ha 0$
 
-Grazie alla costruzione di case, la proprietà [1m[32mP9[0m riceve un bonus sull'affitto di 50, per un affitto totale di 130
-Grazie alla costruzione di case, la proprietà [1m[32mP9[0m riceve un bonus sull'affitto di 100, per un affitto totale di 180
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 5
+Raimondo è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
  - - - - - Turno di Giz - - - - - 
-Giz ha fatto 2 e 5
-Giz è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 180 - Prezzo case: 200
-Il giocatore Giz ha pagato 180$ e ora ha 195$
+Giz ha fatto 5 e 5
+Giz è in prigione! Turni in prigione: 0
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 2
+Cocco è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Cocco ha pagato 20$ e ora ha 490$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 3 e 1 Turni in prigione: 1
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 6
+Il giocatore Antonino ha pagato 100$ e ora ha 40$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 1 e 6
+Alancia è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Alancia ha pagato 60$ e ora ha 40$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 4
+Raimondo è finito su [1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+Il giocatore Raimondo ha pagato 550$ e ora ha 65$
+
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Lancio dei dadi: 3 e 1 Turni in prigione: 1
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Vai al via. 
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 4 e 2 Turni in prigione: 2
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 4
+Antonino è finito su [1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+Antonino ha fatto 6 e 5
+Antonino è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Antonino ha pagato 40$ e ora ha 200$
+
+ - - - - - Turno di Alancia - - - - - 
+Alancia ha fatto 6 e 1Il giocatore Alancia è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 1
+Raimondo è finito su [1m[30mNORDEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Lancio dei dadi: 3 e 2 Turni in prigione: 2
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 3
+Cocco è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 2 e 6 Turni in prigione: 3
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 2 e 3
+Antonino è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Antonino ha pagato 60$ e ora ha 140$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 5
+Il giocatore Raimondo ha pagato 100$ e ora ha 165$
+
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Lancio dei dadi: 1 e 2 Turni in prigione: 3
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Cocco è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Il giocatore Gigi ha pagato 75$ e ora ha 155$
+
+Gigi è uscito di prigione!
+Gigi ha fatto 3 e 3
+Gigi è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
+Gigi ha fatto 5 e 5
+Gigi è finito su [1m[30mNORDOVEST[0m, Prezzo: 200, Affitto: 50
+Gigi ha fatto 1 e 2
+Gigi è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 4
+Antonino è finito su [1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 4 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 100$. 
+ - - - - - Turno di Giz - - - - - 
+Giz è in prigione!
+Il giocatore Giz ha pagato 75$ e ora ha 85$
+
+Giz è uscito di prigione!
+Giz ha fatto 5 e 4
+Giz è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 6 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 1 e 4
+Gigi è finito su [1m[38;5;243mP31[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 5 e 5
+Antonino è finito su [1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+Antonino ha fatto 3 e 6
+Antonino è finito su [1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 4
+Raimondo è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Giz - - - - - 
+Giz ha fatto 5 e 5
+Giz è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+Giz ha fatto 3 e 1Il giocatore Giz è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 5
+Cocco è finito su [1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20
+Il giocatore Cocco ha pagato 150$ e ora ha 490$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 6 e 4
+Il giocatore Gigi ha pagato 100$ e ora ha 255$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 6
+Il giocatore Antonino ha pagato 100$ e ora ha 40$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 4
+Raimondo è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 3
+Cocco è finito su [1m[34mP23[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Il giocatore Cocco ha pagato 400$ e ora ha 90$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Gigi ha pagato 50$ e ora ha 205$
+
+Gigi ha fatto 3 e 6
+Gigi è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Gigi ha pagato 60$ e ora ha 145$
 
  - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 2 e 6
-Grazie alla costruzione di case, la proprietà [1m[32mP9[0m riceve un bonus sull'affitto di 150, per un affitto totale di 230
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 3 e 6
-Giz è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
-Il giocatore Giz ha pagato 20$ e ora ha 175$
+Antonino è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 4
+Il giocatore Raimondo ha pagato 100$ e ora ha 165$
 
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP5[0m riceve un bonus sull'affitto di 50, per un affitto totale di 110
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 5 e 4
-Antonino è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
-Il giocatore Antonino ha pagato 40$ e ora ha 635$
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. 
+Il giocatore Cocco ha pagato 0$ e ora ha 150$
 
-Grazie alla costruzione di case, la proprietà [1m[32mP8[0m riceve un bonus sull'affitto di 50, per un affitto totale di 130
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 4 e 6
-Giz è in prigione! Turni in prigione: 0
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP4[0m riceve un bonus sull'affitto di 50, per un affitto totale di 110
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 5 e 6
-Antonino è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
-Il giocatore Antonino ha pagato 200$ e ora ha 435$
-
-Grazie alla costruzione di case, la proprietà [1m[32mP7[0m riceve un bonus sull'affitto di 50, per un affitto totale di 130
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 2 e 3 Turni in prigione: 1
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP4[0m riceve un bonus sull'affitto di 100, per un affitto totale di 160
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 1 e 1 ed è finito su una Probabilità! La carta pescata è: 
-Guadagni 100$. 
-Antonino ha fatto 5 e 3
-Antonino è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 160 - Prezzo case: 150
-Il giocatore Antonino ha pagato 160$ e ora ha 375$
-
-Grazie alla costruzione di case, la proprietà [1m[32mP7[0m riceve un bonus sull'affitto di 100, per un affitto totale di 180
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 2 e 1 Turni in prigione: 2
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP4[0m riceve un bonus sull'affitto di 150, per un affitto totale di 210
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 4 e 3
-Antonino è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 180 - Prezzo case: 200
-Grazie alla costruzione di case, la proprietà [1m[32mP8[0m riceve un bonus sull'affitto di 100, per un affitto totale di 180
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 2 e 1 Turni in prigione: 3
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP6[0m riceve un bonus sull'affitto di 50, per un affitto totale di 110
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 3 e 1
-Antonino è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
-Il giocatore Antonino ha pagato 200$ e ora ha 375$
-
-Grazie alla costruzione di case, la proprietà [1m[32mP8[0m riceve un bonus sull'affitto di 150, per un affitto totale di 230
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Il giocatore Giz ha pagato 75$ e ora ha 500$
-
-Giz è uscito di prigione!
-Giz ha fatto 4 e 4
-Giz è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
-Il giocatore Giz ha pagato 80$ e ora ha 420$
-
-Giz ha fatto 5 e 3 ed è finito su un Imprevisto! La carta pescata è: 
-Vai al via. 
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP5[0m riceve un bonus sull'affitto di 100, per un affitto totale di 160
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP4[0m riceve un bonus sull'affitto di 200, per un affitto totale di 260
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 4 e 3
-Antonino è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
-Grazie alla costruzione di case, la proprietà [1m[32mP8[0m riceve un bonus sull'affitto di 200, per un affitto totale di 280
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 1 e 6
-Giz è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 260 - Prezzo case: 150
-Grazie alla costruzione di case, la proprietà [1m[38;5;51mP6[0m riceve un bonus sull'affitto di 100, per un affitto totale di 160
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 5 e 2
+Gigi è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
  - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 6 e 6
-Antonino è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 180 - Prezzo case: 200
-Antonino ha fatto 4 e 4 ed è finito su una Probabilità! La carta pescata è: 
-Vai a P12. 
-Antonino è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
-Il giocatore Antonino ha pagato 80$ e ora ha 575$
+Antonino è finito su [1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+Antonino ha fatto 4 e 3 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Antonino è in prigione! Turni in prigione: 0
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 5
+Raimondo è finito su [1m[34mP23[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Il giocatore Raimondo ha pagato 160$ e ora ha 5$
 
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 4
+Cocco è in prigione! Turni in prigione: 0
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 3 e 3 ed è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. 
+Il giocatore Gigi ha pagato 0$ e ora ha 145$
+
+Gigi ha fatto 5 e 5
+Gigi è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Gigi ha fatto 4 e 5
+Gigi è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 4 e 2 Turni in prigione: 1
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 4
+Raimondo è finito su [1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 3 e 3
+Cocco è uscito di prigione!
+Cocco ha fatto 6 e 4 ed è finito su una Probabilità! La carta pescata è: 
+Paga 50$ alla banca. 
+Il giocatore Cocco ha pagato 50$ e ora ha 260$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 4
+Gigi è finito su [1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 6 e 4 Turni in prigione: 2
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 6
+Raimondo è finito su [1m[38;5;88mP34[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 4
+Cocco è finito su [1m[38;5;51mP6[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Gigi è in prigione! Turni in prigione: 0
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 6 e 1 Turni in prigione: 3
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 4
+Raimondo è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Raimondo ha pagato 20$ e ora ha 185$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2
+Cocco è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 6 e 2 Turni in prigione: 1
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Il giocatore Antonino ha pagato 75$ e ora ha 165$
+
+Antonino è uscito di prigione!
+Antonino ha fatto 2 e 1
+Antonino è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Antonino ha pagato 60$ e ora ha 105$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 5
+Raimondo è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 6
+Cocco è finito su [1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Cocco ha pagato 250$ e ora ha 290$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 6 e 1 Turni in prigione: 2
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 5 e 6
+Antonino è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 3
+Raimondo è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 3 ed è finito su una Probabilità! La carta pescata è: 
+Paga 50$ alla banca. 
+Il giocatore Cocco ha pagato 50$ e ora ha 240$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Lancio dei dadi: 4 e 5 Turni in prigione: 3
+ - - - - - Turno di Antonino - - - - - 
 Antonino ha fatto 1 e 3
-Antonino è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
-Grazie alla costruzione di case, la proprietà [1m[32mP9[0m riceve un bonus sull'affitto di 200, per un affitto totale di 280
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 6 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Antonino è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 5
+Cocco è finito su [1m[34mP23[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Cocco ha fatto 2 e 2
+Cocco è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+Cocco ha fatto 5 e 6
+Il giocatore Cocco ha pagato 100$ e ora ha 140$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi è in prigione!
+Il giocatore Gigi ha pagato 75$ e ora ha 70$
+
+Gigi è uscito di prigione!
+Gigi ha fatto 6 e 3
+Gigi è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 2
+Antonino è finito su [1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 4
+Raimondo è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+Raimondo ha fatto 4 e 4
+Raimondo è finito su [1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Raimondo ha fatto 2 e 3
+Raimondo è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 1
+Cocco è finito su [1m[38;5;88mP34[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 5 e 3
+Gigi è finito su [1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 2
+Antonino è finito su [1m[34mP22[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 3
+Raimondo è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 6
+Cocco è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Cocco ha pagato 40$ e ora ha 300$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 4 e 4
+Gigi è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Gigi ha fatto 4 e 1
+Gigi è finito su [1m[34mP23[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Il giocatore Gigi ha pagato 160$ e ora ha 35$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 1
+Antonino è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 3
+Raimondo è in prigione! Turni in prigione: 0
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2
+Il giocatore Cocco ha pagato 100$ e ora ha 360$
+
+ - - - - - Turno di Gigi - - - - - 
+Gigi ha fatto 2 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ Il giocatore Gigi è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 6
+Antonino è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 4 e 3 Turni in prigione: 1
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 1 ed è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. 
+Il giocatore Cocco ha pagato 0$ e ora ha 360$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 6 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. 
+Il giocatore Antonino ha pagato 0$ e ora ha 105$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 6 e 3 Turni in prigione: 2
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 1 e 4 ed è finito su una Probabilità! La carta pescata è: 
+Paga 100$ alla banca. 
+Il giocatore Cocco ha pagato 100$ e ora ha 260$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 4
+Il giocatore Antonino ha pagato 100$ e ora ha 205$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 3 e 5 Turni in prigione: 3
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 4
+Cocco è finito su [1m[30mEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 5 e 6
+Antonino è in prigione! Turni in prigione: 0
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Il giocatore Raimondo ha pagato 75$ e ora ha 200$
+
+Raimondo è uscito di prigione!
+Raimondo ha fatto 1 e 2
+Raimondo è finito su [1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 1 e 2
+Cocco è finito su [1m[38;5;215mP18[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 6 e 3 Turni in prigione: 1
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 6
+Raimondo è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Raimondo ha pagato 20$ e ora ha 380$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 1
+Cocco è finito su [1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 5 e 6 Turni in prigione: 2
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 6
+Raimondo è in prigione! Turni in prigione: 0
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 6
+Cocco è finito su [1m[38;5;221mP26[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 6 e 1 Turni in prigione: 3
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 1 e 4 Turni in prigione: 1
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 2
+Cocco è finito su [1m[38;5;225mP28[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+Cocco ha fatto 6 e 5
+Cocco è finito su [1m[30mNORDEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Il giocatore Antonino ha pagato 75$ e ora ha 130$
+
+Antonino è uscito di prigione!
+Antonino ha fatto 2 e 1
+Antonino è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Antonino ha pagato 60$ e ora ha 70$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 3 e 4 Turni in prigione: 2
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 1
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 6 e 4
+Antonino è finito su [1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Antonino ha pagato 100$ e ora ha 70$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 6 e 5 Turni in prigione: 3
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 6
+Cocco è in prigione! Turni in prigione: 0
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 1
+Antonino è finito su [1m[38;5;215mP16[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Il giocatore Raimondo ha pagato 75$ e ora ha 405$
+
+Raimondo è uscito di prigione!
+Raimondo ha fatto 6 e 5
+Il giocatore Raimondo ha pagato 100$ e ora ha 305$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 6 e 5 Turni in prigione: 1
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 5 e 3
+Antonino è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Vai indietro di 3 caselle. 
+Raimondo è finito su [1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Raimondo ha pagato 100$ e ora ha 205$
+
+Raimondo ha fatto 5 e 1
+Raimondo è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 4 e 2 Turni in prigione: 2
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 1
+Antonino è finito su [1m[34mP22[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 4
+Raimondo è finito su [1m[38;5;13mP20[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 1 e 6 Turni in prigione: 3
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 5 e 1
+Antonino è finito su [1m[38;5;221mP26[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 3
+Raimondo è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Raimondo ha fatto 1 e 2
+Raimondo è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Il giocatore Cocco ha pagato 75$ e ora ha 565$
+
+Cocco è uscito di prigione!
+Cocco ha fatto 6 e 5
+Il giocatore Cocco ha pagato 100$ e ora ha 465$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 4
+Antonino è finito su [1m[38;5;6mGAS[0m, Prezzo: 150, Affitto: 20
+Antonino ha fatto 2 e 4 ed è finito su un Imprevisto! La carta pescata è: 
+Avanza fino alla Prigione più vicina. 
+Antonino è in prigione! Turni in prigione: 0
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 1
+Raimondo è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 5
+Cocco è in prigione! Turni in prigione: 0
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 1 e 2 Turni in prigione: 1
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 4
+Raimondo è finito su [1m[38;5;243mP32[0m - Prezzo: 550 - Affitto: 220 - Prezzo case: 600
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 2 e 6 Turni in prigione: 1
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 6 e 2 Turni in prigione: 2
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 1
+Raimondo è finito su [1m[30mNORDEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 6 e 6
+Cocco è uscito di prigione!
+Cocco ha fatto 1 e 3
+Cocco è finito su [1m[38;5;13mP21[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+Il giocatore Cocco ha pagato 350$ e ora ha 115$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Lancio dei dadi: 4 e 3 Turni in prigione: 3
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 4
+Il giocatore Raimondo ha pagato 100$ e ora ha 305$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 1 e 4
+Cocco è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Antonino - - - - - 
+Antonino è in prigione!
+Il giocatore Antonino ha pagato 75$ e ora ha 170$
+
+Antonino è uscito di prigione!
+Antonino ha fatto 4 e 2
+Antonino è finito su [1m[30mSUD[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 1
+Raimondo è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Raimondo ha pagato 40$ e ora ha 265$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 1
+Cocco è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 4 e 1
+Il giocatore Antonino ha pagato 100$ e ora ha 70$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 1
+Raimondo è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Raimondo ha pagato 150$ e ora ha 115$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 1 e 6
+Cocco è finito su [1m[38;5;225mP30[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 2
+Antonino è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 2
+Raimondo è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Raimondo ha pagato 60$ e ora ha 55$
+
+Raimondo ha fatto 6 e 5
+Raimondo è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 5 ed è finito su un Imprevisto! La carta pescata è: 
+Vai avanti di 3 caselle. 
+Cocco è finito su [1m[38;5;88mP35[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 3 e 4
+Antonino è finito su [1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20
+Il giocatore Antonino ha pagato 20$ e ora ha 50$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 5 ed è finito su una Probabilità! La carta pescata è: 
+Vai a [1m[38;5;88mP36[0m
+Raimondo è finito su [1m[38;5;88mP36[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2
+Cocco è finito su [1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 1 e 6
+Antonino è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 6
+Raimondo è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Raimondo ha pagato 40$ e ora ha 215$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 2
+Cocco è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore Cocco ha pagato 20$ e ora ha 455$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 2 e 5
+Antonino è finito su [1m[38;5;221mP26[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 5
+Raimondo è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 6
+Cocco è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Cocco ha pagato 200$ e ora ha 255$
+
+ - - - - - Turno di Antonino - - - - - 
+Antonino ha fatto 6 e 4Il giocatore Antonino è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 3
+Raimondo è finito su [1m[38;5;196mP14[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 3
+Cocco è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Paga 100$ alla banca. 
+Il giocatore Raimondo ha pagato 100$ e ora ha 135$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 1 e 3
+Cocco è in prigione! Turni in prigione: 0
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 1 ed è finito su un Imprevisto! La carta pescata è: 
 Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Raimondo ha pagato 150$ e ora ha 60$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 5 e 2 Turni in prigione: 1
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 3
+Raimondo è finito su [1m[38;5;221mP25[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 2 e 6 Turni in prigione: 2
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 5
+Raimondo è in prigione! Turni in prigione: 0
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 2 e 4 Turni in prigione: 3
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 5 e 3 Turni in prigione: 1
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Il giocatore Cocco ha pagato 75$ e ora ha 180$
+
+Cocco è uscito di prigione!
+Cocco ha fatto 3 e 3
+Cocco è finito su [1m[30mOVEST[0m, Prezzo: 200, Affitto: 50
+Cocco ha fatto 5 e 6
+Cocco è finito su [1m[38;5;225mP28[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo è in prigione!
+Lancio dei dadi: 3 e 3
+Raimondo è uscito di prigione!
+Raimondo ha fatto 4 e 4
+Raimondo è finito su [1m[38;5;88mP35[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+Raimondo ha fatto 5 e 5
+Raimondo è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Raimondo ha fatto 1 e 5
+Il giocatore Raimondo ha pagato 100$ e ora ha 160$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2
+Il giocatore Cocco ha pagato 100$ e ora ha 80$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 5
+Raimondo è finito su [1m[38;5;196mP13[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+Il giocatore Raimondo ha pagato 100$ e ora ha 60$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 6
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 2
+Raimondo è finito su [1m[30mEST[0m, Prezzo: 200, Affitto: 50
+Raimondo ha fatto 2 e 6
+Raimondo è finito su [1m[38;5;13mP19[0m - Prezzo: 350 - Affitto: 140 - Prezzo case: 400
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 4
+Cocco è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Cocco ha fatto 1 e 6
+Cocco è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 1
+Raimondo è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 1
+Cocco è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Cocco ha pagato 200$ e ora ha 180$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 2
+Raimondo è finito su [1m[38;5;221mP27[0m - Prezzo: 450 - Affitto: 180 - Prezzo case: 500
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 6
+Cocco è finito su [1m[38;5;215mP17[0m - Prezzo: 300 - Affitto: 120 - Prezzo case: 350
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 1
+Raimondo è finito su [1m[38;5;225mP29[0m - Prezzo: 500 - Affitto: 200 - Prezzo case: 550
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 6 ed è finito su un Imprevisto! La carta pescata è: 
+Paga 20$ per ogni casa in tuo possesso. 
+Il giocatore Cocco ha pagato 0$ e ora ha 180$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 6 ed è finito su un Imprevisto! La carta pescata è: 
+Vai al via. 
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 2 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 2 e 6
+Raimondo è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore Raimondo ha pagato 40$ e ora ha 20$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 5 e 6
+Cocco è finito su [1m[38;5;6mGAS[0m, Prezzo: 150, Affitto: 20
+Il giocatore Cocco ha pagato 150$ e ora ha 120$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 3 e 4
+Raimondo è finito su [1m[32mP8[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200
+Il giocatore Raimondo ha pagato 60$ e ora ha 85$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 6
+Cocco è finito su [1m[38;5;88mP34[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 6 ed è finito su una Probabilità! La carta pescata è: 
+Vai a P12. 
+Raimondo è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore Raimondo ha pagato 80$ e ora ha 5$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 2 e 5
+Cocco è finito su [1m[38;5;177mP2[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 1
+Il giocatore Raimondo ha pagato 100$ e ora ha 30$
+
+Raimondo ha fatto 1 e 3 ed è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Raimondo ha pagato 100$ e ora ha 205$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 6 e 3
+Cocco è in prigione! Turni in prigione: 0
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 4 e 2
+Raimondo è finito su [1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20
+Il giocatore Raimondo ha pagato 20$ e ora ha 185$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 6 e 2 Turni in prigione: 1
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 5 e 3
+Raimondo è finito su [1m[34mP22[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+ - - - - - Turno di Cocco - - - - - 
+Cocco è in prigione!
+Lancio dei dadi: 5 e 5
+Cocco è uscito di prigione!
+Cocco ha fatto 2 e 3 ed è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Cocco ha pagato 200$ e ora ha 280$
+
+Grazie alla costruzione di case, la proprietà [1m[38;5;208mP10[0m riceve un bonus sull'affitto di 50, per un affitto totale di 150
+Il giocatore Cocco ha pagato 250$ e ora ha 30$
+
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 1
+Raimondo è finito su [1m[34mP24[0m - Prezzo: 400 - Affitto: 160 - Prezzo case: 450
+Raimondo ha fatto 5 e 6 ed è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 3 e 6
+Cocco è finito su [1m[38;5;196mP15[0m - Prezzo: 250 - Affitto: 100 - Prezzo case: 300
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 6 e 4
+Raimondo è finito su [1m[38;5;88mP35[0m - Prezzo: 600 - Affitto: 240 - Prezzo case: 650
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 3
+Cocco è finito su [1m[38;5;6mLUCE[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 3
+Il giocatore Raimondo ha pagato 100$ e ora ha 335$
+
+ - - - - - Turno di Cocco - - - - - 
+Cocco ha fatto 4 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+Vai al via. 
+ - - - - - Turno di Raimondo - - - - - 
+Raimondo ha fatto 1 e 2
+Raimondo è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore Raimondo ha pagato 20$ e ora ha 315$

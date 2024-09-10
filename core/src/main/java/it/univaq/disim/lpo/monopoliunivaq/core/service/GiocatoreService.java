@@ -47,6 +47,6 @@ public interface GiocatoreService{
 	 * @param pRichiesta
 	 * @param gimpl
 	 */
-	public void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl);
+	public <T extends CaselleProprietà> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+			int sRichiesta, T pProposta, T pRichiesta, GiocoImpl gimpl);
 }

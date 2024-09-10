@@ -91,6 +91,7 @@ public class TabelloneSingleton implements Serializable{
 		for (int i = 0; i < corrispondenza.size(); i++) {
 			sb.append(String.format("%d=%s - ", i, corrispondenza.get(i)));
 		}
+		sb.delete(sb.length()-2, sb.length()-1);
 		sb.append("\n");
 		return sb.toString();
 	}

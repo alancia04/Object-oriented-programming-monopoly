@@ -31,7 +31,7 @@ public class ImprevistiImpl implements CasellaService {
 
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
-		TastieraSingleton.aggiornaLog(String.format(" ed è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
+		TastieraSingleton.aggiornaLog(" ed è finito su un Imprevisto! La carta pescata è: ");
 		int n = cartaPescata.nextInt(ListaImprevisti.values().length);
 		ListaImprevisti imprevisto = ListaImprevisti.values()[n];
 		
@@ -47,6 +47,11 @@ public class ImprevistiImpl implements CasellaService {
 		case AVANTI3:{
 			TastieraSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
 			g.setPosizione(g.getPosizione() + 3);
+			// Verifica se ha superato il Via
+			tab.getVia().setPosizioneArrivo(g.getPosizione());
+			ViaImpl vi = new ViaImpl();
+			vi.azioni(g, gimpl);
+			
 			ti.attivaCasella(g, gimpl);
 			break;
 		}
@@ -59,8 +64,9 @@ public class ImprevistiImpl implements CasellaService {
 		case VAIALVIA:{
 			TastieraSingleton.aggiornaLog("\nVai al via. ");
 			g.setPosizione(0);
-	        // Il metodo di controllo del Via viene richiamato a prescindere
-	        // nel metodo di Giocatore, se necessario
+			// Verifica se ha superato il Via
+			tab.getVia().setPosizioneArrivo(g.getPosizione());
+			ti.attivaCasella(g, gimpl);
 	        break;
 		}
 		case PAGAPEROGNICASA:{

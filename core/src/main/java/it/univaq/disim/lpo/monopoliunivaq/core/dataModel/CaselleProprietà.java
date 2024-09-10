@@ -34,4 +34,7 @@ public abstract class CaselleProprietà extends Casella {
 		acquistabile=b;
 	}
 
+	// Verrà overridato dalle sotto-classi
+	public abstract String getNomeColorato();
+
 }

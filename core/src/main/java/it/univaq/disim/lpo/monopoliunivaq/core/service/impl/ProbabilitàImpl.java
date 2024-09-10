@@ -1,11 +1,16 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.Map;
 import java.util.Random;
+import java.util.stream.Collectors;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 public class ProbabilitàImpl implements CasellaService{
 
@@ -28,7 +33,7 @@ public class ProbabilitàImpl implements CasellaService{
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreImpl gi=new GiocatoreImpl();
-		TastieraSingleton.aggiornaLog(String.format(" ed è finito su una Probabilità! La carta pescata è: ", g.getNome()));
+		TastieraSingleton.aggiornaLog(" ed è finito su una Probabilità! La carta pescata è: ");
 		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
 		ListaProbabilità probabilità = ListaProbabilità.values()[n];
 		
@@ -56,15 +61,21 @@ public class ProbabilitàImpl implements CasellaService{
 		}
 		case VAIAP12: {
 		    TastieraSingleton.aggiornaLog("\nVai a P12. ");
-            g.setPosizione(21); // Imposta la posizione del giocatore a 21
+		    Proprietà goal = tab.getListaProprietà().stream().filter(p -> p.getNome().equals(ListaProprietà.P12.name())).collect(Collectors.toList()).get(0);
+		    // Ottengo la posizione sul tabellone della proprietà P12
+		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
+		        if (entry.getValue().equals(goal)) {
+		        	g.setPosizione(entry.getKey());
+		        }
+		    }
             ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova ora
             break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
-			String ultimaProprietà=tab.getListaProprietà().get(tab.getListaProprietà().size()-1).getNome();
-			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà));
+			Proprietà ultimaProprietà = tab.getListaProprietà().get(tab.getListaProprietà().size()-1);
+			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà.getNomeColorato()));
 			int j=tab.getCorrispondenza().size()-1;
-			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà)))
+			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà.getNome())))
 				j--;
 			g.setPosizione(j);
 			ti.attivaCasella(g, gimpl);

@@ -10,6 +10,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
@@ -51,22 +52,15 @@ public class TabelloneImpl {
 		} else if (nomeCasella.equals(ListaCaselleAzioni.PRIGIONE.name())) {
 			casellaImpl = new PrigioniImpl();
 		} else {	// La casella è una CasellaProprietà
-			CasellaService casellaService = null;
-		    if (casella instanceof Stazioni) {
-		        casellaService = new StazioniImpl();
-		    } else if (casella instanceof Servizi) {
-		        casellaService = new ServiziImpl();
-		    } else if (casella instanceof Proprietà) {
-		        casellaService = new ProprietàImpl();
-		    }
-
-		    if (casellaService != null) {
-		        casellaService.azioni(g, gimpl);
+		    if (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.STAZIONE)) {
+		        casellaImpl = new StazioniImpl();
+		    } else if (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.SERVIZIO)) {
+		        casellaImpl = new ServiziImpl();
+		    } else { // if (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.PROPRIETà)) 
+		        casellaImpl = new ProprietàImpl();
 		    }
 		}
-		if (casellaImpl != null) {
 		casellaImpl.azioni(g, gimpl);
-		}
 	}
 
 	/**
