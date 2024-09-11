@@ -69,8 +69,6 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param g
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
-		// Rimuove il giocatore dalla lista
-		gimpl.getGioco().getGiocatori().remove(g);
 		g.getMyProprietà().forEach(p -> {
 			p.setAcquistabile(true);
 			p.setNumCase(0);
@@ -84,8 +82,6 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			st.setAcquistabile(true);
 			g.getMyStazioni().remove(st);
 		});
-		//g.setPortafoglio(-1); // Imposta il protafoglio del giocatore
-
 		// CONTROLL0
 		// if (!g.getMyProprietà().isEmpty() || !g.getMyServizi().isEmpty() ||
 		// !g.getMyStazioni().isEmpty())
@@ -93,8 +89,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		// VUOTA\u001B[0m");
 
 		TastieraSingleton.aggiornaLog(String.format(
-				"Il giocatore %s è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone",
+				"\nIl giocatore %s è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone",
 				g.getNome()));
+		
+		// Rimuove il giocatore dalla lista
+		gimpl.getGioco().getGiocatori().remove(g);
 	}
 
 	/**
@@ -152,14 +151,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 */
 	public void spostamento(Giocatore g, GiocoImpl gimpl) {
 		gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
-
 		// Verifica se il giocatore è in prigione
 		if (g.getInPrigione()) {
 			TabelloneImpl tip = new TabelloneImpl();
-			tip.attivaCasella(g, gimpl);
-			// Se è in prigione, esegue solo le mosse ma non si sposta
-			getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
-			return; // Interrompe l'esecuzione del metodo se il giocatore è in prigione
+			tip.attivaCasella(g, gimpl); // attiva il metodo azioni di prigione
+			return;
 		}
 
 		// Lancia i dadi
@@ -182,16 +178,19 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		if (!gimpl.getGioco().getGiocatori().contains(g)) {
 			return;
 		}
-
-		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) se
-		// non è in prigione e in bancarotta
-		if (controllaDadi(dado1, dado2) && !g.getInPrigione()) {
-			System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
-			spostamento(g, gimpl); // Rilancia i dadi
-		} else {
-			// Chiamata a mosseTurno solo se non ha già eseguito le mosse
-			getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
-		}
+		
+		// Controlla se il giocatore è in prigione
+        if (!g.getInPrigione() ) {
+    		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) e se
+    		// non è in bancarotta
+    		if (controllaDadi(dado1, dado2) && !gimpl.getGioco().getGiocatori().contains(g)) {
+    			System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
+    			spostamento(g, gimpl); // Rilancia i dadi
+    		} else {
+    			// Chiamata a mosseTurno solo se non ha già eseguito le mosse
+    			getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
+    		}
+        }
 	}
 
 	/**
@@ -212,18 +211,18 @@ public class GiocatoreImpl implements Dado, Operazioni {
 				// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
 				paga(g, proprietà.getPrezzoAcquisto(), gimpl);
 			} else if (scelta == 2) {
-				bancarotta(gimpl, g);
 				TastieraSingleton
 						.aggiornaLog(String.format("\nIl giocatore %s ha rinunciato e ha perso.", g.getNome()));
-				return;
+				bancarotta(gimpl, g);
+				return; // Termina l'esecuzione dopo la bancarotta
 			}
 		} else {
 			paga(g, proprietà.getPrezzoAcquisto(), gimpl);
 		}
-		if (g.getPortafoglio() == -1) {
-			// Contrassegna la proprietà come non più acquistabile
+		if (!gimpl.getGioco().getGiocatori().contains(g)) {
+			// Contrassegna la proprietà come acquistabile
 			proprietà.setAcquistabile(true);
-			// Aggiunge la proprietà alla collezione del giocatore
+			// Rimuove la proprietà dalla collezione del giocatore
 			aggiungiProprietà(g, proprietà, false);
 			return;
 		}
@@ -238,9 +237,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	public <T extends CaselleProprietà> void aggiungiProprietà(Giocatore g, T proprietà, boolean aggiungi) {
 
 		if (CaselleProprietàImpl.getTipoProprietà(proprietà.getNome()).equals(ListaCaselleProprietà.PROPRIETà)) {
-			if (aggiungi)
-				g.getMyProprietà().add((Proprietà) proprietà);
-			else
+			if (aggiungi) {
+				// Ordina le proprietà dopo averle aggiunte alla lista del giocatore
+	            g.getMyProprietà().sort(Comparator.comparingInt(Proprietà::getNumero));
+	            g.getMyProprietà().add((Proprietà) proprietà);
+			} else
 				g.getMyProprietà().remove((Proprietà) proprietà);
 		} else if (CaselleProprietàImpl.getTipoProprietà(proprietà.getNome()).equals(ListaCaselleProprietà.STAZIONE)) {
 			if (aggiungi)

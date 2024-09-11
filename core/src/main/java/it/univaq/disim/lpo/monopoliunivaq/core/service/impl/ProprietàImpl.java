@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.awt.Color;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -94,8 +95,10 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			if (!g.getMyProprietà().contains(proprietà)) {
 				Giocatore proprietario = gimpl.trovaProprietario(proprietà);
 				gi.paga(g, proprietà.getPrezzoPagamento(), gimpl);
-				gi.incassa(proprietario, proprietà.getPrezzoPagamento());
-				
+				// Controlla che sia il proprietario che l'ospite non stiano in bancarotta
+                if (gimpl.getGioco().getGiocatori().contains(proprietario) && gimpl.getGioco().getGiocatori().contains(g)) {
+                	gi.incassa(proprietario, proprietà.getPrezzoPagamento());
+                }
 			}
 		}
 	}
@@ -109,7 +112,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	 * @param p La proprietà su cui viene costruita la casa.
 	 */
 	public void casaAggiunta(Giocatore g, Proprietà p) {
-		// Controlla se il giocatore è virtuale
+		// Controlla se il giocatore è virtuale e che la proprietà abbia un massimo di 4 case
 		if (g.getIsVirtuale()) {
 			// Incrementa il numero di case della proprietà di 1
 			p.setNumCase(p.getNumCase() + 1);
@@ -134,14 +137,18 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoProprietàException, ProprietàCompletaException {
 		if (g.getMyProprietà().isEmpty())
 			throw new NoProprietàException("Non hai proprietà su cui costruire case!");
+		
+	    List<Proprietà> proprietàOrdinata = g.getMyProprietà().stream()
+	            .sorted(Comparator.comparingInt(Proprietà::getNumero)) // Ordina in base alla posizione della proprietà
+	            .collect(Collectors.toList());
 		// Usa uno stream per ottenere i nomi delle proprietà
-		List<String> list = g.getMyProprietà().stream().map(Proprietà::getNomeColorato) // Ottieni solo i nomi delle proprietà
+		List<String> list = proprietàOrdinata.stream().map(Proprietà::getNomeColorato) // Ottieni solo i nomi delle proprietà
 				.collect(Collectors.toList());
-
+		
 		// Scegli la proprietà su cui costruire casa
 		System.out.println("Su quale proprietà vuoi costruire una casa?");
 		int n = TastieraSingleton.inputMultiplo(list);
-		Proprietà proprietà = g.getMyProprietà().get(n);
+		Proprietà proprietà = proprietàOrdinata.get(n);
 
 		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le
 		// proprietà del gruppo

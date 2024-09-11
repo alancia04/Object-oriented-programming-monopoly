@@ -12,19 +12,25 @@ public class PrigioniImpl implements CasellaService{
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		GiocatoreImpl gi = new GiocatoreImpl();
-		g.setInPrigione(true);
+		g.setInPrigione(true); 
 		// Verifica se il giocatore è attualmente in prigione
 	    if (g.getInPrigione()) {
 	    	TastieraSingleton.aggiornaLog(String.format("\n%s è in prigione!", g.getNome()));
-	        
+	    	
 	        // Controlla se il giocatore può uscire dalla prigione
 	        boolean esce = controllaTurno(g, gimpl);
 	        if (esce) {
 	        	TastieraSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
-	        	esciPrigione(g);
+	        	esciPrigione(g); 
 	        	gi.spostamento(g, gimpl);
 	        } else {
-	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));
+	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	        	
+		        VirtualeImpl v = new VirtualeImpl();
+		        UmanoImpl u = new UmanoImpl();
+		        v.mosseTurno(g, gimpl);
+		        u.mosseTurno(g, gimpl);
+//		        Vorrei usarlo...
+//	        	gi.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
 	        }
 	    }
 	}
@@ -47,7 +53,6 @@ public class PrigioniImpl implements CasellaService{
 	 */
 	public boolean controllaTurno(Giocatore g, GiocoImpl gimpl) {
 		GiocatoreImpl gi = new GiocatoreImpl();
-		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 4) {
 			gi.paga(g, 75, gimpl);
@@ -61,7 +66,6 @@ public class PrigioniImpl implements CasellaService{
 		        TastieraSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d", primoLancio, secondoLancio));
 				// Verifica se i due lanci dei dadi sono uguali
 				if (gi.controllaDadi(primoLancio, secondoLancio)) {
-					esciPrigione(g); // Il giocatore esce dalla prigione
 					return true; 
 				}
 			}

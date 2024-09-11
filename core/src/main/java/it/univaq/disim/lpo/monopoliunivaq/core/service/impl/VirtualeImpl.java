@@ -39,6 +39,10 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
 		TastieraSingleton.cooldown();
 		
+		// CONTROLLO
+//		UmanoImpl u =new UmanoImpl();
+//		u.mosseTurno(g, gimpl);
+		
 		ProprietàImpl pI = new ProprietàImpl();
 		// Filtra le proprietà del giocatore per trovar quelle che:
 		// 1. Appartengono a terzine (gruppi di proprietà dello stesso colore)
@@ -56,20 +60,19 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				// Gestisce l'eccezione
 				System.out.println(e.getMessage());
 			}
-		} else if (g.getPortafoglio() >= 250) {
-			// Se ci sono terzine, scegli una proprietà casuale e aggiungi una casa
-			while (g.getPortafoglio() >= 250) {
-				for (int i=0; i<terzine.size(); i++) {
-					if (terzine.get(i).getNumCase() == 4) {
-						terzine.remove(i);
-					}
-				}
-				int scelta = new Random().nextInt(terzine.size());
-				pI.casaAggiunta(g, terzine.get(scelta));
-				GiocatoreImpl gI = new GiocatoreImpl();
-				gI.paga(g, terzine.get(scelta).getPrezzoCase(), gimpl);
-			}
-		}	
+			return;
+		}
+		// Se il portafoglio lo permette e il giocatore ha delle terzine	
+		while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {
+			// Rimuove dalle terzine le proprietà che posseggono il numero di case massime
+			terzine.removeIf(p -> p.getNumCase() ==4);		
+			
+			int scelta = new Random().nextInt(terzine.size());
+			// Aggiunge alle proprietà delle terzina una casa
+			pI.casaAggiunta(g, terzine.get(scelta));
+			GiocatoreImpl gI = new GiocatoreImpl();
+			gI.paga(g, terzine.get(scelta).getPrezzoCase(), gimpl);
+		}
 	}
 
 	/**
@@ -101,10 +104,12 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				ProprietàImpl pI = new ProprietàImpl();
 				List<Proprietà> terzine = g.getMyProprietà().stream()
 						.filter(p -> pI.controllaGruppo(g, p)).collect(Collectors.toList());
-				List <Proprietà> nonTerzine = g.getMyProprietà();
-				for (int i = 0; i<terzine.size(); i++) {
-					nonTerzine.remove(terzine.get(i));
-				}
+				
+				// Creato una nuova lista avente tutte le proprietà del giocatore, meno le terzine
+				List <Proprietà> nonTerzine = new ArrayList<>(g.getMyProprietà());
+				// removeAll rimuove dalla lista tutti gli elementi contenenti nella collezione "terzine"
+				nonTerzine.removeAll(terzine);
+					
 				if (nonTerzine.isEmpty()) {		// si hanno solo terzine
 					Random random = new Random();
 					List <Proprietà> zeroCase = g.getMyProprietà().stream()

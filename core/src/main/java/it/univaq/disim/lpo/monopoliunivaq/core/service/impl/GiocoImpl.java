@@ -146,7 +146,8 @@ public class GiocoImpl implements SalvataggioFile {
 	        int lancio2 = gi.lancioDadi();
 	        int lancioS = lancio1 + lancio2;
 	        System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
-
+	        
+            // inserisce in mappaLanci la value di lancioS 
 	        mappaLanci.computeIfAbsent(lancioS, k -> new ArrayList<>()).add(elem);
 	    });
 

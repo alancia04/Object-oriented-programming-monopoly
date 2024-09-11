@@ -154,7 +154,7 @@ public class TastieraSingleton {
 	}
 
 	public static void cooldown() {
-		System.out.println(" - Premi invio per continuare - ");
+		System.out.println("\n - Premi invio per continuare - ");
 		try {
 			System.in.read();
 		} catch (IOException e) {}

@@ -60,7 +60,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	            Giocatore proprietario = gimpl.trovaProprietario(stazioni);  // Trova il proprietario della stazione
 	            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl);  // Il giocatore paga
 	            // Controlla che sia il proprietario che l'ospite non stiano in bancarotta
-	            if (gimpl.trovaProprietario(stazioni).getPortafoglio() != -1 && g.getPortafoglio() != -1) {
+	            if (gimpl.getGioco().getGiocatori().contains(proprietario) && gimpl.getGioco().getGiocatori().contains(g)) {
 	            	gi.incassa(proprietario, stazioni.getPrezzoPagamento()); // Il proprietario incassa
 	            }
 	    	}
