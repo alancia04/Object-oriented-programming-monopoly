@@ -154,27 +154,29 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoProprietàException, ProprietàCompletaException {
 		if (g.getMyProprietà().isEmpty())
 			throw new NoProprietàException("Non hai proprietà su cui costruire case!");
-		
-	    List<Proprietà> proprietàOrdinata = g.getMyProprietà().stream()
-	            .sorted(Comparator.comparingInt(Proprietà::getNumero)) // Ordina in base alla posizione della proprietà
-	            .collect(Collectors.toList());
-		// Usa uno stream per ottenere i nomi delle proprietà
-		List<String> list = proprietàOrdinata.stream().map(Proprietà::getNomeColorato) // Ottieni solo i nomi delle proprietà
-				.collect(Collectors.toList());
-		
-		// Scegli la proprietà su cui costruire casa
-		System.out.println("Su quale proprietà vuoi costruire una casa?");
-		int n = TastieraSingleton.inputMultiplo(list);
-		Proprietà proprietà = proprietàOrdinata.get(n);
+		ProprietàImpl pI = new ProprietàImpl(); 
+		// Crea la lista di terzine
+		List<Proprietà> terzine = g.getMyProprietà().stream()
+				.filter(p -> pI.controllaGruppo(g, p)).collect(Collectors.toList());
+		// Rimuove quelle che hanno 4 case
+		List<Proprietà> terzineOrd = terzine.stream()
+			            .sorted(Comparator.comparingInt(Proprietà::getNumero))
+			            .collect(Collectors.toList());
 
-		// Chiama controlla gruppo per verificare che il giocatore possegga tutte le
-		// proprietà del gruppo
-		boolean possiedeTutteLeProprietà = controllaGruppo(g, proprietà);
+		
+		Proprietà proprietà = null;
+		
+		// Viene scelta la proprietà su cui costruire casa
+		if (terzineOrd.isEmpty()) {
+			System.out.println("Non hai alcuna terina su cui costruire una casa");
+			return;
+		} else {
+			System.out.println("Su quale proprietà vuoi costruire una casa?");
+			int n = TastieraSingleton.inputMultiplo(terzineOrd);
+			proprietà = terzineOrd.get(n);
+		}
+
 		try {
-			// Veriica se il giocatore posside tutte le proprietà del gruppo
-			if (!possiedeTutteLeProprietà)
-				throw new NoTerzinaException("Non hai la terzina di questa proprietà!");
-			// Controlla il numero di case sulla proprietà
 			if (proprietà.getNumCase() >= 4) {
 				throw new ProprietàCompletaException(
 						String.format("Hai già costruito il numero massimo di case su %s", proprietà.getNomeColorato()));
@@ -188,8 +190,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				casaAggiunta(g, proprietà);
 			}
 
-		} catch (NoTerzinaException | ProprietàCompletaException e) {
-			System.out.println(e.getMessage());
+		} catch ( ProprietàCompletaException e) {
 		}
 	}
 }
