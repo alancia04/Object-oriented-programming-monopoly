@@ -128,6 +128,23 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	}
 
 	/**
+	 * 
+	 * 
+	 * @param g
+	 * @param p
+	 */
+	public void casaRimossa(Giocatore g, Proprietà p) {
+		
+		// Decrementa il numero di case prima di calcolare il malus
+		int malus = p.getNumCase() * 50;
+		p.setPrezzoPagamento(p.getAffittoBase() + 20 + malus); 
+		
+		TastieraSingleton.aggiornaLog(String.format(
+				"\nA causa della rimozione di case, la proprietà %s riceve un malus sull'affitto di %d, per un affitto totale di %d",
+				p.getNomeColorato(), malus, p.getPrezzoPagamento()));
+	}
+			
+	/**
 	 * Metodo per costruire una casa sulla proprietà
 	 * 
 	 * @param g

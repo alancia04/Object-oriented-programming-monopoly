@@ -89,8 +89,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		// VUOTA\u001B[0m");
 
 		TastieraSingleton.aggiornaLog(String.format(
-				"\nIl giocatore %s è stato eliminato, e tutte le sue proprietà sono tornate disponibili sul tabellone",
-				g.getNome()));
+				"\nIl giocatore %s è stato eliminato !", g.getNome()));
 		
 		// Rimuove il giocatore dalla lista
 		gimpl.getGioco().getGiocatori().remove(g);
@@ -183,7 +182,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
         if (!g.getInPrigione() ) {
     		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) e se
     		// non è in bancarotta
-    		if (controllaDadi(dado1, dado2) && !gimpl.getGioco().getGiocatori().contains(g)) {
+    		if (controllaDadi(dado1, dado2) && gimpl.getGioco().getGiocatori().contains(g)) {
     			System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
     			spostamento(g, gimpl); // Rilancia i dadi
     		} else {

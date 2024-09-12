@@ -39,14 +39,9 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
 		TastieraSingleton.cooldown();
 		
-		// CONTROLLO
-//		UmanoImpl u =new UmanoImpl();
-//		u.mosseTurno(g, gimpl);
-		
 		ProprietàImpl pI = new ProprietàImpl();
-		// Filtra le proprietà del giocatore per trovar quelle che:
-		// 1. Appartengono a terzine (gruppi di proprietà dello stesso colore)
-		// 2. Non hanno già il numero massimo di case(4)
+		// Filtra le proprietà del giocatore per trovar quelle che appartengono
+		//a terzine (gruppi di proprietà dello stesso colore)		
 		List<Proprietà> terzine = g.getMyProprietà().stream()
 				.filter(p -> pI.controllaGruppo(g, p)).collect(Collectors.toList());
 
@@ -54,24 +49,25 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		// di case
 		if (terzine.isEmpty()) {
 			try {
-				// Proprone uno scambio agli altri giocatori
+				// Controlla se conviene proprone uno scambio agli altri giocatori
 				propostaScambio(g, gimpl);
 			} catch (NoProprietàException e) {
 				// Gestisce l'eccezione
 				System.out.println(e.getMessage());
 			}
 			return;
-		}
-		// Se il portafoglio lo permette e il giocatore ha delle terzine	
-		while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {
-			// Rimuove dalle terzine le proprietà che posseggono il numero di case massime
-			terzine.removeIf(p -> p.getNumCase() ==4);		
-			
-			int scelta = new Random().nextInt(terzine.size());
-			// Aggiunge alle proprietà delle terzina una casa
-			pI.casaAggiunta(g, terzine.get(scelta));
-			GiocatoreImpl gI = new GiocatoreImpl();
-			gI.paga(g, terzine.get(scelta).getPrezzoCase(), gimpl);
+		} else {
+			// Vengono rimosse le Proprietà con 4 case
+			terzine.removeIf(p -> p.getNumCase() == 4);
+			// Se il portafoglio lo permette e terzine non rimane vuota	
+			while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {	
+				terzine.removeIf(p -> p.getNumCase() == 4);
+				int scelta = new Random().nextInt(terzine.size());
+				// Aggiunge alle proprietà delle terzina una casa
+				pI.casaAggiunta(g, terzine.get(scelta));
+				GiocatoreImpl gI = new GiocatoreImpl();
+				gI.paga(g, terzine.get(scelta).getPrezzoCase(), gimpl);
+			}
 		}
 	}
 
@@ -141,6 +137,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 							g.getMyProprietà().remove(p);
 							gI.incassa(g, p.getPrezzoCase() / 2);
 							p.setNumCase(0);
+							pI.casaRimossa(g, p);
 							p.setAcquistabile(true);
 							
 						} else {	// 1 casa è vuoto
@@ -153,6 +150,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 								g.getMyProprietà().remove(p);
 								gI.incassa(g, p.getPrezzoCase() / 2);
 								p.setNumCase(1);
+								pI.casaRimossa(g, p);
 								p.setAcquistabile(true);
 								
 							} else {		// 2 case è vuoto
@@ -165,6 +163,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 									g.getMyProprietà().remove(p);
 									gI.incassa(g, p.getPrezzoCase() / 2);
 									p.setNumCase(2);
+									pI.casaRimossa(g, p);
 									p.setAcquistabile(true);
 									
 								} else {		// 3 case è vuoto quindi 4 non sarà vuoto
@@ -175,6 +174,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 									g.getMyProprietà().remove(p);
 									gI.incassa(g, p.getPrezzoCase() / 2);
 									p.setNumCase(3);
+									pI.casaRimossa(g, p);
 									p.setAcquistabile(true);
 								}
 								

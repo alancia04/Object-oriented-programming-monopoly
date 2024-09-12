@@ -97,7 +97,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException {
 		GiocatoreImpl gI = new GiocatoreImpl();
-		while (g.getPortafoglio() <= costo) {
+		while (g.getPortafoglio() < costo) {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
 				throw new NoProprietàException("Non hai proprietà da vendere!");
 			} else {
@@ -113,8 +113,8 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 								(p.getPrezzoAcquisto() / 2)));
 						mappa.put(cont++, p);
 					} else { // p.getNumCase > 0
-						System.out.println(String.format("%d: %s, ha delle case e riceverai %d$", cont,
-								p.getNomeColorato(), (p.getPrezzoCase() / 2)));
+						System.out.println(String.format("%d: %s, ha %d casa/e e riceverai %d$", cont,
+								p.getNomeColorato(), p.getNumCase(), (p.getPrezzoCase() / 2)));
 						mappa.put(cont++, p);
 					}
 				}
@@ -138,6 +138,8 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 
 					if ((proprietàOrdinate.get(n).getNumCase() >= 1)) {
 						proprietàOrdinate.get(n).setNumCase(proprietàOrdinate.get(n).getNumCase() - 1);
+						ProprietàImpl pI = new ProprietàImpl();
+						pI.casaRimossa(g, proprietàOrdinate.get(n));
 						gI.incassa(g, proprietàOrdinate.get(n).getPrezzoCase() / 2);
 
 					} else { // numCase == 0

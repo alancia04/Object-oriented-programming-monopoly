@@ -25,10 +25,12 @@ public class PrigioniImpl implements CasellaService{
 	        	gi.spostamento(g, gimpl);
 	        } else {
 	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	        	
-		        VirtualeImpl v = new VirtualeImpl();
-		        UmanoImpl u = new UmanoImpl();
-		        v.mosseTurno(g, gimpl);
-		        u.mosseTurno(g, gimpl);
+		        // VirtualeImpl v = new VirtualeImpl();
+		        // UmanoImpl u = new UmanoImpl();
+		        // v.mosseTurno(g, gimpl);
+		        // u.mosseTurno(g, gimpl);
+		        GiocatoreImpl gI = new GiocatoreImpl();
+		        gI.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
 //		        Vorrei usarlo...
 //	        	gi.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
 	        }
