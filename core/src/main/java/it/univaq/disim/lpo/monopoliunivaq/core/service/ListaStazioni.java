@@ -1,10 +1,9 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import java.awt.Color;
-import java.util.Arrays;
 
 /**
- * Lista dei nomi delle stazioni che possono essere presenti sul tabellone
+ * Lista delle Stazioni. 
  */
 public enum ListaStazioni{
 
@@ -20,25 +19,27 @@ public enum ListaStazioni{
 	private final Color color;
 	
 	/**
-     * Costruttore per l'enum ListaStazioni
+     * Costruttore dell'enum ListaStazioni.
      * 
-     * @param color
+     * @param color Colore associato alla stazione
      */
 	ListaStazioni(Color color) {
 		this.color = color;
 	}
 	
 	/**
-	 * Restituisce il colore associato alla stazione
-	 * @return
+	 * Restituisce il colore associato alla stazione.
+	 * 
+	 * @return Colore della stazione
 	 */
 	public Color getColor() {
 		return color;
 	}
 	
 	/**
-	 * Restituisce il codice ANSI per il colore della stazione
-	 * @return
+	 * Restituisce il codice ANSI per il colore della stazione.
+	 * 
+	 * @return  Codice ANSI del colore della stazione
 	 */
 	public String getAnsiColor() {
 		if (color.equals(Color.BLACK)) {
@@ -47,33 +48,5 @@ public enum ListaStazioni{
 			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
 		}
 	}
-	
-	/**
-     * Ottiene il colore associato alla stazione specificata.
-     * 
-     * @param nomeStazione Nome della stazione
-     * @return Colore associato alla stazione, oppure null se la stazione non esiste
-     */
-    public static Color getColorByNome(String nomeStazione) {
-        return Arrays.stream(ListaStazioni.values())
-                     .filter(stazione -> stazione.name().equalsIgnoreCase(nomeStazione))
-                     .map(ListaStazioni::getColor)
-                     .findFirst()
-                     .orElse(null);
-    }
-
-    /**
-     * Ottiene il codice ANSI associato alla stazione specificata.
-     * 
-     * @param nomeStazione Nome della stazione
-     * @return Codice ANSI per il colore della stazione, oppure reset se la stazione non esiste
-     */
-    public static String getAnsiColorByNome(String nomeStazione) {
-        return Arrays.stream(ListaStazioni.values())
-                     .filter(stazione -> stazione.name().equalsIgnoreCase(nomeStazione))
-                     .map(ListaStazioni::getAnsiColor)
-                     .findFirst()
-                     .orElse("\u001B[0m"); // Codice ANSI per il reset (nessun colore)
-    }
 }
 

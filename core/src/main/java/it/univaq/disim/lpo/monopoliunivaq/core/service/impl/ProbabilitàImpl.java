@@ -19,13 +19,19 @@ public class ProbabilitàImpl implements CasellaService{
 	 */
 	private Random cartaPescata;
 	
+	/**
+	 * Costruttore della classe
+	 * Inizializza l'oggetto Random per pescare le carte
+	 */
 	public ProbabilitàImpl() {
 		cartaPescata=new Random();
 	}
 
 	/**
-	 * Pesca casualmente una carta dal mazzo delle carte Probabilità e
-	 * la esegue
+	 * Pesca casualmente una carta dal mazzo delle Probabilità e la esegue
+	 * 
+	 * @param g Il giocatore che pesca la carta Probabilità
+	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
@@ -34,6 +40,8 @@ public class ProbabilitàImpl implements CasellaService{
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreImpl gi=new GiocatoreImpl();
 		TastieraSingleton.aggiornaLog(" ed è finito su una Probabilità! La carta pescata è: ");
+		
+		// Pesca una carta probabilità casuale
 		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
 		ListaProbabilità probabilità = ListaProbabilità.values()[n];
 		
@@ -62,13 +70,13 @@ public class ProbabilitàImpl implements CasellaService{
 		case VAIAP12: {
 		    TastieraSingleton.aggiornaLog("\nVai a P12. ");
 		    Proprietà goal = tab.getListaProprietà().stream().filter(p -> p.getNome().equals(ListaProprietà.P12.name())).collect(Collectors.toList()).get(0);
-		    // Ottengo la posizione sul tabellone della proprietà P12
+		    // Ottiene la posizione della proprietà sul tabellone
 		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
 		        if (entry.getValue().equals(goal)) {
 		        	g.setPosizione(entry.getKey());
 		        }
 		    }
-            ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova ora
+            ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova
             break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
@@ -77,8 +85,11 @@ public class ProbabilitàImpl implements CasellaService{
 			int j=tab.getCorrispondenza().size()-1;
 			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà.getNome())))
 				j--;
+			
+			// Imposta la posizone del giocatore sull'ultima proprietà
 			g.setPosizione(j);
 			ti.attivaCasella(g, gimpl);
+			break;
 		}
 		
 		

@@ -1,11 +1,13 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import java.awt.Color;
-import java.util.stream.Stream;
 
 /**
- * Lista dei nomi delle proprietà che possono essere presenti sul tabellone,
- * ogni terzina è identificata da un colore
+ * Lista delle Proprietà.
+ * <p>
+ * Ogni costante enum rappresenta una proprietà con un colore associato e un numero identificativo.
+ * </p>
+ * 
  */
 public enum ListaProprietà{
 		
@@ -51,10 +53,11 @@ public enum ListaProprietà{
 	private final Color color;
 	private final int numero;
 	
-	/**
-     * Costruttore per l'enum ListaProprietà
+    /**
+     * Costruttore per l'enum ListaProprietà.
      * 
-     * @param color
+     * @param color Colore associato alla proprietà
+     * @param numero Numero identificativo della proprietà
      */
 	ListaProprietà(Color color, int numero) {
 		this.color = color;
@@ -62,29 +65,27 @@ public enum ListaProprietà{
 	}
 	
 	/**
-	 * Restituisce il colore associato alla proprietà
-	 * @return
+	 * Restituisce il colore associato alla proprietà.
+	 * 
+	 * @return Colore della proprietà
 	 */
 	public Color getColor() {
 		return color;
 	}
 	
+	/**
+	 * Restituisce il numero  associato alla proprietà.
+	 * 
+	 * @return Numero della proprietà
+	 */
 	public int getNumero() {
 		return numero;
 	}
 	
-    // Metodo per ottenere il colore basato sul nome della proprietà
-    public static Color getColorByName(String nomeProprieta) {
-        return Stream.of(values())
-                     .filter(lp -> lp.name().equals(nomeProprieta))
-                     .map(ListaProprietà::getColor)
-                     .findFirst()
-                     .orElse(null);
-    }
-	
 	/**
-	 * Restituisce il codice ANSI per il colore della proprietà
-	 * @return
+	 * Restituisce il codice ANSI per il colore della proprietà.
+	 * 
+	 * @return Il codice ANSI per il colore della proprietà, oppure reset se il colore non è riconosciuto
 	 */
 	public String getAnsiColor() {
 		if (color.equals(Color.RED)) {

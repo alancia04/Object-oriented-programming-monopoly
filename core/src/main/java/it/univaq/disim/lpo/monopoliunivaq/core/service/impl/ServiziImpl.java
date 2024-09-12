@@ -10,56 +10,65 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 public class ServiziImpl implements CasellaService, CaselleProprietàService {
 
 	/**
-	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti Il prezzo base
-	 * aumenta di 50 per ogni servizio aggiuntiva oltre la prima
+	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore
+	 * Il prezzo base aumenta di 10 per ogni servizio aggiuntivo oltre il primo
 	 * 
-	 * @param g
+	 * @param g Il giocatore che possiede i servizi
+	 * @param servizio  Un esempio di servizio per ottenere il prezzo aggiornato
 	 */
 	@Override
 	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T servizio) {
 		int numeroServiziPosseduti = g.getMyServizi().size();
-		// 1 servizio: +0
-		int bonus = 10 * (numeroServiziPosseduti - 1); // 2 servizii: +10
-														// 3 servizi: +20
-														// ...
+		// Calcola il bonus in base al numero di servizi posseduti
+		// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20
+		int bonus = 10 * (numeroServiziPosseduti - 1); 
+		
+		//Aggiorna il prezzo di pagamento per ogni servizio posseduto
 		for (Servizi s : g.getMyServizi())
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
+		// Aggiorna il log
 		TastieraSingleton.aggiornaLog(String.format(
 				"Con una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
 				g.getMyServizi().size(), g.getNome(), bonus, servizio.getPrezzoPagamento()));
 	}
 	
+	/**
+	 * Gestisce le azioni quando un giocatore si trova su una casella "Servizi"
+	 * 
+	 * @param g Il gioctore che si trova sul servizio
+	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		TabelloneImpl ti =new TabelloneImpl();
-		// Recupera la stazione sulla casella basata sulla posizione
+		// Recupera il servizio sulla casella in cui si trova il giocatore
 	    Servizi servizio = (Servizi) ti.controllaPosizione(g, gimpl);
 	    TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), servizio));
 	    GiocatoreImpl gi = new GiocatoreImpl();
 	    
 	    if (servizio.getAcquistabile()) {  
-	        // Giocatore umano
+	        // Gestione per giocatore umano
 	        if (!g.getIsVirtuale()) {
-	            System.out.println("\nVuoi comprare il servizio? (1 = Sì, 2 = No)");
+	            System.out.println("\nVuoi comprare il servizio? \n1: Sì, 2: No");
 	            int scelta = TastieraSingleton.prendiInput(1, 2);
 
 	            if (scelta == 1) {
 	                gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);  
 	            }
 	        } else {
-	        	// Giocatore virtuale
-	        	// Se il giocatore virtuale ha almeno 2 servizi o ha
-				// abbastanza soldi, acquista
+	        	// Gestione per giocatore virtuale
+	        	// Se il giocatore virtuale ha almeno 2 servizi o abbastanza soldi, acquista
 	            if (g.getPortafoglio() >= 200 || (g.getMyServizi().size() >= 2 && g.getPortafoglio() >= servizio.getPrezzoAcquisto())) {
 	                gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);  
 	            }
 	        }
 	    } else {
-	    	// Pagamento dell'affitto
+	    	// Gestione dell'affitto se il giocatore non possiede il servizio
             if (!g.getMyServizi().contains(servizio)) {  
                 Giocatore proprietario = gimpl.trovaProprietario(servizio);  
                 gi.paga(g, servizio.getPrezzoPagamento(), gimpl);  
-                // Controlla che sia il proprietario che l'ospite non stiano in bancarotta
+                
+                // Verifica che nè il giocator nè il proprietario siano in bancarotta
                 if (gimpl.getGioco().getGiocatori().contains(proprietario) && gimpl.getGioco().getGiocatori().contains(g)) {
                 	gi.incassa(proprietario, servizio.getPrezzoPagamento());  
                 }

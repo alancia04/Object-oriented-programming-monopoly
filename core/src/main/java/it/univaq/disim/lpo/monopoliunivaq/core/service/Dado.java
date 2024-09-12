@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 /**
- * Interfaccia per i metodi legati ai dadi
+ * Interfaccia per i metodi legati ai dadi.
  */
 public interface Dado {
 	
@@ -10,11 +10,12 @@ public interface Dado {
 	 * @return Risultato del lancio
 	 */
 	public int lancioDadi();
+	
 	/**
 	 * Verifica se due lanci di dadi sono uguali
-	 * @param aPrimo lancio
-	 * @param bSecondo lancio
-	 * @return Vero se i due lanci sono uguali, Falso altrimenti
+	 * @param a Primo lancio
+	 * @param b Secondo lancio
+	 * @return True se i due lanci sono uguali, falso altrimenti
 	 */
 	public boolean controllaDadi(int a, int b);
 

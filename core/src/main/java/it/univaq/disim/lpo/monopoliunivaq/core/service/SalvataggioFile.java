@@ -1,29 +1,22 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import java.io.IOException;
-
 /**
- * Interfaccia con metodi per il salvataggio/caricamento di una partita
+ * Interfaccia che definisce i metodi per il salvataggio e il caricamento di una partita.
+ * <p>
+ * Questa interfaccia è utilizzata per gestire i dati di gioco,
+ * consentendo di salvare lo stato corrente della partita e di caricarne uno salvato in precedenza.
+ * </p>
+ * 
  */
 public interface SalvataggioFile {
 	
 	/**
-	 * Metodo per il salvataggio della partita in corso in un nuovo file
-	 * @param gVaribile Gioco da salvare in un file
-	 * @param fileNome del file in cui salvare la partita
-	 * @throws CloneNotSupportedException
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * Salva la partita in corso su un nuovo file
 	 */
 	public void salvaPartita();
+	
 	/**
-	 * Metodo per il caricamento di una partita salvata in un file esistemte
-	 * @param fileNome del file da caricare
-	 * @return Variabile Gioco contenente tutti i dati della partita
-	 * da caricare
-	 * @throws CloneNotSupportedException
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * Carica una partita di un file esistente
 	 */
 	public void caricaPartita();
 

@@ -4,7 +4,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
- * Interfaccia implementata da tutte le caselle del tabellone
+ * Interfaccia implementata da tutte le caselle del tabellone.
  */
 @FunctionalInterface
 public interface CasellaService {
@@ -12,8 +12,9 @@ public interface CasellaService {
 	/**
 	 * E' il metodo che svolge l'azione principale di una casella, quella
 	 * che avviene appena un giocatore la raggiunge
-	 * @param gGiocatore che è arrivato sulla casella
-	 * @param ti
+	 * 
+	 * @param g Giocatore che è arrivato sulla casella
+	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	public void azioni(Giocatore g, GiocoImpl gimpl);
 

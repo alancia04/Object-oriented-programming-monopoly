@@ -23,14 +23,14 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * 
 	 * @param g     Giocatore che deve pagare
 	 * @param costo Soldi da pagare
-	 * @return Vero se ha abbastanza soldi, Falso altrimenti
+	 * @return True se ha abbastanza soldi, false altrimenti
 	 */
 	public boolean controlloSoldi(Giocatore g, int costo) {
 		return (g.getPortafoglio() >= costo);
 	}
 
 	/**
-	 * Questo metodo stampa le Proprietà di un giocatore
+	 * Mostra al giocatore le sue caselle Proprietà
 	 * 
 	 * @param g Giocatore del quale verranno stampate le proprietà
 	 */
@@ -62,11 +62,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	}
 
 	/**
-	 * Questo metodo manda in bancarotta un giocatore eliminandolo dalla lista di
+	 * Manda in bancarotta un giocatore eliminandolo dalla lista di
 	 * giocatori e facendo tornare acquistabili le sue proprietà
 	 * 
-	 * @param gimpl
-	 * @param g
+	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @param g Giocatore che si trova in bancarotta
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
 		g.getMyProprietà().forEach(p -> {
@@ -96,7 +96,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	}
 
 	/**
-	 * Questo metodo permette di concludere lo scambio tra 2 giocatori
+	 * Permette di concludere lo scambio tra 2 giocatori
 	 * 
 	 * @param mod
 	 * @param mittente
@@ -145,8 +145,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * numero allora il giocatore può tirare nuovamente, altrimenti ha la
 	 * possibilità di decidere quale azione compiere prima di passare il turno
 	 * 
-	 * @param gGiocatore       di turno
-	 * @param tImplementazione del Tabellone
+	 * @param g Giocatore di turno
+	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	public void spostamento(Giocatore g, GiocoImpl gimpl) {
 		gimpl.getGioco().getTabellone().getVia().setPosizionePartenza(g.getPosizione());
@@ -199,7 +199,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * 
 	 * @param <T>
 	 * @param g
-	 * @param c
+	 * @param proprietà
 	 * @param gimpl
 	 */
 	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T proprietà, GiocoImpl gimpl) {
@@ -280,6 +280,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 	/**
 	 * Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero)
+	 * @param dado1
+	 * @param dado2
+	 * @return
 	 */
 	@Override
 	public boolean controllaDadi(int dado1, int dado2) {
@@ -291,6 +294,10 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	/**
 	 * Questo metodo permette ad un giocatore di pagare, ma se non ha abbastanza
 	 * soldi deve vendere delle proprietà
+	 * 
+	 * @param g
+	 * @param costo
+	 * @param gimpl
 	 */
 	@Override
 	public void paga(Giocatore g, int costo, GiocoImpl gimpl) {
@@ -315,6 +322,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 	/**
 	 * Questo metodo permette ad un giocatore di incassare soldi
+	 * 
+	 * @param g
+	 * @param guadagno
 	 */
 	@Override
 	public void incassa(Giocatore g, int guadagno) {

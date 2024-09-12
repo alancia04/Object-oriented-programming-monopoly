@@ -32,8 +32,8 @@ public class TabelloneImpl {
 	 * Richiama il metodo azioni della casella su cui il giocatore è appena finito
 	 * dopo uno spostamento
 	 * 
-	 * @param gGiocatore
-	 * @param tiImplementazione del Tabellone
+	 * @param g Giocatore
+	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	public void attivaCasella(Giocatore g, GiocoImpl gimpl) {
 	    Casella casella = controllaPosizione(g, gimpl);

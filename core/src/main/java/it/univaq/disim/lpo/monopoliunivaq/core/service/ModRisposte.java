@@ -1,9 +1,23 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
+/**
+ * Lista delle modalità di risposta.
+ */
 public enum ModRisposte {
 	
+    /**
+     * Modalità per accettare uno scambio.
+     */
 	ACCETTO,
+	
+    /**
+     * Modalità per rifiutare uno scambio.
+     */
 	RIFIUTO,
+	
+    /**
+     * Modalità per rilanciare uno scambio.
+     */
 	RILANCIO
 
 }

@@ -4,20 +4,34 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
- * Interfaccia con i metodi legati allo scambio di soldi
+ * Interfaccia che definisce i metodi legati allo scambio di denaro.
  */
 public interface Operazioni {
 	
 	/**
-	 * Metodo che fa pagare al giocatore g una quantità di soldi costoSoldi
-	 * @param gGiocatore che deve pagare
-	 * @param costoSoldi da pagare
+	 * Fa pagare una certa quantità di soldi al giocatore specificato.
+	 * <p>
+	 * Questo metodo sottrae una quantità di soldi dal saldo del giocatore
+	 * indicato. Se il giocatore non possiede abbastanza soldi o non ha
+	 * proprietà sufficienti per coprire il costo, viene lanciata un'eccezione
+	 * {@link NoProprietàException}.
+	 * </p>
+	 * 
+	 * @param g Il giocatore che deve effettuare il pagamento
+	 * @param costo L'importo da pagare
+	 * @param gimpl L'stanza di {@link GiocoImpl}
+	 * @throws NoProprietàException Se il giocatore non ha proprietà
 	 */
 	public void paga(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
+	
 	/**
-	 * Metodo che fa incassare al giocatore g una quantità di soldi costoSoldi
-	 * @param gGiocatore che deve incassare
-	 * @param costoSoldi da incassare
+	 * Fa incassare una certa quantità di soldi al giocatore specificato.
+	 * <p>
+	 * Questo metodo aggiunge una quantità di soldi al saldo del giocatore
+	 * indicato.
+	 * </p>
+	 * @param g Il giocatore che deve incassare il denaro
+	 * @param guadagno L'importo da incassare
 	 */
 	public void incassa(Giocatore g, int guadagno);
 

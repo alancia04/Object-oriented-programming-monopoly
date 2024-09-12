@@ -18,13 +18,20 @@ public class ImprevistiImpl implements CasellaService {
 	 * Variabile per la pescata casuale di una carta Imprevisto
 	 */
 	private Random cartaPescata;
-
+	
+	/**
+	 * Costruttore della classe
+	 * Inizializza l'oggetto Random per pescare le carte
+	 */
 	public ImprevistiImpl() {
 		cartaPescata = new Random();
 	}
 
 	/**
-	 * Pesca casualmente una carta dal mazzo delle carte Imprevisto e la esegue
+	 * Pesca una carta casuale dal mazzo degli Imprevisto e la esegue
+	 * 
+	 * @param g Il giocatore che pesca la carta Imprevisto
+	 * @param gimpl L'istanza di {@linkGiocoImpl}
 	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
@@ -32,6 +39,8 @@ public class ImprevistiImpl implements CasellaService {
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		TastieraSingleton.aggiornaLog(" ed è finito su un Imprevisto! La carta pescata è: ");
+		
+		// Pesca una carta imprevisto casuale
 		int n = cartaPescata.nextInt(ListaImprevisti.values().length);
 		ListaImprevisti imprevisto = ListaImprevisti.values()[n];
 		
@@ -87,12 +96,14 @@ public class ImprevistiImpl implements CasellaService {
                         .collect(Collectors.toList());
 				if (propLibere.size() == 0)
 					throw new NoProprietàException("\nNon ci sono proprietà libere, quindi incassi 100$");
-
+				
+				// Gestione per giocatore umano
 				if(!g.getIsVirtuale()) {
 					n = TastieraSingleton.inputMultiplo(propLibere);
 					gi.conseguenzaAcquistoProprietà(g, propLibere.get(n), gimpl);
 				}
 				else {
+					// Gestione per giocatore virtuale
 					ProprietàImpl pi = new ProprietàImpl();
 					for (int i = 0; i < g.getMyProprietà().size() - 1; i++) {
 						// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),

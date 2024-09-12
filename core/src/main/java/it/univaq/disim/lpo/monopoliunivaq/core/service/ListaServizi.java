@@ -1,10 +1,10 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import java.awt.Color;
-import java.util.Arrays;
+
 
 /**
- * Lista dei nomi dei servizi che possono essere presenti sul tabellone
+ * Lista dei Servizi.
  */
 public enum ListaServizi{
 	
@@ -17,9 +17,9 @@ public enum ListaServizi{
 	private final Color color;
 	
 	/**
-     * Costruttore per l'enum ListaServizi
+     * Costruttore per l'enum ListaServizi.
      * 
-     * @param color
+     * @param color Colore associato al servizio
      */
 	ListaServizi(Color color) {
 		this.color = color;
@@ -27,7 +27,8 @@ public enum ListaServizi{
 	
 	/**
 	 * Restituisce il colore associato al servizio
-	 * @return
+	 * 
+	 * @return Colore del servizio
 	 */
 	public Color getColor() {
 		return color;
@@ -35,7 +36,8 @@ public enum ListaServizi{
 	
 	/**
 	 * Restituisce il codice ANSI per il colore del servizio
-	 * @return
+	 * 
+	 * @return Il codice ANSI per il colore del servizio, oppure reset se il colore non è riconosciuto
 	 */
 	public String getAnsiColor() {
 		if (color.equals(new Color(37,109,123))) {
@@ -44,31 +46,4 @@ public enum ListaServizi{
 			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
 		}
 	}
-    /**
-     * Ottiene il colore associato al servizio specificato.
-     * 
-     * @param nomeServizio Nome del servizio
-     * @return Colore associato al servizio, oppure null se il servizio non esiste
-     */
-    public static Color getColorByNome(String nomeServizio) {
-        return Arrays.stream(ListaServizi.values())
-                     .filter(servizio -> servizio.name().equalsIgnoreCase(nomeServizio))
-                     .map(ListaServizi::getColor)
-                     .findFirst()
-                     .orElse(null);
-    }
-
-    /**
-     * Ottiene il codice ANSI associato al servizio specificato.
-     * 
-     * @param nomeServizio Nome del servizio
-     * @return Codice ANSI per il colore del servizio, oppure reset se il servizio non esiste
-     */
-    public static String getAnsiColorByNome(String nomeServizio) {
-        return Arrays.stream(ListaServizi.values())
-                     .filter(servizio -> servizio.name().equalsIgnoreCase(nomeServizio))
-                     .map(ListaServizi::getAnsiColor)
-                     .findFirst()
-                     .orElse("\u001B[0m"); // Codice ANSI per il reset (nessun colore)
-    }
 }

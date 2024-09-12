@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 /**
- * Lista delle carte Probabilità
+ * Lista delle carte Probabilità.
  */
 public enum ListaProbabilità {
 	

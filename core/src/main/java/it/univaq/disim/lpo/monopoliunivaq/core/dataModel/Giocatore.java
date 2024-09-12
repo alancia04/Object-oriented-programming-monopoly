@@ -3,7 +3,18 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Rappresenta un giocatore nel gioco MonopoliUnivaq.
+ * <p>
+ * Questa classe astratta gestisce le informazioni di base di un giocatore, inclusi il nome,
+ * il portafoglio, la posizione sul tabellone, lo stato di prigione e le proprietà possedute.
+ * </p>
+ * <p>
+ * La classe implementa {@link Serializable} per consentire 
+ * la serializzazione dello stato del giocatore
+ * </p>
+ * 
+ */
 @SuppressWarnings("serial") // Per serialVersionUID
 public abstract class Giocatore implements Serializable {
 
@@ -16,7 +27,13 @@ public abstract class Giocatore implements Serializable {
 	private List<Proprietà> myProprietà;
 	private List<Stazioni> myStazioni;
 	private List<Servizi> myServizi;
-
+	
+	/**
+	 * Costruisce un'istanza di Giocatore con il nome specificato e indica se il giocatore è virtuale.
+	 * 
+	 * @param n Il nome del giocatore.
+	 * @param v true se il giocatore è virtuale, false altrimenti.
+	 */
 	public Giocatore(String n, boolean v) {
 		nome = n;
 		posizione = 0;
@@ -28,59 +45,130 @@ public abstract class Giocatore implements Serializable {
 		myStazioni = new ArrayList<>();
 		myServizi = new ArrayList<>();
 	}
-
+	
+	/**
+	 * Restituisce il nome del giocatore.
+	 * 
+	 * @return Il nome del giocatore
+	 */
 	public String getNome() {
 		return nome;
 	}
-
+	
+	/**
+	 * Restituisce la posizione attuale del giocatore sul tabellone di gioco.
+	 * 
+	 * @return La posizione del giocatore
+	 */
 	public int getPosizione() {
 		return posizione;
 	}
 
+	/**
+	 * Imposta la posizione del giocatore sul tabellone di gioco.
+	 * 
+	 * @param p La nuova posizione del giocatore
+	 */
 	public void setPosizione(int p) {
 		posizione = p;
 	}
 
+	/**
+	 * Restituisce il saldo del portafoglio del giocatore.
+	 * 
+	 * @return Il saldo del portafoglio del giocatore
+	 */
 	public int getPortafoglio() {
 		return portafoglio;
 	}
 
+	/**
+	 * Imposta il saldo del portafoglio del giocatore.
+	 * 
+	 * @param p Il nuovo saldo del portafoglio del giocatore
+	 */
 	public void setPortafoglio(int p) {
 		portafoglio = p;
 	}
 
+	/**
+	 * Restituisce true se il giocatore è in prigione, false altrimenti.
+	 * 
+	 * @return True se il giocatore è in prigione, false altrimenti
+	 */
 	public boolean getInPrigione() {
 		return inPrigione;
 	}
 
+	/**
+	 * Imposta lo stato di prigionia del giocatore.
+	 * 
+	 * @param p true per mettere il giocatore in prigione, false per liberarlo
+	 * @return Il nuovo stato di prigionia del giocatore
+	 */
 	public boolean setInPrigione(boolean p) {
 		return inPrigione = p;
 	}
 
+	/**
+	 * Restituisce il numero dei turni del giocatore in prigione.
+	 * 
+	 * @return Il numero di turni in prigione
+	 */
 	public int getTurniInPrigione() {
 		return turniInPrigione;
 	}
 
+	/**
+	 * Imposta il numero dei turni del giocatore in prigione.
+	 * 
+	 * @param t Il nuovo numero di turni in prigione
+	 */
 	public void setTurniInPrigione(int t) {
 		turniInPrigione = t;
 	}
 
+	/**
+	 * Restituisce la lista delle proprietà possedute dal giocatore.
+	 * 
+	 * @return La lista delle proprietà
+	 */
 	public List<Proprietà> getMyProprietà() {
 		return myProprietà;
 	}
-
+	
+	/**
+	 * Restituisce la lista delle stazioni possedute dal giocatore.
+	 * 
+	 * @return La lista delle stazioni
+	 */
 	public List<Stazioni> getMyStazioni() {
 		return myStazioni;
 	}
-
+	
+	/**
+	 * Restituisce la lista dei servizi posseduti dal giocatore.
+	 * 
+	 * @return La lista dei servizi
+	 */
 	public List<Servizi> getMyServizi() {
 		return myServizi;
 	}
-
+	
+	/**
+	 * Restituisce true se il giocatore è virtuale, false altrimenti.
+	 * 
+	 * @return True se il giocatore è virtuale, false altrimenti.
+	 */
 	public boolean getIsVirtuale() {
 		return isVirtuale;
 	}
-
+	
+	/**
+	 * Restituisce una rappresentazione in formato stringa dello stato del giocatore.
+	 * 
+	 * @return Una stringa contenente il nome, il saldo del portafoglio e la posizione del giocatore
+	 */
 	@Override
 	public String toString() {
 		return String.format("Nome: %s - Soldi: %d - Posizione: %d", this.nome, this.portafoglio, this.posizione);

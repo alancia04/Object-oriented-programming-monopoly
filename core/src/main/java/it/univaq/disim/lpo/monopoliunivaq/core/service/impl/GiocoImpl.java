@@ -48,7 +48,6 @@ public class GiocoImpl implements SalvataggioFile {
 	 * lancio di dadi maggiore e viene creato il Tabellone di gioco in modo dinamico
 	 * in base al numero di giocatori
 	 * 
-	 * @param tabImplImplementazione del Tabellone
 	 */
 	public void iniziaPartita() {
 
@@ -106,8 +105,8 @@ public class GiocoImpl implements SalvataggioFile {
 	 * di inserire dei nomi su console, per quelli virtuali vengono presi dei nomi
 	 * da una enum preimpostata
 	 * 
-	 * @param nNumero di giocatori totale
-	 * @param vNumero di giocatori virtuali
+	 * @param n Numero di giocatori totale
+	 * @param v Numero di giocatori virtuali
 	 */
 	public void creaGiocatori(int n, int v) {
 
@@ -130,7 +129,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 * i giocatori alla pari devono ritirare i dadi fin quando non si può
 	 * determinare una classifica (il metodo viene richiamato in modo ricorsivo)
 	 * 
-	 * @param listaLista di giocatori da ordinare
+	 * @param lista Lista di giocatori da ordinare
 	 * @return Lista di giocatori ordinata
 	 */
 	public static List<Giocatore> ordinaGiocatori(List<Giocatore> lista) {
@@ -179,7 +178,6 @@ public class GiocoImpl implements SalvataggioFile {
 	 * selezionato il giocatore di turno in base alla classifica prima stilata,
 	 * allora toccherà a lui giocare il proprio turno
 	 * 
-	 * @param tabImplementazione del Tabellone
 	 */
 	public void gioco() {
 
@@ -208,9 +206,10 @@ public class GiocoImpl implements SalvataggioFile {
 	/**
 	 * Restituisce il nuovo giocatore di turno
 	 * 
-	 * @param gTurnoGiocatore che ha appena concluso il turno
-	 * @return Nuovo giocatore di turno
+	 * @param indice 
+	 * @return 
 	 */
+
 	public Giocatore passaggioTurno(int indice) {
 	    
 	    if(gioco.getGiocatori().contains(gioco.getGTurno()))

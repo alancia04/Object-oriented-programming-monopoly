@@ -4,14 +4,15 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 
 /**
  * Interfaccia usata per dare diverse implementazioni dell'attivazione
- * di una carta tramite lambda-expression
+ * di una carta tramite lambda-expression.
  */
 @FunctionalInterface
 public interface EseguiCarta {
 	
 	/**
 	 * Attiva la carta pescata
-	 * @param gGiocatore che ha pescato la carta
+	 * 
+	 * @param g Giocatore che ha pescato la carta
 	 */
 	public void eseguiCarta(Giocatore g);
 

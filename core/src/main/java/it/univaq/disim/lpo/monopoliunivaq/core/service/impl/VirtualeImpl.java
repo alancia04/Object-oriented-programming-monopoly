@@ -21,19 +21,19 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di decidere cosa fare dopo
 	 * aver lanciato i dadi
-	 * 
+	 * <p>
 	 * Il giocatore virtuale può scegliere di costruire case su proprietà se: 1.
 	 * Possiede tutte le proprietà di una terzina e 2. Non ha raggiunto il numero
 	 * massimo di case su nessuna delle sue proprietà.
-	 * 
+	 * </p>
+	 * <p>
 	 * Se il giocatore virtuale non possiede tutte le proprietà di una terzina o non
 	 * ha abbastanza denaro per costruire case, il metodo tenta di proporre uno
 	 * scambio.
+	 * </p>
 	 * 
-	 * @param g     Giocatore che sta eseguendo il turno. Deve essere un giocatore
-	 *              virtuale.
-	 * @param gimpl Istantanea del gioco in corso, necessaria per operazioni come il
-	 *              pagamento e la proposta di scambio
+	 * @param g     Giocatore virtuale che sta eseguendo il turno
+	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {

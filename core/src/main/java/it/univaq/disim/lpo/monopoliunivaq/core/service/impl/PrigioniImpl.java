@@ -8,12 +8,16 @@ public class PrigioniImpl implements CasellaService{
 	/**
 	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione"
 	 * Verifica se il giocatore è già in prigione e se può uscire
+	 * 
+	 * @param g Il giocatore che si trova sulla casella "Prigione"
+	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		g.setInPrigione(true); 
-		// Verifica se il giocatore è attualmente in prigione
+		
+		// Verifica se il giocatore è effettivamente in prigione
 	    if (g.getInPrigione()) {
 	    	TastieraSingleton.aggiornaLog(String.format("\n%s è in prigione!", g.getNome()));
 	    	
@@ -22,23 +26,17 @@ public class PrigioniImpl implements CasellaService{
 	        if (esce) {
 	        	TastieraSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
 	        	esciPrigione(g); 
-	        	gi.spostamento(g, gimpl);
+	        	gi.spostamento(g, gimpl); // Continua con il movimento del giocatore
 	        } else {
-	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	        	
-		        // VirtualeImpl v = new VirtualeImpl();
-		        // UmanoImpl u = new UmanoImpl();
-		        // v.mosseTurno(g, gimpl);
-		        // u.mosseTurno(g, gimpl);
-		        GiocatoreImpl gI = new GiocatoreImpl();
-		        gI.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
-//		        Vorrei usarlo...
-//	        	gi.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl);
+	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	 
+		        GiocatoreImpl.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl); // Gestisce le mosse del giocatore
 	        }
 	    }
 	}
 
 	/**
-	 * Gestisce l'uscita del giocatore dalla prigione, resettando il suo stato di prigione
+	 * Gestisce l'uscita del giocatore dalla prigione, ripristinando il suo stato
+	 * 
 	 * @param g
 	 */
 	public void esciPrigione(Giocatore g) {
@@ -49,28 +47,33 @@ public class PrigioniImpl implements CasellaService{
 	/**
 	 * Controlla se il giocatore può uscire dalla prigione
 	 * Il giocatore può uscire pagando una somma o lanciando i dadi
-	 * @param g
-	 * @param partita
-	 * @return
+	 * 
+	 * @param g Il giocatore che deve uscire dalla prigione
+	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
 	 */
 	public boolean controllaTurno(Giocatore g, GiocoImpl gimpl) {
 		GiocatoreImpl gi = new GiocatoreImpl();
+		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 4) {
 			gi.paga(g, 75, gimpl);
-			return true; // Il giocatore esce dalla prigione
+			return true;
 		} else {
-			if (g.getTurniInPrigione() > 0) {
+			// Turno 0 sicuro non esce
+			if (g.getTurniInPrigione() > 1) {
+				
 				// Il giocatore tenta di uscire lanciando i dadi
 				int primoLancio = gi.lancioDadi();
 				int secondoLancio = gi.lancioDadi();
-				// Mostra il risultato del lancio dei dadi
 		        TastieraSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d", primoLancio, secondoLancio));
+		        
 				// Verifica se i due lanci dei dadi sono uguali
 				if (gi.controllaDadi(primoLancio, secondoLancio)) {
-					return true; 
+					return true; // Il giocatore esce dalla prigione
 				}
 			}
+			
 			// Incrementa i turni in prigione se il giocatore non riesce ad uscire
 			g.setTurniInPrigione(g.getTurniInPrigione() + 1);
 			return false; // Il giocatore rimane in prigione
