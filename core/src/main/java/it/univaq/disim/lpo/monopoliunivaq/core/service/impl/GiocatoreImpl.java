@@ -41,21 +41,21 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		} else {
 			sb.append("\nQueste sono le tue Proprietà:");
 			g.getMyProprietà().stream().sorted(Comparator.comparingInt(Proprietà::getNumero))
-					.forEach(p -> sb.append(String.format("%s, ", p.getNomeColorato())));
+					.forEach(p -> sb.append(String.format("%s, ", p.getNome())));
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		}
 		if (g.getMyServizi().isEmpty()) {
 			sb.append("\nNon hai servizi");
 		} else {
 			System.out.println("\nQueste sono i tuoi Servizi:");
-			g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, ", s.getNomeColorato())));
+			g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		}
 		if (g.getMyStazioni().isEmpty()) {
 			sb.append("\nNon hai stazioni");
 		} else {
 			sb.append("\nQueste sono le tue Stazioni:");
-			g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, ", st.getNomeColorato())));
+			g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		}
 		System.out.println(sb);
@@ -235,14 +235,14 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 	public <T extends CaselleProprietà> void aggiungiProprietà(Giocatore g, T proprietà, boolean aggiungi) {
 
-		if (CaselleProprietàImpl.getTipoProprietà(proprietà.getNome()).equals(ListaCaselleProprietà.PROPRIETà)) {
+		if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.PROPRIETà)) {
 			if (aggiungi) {
 				// Ordina le proprietà dopo averle aggiunte alla lista del giocatore
 	            g.getMyProprietà().sort(Comparator.comparingInt(Proprietà::getNumero));
 	            g.getMyProprietà().add((Proprietà) proprietà);
 			} else
 				g.getMyProprietà().remove((Proprietà) proprietà);
-		} else if (CaselleProprietàImpl.getTipoProprietà(proprietà.getNome()).equals(ListaCaselleProprietà.STAZIONE)) {
+		} else if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.STAZIONE)) {
 			if (aggiungi)
 				g.getMyStazioni().add((Stazioni) proprietà);
 			else

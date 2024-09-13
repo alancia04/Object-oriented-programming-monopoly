@@ -9,7 +9,7 @@ import java.awt.Color;
  * </p>
  * 
  */
-public enum ListaProprietà{
+public enum ListaProprietà implements Colorato{
 		
 	// Associazione dei colori alle Proprietà
 	
@@ -69,17 +69,9 @@ public enum ListaProprietà{
 	 * 
 	 * @return Colore della proprietà
 	 */
+	@Override
 	public Color getColor() {
 		return color;
-	}
-	
-	/**
-	 * Restituisce il numero  associato alla proprietà.
-	 * 
-	 * @return Numero della proprietà
-	 */
-	public int getNumero() {
-		return numero;
 	}
 	
 	/**
@@ -87,6 +79,7 @@ public enum ListaProprietà{
 	 * 
 	 * @return Il codice ANSI per il colore della proprietà, oppure reset se il colore non è riconosciuto
 	 */
+	@Override
 	public String getAnsiColor() {
 		if (color.equals(Color.RED)) {
 			return "\u001b[1m\u001b[38;5;196m"; // Codice ANSI per il rosso
@@ -116,4 +109,15 @@ public enum ListaProprietà{
 			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
 		}
 	}
+	
+	/**
+	 * Restituisce il numero  associato alla proprietà.
+	 * 
+	 * @return Numero della proprietà
+	 */
+	@Override
+	public int getNumero() {
+		return numero;
+	}
+	
 }

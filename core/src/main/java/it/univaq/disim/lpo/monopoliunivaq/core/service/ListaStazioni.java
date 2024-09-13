@@ -5,26 +5,28 @@ import java.awt.Color;
 /**
  * Lista delle Stazioni. 
  */
-public enum ListaStazioni{
+public enum ListaStazioni implements Colorato{
 
 	// Associazione dei colori alle stazioni
 	
-	NORD(Color.BLACK),
-	SUD(Color.BLACK),
-	EST(Color.BLACK),
-	OVEST(Color.BLACK),
-	NORDOVEST(Color.BLACK),
-	NORDEST(Color.BLACK);
+	NORD(Color.BLACK, 1),
+	SUD(Color.BLACK, 2),
+	EST(Color.BLACK, 3),
+	OVEST(Color.BLACK, 4),
+	NORDOVEST(Color.BLACK, 5),
+	NORDEST(Color.BLACK, 6);
 	
 	private final Color color;
+	private final int numero;
 	
 	/**
      * Costruttore dell'enum ListaStazioni.
      * 
      * @param color Colore associato alla stazione
      */
-	ListaStazioni(Color color) {
+	ListaStazioni(Color color, int numero) {
 		this.color = color;
+		this.numero = numero;
 	}
 	
 	/**
@@ -32,6 +34,7 @@ public enum ListaStazioni{
 	 * 
 	 * @return Colore della stazione
 	 */
+	@Override
 	public Color getColor() {
 		return color;
 	}
@@ -41,6 +44,7 @@ public enum ListaStazioni{
 	 * 
 	 * @return  Codice ANSI del colore della stazione
 	 */
+	@Override
 	public String getAnsiColor() {
 		if (color.equals(Color.BLACK)) {
 			return "\u001b[1m\u001B[30m"; // Codice ANSI per il nero
@@ -48,5 +52,11 @@ public enum ListaStazioni{
 			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
 		}
 	}
+	
+	@Override
+	public int getNumero() {
+		return numero;
+	}
+	
 }
 

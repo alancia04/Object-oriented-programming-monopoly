@@ -51,7 +51,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				if (pr.getColor().equals(proprietà.getColor()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
 			TastieraSingleton
-					.aggiornaLog(String.format("%s ha completato la terzina di %s!", g.getNome(), proprietà.getNomeColorato()));
+					.aggiornaLog(String.format("%s ha completato la terzina di %s!", g.getNome(), proprietà.getNome()));
 			TastieraSingleton.aggiornaLog(String.format(
 					"Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d",
 					proprietà.getPrezzoPagamento()));
@@ -86,6 +86,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				int scelta = TastieraSingleton.prendiInput(1, 2);
 				if (scelta == 1) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+				}else { // if(scelta == 2)
+					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {
 				// Gestione per giocatore virtuale
@@ -95,12 +97,15 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				if (g.getPortafoglio() >= 300
 						|| (proprietàStessoColore.size() == 2 && g.getPortafoglio() >= proprietà.getPrezzoAcquisto())) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+				}else {
+					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
 				}
 			}
 		} else {
 			// Gestione dell'affitto se il giocatore non possiede la proprietà
 			if (!g.getMyProprietà().contains(proprietà)) {
 				Giocatore proprietario = gimpl.trovaProprietario(proprietà);
+				TastieraSingleton.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d", proprietario.getNome(), g.getNome(), proprietà.getPrezzoPagamento()));
 				gi.paga(g, proprietà.getPrezzoPagamento(), gimpl);
 				// Verifica che nè il giocatore nè il proprietario siano in bancarotta
                 if (gimpl.getGioco().getGiocatori().contains(proprietario) && gimpl.getGioco().getGiocatori().contains(g)) {
@@ -131,7 +136,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		// Aggiorna il log
 		TastieraSingleton.aggiornaLog(String.format(
 				"\nGrazie alla costruzione di case, la proprietà %s riceve un bonus sull'affitto di %d, per un affitto totale di %d",
-				p.getNomeColorato(), bonus, p.getPrezzoPagamento()));
+				p.getNome(), bonus, p.getPrezzoPagamento()));
 	}
 
 	/**
@@ -149,7 +154,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		// Aggiorna il log
 		TastieraSingleton.aggiornaLog(String.format(
 				"\nA causa della rimozione di case, la proprietà %s riceve un malus sull'affitto di %d, per un affitto totale di %d",
-				p.getNomeColorato(), malus, p.getPrezzoPagamento()));
+				p.getNome(), malus, p.getPrezzoPagamento()));
 	}
 			
 	/**
@@ -197,14 +202,14 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		try {
 			if (proprietà.getNumCase() >= 4) {
 				throw new ProprietàCompletaException(
-						String.format("Hai già costruito il numero massimo di case su %s", proprietà.getNomeColorato()));
+						String.format("Hai già costruito il numero massimo di case su %s", proprietà.getNome()));
 			} else {
 				// Incrementa il numero di case sulla proprietà
 				GiocatoreImpl gi = new GiocatoreImpl();
 				gi.paga(g, proprietà.getPrezzoCase(), gimpl);
 				proprietà.setNumCase(proprietà.getNumCase() + 1);
 				TastieraSingleton.aggiornaLog(String.format("%s ha costruito una casa su %s. Numero di case: %d",
-						g.getNome(), proprietà.getNomeColorato(), proprietà.getNumCase()));
+						g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
 				casaAggiunta(g, proprietà);
 			}
 

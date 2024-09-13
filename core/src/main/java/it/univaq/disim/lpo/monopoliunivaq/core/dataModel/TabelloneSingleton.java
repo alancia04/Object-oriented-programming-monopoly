@@ -155,14 +155,58 @@ public class TabelloneSingleton implements Serializable{
      */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
-		sb.append("Tabellone: ");
-		for (int i = 0; i < corrispondenza.size(); i++) {
-			sb.append(String.format("%d=%s - ", i, corrispondenza.get(i)));
+		int lunghezzaCella = 25; // Lunghezza di "Probabilità" +2 (1 spazio a sx, 1 spazio a dx)
+		int row = corrispondenza.size() / 4 + 1;
+		// Se il numero delle caselle è divisibile per 4, avrò un tabellone Quadrato,
+		// altrimenti è a forma di rettangolo con 1 colonna in più
+		int col = (corrispondenza.size() % 4 == 0) ? row : row + 1;
+
+		// Creazione della matrice
+		String[][] tabArray = new String[row][col];
+		int indice = 0;
+		// Lato superiore (da sinistra a destra)
+		for (int i = 0; i < col; i++) {
+			String nome = corrispondenza.get(indice++).getNome();
+			int spazi = (lunghezzaCella - nome.length()) / 2;
+			tabArray[0][i] = " ".repeat(spazi) + nome + " ".repeat(spazi);
 		}
-		sb.delete(sb.length()-2, sb.length()-1);
-		sb.append("\n");
+
+		// Lato destro (dall'alto verso il basso)
+		for (int i = 1; i < row; i++) {
+				String nome = corrispondenza.get(indice++).getNome();
+				int spazi = (lunghezzaCella - nome.length()) / 2;
+				tabArray[i][col - 1] = " ".repeat(spazi) + nome + " ".repeat(spazi);
+		}
+
+		// Lato inferiore (da destra a sinistra)
+		for (int i = col - 2; i >= 0; i--) {
+			String nome = corrispondenza.get(indice++).getNome();
+			int spazi = (lunghezzaCella - nome.length()) / 2;
+			tabArray[row - 1][i] = " ".repeat(spazi) + nome + " ".repeat(spazi);
+		}
+
+		// Lato sinistro (dal basso verso l'alto)
+		for (int i = row - 2; i > 0; i--) {
+				String nome = corrispondenza.get(indice++).getNome();
+				int spazi = (lunghezzaCella - nome.length()) / 2;
+				tabArray[i][0] = " ".repeat(spazi) + nome + " ".repeat(spazi);
+		}
+
+		StringBuilder sb = new StringBuilder();
+		sb.append("Tabellone: ----->\n");
+		for (int i = 0; i < row; i++) {
+			for (int j = 0; j < col; j++) {
+				if (tabArray[i][j] != null) {
+					sb.append(tabArray[i][j]);
+				} else {
+					sb.append(" ".repeat(lunghezzaCella)); // Celle vuote
+				}
+			}
+			sb.append("\n");
+		}
+
 		return sb.toString();
 	}
+
 
 }

@@ -36,7 +36,7 @@ public class TabelloneImpl {
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	public void attivaCasella(Giocatore g, GiocoImpl gimpl) {
-	    Casella casella = controllaPosizione(g, gimpl);
+		Casella casella = controllaPosizione(g, gimpl);
 	    String nomeCasella = casella.getNome();
 		CasellaService casellaImpl = null;
 		
@@ -52,15 +52,17 @@ public class TabelloneImpl {
 		} else if (nomeCasella.equals(ListaCaselleAzioni.PRIGIONE.name())) {
 			casellaImpl = new PrigioniImpl();
 		} else {	// La casella è una CasellaProprietà
-		    if (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.STAZIONE)) {
+			CaselleProprietà casellaP = (CaselleProprietà) casella;
+		    if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.STAZIONE)) {
 		        casellaImpl = new StazioniImpl();
-		    } else if (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.SERVIZIO)) {
+		    } else if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.SERVIZIO)) {
 		        casellaImpl = new ServiziImpl();
 		    } else { // if (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.PROPRIETà)) 
 		        casellaImpl = new ProprietàImpl();
 		    }
 		}
 		casellaImpl.azioni(g, gimpl);
+
 	}
 
 	/**
@@ -88,22 +90,23 @@ public class TabelloneImpl {
 					.add(creaProprietà(() -> new Proprietà(ListaProprietà.values()[cont - 1].name(),
 							TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore,
 							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore,
+							listaProprietà, 
 							TabelloneSingleton.PREZZO_CASA_COST
 									+ TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1),
-							listaProprietà, TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore)));
+							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore)));
 			// L'affitto base di una proprietà è il suo affitto iniziale
 		}
 
 		for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione
 			int cont = i;
 			tabellone.getListaStazioni().add(creaProprietà(() -> new Stazioni(ListaStazioni.values()[cont].name(),
-					TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
+					TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST, ListaStazioni.values()[cont])));
 		}
 
 		for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
 			int cont = i;
 			tabellone.getListaServizi().add(creaProprietà(() -> new Servizi(ListaServizi.values()[cont].name(),
-					TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
+					TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST, ListaServizi.values()[cont])));
 		}
 
 		// Costruzione tabellone
@@ -113,31 +116,37 @@ public class TabelloneImpl {
 		int iServizi = 0;
 		
 		tabellone.getCorrispondenza().put(indice++, tabellone.getVia());
+		
+		if(n % 2 == 0) // Per gestire la forma rettangolare del Tabellone (Numero di caselle tot sempre pari)
+			tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
 
-	    for (int i = 0; i < n; i++) {
-	        tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
-
+	    for (int i = 0; i < n; i++) { // Per ogni giocatore ripeto il set di Caselle
+	    	
 	        for (int j = 0; j < 3; j++) {
 	        	tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
 	        }
-
-	        tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
+	        
+	        tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
 
 	        tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioni++));
-
+	        
 	        for (int j = 0; j < 3; j++) {
 	        	tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
 	        }
-
-	        tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
+	        
+	        if(i % 2 == 0)
+	        	tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
+	        else
+	        	tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
 
 	        if (i % 2 == 0) {
 	        	tabellone.getCorrispondenza().put(indice++, tabellone.getListaServizi().get(iServizi++));
-
-	            tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
+	        	tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
 	        }
+	            
 	    }
 	}
+
 
 	/**
 	 * Metodo per la creazione delle proprietà

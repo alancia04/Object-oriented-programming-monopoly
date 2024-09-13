@@ -36,9 +36,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
-	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {
-		TastieraSingleton.cooldown();
-		
+	public void mosseTurno(Giocatore g, GiocoImpl gimpl) {		
 		ProprietàImpl pI = new ProprietàImpl();
 		// Filtra le proprietà del giocatore per trovar quelle che appartengono
 		// a terzine (gruppi di proprietà dello stesso colore)
@@ -57,6 +55,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				// Gestisce l'eccezione
 				System.out.println(e.getMessage());
 			}
+			TastieraSingleton.cooldown();
 			return;
 		} else {
 			// Se il portafoglio lo permette e terzine non rimane vuota	
@@ -71,6 +70,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				}
 			}
 		}
+		TastieraSingleton.cooldown();
 	}
 
 	/**
@@ -250,8 +250,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
 		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
 		sb.append(String.format("\nProposta: %s \nRichiesta: %s",
-				((sProposta == 0) ? pProposta.getNomeColorato() : sProposta + "$"),
-				((sRichiesta == 0) ? pRichiesta.getNomeColorato() : sRichiesta + "$")));
+				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
+				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());
 
 		GiocatoreImpl gI = new GiocatoreImpl();
@@ -271,7 +271,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			if ((sProposta - (pRichiesta.getPrezzoAcquisto() - 20)) >= 0) { 
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta.getNome()).equals(ListaCaselleProprietà.PROPRIETà)
+				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta).equals(ListaCaselleProprietà.PROPRIETà)
 						|| !pI.controllaGruppo(destinatario, (Proprietà) pRichiesta)) {
 					gI.risoluzioneScambio(ModScambi.VENDERE, destinatario, mittente, 0, sProposta, pRichiesta, null,
 							gimpl);
@@ -286,7 +286,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			if (pRichiesta.getPrezzoAcquisto() - pProposta.getPrezzoAcquisto() < 80) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta.getNome()).equals(ListaCaselleProprietà.PROPRIETà)
+				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta).equals(ListaCaselleProprietà.PROPRIETà)
 						|| !pI.controllaGruppo(destinatario, (Proprietà) pRichiesta)) {
 					gI.risoluzioneScambio(ModScambi.SCAMBIARE, mittente, destinatario, 0, 0, pProposta, pRichiesta,
 							gimpl);

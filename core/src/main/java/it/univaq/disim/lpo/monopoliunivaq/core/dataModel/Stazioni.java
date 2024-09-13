@@ -27,8 +27,8 @@ public class Stazioni extends CaselleProprietà {
      * @param pA Il prezzo di acquisto della stazione
      * @param pP Il prezzo di pagamento (affitto) della stazione
      */
-	public Stazioni(String s, int pA, int pP) {
-		super(s, pA, pP);
+	public Stazioni(String s, int pA, int pP, ListaStazioni ve) {
+		super(s, pA, pP, ve);
 	}
 	
 	/**
@@ -41,8 +41,8 @@ public class Stazioni extends CaselleProprietà {
      * @return Il nome della stazione colorato con il codice ANSI
      */
 	@Override
-	public String getNomeColorato() {
-		ListaStazioni stazioni = ListaStazioni.valueOf(getNome());
+	public String getNome() {
+		ListaStazioni stazioni = ListaStazioni.valueOf(super.getNome());
 		String coloreAnsi = stazioni.getAnsiColor();
 		String resetAnsi = "\u001B[0m";
 		return coloreAnsi + stazioni + resetAnsi;
@@ -59,7 +59,7 @@ public class Stazioni extends CaselleProprietà {
      */
 	@Override
 	public String toString() {
-		return getNomeColorato() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+		return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 }

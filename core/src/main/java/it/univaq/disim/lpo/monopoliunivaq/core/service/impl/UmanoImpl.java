@@ -109,24 +109,24 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 				proprietàOrdinate.sort((p1, p2) -> Integer.compare(p1.getNumero(), p2.getNumero()));
 				for (Proprietà p : proprietàOrdinate) {
 					if (p.getNumCase() == 0) {
-						System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, p.getNomeColorato(),
+						System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, p.getNome(),
 								(p.getPrezzoAcquisto() / 2)));
 						mappa.put(cont++, p);
 					} else { // p.getNumCase > 0
 						System.out.println(String.format("%d: %s, ha %d casa/e e riceverai %d$", cont,
-								p.getNomeColorato(), p.getNumCase(), (p.getPrezzoCase() / 2)));
+								p.getNome(), p.getNumCase(), (p.getPrezzoCase() / 2)));
 						mappa.put(cont++, p);
 					}
 				}
 				int casoProp = cont;
 				for (Servizi s : g.getMyServizi()) {
-					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, s.getNomeColorato(),
+					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, s.getNome(),
 							(s.getPrezzoAcquisto() / 2)));
 					mappa.put(cont++, s);
 				}
 				int casoServ = cont;
 				for (Stazioni s : g.getMyStazioni()) {
-					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, s.getNomeColorato(),
+					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, s.getNome(),
 							(s.getPrezzoAcquisto() / 2)));
 					mappa.put(cont++, s);
 				}
@@ -288,8 +288,8 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
 		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
 		sb.append(String.format("\nProposta: %s \nRichiesta: %s",
-				((sProposta == 0) ? pProposta.getNomeColorato() : sProposta + "$"),
-				((sRichiesta == 0) ? pRichiesta.getNomeColorato() : sRichiesta + "$")));
+				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
+				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());
 
 		System.out.println(String.format("\n%s, cosa vuoi fare?", destinatario.getNome()));
@@ -335,7 +335,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					gi.risoluzioneScambio(mod, mittente, destinatario, 0, 0, pProposta, pRichiesta, gimpl);
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println(String.format("Quale proprietà vuoi da %s in cambio di %s", mittente.getNome(),
-							pRichiesta.getNomeColorato()));
+							pRichiesta.getNome()));
 					List<CaselleProprietà> listaTot = new ArrayList<>();
 					listaTot.addAll(mittente.getMyProprietà());
 					listaTot.addAll(mittente.getMyStazioni());

@@ -39,7 +39,7 @@ public class ProbabilitàImpl implements CasellaService{
 		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreImpl gi=new GiocatoreImpl();
-		TastieraSingleton.aggiornaLog(" ed è finito su una Probabilità! La carta pescata è: ");
+		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
 		
 		// Pesca una carta probabilità casuale
 		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
@@ -68,20 +68,20 @@ public class ProbabilitàImpl implements CasellaService{
 			break;
 		}
 		case VAIAP12: {
-		    TastieraSingleton.aggiornaLog("\nVai a P12. ");
-		    Proprietà goal = tab.getListaProprietà().stream().filter(p -> p.getNome().equals(ListaProprietà.P12.name())).collect(Collectors.toList()).get(0);
-		    // Ottiene la posizione della proprietà sul tabellone
+			TastieraSingleton.aggiornaLog("\nVai a P12. ");
+		    Proprietà goal = tab.getListaProprietà().stream().filter(p -> p.getValEnum().equals(ListaProprietà.P12)).collect(Collectors.toList()).get(0);
+		    // Ottengo la posizione sul tabellone della proprietà P12
 		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
 		        if (entry.getValue().equals(goal)) {
 		        	g.setPosizione(entry.getKey());
 		        }
 		    }
-            ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova
+            ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova ora
             break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
 			Proprietà ultimaProprietà = tab.getListaProprietà().get(tab.getListaProprietà().size()-1);
-			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà.getNomeColorato()));
+			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà.getNome()));
 			int j=tab.getCorrispondenza().size()-1;
 			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà.getNome())))
 				j--;

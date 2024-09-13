@@ -1,5 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
+
 /**
  * Classe astratta che rappresenta una casella di proprietà nel MonopoliUnivaq.
  * <p>
@@ -19,6 +21,7 @@ public abstract class CaselleProprietà extends Casella {
 	private int prezzoAcquisto;
 	private int prezzoPagamento;
 	private boolean acquistabile;
+	private Colorato valEnum;
 	
 	/**
 	 * Costruisce una casella Proprietà con il nome, il prezzo di acquisto e il prezzo di pagamento.
@@ -27,12 +30,14 @@ public abstract class CaselleProprietà extends Casella {
 	 * @param pA Il prezzo di acquisto della casella
 	 * @param pP Il prezzo di pagamento della casella
 	 */
-	public CaselleProprietà(String s, int pA, int pP) {
+	public CaselleProprietà(String s, int pA, int pP, Colorato c) {
 		super(s);
 		prezzoAcquisto = pA;
 		prezzoPagamento = pP;
 		acquistabile = true;
+		valEnum = c;
 	}
+
 	
 	/**
 	 * Restituisce il prezzo di acquisto della casella.
@@ -79,12 +84,8 @@ public abstract class CaselleProprietà extends Casella {
 		acquistabile=b;
 	}
 
-	/**
-	 * Restituisce il nome colorato della casella Proprietà.
-	 * Questo metodo è astratto e sarà implementato dalle sottoclassi.
-	 * 
-	 * @return Il nome colorato della casella di proprietà
-	 */
-	public abstract String getNomeColorato();
+	public Colorato getValEnum() {
+		return valEnum;
+	}
 
 }

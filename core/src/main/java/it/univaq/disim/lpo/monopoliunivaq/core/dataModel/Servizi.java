@@ -27,8 +27,8 @@ public class Servizi extends CaselleProprietà {
 	 * @param pA Il prezzo di acquisto del servizio
 	 * @param pP Il prezzo di pagamento (affitto) del servizio
 	 */
-	public Servizi(String s, int pA, int pP) {
-		super(s,pA,pP);
+	public Servizi(String s, int pA, int pP, ListaServizi ve) {
+		super(s, pA, pP, ve);
 	}
 	
 	/**
@@ -41,8 +41,8 @@ public class Servizi extends CaselleProprietà {
 	 * @return Il nome del servizio colorato con il codice ANSI
 	 */
 	@Override
-	public String getNomeColorato() {
-		ListaServizi servizi = ListaServizi.valueOf(getNome());
+	public String getNome() {
+		ListaServizi servizi = ListaServizi.valueOf(super.getNome());
         String coloreAnsi = servizi.getAnsiColor();
         String resetAnsi = "\u001B[0m";
         return coloreAnsi + servizi + resetAnsi;
@@ -59,7 +59,7 @@ public class Servizi extends CaselleProprietà {
 	 */
 	@Override
 	public String toString() {
-        return getNomeColorato() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+        return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
 	}
 
 

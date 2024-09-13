@@ -54,18 +54,23 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 
 	            if (scelta == 1) {
 	                gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
-	            }
+	            }else { // if(scelta == 2)
+					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
+				}
 	        } else {
 	        	// Gestione per giocatore virtuale
 				// Se il giocatore virtuale ha almeno 2 stazioni o abbastanza soldi, acquista
 	        	if (g.getPortafoglio() >= 300 || (g.getMyStazioni().size() >= 2 && g.getPortafoglio() >= stazioni.getPrezzoAcquisto())) {
 	        		gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
-	        	}
+	        	}else {
+					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
+				}
 	        }
 	    } else {
 	    	// Gestione dell'affitto se il giocatore non possiede la stazione
 	    	if (!g.getMyStazioni().contains(stazioni)) {
 	            Giocatore proprietario = gimpl.trovaProprietario(stazioni); 
+	            TastieraSingleton.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d", proprietario.getNome(), g.getNome(), stazioni.getPrezzoPagamento()));
 	            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl); 
 	            
 	            // Verifica che nè il giocator nè il proprietario siano in bancarotta
