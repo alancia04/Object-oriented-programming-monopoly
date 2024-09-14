@@ -6,6 +6,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class StazioniImpl implements CasellaService, CaselleProprietàService {
 
@@ -71,13 +72,17 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	    	if (!g.getMyStazioni().contains(stazioni)) {
 	            Giocatore proprietario = gimpl.trovaProprietario(stazioni); 
 	            TastieraSingleton.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d", proprietario.getNome(), g.getNome(), stazioni.getPrezzoPagamento()));
-	            gi.paga(g, stazioni.getPrezzoPagamento(), gimpl); 
+	            try {
+					gi.paga(g, stazioni.getPrezzoPagamento(), gimpl, false);
+				} catch (SoldiInsufficientiException e) {} 
 	            
 	            // Verifica che nè il giocator nè il proprietario siano in bancarotta
 	            if (gimpl.getGioco().getGiocatori().contains(proprietario) && gimpl.getGioco().getGiocatori().contains(g)) {
 	            	gi.incassa(proprietario, stazioni.getPrezzoPagamento()); 
 	            }
-	    	}
+	    	}else {
+				System.out.println("La stazione è già in tuo possesso");
+			}
 	    }
 	}
 }

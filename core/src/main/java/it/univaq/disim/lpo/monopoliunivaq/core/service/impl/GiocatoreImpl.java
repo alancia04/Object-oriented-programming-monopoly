@@ -8,12 +8,14 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Operazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class GiocatoreImpl implements Dado, Operazioni {
 
@@ -114,7 +116,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			// mittente cede pProposta, incassa sRichiesta
 			// destinatario prende pProposta, paga sRichiesta
 			incassa(mittente, sRichiesta);
-			paga(destinatario, sRichiesta, gimpl);
+			try {
+				paga(destinatario, sRichiesta, gimpl, false);
+			} catch (SoldiInsufficientiException e) {}
 
 			aggiungiProprietà(mittente, pProposta, false);
 			aggiungiProprietà(destinatario, pProposta, true);
@@ -122,7 +126,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			// mittente prende pRichiesta, paga sProposta
 			// destinatario cede pRichiesta, incassa sProposta
 			incassa(destinatario, sProposta);
-			paga(mittente, sProposta, gimpl);
+			try {
+				paga(mittente, sProposta, gimpl, false);
+			} catch (SoldiInsufficientiException e) {}
 
 			aggiungiProprietà(mittente, pRichiesta, true);
 			aggiungiProprietà(destinatario, pRichiesta, false);
@@ -208,7 +214,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			int scelta = TastieraSingleton.prendiInput(1, 2); // Metodo che legge l'input del giocatore
 			if (scelta == 1) {
 				// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
-				paga(g, proprietà.getPrezzoAcquisto(), gimpl);
+				try {
+					paga(g, proprietà.getPrezzoAcquisto(), gimpl, true);
+				} catch (SoldiInsufficientiException e) {
+					return;
+				}
 			} else if (scelta == 2) {
 				TastieraSingleton
 						.aggiornaLog(String.format("\nIl giocatore %s ha rinunciato e ha perso.", g.getNome()));
@@ -216,7 +226,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 				return; // Termina l'esecuzione dopo la bancarotta
 			}
 		} else {
-			paga(g, proprietà.getPrezzoAcquisto(), gimpl);
+			try {
+				paga(g, proprietà.getPrezzoAcquisto(), gimpl, true);
+			} catch (SoldiInsufficientiException e) {}
 		}
 		if (!gimpl.getGioco().getGiocatori().contains(g)) {
 			// Contrassegna la proprietà come acquistabile
@@ -234,28 +246,38 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	}
 
 	public <T extends CaselleProprietà> void aggiungiProprietà(Giocatore g, T proprietà, boolean aggiungi) {
-
+		CaselleProprietàService impl = null;
+		
 		if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.PROPRIETà)) {
 			if (aggiungi) {
-				// Ordina le proprietà dopo averle aggiunte alla lista del giocatore
-	            g.getMyProprietà().sort(Comparator.comparingInt(Proprietà::getNumero));
 	            g.getMyProprietà().add((Proprietà) proprietà);
-			} else
+	         // Ordina le proprietà dopo averle aggiunte alla lista del giocatore
+	            g.getMyProprietà().sort(Comparator.comparingInt(Proprietà::getNumero));
+			} else {
 				g.getMyProprietà().remove((Proprietà) proprietà);
+			}
+			impl = new ProprietàImpl();
 		} else if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.STAZIONE)) {
-			if (aggiungi)
+			if (aggiungi) {
 				g.getMyStazioni().add((Stazioni) proprietà);
-			else
+			}
+			else {
 				g.getMyStazioni().remove((Stazioni) proprietà);
+			}
+			impl = new StazioniImpl();
 		} else { // if
 					// (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.SERVIZI))
 					// {
-			if (aggiungi)
+			if (aggiungi) {
 				g.getMyServizi().add((Servizi) proprietà);
-			else
+			}
+			else {
 				g.getMyServizi().remove((Servizi) proprietà);
+			}
+			impl = new ServiziImpl();
 		}
-
+		TastieraSingleton.aggiornaLog((aggiungi) ? String.format("\n%s ora possiede %s", g.getNome(), proprietà.getNome()) : String.format("%s non possiede più %s", g.getNome(), proprietà.getNome()));
+		impl.aggiornaPrezzo(g, proprietà);
 	}
 
 	/**
@@ -293,20 +315,29 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 	/**
 	 * Questo metodo permette ad un giocatore di pagare, ma se non ha abbastanza
-	 * soldi deve vendere delle proprietà
+	 * soldi deve vendere delle proprietà (se disdire == true, pui rinunciare a pagare)
 	 * 
 	 * @param g
 	 * @param costo
 	 * @param gimpl
 	 */
 	@Override
-	public void paga(Giocatore g, int costo, GiocoImpl gimpl) {
+	public void paga(Giocatore g, int costo, GiocoImpl gimpl, boolean disdire) throws SoldiInsufficientiException{
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
 			TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d$ e ora ha %d$\n", g.getNome(),
 					costo, g.getPortafoglio()));
 		} else {
-			System.out.println(String.format(
+			if(disdire && !g.getIsVirtuale()) {
+				System.out.println("\nNon hai abbastanza soldi per pagare."
+						+ "\n0: Pago vendendo le mie proprietà"
+						+ "\n1: Rinuncio");
+				int n = TastieraSingleton.prendiInput(0, 1);
+				if(n == 1) {
+					throw new SoldiInsufficientiException(String.format("%s ha rinunciato a pagare", g.getNome()));
+				} // else if(n == 0) vai avanti
+			}
+			TastieraSingleton.aggiornaLog(String.format(
 					"\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa",
 					g.getNome()));
 			System.out.println(
@@ -329,7 +360,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		System.out.println(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno,
+		TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno,
 				g.getPortafoglio()));
 	}
 }

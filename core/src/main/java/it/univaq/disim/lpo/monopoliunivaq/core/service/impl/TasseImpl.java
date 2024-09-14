@@ -2,6 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class TasseImpl implements CasellaService {
 
@@ -18,6 +19,8 @@ public class TasseImpl implements CasellaService {
 		
 		System.out.println(String.format("\nIl giocatore %s è finito sulla tassa" , g.getNome()));
 		// Detrarre l'importo della tassa dal denaro del giocatore
-		gi.paga(g, importoTassa, gimpl);
+		try {
+			gi.paga(g, importoTassa, gimpl, false);
+		} catch (SoldiInsufficientiException e) {}
 	}
 }

@@ -6,6 +6,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class ServiziImpl implements CasellaService, CaselleProprietàService {
 
@@ -68,6 +69,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 				}
 			}
 		} else {
+			// Gestione dell'affitto se il giocatore non possiede la stazione
 			if (!g.getMyServizi().contains(servizio)) {
 				Giocatore proprietario = gimpl.trovaProprietario(servizio);
 				TastieraSingleton.aggiornaLog(
@@ -76,12 +78,16 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 				int molt = gi.lancioDadi();
 				System.out.println(String.format("%s ha tirato il dado ed è uscito %d: l'affitto è di %d", g.getNome(),
 						molt, molt * servizio.getPrezzoPagamento()));
-				gi.paga(g, molt * servizio.getPrezzoPagamento(), gimpl);
+				try {
+					gi.paga(g, molt * servizio.getPrezzoPagamento(), gimpl, false);
+				} catch (SoldiInsufficientiException e) {}
 				// Controlla che sia il proprietario che l'ospite non stiano in bancarotta
 				if (gimpl.getGioco().getGiocatori().contains(proprietario)
 						&& gimpl.getGioco().getGiocatori().contains(g)) {
 					gi.incassa(proprietario, servizio.getPrezzoPagamento());
 				}
+			}else {
+				System.out.println("Il servizio è già in tuo possesso");
 			}
 		}
 	}

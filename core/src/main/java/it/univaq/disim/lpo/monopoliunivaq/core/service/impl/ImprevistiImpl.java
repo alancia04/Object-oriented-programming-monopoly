@@ -11,6 +11,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaImprevisti;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class ImprevistiImpl implements CasellaService {
 
@@ -55,8 +56,9 @@ public class ImprevistiImpl implements CasellaService {
 		}
 		case AVANTI3:{
 			TastieraSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
-			g.setPosizione(g.getPosizione() + 3);
 			// Verifica se ha superato il Via
+			tab.getVia().setPosizionePartenza(g.getPosizione());
+			g.setPosizione(g.getPosizione() + 3);
 			tab.getVia().setPosizioneArrivo(g.getPosizione());
 			ViaImpl vi = new ViaImpl();
 			vi.azioni(g, gimpl);
@@ -87,7 +89,9 @@ public class ImprevistiImpl implements CasellaService {
 			for (Proprietà p : g.getMyProprietà())
 				n += p.getNumCase();
 			GiocatoreImpl gi= new GiocatoreImpl();
-			gi.paga(g, n * 20, gimpl);
+			try {
+				gi.paga(g, n * 20, gimpl, false);
+			} catch (SoldiInsufficientiException e) {}
 			break;
 		}
 		case COMPRAPROPRIETàLIBERA:{ // Non si può rifiutare di comprare

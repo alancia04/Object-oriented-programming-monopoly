@@ -2,6 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class PrigioniImpl implements CasellaService{
 
@@ -57,7 +58,9 @@ public class PrigioniImpl implements CasellaService{
 		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 4) {
-			gi.paga(g, 75, gimpl);
+			try {
+				gi.paga(g, 75, gimpl, false);
+			} catch (SoldiInsufficientiException e) {}
 			return true;
 		} else {
 			// Turno 0 sicuro non esce

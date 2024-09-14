@@ -16,6 +16,8 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ModRisposte;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 
 public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 
@@ -46,7 +48,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			ProprietàImpl pi = new ProprietàImpl();
 			try {
 				pi.costruisciCasa(g, gimpl);
-			} catch (NoProprietàException | ProprietàCompletaException e) {
+			} catch (NoTerzinaException | ProprietàCompletaException e) {
 				System.out.println(e.getMessage());
 			}
 			break;
@@ -101,7 +103,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
 				throw new NoProprietàException("Non hai proprietà da vendere!");
 			} else {
-				System.out.println("Inserisci il numero associato alla proprietà che vuoi vendere");
+				System.out.println(String.format("Ti servono ancora %d$ \nInserisci il numero associato alla proprietà che vuoi vendere", costo-g.getPortafoglio()));
 				int cont = 0;
 				HashMap<Integer, CaselleProprietà> mappa = new HashMap<>();
 				// Ordina le proprietà del giocatore per numero
@@ -139,7 +141,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					if ((proprietàOrdinate.get(n).getNumCase() >= 1)) {
 						proprietàOrdinate.get(n).setNumCase(proprietàOrdinate.get(n).getNumCase() - 1);
 						ProprietàImpl pI = new ProprietàImpl();
-						pI.casaRimossa(g, proprietàOrdinate.get(n));
+						pI.modificaCasa(g, proprietàOrdinate.get(n));
 						gI.incassa(g, proprietàOrdinate.get(n).getPrezzoCase() / 2);
 
 					} else { // numCase == 0
@@ -185,7 +187,9 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 				}
 			}
 		}
-		gI.paga(g, costo, gimpl);
+		try {
+			gI.paga(g, costo, gimpl, false);
+		} catch (SoldiInsufficientiException e) {}
 	}
 
 	/**

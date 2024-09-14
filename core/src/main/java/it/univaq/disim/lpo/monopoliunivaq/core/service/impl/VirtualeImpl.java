@@ -15,6 +15,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
@@ -60,14 +63,9 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		} else {
 			// Se il portafoglio lo permette e terzine non rimane vuota	
 			while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {	
-				terzine.removeIf(p -> p.getNumCase() == 4);
-				if (!terzine.isEmpty()) {
-					int scelta = new Random().nextInt(terzine.size());
-					// Aggiunge alle proprietà delle terzina una casa
-					pI.casaAggiunta(g, terzine.get(scelta));
-					GiocatoreImpl gI = new GiocatoreImpl();
-					gI.paga(g, terzine.get(scelta).getPrezzoCase(), gimpl);
-				}
+				try {
+					pI.costruisciCasa(g, gimpl);
+				} catch (NoTerzinaException | ProprietàCompletaException e) {}
 			}
 		}
 		TastieraSingleton.cooldown();
@@ -139,7 +137,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 							g.getMyProprietà().remove(p);
 							gI.incassa(g, p.getPrezzoCase() / 2);
 							p.setNumCase(0);
-							pI.casaRimossa(g, p);
+							pI.modificaCasa(g, p);
 							p.setAcquistabile(true);
 							
 						} else {	// 1 casa è vuoto
@@ -152,7 +150,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 								g.getMyProprietà().remove(p);
 								gI.incassa(g, p.getPrezzoCase() / 2);
 								p.setNumCase(1);
-								pI.casaRimossa(g, p);
+								pI.modificaCasa(g, p);
 								p.setAcquistabile(true);
 								
 							} else {		// 2 case è vuoto
@@ -165,7 +163,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 									g.getMyProprietà().remove(p);
 									gI.incassa(g, p.getPrezzoCase() / 2);
 									p.setNumCase(2);
-									pI.casaRimossa(g, p);
+									pI.modificaCasa(g, p);
 									p.setAcquistabile(true);
 									
 								} else {		// 3 case è vuoto quindi 4 non sarà vuoto
@@ -176,7 +174,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 									g.getMyProprietà().remove(p);
 									gI.incassa(g, p.getPrezzoCase() / 2);
 									p.setNumCase(3);
-									pI.casaRimossa(g, p);
+									pI.modificaCasa(g, p);
 									p.setAcquistabile(true);
 								}
 								
@@ -196,7 +194,9 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				}
 			}
 		}
-		gI.paga(g, costo, gimpl);
+		try {
+			gI.paga(g, costo, gimpl, false);
+		} catch (SoldiInsufficientiException e) {}
 	}
 
 	/**

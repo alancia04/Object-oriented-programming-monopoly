@@ -106,16 +106,16 @@ public class Gioco implements Serializable{
 	        
 			sb.append("\n - Proprietà: ");
 			for (Proprietà prop : proprietàOrdinate)
-				sb.append(String.format("\n%s, case: %d, affitto: %d;", prop.getNome(), prop.getNumCase(), prop.getPrezzoPagamento())); 
+				sb.append(String.format("\n%s, case: %d, affitto: %d$;", prop.getNome(), prop.getNumCase(), prop.getPrezzoPagamento())); 
 
 			sb.append("\n - Stazioni: ");
 			for (Stazioni prop : elem.getMyStazioni())
-				sb.append(String.format("\n%s, ", prop.getNome()));
+				sb.append(String.format("\n%s, affitto: %d$", prop.getNome(), prop.getPrezzoPagamento()));
 			sb.delete(sb.length()-2, sb.length()-1); // Elimina ", "
 
 			sb.append("\n - Servizi: ");
 			for (Servizi prop : elem.getMyServizi())
-				sb.append(String.format("\n%s, ", prop.getNome()));
+				sb.append(String.format("\n%s, affitto: %d$ x lancio", prop.getNome(), prop.getPrezzoPagamento()));
 			sb.delete(sb.length()-2, sb.length()-1); // Elimina ", "
 		}
 		sb.append("\n");

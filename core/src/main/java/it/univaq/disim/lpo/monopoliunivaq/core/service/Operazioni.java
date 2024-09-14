@@ -22,7 +22,7 @@ public interface Operazioni {
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 * @throws NoProprietàException Se il giocatore non ha proprietà
 	 */
-	public void paga(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
+	public void paga(Giocatore g, int costo, GiocoImpl gimpl, boolean disdire) throws SoldiInsufficientiException;
 	
 	/**
 	 * Fa incassare una certa quantità di soldi al giocatore specificato.

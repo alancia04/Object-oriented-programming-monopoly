@@ -9,67 +9,159 @@ Tabellone: ----->
     [1m[30mSUD[0m           PROBABILITà            [1m[32mP9[0m          [1m[32mP8[0m          [1m[32mP7[0m             PRIGIONE         [1m[38;5;6mACQUA[0m 
 
 Ordine dei giocatori: 
-Giz
-Antonino
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 6 e 6
-Giz è in prigione! Turni in prigione: 0
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 2 e 5
-Antonino è finito su [1m[38;5;51mP4[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
-Il giocatore Antonino ha pagato 100$ e ora ha 400$
+spin
+dipi
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 4 e 2
+spin è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
+Il giocatore spin ha pagato 200$ e ora ha 300$
 
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione! Turni in prigione: 1
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 4 e 5 ed è finito su una Probabilità! La carta pescata è: 
-Vai a P12. 
-Antonino è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
-Il giocatore Antonino ha pagato 200$ e ora ha 200$
+spin ora possiede [1m[30mNORD[0mCon una combo di 1 stazioni, ora le stazioni di spin ricevono un bonus di 0$ e il loro affitto ora vale 50$
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 3 e 1
+dipi è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore dipi ha pagato 50$ e ora ha 450$
 
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 2 e 6 Turni in prigione: 2
- - - - - - Turno di Antonino - - - - - 
-Antonino ha fatto 1 e 2 ed è finito su un Imprevisto! La carta pescata è: 
+dipi ora possiede [1m[38;5;177mP3[0m
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 1 e 1
+spin è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+Il giocatore spin ha pagato 100$ e ora ha 200$
+
+spin ora possiede [1m[38;5;51mP5[0m
+spin ha fatto 5 e 5
+spin è finito su [1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore spin ha pagato 200$ e ora ha 0$
+
+spin ora possiede [1m[38;5;208mP10[0m
+spin ha fatto 2 e 4
+Il giocatore spin ha incassato 200$ e ora ha 200$
+spin è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+Il giocatore spin ha pagato 50$ e ora ha 150$
+
+spin ora possiede [1m[38;5;177mP1[0m
+ ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
+
+Mittente: spin 
+Destinatario: dipi
+Proposta: 1$ 
+Richiesta: [1m[38;5;177mP3[0m
+Il giocatore dipi ha incassato 1$ e ora ha 451$
+Il giocatore spin ha pagato 1$ e ora ha 149$
+
+spin ora possiede [1m[38;5;177mP3[0mdipi non possiede più [1m[38;5;177mP3[0m
+~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 5 e 3
+dipi è in prigione! Turni in prigione: 0
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 5 e 6
+spin è finito su [1m[32mP7[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200spin non ha acquistato la proprietà
+ - - - - - Turno di dipi - - - - - 
+dipi è in prigione! Turni in prigione: 1
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 6 e 3
+Il giocatore spin ha incassato 200$ e ora ha 349$
+ - - - - - Turno di dipi - - - - - 
+dipi è in prigione!
+Lancio dei dadi: 3 e 3
+dipi è uscito di prigione!
+dipi ha fatto 2 e 5
+dipi è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore dipi ha pagato 200$ e ora ha 251$
+
+dipi ora possiede [1m[38;5;208mP11[0m
+ ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
+
+Mittente: dipi 
+Destinatario: spin
+Proposta: [1m[38;5;208mP11[0m 
+Richiesta: 1$
+Il giocatore dipi ha incassato 1$ e ora ha 252$
+Il giocatore spin ha pagato 1$ e ora ha 348$
+dipi non possiede più [1m[38;5;208mP11[0m
+spin ora possiede [1m[38;5;208mP11[0m
+~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 3 e 5
+spin è finito su [1m[38;5;51mP5[0m - Prezzo: 100 - Affitto: 40 - Prezzo case: 150
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 1 e 4
+Il giocatore dipi ha incassato 200$ e ora ha 452$
+dipi è finito su [1m[38;5;177mP1[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+La proprietà è posseduta da spin: dipi deve pagare un affitto di 20
+Il giocatore dipi ha pagato 20$ e ora ha 432$
+
+Il giocatore spin ha incassato 20$ e ora ha 368$
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 1 e 6
+spin è finito su [1m[32mP9[0m - Prezzo: 150 - Affitto: 60 - Prezzo case: 200spin non ha acquistato la proprietà
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 4 e 5
+dipi è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+Il giocatore dipi ha pagato 150$ e ora ha 282$
+
+dipi ora possiede [1m[38;5;6mACQUA[0mCon una combo di 1 servizi, ora i servizi di dipi ricevono un bonus di 0$ e il loro affitto ora vale 20$ moltiplicato per il risultato di un lancio di dado
+ - - - - - Turno di spin - - - - - 
+spin ha fatto 5 e 3
+Il giocatore spin ha incassato 200$ e ora ha 568$
+spin è finito su un Imprevisto! La carta pescata è: 
 Avanza fino alla Prigione più vicina. 
-Antonino è in prigione! Turni in prigione: 0
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Lancio dei dadi: 3 e 6 Turni in prigione: 3
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione! Turni in prigione: 1
- - - - - - Turno di Giz - - - - - 
-Giz è in prigione!
-Il giocatore Giz ha pagato 75$ e ora ha 425$
+spin è in prigione! Turni in prigione: 0
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 3 e 5
+dipi è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+La proprietà è posseduta da spin: dipi deve pagare un affitto di 80
+Il giocatore dipi ha pagato 80$ e ora ha 202$
 
-Giz è uscito di prigione!
-Giz ha fatto 4 e 6
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 6 e 1 Turni in prigione: 2
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 1 e 5
-Giz è finito su [1m[30mNORD[0m, Prezzo: 200, Affitto: 50
-Il giocatore Giz ha pagato 200$ e ora ha 425$
+Il giocatore spin ha incassato 80$ e ora ha 648$
+ - - - - - Turno di spin - - - - - 
+spin è in prigione! Turni in prigione: 1
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 2 e 2
+Il giocatore dipi ha incassato 200$ e ora ha 402$
+dipi è finito su un Imprevisto! La carta pescata è: 
+Vai avanti di 3 caselle. 
+dipi è finito su [1m[38;5;177mP3[0m - Prezzo: 50 - Affitto: 20 - Prezzo case: 100
+La proprietà è posseduta da spin: dipi deve pagare un affitto di 20
+Il giocatore dipi ha pagato 20$ e ora ha 382$
 
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Lancio dei dadi: 3 e 4 Turni in prigione: 3
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 2 e 3
-Giz è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
-Il giocatore Giz ha pagato 150$ e ora ha 275$
+Il giocatore spin ha incassato 20$ e ora ha 668$
+dipi ha fatto 1 e 6
+dipi è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150, Affitto: 20
+ - - - - - Turno di spin - - - - - 
+spin è in prigione!
+Lancio dei dadi: 6 e 4 Turni in prigione: 2
+ - - - - - Turno di dipi - - - - - 
+dipi ha fatto 6 e 2
+dipi è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+La proprietà è posseduta da spin: dipi deve pagare un affitto di 80
+Il giocatore dipi ha pagato 80$ e ora ha 302$
 
- - - - - - Turno di Antonino - - - - - 
-Antonino è in prigione!
-Il giocatore Antonino ha pagato 75$ e ora ha 325$
+Il giocatore spin ha incassato 80$ e ora ha 748$
+ - - - - - Turno di spin - - - - - 
+spin è in prigione!
+Lancio dei dadi: 2 e 2
+spin è uscito di prigione!
+spin ha fatto 5 e 3
+spin è finito su [1m[38;5;208mP12[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Il giocatore spin ha pagato 200$ e ora ha 548$
 
-Antonino è uscito di prigione!
-Antonino ha fatto 6 e 1
-Antonino è finito su [1m[38;5;208mP11[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
-Il giocatore Antonino ha pagato 200$ e ora ha 125$
+spin ora possiede [1m[38;5;208mP12[0mspin ha completato la terzina di [1m[38;5;208mP12[0m!Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di 100
+Il giocatore spin ha pagato 250$ e ora ha 298$
+spin ha costruito una casa su [1m[38;5;208mP10[0m. Numero di case: 1
+Grazie alla costruzione di case, la proprietà [1m[38;5;208mP10[0m riceve un bonus sull'affitto di 50, per un affitto totale di 150
+Il giocatore spin ha pagato 250$ e ora ha 48$
+spin ha costruito una casa su [1m[38;5;208mP10[0m. Numero di case: 2
+Grazie alla costruzione di case, la proprietà [1m[38;5;208mP10[0m riceve un bonus sull'affitto di 100, per un affitto totale di 200
+ ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
 
- - - - - - Turno di Giz - - - - - 
-Giz ha fatto 5 e 2
-Giz è finito su [1m[38;5;208mP10[0m - Prezzo: 200 - Affitto: 80 - Prezzo case: 250
+Mittente: spin 
+Destinatario: dipi
+Proposta: [1m[38;5;208mP12[0m 
+Richiesta: 100$
+Il giocatore spin ha incassato 100$ e ora ha 148$
+Il giocatore dipi ha pagato 100$ e ora ha 202$
+spin non possiede più [1m[38;5;208mP12[0m
+dipi ora possiede [1m[38;5;208mP12[0m
+~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~

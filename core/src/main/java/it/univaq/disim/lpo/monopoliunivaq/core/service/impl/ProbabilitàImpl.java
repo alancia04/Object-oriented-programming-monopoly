@@ -11,6 +11,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class ProbabilitàImpl implements CasellaService{
 
@@ -54,7 +55,9 @@ public class ProbabilitàImpl implements CasellaService{
 		}
 		case PAGA50:{
 			TastieraSingleton.aggiornaLog("\nPaga 50$ alla banca. ");
-			gi.paga(g, 50, gimpl);
+			try {
+				gi.paga(g, 50, gimpl, false);
+			} catch (SoldiInsufficientiException e) {}
 			break;
 		}
 		case GUADAGNA100:{
@@ -64,7 +67,9 @@ public class ProbabilitàImpl implements CasellaService{
 		}
 		case PAGA100:{
 			TastieraSingleton.aggiornaLog("\nPaga 100$ alla banca. ");
-			gi.paga(g, 100, gimpl);
+			try {
+				gi.paga(g, 100, gimpl, false);
+			} catch (SoldiInsufficientiException e) {}
 			break;
 		}
 		case VAIAP12: {
