@@ -249,7 +249,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
 		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
-		sb.append(String.format("\nProposta: %s \nRichiesta: %s",
+		sb.append(String.format("\nProposta: %s \nRichiesta: %s\n",
 				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
 				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());

@@ -4,7 +4,8 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
  * Rappresenta un giocatore umano nel gioco MonopoliUnivaq.
  * <p>
  * Questa classe estende {@link Giocatore} e rappresenta un giocatore controllato direttamente
- * da un utente umano. I giocatori umani prendono decisioni basate sulle loro preferenze e strategie.
+ * da un utente umano. Rispetto ai giocatori virtuali, le azioni di un giocatore umano
+ * richiedono l'intervento diretto dell'utente per essere eseguite.
  * </p>
  * 
  */

@@ -3,17 +3,21 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  * Rappresenta un giocatore nel gioco MonopoliUnivaq.
  * <p>
- * Questa classe astratta gestisce le informazioni di base di un giocatore, inclusi il nome,
- * il portafoglio, la posizione sul tabellone, lo stato di prigione e le proprietà possedute.
+ * Questa classe astratta gestisce le informazioni di base di un giocatore, 
+ * inclusi il nome, il portafoglio, la posizione sul tabellone, lo stato di prigione 
+ * e le proprietà possedute (proprietà, stazioni, e servizi).
  * </p>
  * <p>
  * La classe implementa {@link Serializable} per consentire 
- * la serializzazione dello stato del giocatore
+ * la serializzazione dello stato del giocatore, permettendo di salvare 
+ * e ripristinare il suo stato durante il gioco.
  * </p>
  * 
+ * @serial serialVersionUID
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public abstract class Giocatore implements Serializable {
@@ -29,10 +33,11 @@ public abstract class Giocatore implements Serializable {
 	private List<Servizi> myServizi;
 	
 	/**
-	 * Costruisce un'istanza di Giocatore con il nome specificato e indica se il giocatore è virtuale.
+	 * Costruisce un'istanza di Giocatore con il nome specificato 
+	 * e indica se il giocatore è virtuale.
 	 * 
-	 * @param n Il nome del giocatore.
-	 * @param v true se il giocatore è virtuale, false altrimenti.
+	 * @param n Il nome del giocatore
+	 * @param v True se il giocatore è virtuale, false altrimenti
 	 */
 	public Giocatore(String n, boolean v) {
 		nome = n;
@@ -103,7 +108,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Imposta lo stato di prigionia del giocatore.
 	 * 
-	 * @param p true per mettere il giocatore in prigione, false per liberarlo
+	 * @param p True per mettere il giocatore in prigione, false per liberarlo
 	 * @return Il nuovo stato di prigionia del giocatore
 	 */
 	public boolean setInPrigione(boolean p) {
@@ -158,19 +163,20 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce true se il giocatore è virtuale, false altrimenti.
 	 * 
-	 * @return True se il giocatore è virtuale, false altrimenti.
+	 * @return True se il giocatore è virtuale, false altrimenti
 	 */
 	public boolean getIsVirtuale() {
 		return isVirtuale;
 	}
 	
 	/**
-	 * Restituisce una rappresentazione in formato stringa dello stato del giocatore.
+	 * Restituisce una rappresentazione in formato stringa dello stato del giocatore,
+	 * includendo il nome, il saldo del portafoglio e la posizione attuale sul tabellone.
 	 * 
 	 * @return Una stringa contenente il nome, il saldo del portafoglio e la posizione del giocatore
-	 */
+	 */ 
 	@Override
 	public String toString() {
-		return String.format("Nome: %s - Soldi: %d - Posizione: %d", this.nome, this.portafoglio, this.posizione);
+		return String.format("\nNome: %s - Soldi: %d - Posizione: %d", this.nome, this.portafoglio, this.posizione);
 	}
 }

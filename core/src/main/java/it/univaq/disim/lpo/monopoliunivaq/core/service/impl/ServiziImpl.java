@@ -29,7 +29,8 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
 		// Aggiorna il log
 		TastieraSingleton.aggiornaLog(String.format(
-				"Con una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
+				"\nCon una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$. "
+				+ "Il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
 				g.getMyServizi().size(), g.getNome(), bonus, servizio.getPrezzoPagamento()));
 	}
 

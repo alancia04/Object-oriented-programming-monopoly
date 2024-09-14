@@ -3,15 +3,15 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 
 /**
- * Classe astratta che rappresenta una casella di proprietà nel MonopoliUnivaq.
+ * Classe astratta che rappresenta una casella Proprietà nel MonopoliUnivaq.
  * <p>
- * La classe {@code CaselleProprietà} estende {@link Casella} e rappresenta una casella
+ * Questa classe estende {@link Casella} e rappresenta una casella
  * che può essere acquistata e pagata dai giocatori. Ogni casella di proprietà ha un prezzo
  * di acquisto e un prezzo di pagamento, oltre alla possibilità di essere acquistata.
  * </p>
  * <p>
- * Essendo una classe astratta, {@code CaselleProprietà} fornisce le basi per le sottoclassi:
- * proprietà, stazioni e servizi.
+ * Essendo una classe astratta, CaselleProprietà fornisce le basi per le sottoclassi:
+ * Proprietà, Stazioni e Servizi.
  * </p>
  * 
  */

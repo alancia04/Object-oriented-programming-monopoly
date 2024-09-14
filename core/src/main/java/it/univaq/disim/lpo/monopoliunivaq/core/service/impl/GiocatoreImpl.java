@@ -38,28 +38,20 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 */
 	public void stampaProprietà(Giocatore g) {
 		StringBuilder sb = new StringBuilder();
-		if (g.getMyProprietà().isEmpty()) {
-			sb.append("\nNon hai proprietà");
-		} else {
-			sb.append("\nQueste sono le tue Proprietà:");
+		
+			sb.append("\nProprietà: ");
 			g.getMyProprietà().stream().sorted(Comparator.comparingInt(Proprietà::getNumero))
-					.forEach(p -> sb.append(String.format("%s, ", p.getNome())));
+					.forEach(p -> sb.append(String.format("%s\u001B[0m, ", p.getNome())));
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-		}
-		if (g.getMyServizi().isEmpty()) {
-			sb.append("\nNon hai servizi");
-		} else {
-			System.out.println("\nQueste sono i tuoi Servizi:");
-			g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
+
+			sb.append("\nServizi: ");
+			g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s\u001B[0m, ", s.getNome())));
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-		}
-		if (g.getMyStazioni().isEmpty()) {
-			sb.append("\nNon hai stazioni");
-		} else {
-			sb.append("\nQueste sono le tue Stazioni:");
-			g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
+
+			sb.append("\nStazioni: ");
+			g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s\u001B[0m, ", st.getNome())));
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-		}
+
 		System.out.println(sb);
 	}
 
@@ -189,7 +181,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
     		// Controlla se il giocatore può rilanciare i dadi (se ha fatto un doppio) e se
     		// non è in bancarotta
     		if (controllaDadi(dado1, dado2) && gimpl.getGioco().getGiocatori().contains(g)) {
-    			System.out.println(String.format("\n%s lancia nuovamente i dadi", g.getNome()));
+    			System.out.println(String.format("\n\n%s lancia nuovamente i dadi", g.getNome()));
     			spostamento(g, gimpl); // Rilancia i dadi
     		} else {
     			// Chiamata a mosseTurno solo se non ha già eseguito le mosse
@@ -360,7 +352,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno,
+		TastieraSingleton.aggiornaLog(String.format("Il giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(), guadagno,
 				g.getPortafoglio()));
 	}
 }

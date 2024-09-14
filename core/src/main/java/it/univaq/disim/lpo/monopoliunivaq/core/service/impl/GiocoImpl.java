@@ -65,10 +65,10 @@ public class GiocoImpl implements SalvataggioFile {
 			// Pulizia del log della partita precedente
 			TastieraSingleton.svuotaLog();
 
-			System.out.println("\nIn quanti giocate? (2-6)");
+			System.out.println("In quanti giocate? (2-6)");
 			int n = TastieraSingleton.prendiInput(2, 6);
 
-			System.out.println("\nQuanti giocatori virtuali?");
+			System.out.println("Quanti giocatori virtuali?");
 			int v = TastieraSingleton.prendiInput(0, n);
 
 			creaGiocatori(n, v);
@@ -117,7 +117,7 @@ public class GiocoImpl implements SalvataggioFile {
 		}
 
 		for (int i = 0; i < n - v; i++) {
-			System.out.println("\nInserisci nome giocatore: ");
+			System.out.println("Inserisci nome giocatore: ");
 			gioco.getGiocatori().add(new Umano(tastiera.leggiStringa(), false));
 		}
 

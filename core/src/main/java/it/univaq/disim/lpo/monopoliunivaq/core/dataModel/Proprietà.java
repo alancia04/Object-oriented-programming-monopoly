@@ -3,18 +3,19 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 import java.awt.Color;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
+
 /**
  * Rappresenta una proprietà nel gioco MonopoliUnivaq.
  * <p>
- * Questa classe estende {@link CaselleProprietà} e rappresenta una casella di proprietà
+ * Questa classe estende {@link CaselleProprietà} e rappresenta una casella Proprietà
  * che può essere posseduta dai giocatori. 
  * Ogni proprietà ha un prezzo di acquisto e un prezzo di pagamento
  * associati. I giocatori possono aumentare l'affitto costruendo case sulla proprietà.
  * </p>
  * <p>
- * Ogni proprietà appartiene a un gruppo di proprietà, differenziato da colore e numero associati.
+ * Ogni proprietà appartiene a una {@link ListaProprietà} differenziato da colore e numero associati.
  * </p>
- * 
+ * @see ListaProprietà
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public class Proprietà extends CaselleProprietà {

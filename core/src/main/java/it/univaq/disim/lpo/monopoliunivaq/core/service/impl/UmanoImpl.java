@@ -32,7 +32,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		if (!gimpl.getGioco().getGiocatori().contains(g)) {
 			return;
 		}
-		System.out.println("\nQuale mossa vuoi fare?");
+		System.out.println("\n\nQuale mossa vuoi fare?");
 		List<String> list = new ArrayList<>();
 		list.add("Costruire una casa su una proprietà");
 		list.add("Proporre uno scambio");
@@ -291,12 +291,12 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
 		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
-		sb.append(String.format("\nProposta: %s \nRichiesta: %s",
+		sb.append(String.format("\nProposta: %s \nRichiesta: %s\n",
 				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
 				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());
 
-		System.out.println(String.format("\n%s, cosa vuoi fare?", destinatario.getNome()));
+		System.out.println(String.format("%s, cosa vuoi fare?", destinatario.getNome()));
 		List<String> list = new ArrayList<>();
 		for (ModRisposte m : ModRisposte.values())
 			list.add(m.toString());

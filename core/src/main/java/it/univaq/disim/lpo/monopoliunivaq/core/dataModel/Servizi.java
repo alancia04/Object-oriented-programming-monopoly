@@ -5,13 +5,13 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
 /**
  * Rappresenta un servizio nel gioco MonopoliUnivaq.
  * <p>
- * Questa classe estende {@link CaselleProprietà} e rappresenta una casella di proprietà
+ * Questa classe estende {@link CaselleProprietà} e rappresenta una casella Proprietà
  * che può essere posseduta dai giocatori. 
  * </p>
  * <p>
  * Ogni servizio ha un prezzo di acquisto e un prezzo di pagamento
  * associati. Il nome del servizio viene restituito con i colori ANSI per evidenziare la sua appartenenza
- * a un determinato gruppo. 
+ * a una determinata lista. 
  * </p>
  * 
  * @see ListaServizi

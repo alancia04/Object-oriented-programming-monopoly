@@ -12,6 +12,13 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
  * <p>
  * Questa classe gestisce le varie caselle del tabellone, incluse le Proprietà, Stazioni, Servizi,
  * e le caselle Azioni: Imprevisti, Probabilità, Tasse, Via e Prigione.
+ * Fornisce metodi per accedere a queste caselle e alla mappa di corrispondenza tra 
+ * i numeri e le caselle del tabellone.
+ * </p>
+ * <p>
+ * La classe utilizza il pattern Singleton per garantire che ci sia una sola istanza del tabellone
+ * durante il gioco. Implementa inoltre {@link Serializable} per consentire la serializzazione
+ * dello stato del tabellone.
  * </p>
  * 
  */
@@ -39,9 +46,12 @@ public class TabelloneSingleton implements Serializable{
 	public static final int PREZZO_SERVIZI_COST = 150;
 	public static final int PREZZO_PAGAMENTO_SERVIZI_COST = 20;
 	
-	/**
+    /**
      * Costruttore privato per garantire il pattern Singleton.
-     * Inizializza le liste e le caselle speciali del tabellone.
+     * <p>
+     * Inizializza le liste delle caselle del tabellone, incluse le proprietà, stazioni, servizi
+     * e le caselle speciali.
+     * </p>
      * 
      */
 	private TabelloneSingleton() {
@@ -58,6 +68,7 @@ public class TabelloneSingleton implements Serializable{
 	
 	/**
      * Restituisce l'istanza singleton del tabellone.
+     * Se non esiste, viene creata una nuova istanza.
      * 
      * @return L'istanza singleton del tabellone
      */
@@ -150,8 +161,9 @@ public class TabelloneSingleton implements Serializable{
 	
     /**
      * Restituisce una rappresentazione in formato stringa del tabellone.
+     * La visualizzazione mostra tutte le caselle del tabellone disposte come nel gioco.
      * 
-     * @return La rappresentazione stringa del tabellone
+     * @return Una stringa che rappresenta il tabellone
      */
 	@Override
 	public String toString() {

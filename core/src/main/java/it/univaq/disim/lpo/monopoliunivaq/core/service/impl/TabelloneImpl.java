@@ -76,7 +76,7 @@ public class TabelloneImpl {
 	 * un insieme di caselle con un ordine preimpostato viene inserito nel tabellone
 	 * un numero di volte pari al numero di giocarori
 	 * 
-	 * @param nNumero di giocatori
+	 * @param n Numero di giocatori
 	 */
 	public void creaTabellone(int n, GiocoImpl gimpl) {
 		TabelloneSingleton tabellone = gimpl.getGioco().getTabellone();
@@ -151,8 +151,8 @@ public class TabelloneImpl {
 	/**
 	 * Metodo per la creazione delle proprietà
 	 * 
-	 * @param <T>Tipo  della proprietà da creare (Proprietà/Stazione/Servizio)
-	 * @param cPMetodo per la creazione della proprietà (tramite lambda-expression)
+	 * @param <T> Tipo  della proprietà da creare (Proprietà/Stazione/Servizio)
+	 * @param c PMetodo per la creazione della proprietà (tramite lambda-expression)
 	 * @return Proprietà creata
 	 */
 	public static <T extends CaselleProprietà> T creaProprietà(CreaProprietà<T> cP) {

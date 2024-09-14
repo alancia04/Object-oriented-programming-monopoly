@@ -13,7 +13,7 @@ public enum ListaStazioni implements Colorato{
 	SUD(Color.BLACK, 2),
 	EST(Color.BLACK, 3),
 	OVEST(Color.BLACK, 4),
-	NORDOVEST(Color.BLACK, 5),
+	NORDOVEST(Color.BLACK, 7),
 	NORDEST(Color.BLACK, 6);
 	
 	private final Color color;

@@ -55,9 +55,9 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				if (pr.getColor().equals(proprietà.getColor()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
 			TastieraSingleton
-					.aggiornaLog(String.format("%s ha completato la terzina di %s!", g.getNome(), proprietà.getNome()));
+					.aggiornaLog(String.format("\n%s ha completato la terzina di %s!", g.getNome(), proprietà.getNome()));
 			TastieraSingleton.aggiornaLog(String.format(
-					"Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d",
+					"\nLe proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d",
 					proprietà.getPrezzoPagamento()));
 		} else {
 			// Se non possiede la terzina, resetta il numero di case ed il prezzo di
@@ -92,7 +92,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				if (scelta == 1) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
 				} else { // if(scelta == 2)
-					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
+					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {
 				// Gestione per giocatore virtuale
@@ -104,7 +104,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 						|| (proprietàStessoColore.size() == 2 && g.getPortafoglio() >= proprietà.getPrezzoAcquisto())) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
 				} else {
-					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
+					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
 			}
 		} else {
@@ -124,16 +124,21 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 					gi.incassa(proprietario, proprietà.getPrezzoPagamento());
 				}
 			} else {
-				System.out.println("La proprietà è già in tuo possesso");
+				System.out.print("\nLa proprietà è già in tuo possesso");
 			}
 		}
 	}
 
 	/**
-	 * Aggiunge una casa alla proprietà e aggiorna il prezzo di pagamento.
-	 * 
-	 * @param g Il giocatore che possiede la casa
-	 * @param p La proprietà su cui viene costruita la casa.
+	 * Aggiorna il prezzo di pagamento in base al numero di case costruite.
+     * <p>
+     * Il metodo aggiorna l'affitto della proprietà considerando il bonus derivante
+     * dalle case costruite. Il bonus è calcolato come 50 unità per ogni casa
+     * costruita sulla proprietà.
+     * </p>
+     * 
+	 * @param g Il giocatore che possiede la proprietà su cui è stata costruita la casa
+	 * @param p La proprietà sulla quale viene aggiornata l'affitto in base al numero di case
 	 */
 	public void modificaCasa(Giocatore g, Proprietà p) {
 		// Calcola il bonus in base al numero di case
@@ -157,8 +162,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	 * sufficiente di fondi per effettuare l'acquisto. Se la proprietà ha già il
 	 * numero massimo di case (4), viene sollevata un'eccezione
 	 * {@link ProprietàCompletaException}. Se il giocatore non possiede alcuna
-	 * proprietà su cui costruire, viene sollevata un'eccezione
-	 * {@link NoProprietàException}.
+	 * terzina su cui costruire, viene sollevata un'eccezione
+	 * {@link ProprietàCompletaException}.
 	 * </p>
 	 *
 	 * @param g     Il giocatore su cui costruire la casa
@@ -180,7 +185,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 
 		// Viene scelta la proprietà su cui costruire casa
 		if (terzineOrd.isEmpty()) {
-			throw new NoTerzinaException("Non hai alcuna terina su cui costruire una casa");
+			throw new NoTerzinaException("Non hai alcuna terzina su cui costruire case");
 		} else {
 			int n = 0;
 			if (!g.getIsVirtuale()) {
@@ -203,10 +208,12 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			} catch (SoldiInsufficientiException e) {
 				return;
 			}
+			if (controllaGruppo(g, proprietà)) {
 			proprietà.setNumCase(proprietà.getNumCase() + 1);
 			TastieraSingleton.aggiornaLog(String.format("%s ha costruito una casa su %s. Numero di case: %d",
 					g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
 			modificaCasa(g, proprietà);
+			}
 		}
 	}
 }

@@ -29,7 +29,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
 		// Aggiorna il log
 		TastieraSingleton.aggiornaLog(String.format(
-				"Con una combo di %d stazioni, ora le stazioni di %s ricevono un bonus di %d$ e il loro affitto ora vale %d$",
+				"\nCon una combo di %d stazioni, ora le stazioni di %s ricevono un bonus di %d$. Il loro affitto ora vale %d$",
 				g.getMyStazioni().size(), g.getNome(), bonus, stazione.getPrezzoPagamento()));
 	}
 	

@@ -4,8 +4,8 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
  * Rappresenta un giocatore virtuale nel gioco MonopoliUnivaq.
  * <p>
  * Questa classe estende {@link Giocatore} e rappresenta un giocatore controllato automaticamente
- * dal sistema piuttosto che da un utente umano. I giocatori virtuali prendono decisioni
- * in base a logiche predefinite anziché azioni dirette dell'utente.
+ * dal sistema. I giocatori virtuali prendono decisioni
+ * in base a logiche predefinite.
  * </p>
  * 
  */
