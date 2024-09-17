@@ -2,6 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
 import java.awt.Color;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 /**
@@ -51,8 +52,7 @@ public class Proprietà extends CaselleProprietà {
 	public String getNome() {
 		ListaProprietà proprietà = ListaProprietà.valueOf(super.getNome());
 		String coloreAnsi = proprietà.getAnsiColor();
-		String resetAnsi = "\u001B[0m";
-		return coloreAnsi + proprietà + resetAnsi;
+		return coloreAnsi + proprietà + Colorato.RESET;
 	}
 	
 	/**
@@ -118,7 +118,7 @@ public class Proprietà extends CaselleProprietà {
 	 */
 	@Override
 	public String toString() {
-		return String.format("%s - Prezzo: %d - Affitto: %d - Prezzo case: %d", getNome(), getPrezzoAcquisto(),
+		return String.format("%s - Prezzo: %d$ - Affitto: %d$ - Prezzo case: %d$", getNome(), getPrezzoAcquisto(),
 				getPrezzoPagamento(), prezzoCase);
 
 	}

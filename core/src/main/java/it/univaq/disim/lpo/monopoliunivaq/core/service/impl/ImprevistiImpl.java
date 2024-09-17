@@ -71,7 +71,7 @@ public class ImprevistiImpl implements CasellaService {
 			g.setPosizione((g.getPosizione() - 3));
 			// Se n<0, n%x sarà sempre n, quindi non serve mettere % sopra
 			if(g.getPosizione() < 0)
-				g.setPosizione(gimpl.getGioco().getTabellone().getCorrispondenza().size() - g.getPosizione());
+				g.setPosizione(gimpl.getGioco().getTabellone().getCorrispondenza().size() + (g.getPosizione() + 1));
 			ti.attivaCasella(g, gimpl);
 			break;
 		}
@@ -84,13 +84,13 @@ public class ImprevistiImpl implements CasellaService {
 	        break;
 		}
 		case PAGAPEROGNICASA:{
-			TastieraSingleton.aggiornaLog("\nPaga 20$ per ogni casa in tuo possesso. ");
+			TastieraSingleton.aggiornaLog("\nPaga 40$ per ogni casa in tuo possesso. ");
 			n = 0;
 			for (Proprietà p : g.getMyProprietà())
 				n += p.getNumCase();
 			GiocatoreImpl gi= new GiocatoreImpl();
 			try {
-				gi.paga(g, n * 20, gimpl, false);
+				gi.paga(g, n * 40, gimpl, false);
 			} catch (SoldiInsufficientiException e) {}
 			break;
 		}

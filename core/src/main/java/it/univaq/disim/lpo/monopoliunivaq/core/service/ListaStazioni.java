@@ -49,7 +49,7 @@ public enum ListaStazioni implements Colorato{
 		if (color.equals(Color.BLACK)) {
 			return "\u001b[1m\u001B[30m"; // Codice ANSI per il nero
 		} else {
-			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
+			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}
 	}
 	

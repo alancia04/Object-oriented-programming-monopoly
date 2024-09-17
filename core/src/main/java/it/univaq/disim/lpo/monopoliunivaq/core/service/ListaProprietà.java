@@ -106,7 +106,7 @@ public enum ListaProprietà implements Colorato{
 		} else if (color.equals(new Color (128, 0, 128))) {
 			return "\u001b[1m\u001B[38;5;177m"; // Codice ANSI per il viola
 		} else {
-			return "\u001B[0m"; // Codice ANSI per il reset (nessun colore)
+			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}
 	}
 	

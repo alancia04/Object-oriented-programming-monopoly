@@ -93,7 +93,7 @@ public class TastieraSingleton {
 	}
 
 	public static <T> int inputMultiplo(List<T> lista) {
-		System.out.println(" - Scegli un numero corrispondente ad una scelta - ");
+		System.out.println("\n - Scegli un numero corrispondente ad una scelta - ");
 		int cont = 0;
 		for (T elem : lista)
 			System.out.println(cont++ + ": " + elem);
@@ -126,7 +126,7 @@ public class TastieraSingleton {
 	 */
 	public static void leggiLog(File log) {
 		System.out.println("\n\nEcco il log della partita in corso. ");
-		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % ");
+		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % ");
 		try {
 			Scanner myReader = new Scanner(log);
 			while (myReader.hasNextLine()) {
@@ -137,7 +137,7 @@ public class TastieraSingleton {
 		} catch (IOException e) {
 			System.out.println("Errore nella lettura del log. ");
 		}
-		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % ");
+		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % ");
 		System.out.println("Fine del log");
 	}
 
@@ -151,13 +151,6 @@ public class TastieraSingleton {
 		} catch (IOException e) {
 			System.out.println("Errore durante la creazione del log.");
 		}
-	}
-
-	public static void cooldown() {
-		System.out.println("\n\n - Premi invio per continuare - ");
-		try {
-			System.in.read();
-		} catch (IOException e) {}
 	}
 
 }

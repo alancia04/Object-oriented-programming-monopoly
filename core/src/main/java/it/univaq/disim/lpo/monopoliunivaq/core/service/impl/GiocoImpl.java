@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
@@ -236,11 +235,61 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	public void finePartita() {
 
-		System.out.print(String.format("\nIl vincitore della partita è %s", gioco.getGiocatori().get(0).getNome()));
+		TastieraSingleton.aggiornaLog(String.format("\n\n @ @ @ Il vincitore della partita è %s @ @ @ ", gioco.getGiocatori().get(0).getNome()));
 
 	}
+	
+	/**
+	 * Metodo richiamato alla fine di ogni turno di un giocatore virtuale, tramite cui
+	 * è possibile controllare lo stato della partita, leggere il file di log e salvare
+	 * la partita in corso. Questo metodo è sttao aggiunto anche per evitare che, in una
+	 * partita di soli giocatori virtuali, questi andassero troppo velocemente con
+	 * le loro mosse, rendendo la partita impossibile da seguire
+	 */
+	public void cooldown() {
+		List<String> list = new ArrayList<>();
+		list.add("Visualizzare lo stato di un giocatore");
+		list.add("Visualizzare lo stato della partita");
+		list.add("Salvare la partita");
+		list.add("Leggere il log della partita");
+		list.add("Avanti");
+		int scelta = TastieraSingleton.inputMultiplo(list);
+		
+		switch (scelta) {
+		case 0: { // Visualizza giocatore
+			System.out.println("Quale giocatore vuoi visualizzare?");
+			list.clear();
+			list = gioco.getGiocatori().stream().map(Giocatore::getNome).collect(Collectors.toList());
+			int n = TastieraSingleton.inputMultiplo(list);
+			Giocatore view = gioco.getGiocatori().get(n);
 
-	// SalvataggioFile - DA AGGIUSTARE
+			GiocatoreImpl gi = new GiocatoreImpl();
+			System.out.println(view); // Stampa tutto tramite toString
+			gi.stampaProprietà(view);
+			break;
+		}
+		case 1: { // Visualizza stato partita
+			System.out.println(gioco);
+			break;
+		}
+		case 2: { // Salva partita
+			salvaPartita();
+			break;
+		}
+		case 3: { // Leggi log
+			TastieraSingleton.leggiLog(gioco.getLog());
+			break;
+		}
+		case 4: { // Prosegui con il turno del virtuale
+			return;
+		}
+		}
+		cooldown();
+	}
+
+	
+	// SalvataggioFile
+	
 	/**
 	 * Permette di salvare la partita nello stato corrente in un nuovo file
 	 */
@@ -286,17 +335,6 @@ public class GiocoImpl implements SalvataggioFile {
 
 		}
 
-	}
-	
-	public <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà) {
-	    for (Giocatore giocatore : gioco.getGiocatori()) {
-	    	if (giocatore.getMyProprietà().contains(proprietà) ||
-    	            giocatore.getMyStazioni().contains(proprietà) ||
-    	            giocatore.getMyServizi().contains(proprietà)) {
-    	            return giocatore; // Restituisce il proprietario della proprietà
-    	        }
-    	    }
-	    return null; // Se nessun giocatore possiede la proprietà
 	}
 
 }

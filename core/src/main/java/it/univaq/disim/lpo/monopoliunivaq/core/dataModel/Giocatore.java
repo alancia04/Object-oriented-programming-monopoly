@@ -177,6 +177,6 @@ public abstract class Giocatore implements Serializable {
 	 */ 
 	@Override
 	public String toString() {
-		return String.format("\nNome: %s - Soldi: %d - Posizione: %d", this.nome, this.portafoglio, this.posizione);
+		return String.format("Nome: %s - Soldi: %d$ - Posizione: %d", nome, portafoglio, posizione);
 	}
 }

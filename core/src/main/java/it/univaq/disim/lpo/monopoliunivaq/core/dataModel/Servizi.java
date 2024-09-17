@@ -1,5 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
 
 /**
@@ -44,8 +45,7 @@ public class Servizi extends CaselleProprietà {
 	public String getNome() {
 		ListaServizi servizi = ListaServizi.valueOf(super.getNome());
         String coloreAnsi = servizi.getAnsiColor();
-        String resetAnsi = "\u001B[0m";
-        return coloreAnsi + servizi + resetAnsi;
+        return coloreAnsi + servizi + Colorato.RESET;
 	}
 	
 	/**
@@ -59,7 +59,7 @@ public class Servizi extends CaselleProprietà {
 	 */
 	@Override
 	public String toString() {
-        return getNome() + ", Prezzo: " + getPrezzoAcquisto() + ", Affitto: " + getPrezzoPagamento();
+        return String.format("%s, Prezzo: %d$, Affitto: %d$ x lancio", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());
 	}
 
 
