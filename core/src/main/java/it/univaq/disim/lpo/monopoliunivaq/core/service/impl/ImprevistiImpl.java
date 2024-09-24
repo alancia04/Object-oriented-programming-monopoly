@@ -2,8 +2,10 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.awt.Color;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
+
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
@@ -18,14 +20,15 @@ public class ImprevistiImpl implements CasellaService {
 	/**
 	 * Variabile per la pescata casuale di una carta Imprevisto
 	 */
-	private Random cartaPescata;
+	private UniformRandomProvider cartaPescata;
 	
 	/**
 	 * Costruttore della classe
 	 * Inizializza l'oggetto Random per pescare le carte
 	 */
 	public ImprevistiImpl() {
-		cartaPescata = new Random();
+		cartaPescata = RandomSource.WELL_1024_A.create();
+		//cartaPescata = new Random();
 	}
 
 	/**
@@ -58,7 +61,7 @@ public class ImprevistiImpl implements CasellaService {
 			TastieraSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
 			// Verifica se ha superato il Via
 			tab.getVia().setPosizionePartenza(g.getPosizione());
-			g.setPosizione(g.getPosizione() + 3);
+			g.setPosizione((g.getPosizione() + 3) % tab.getCorrispondenza().size());
 			tab.getVia().setPosizioneArrivo(g.getPosizione());
 			ViaImpl vi = new ViaImpl();
 			vi.azioni(g, gimpl);
@@ -125,7 +128,8 @@ public class ImprevistiImpl implements CasellaService {
 						}
 					}
 					// Se non ha preferenze, ne prende una qualsiasi
-					Random casuale = new Random();
+					UniformRandomProvider casuale = RandomSource.WELL_1024_A.create();
+					//Random casuale = new Random();
 					n = casuale.nextInt(propLibere.size());
 					gi.conseguenzaAcquistoProprietà(g, propLibere.get(0), gimpl);
 				}

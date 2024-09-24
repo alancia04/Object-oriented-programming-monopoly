@@ -55,12 +55,12 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 		if (stazioni.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare la stazione? \n1: Sì, 2: No");
-				int scelta = TastieraSingleton.prendiInput(1, 2);
+				System.out.println("\nVuoi comprare la stazione? \n0: Sì, 1: No");
+				int scelta = TastieraSingleton.prendiInput(0, 1);
 
-				if (scelta == 1) {
+				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
-				} else { // if(scelta == 2)
+				} else { // if(scelta == 1)
 					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {

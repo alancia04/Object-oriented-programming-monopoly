@@ -3,8 +3,10 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 import java.awt.Color;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
+
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -93,11 +95,11 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		if (proprietà.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare la proprietà? \n1: Sì, 2: No");
-				int scelta = TastieraSingleton.prendiInput(1, 2);
-				if (scelta == 1) {
+				System.out.println("\nVuoi comprare la proprietà? \n0: Sì, 1: No");
+				int scelta = TastieraSingleton.prendiInput(0, 1);
+				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
-				} else { // if(scelta == 2)
+				} else { // if(scelta == 1)
 					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {
@@ -201,7 +203,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				System.out.println("Su quale proprietà vuoi costruire una casa?");
 				n = TastieraSingleton.inputMultiplo(terzine);
 			} else {
-				n = new Random().nextInt(terzine.size());
+				UniformRandomProvider casuale = RandomSource.WELL_1024_A.create();
+				n = casuale.nextInt(terzine.size());
 			}
 			proprietà = terzine.get(n);
 		}

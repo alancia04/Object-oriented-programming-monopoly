@@ -1,7 +1,9 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.Comparator;
-import java.util.Random;
+
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -281,7 +283,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 */
 	@Override
 	public int lancioDadi() {
-		Random dado = new Random();
+		//Random dado = new Random();
+		UniformRandomProvider dado = RandomSource.WELL_1024_A.create();
 		return dado.nextInt(6) + 1;
 	}
 

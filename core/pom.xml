@@ -18,6 +18,27 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			<!-- Libreria RNG -->
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-rng-client-api</artifactId>
+				<version>1.6</version>
+			</dependency>
+      <dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-rng-core</artifactId>
+				<version>1.6</version>
+			</dependency>
+      <dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-rng-sampling</artifactId>
+				<version>1.6</version>
+			</dependency>
+      <dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-rng-simple</artifactId>
+				<version>1.6</version>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
@@ -27,16 +48,20 @@
 			<artifactId>junit-jupiter</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-rng-simple</artifactId>
+			</dependency>
 	</dependencies>
 
 	<build>
 		<plugins>
-		    <!-- Assicura l'utlizzo della versione di Java corretta-->
-		    <plugin>
-		    	<groupId>org.apache.maven.plugins</groupId> 
-		    	<artifactId>maven-compiler-plugin</artifactId>
-		    	<version>3.8.1</version>
-		    </plugin>
+			<!-- Assicura l'utlizzo della versione di Java corretta-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.8.1</version>
+			</plugin>
 			<!-- Lanciare una specifica classe"-->
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -48,11 +73,11 @@
 			</plugin>
 			<!-- Includere il plugin di test -->
 			<plugin>
-			    <groupId>org.apache.maven.plugins</groupId>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.2.5</version>
 				<configuration>
-				    <skipTests>${skipTests}</skipTests>
+					<skipTests>${skipTests}</skipTests>
 				</configuration>
 			</plugin>
 			<!-- Genera la documentazione Javadoc-->
@@ -87,32 +112,33 @@
 	</build>
 	<reporting>
 		<plugins>
-           <plugin>
-              <groupId>org.apache.maven.plugins</groupId>
-              <artifactId>maven-javadoc-plugin</artifactId>
-              <version>3.10.0</version>
-              <configuration>
-           <!--  <additionalparam></additionalparam> --> 
-                 <encoding>UTF-8</encoding>
-           <!--  <helpfile>PERCORSOFILE/template-documentazione-progetto.docx</helpfile> -->
-           <!--  <stylesheetfile></stylesheetfile> -->
-                 <show>public</show>
-                 <outputDirectory>${project.build.directory}/javadoc</outputDirectory>
-              </configuration>
-           </plugin>
-           <!-- Plugin per la generazione dei report di test -->
-           <plugin>
-               <groupId>org.apache.maven.plugins</groupId>
-               <artifactId>maven-surefire-report-plugin</artifactId>
-               <version>3.0.0-M8</version>
-           </plugin> 
-           <!-- Plugin per generare report informativi sul progetto -->
-           <plugin>
-               <groupId>org.apache.maven.plugins</groupId>
-               <artifactId>maven-project-info-reports-plugin</artifactId>
-               <version>3.7.0</version>
-           </plugin>
-        </plugins> 
-    </reporting>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.10.0</version>
+				<configuration>
+					<!--  <additionalparam></additionalparam> -->
+					<encoding>UTF-8</encoding>
+					<!--
+					<helpfile>PERCORSOFILE/template-documentazione-progetto.docx</helpfile> -->
+					<!--  <stylesheetfile></stylesheetfile> -->
+					<show>public</show>
+					<outputDirectory>${project.build.directory}/javadoc</outputDirectory>
+				</configuration>
+			</plugin>
+			<!-- Plugin per la generazione dei report di test -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-report-plugin</artifactId>
+				<version>3.0.0-M8</version>
+			</plugin>
+			<!-- Plugin per generare report informativi sul progetto -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-project-info-reports-plugin</artifactId>
+				<version>3.7.0</version>
+			</plugin>
+		</plugins>
+	</reporting>
 
 </project>

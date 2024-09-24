@@ -3,8 +3,10 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
+
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -77,8 +79,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 */
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException {
-
-		Random random = new Random();
+		UniformRandomProvider random = RandomSource.WELL_1024_A.create();
+		//Random random = new Random();
 		CaselleProprietàService impl = null;
 		GiocatoreImpl gI = new GiocatoreImpl();
 		CaselleProprietà daVendere = null;
@@ -174,122 +176,6 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		}
 
 	}
-
-	/**
-	 * Questo metodo permette di vendere delle proprietà nel caso in cui non si
-	 * hanno abbastanza soldi per pagare, se non si dispone di alcuna proprietà si
-	 * va in bancarotta
-	 */
-	/*@Override
-	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) {
-		Random random = new Random();
-		GiocatoreImpl gI = new GiocatoreImpl();
-		CaselleProprietà daVendere = null;
-
-		while (g.getPortafoglio() < costo) {
-			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				gI.bancarotta(gimpl, g);
-				return;
-				// Vendi servizi
-			} else if (!g.getMyServizi().isEmpty()) {
-				daVendere = g.getMyServizi().get(random.nextInt(g.getMyServizi().size()));
-				g.getMyServizi().remove(daVendere);
-
-				// Vendi stazioni
-			} else if (!g.getMyStazioni().isEmpty()) {
-				daVendere = g.getMyStazioni().get(random.nextInt(g.getMyStazioni().size()));
-				g.getMyStazioni().remove(daVendere);
-
-				// Vendi proprietà
-			} else { // Non ha né stazioni né servizi
-				ProprietàImpl pI = new ProprietàImpl();
-
-				List<Proprietà> terzine = g.getMyProprietà().stream().filter(p -> pI.controllaGruppo(g, p))
-						.collect(Collectors.toList());
-				// Creato una nuova lista avente tutte le proprietà del giocatore, meno le
-				// terzine
-				List<Proprietà> nonTerzine = new ArrayList<>(g.getMyProprietà());
-				// removeAll rimuove dalla lista tutti gli elementi contenenti nella collezione
-				// "terzine"
-				nonTerzine.removeAll(terzine);
-
-				// se hai proprietà "sfuse"
-				if (!nonTerzine.isEmpty()) {
-					daVendere = nonTerzine.get(random.nextInt(nonTerzine.size()));
-					g.getMyProprietà().remove(daVendere);
-
-					// Vendi le proprietà con case, da quelle che ne hanno di meno
-				} else {
-					Proprietà propScelta = null;
-
-					List<Proprietà> unaCasa = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 1))
-							.collect(Collectors.toList());
-
-					if (!unaCasa.isEmpty()) { // 1 casa non è vuoto
-						propScelta = unaCasa.get(random.nextInt(unaCasa.size()));
-
-						// g.getMyProprietà().remove(p);
-						// p.setAcquistabile(true);
-
-					} else { // 1 casa è vuoto
-						List<Proprietà> dueCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 2))
-								.collect(Collectors.toList());
-
-						if (!dueCase.isEmpty()) { // 2 casa non è vuoto
-							propScelta = dueCase.get(random.nextInt(dueCase.size()));
-
-							// g.getMyProprietà().remove(propScelta);
-							// propScelta.setAcquistabile(true);
-
-						} else { // 2 case è vuoto
-							List<Proprietà> treCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 3))
-									.collect(Collectors.toList());
-
-							if (!treCase.isEmpty()) { // 3 case non è vuoto
-								propScelta = treCase.get(random.nextInt(treCase.size()));
-
-								// g.getMyProprietà().remove(propScelta);
-								// propScelta.setAcquistabile(true);
-
-							} else { // 3 case è vuoto quindi 4 non sarà vuoto
-								List<Proprietà> quattroCase = g.getMyProprietà().stream()
-										.filter(p -> (p.getNumCase() == 4)).collect(Collectors.toList());
-
-								if (!quattroCase.isEmpty()) { // 4 case non è vuoto
-									propScelta = quattroCase.get(random.nextInt(quattroCase.size()));
-
-									// g.getMyProprietà().remove(propScelta);
-									// propScelta.setAcquistabile(true);
-								} else {
-
-								}
-
-							}
-						}
-
-						propScelta.setNumCase(propScelta.getNumCase() - 1);
-						pI.modificaCasa(g, propScelta);
-						gI.incassa(g, propScelta.getPrezzoCase() / 2);
-						TastieraSingleton.aggiornaLog(
-								String.format("%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
-						continue; // Vai al prossimo ciclo
-					}
-					// Vendi proprietà semplici
-				}
-
-				gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
-				daVendere.setAcquistabile(true);
-				TastieraSingleton.aggiornaLog(
-						String.format("\nLa proprietà %s è tornata disponibile sul tabellone", daVendere.getNome()));
-			}
-		}
-
-		try {
-			gI.paga(g, costo, gimpl, false);
-		} catch (SoldiInsufficientiException e) {
-		}
-
-	}*/
 
 	/**
 	 * 

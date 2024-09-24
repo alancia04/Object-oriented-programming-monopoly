@@ -1,8 +1,10 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.Map;
-import java.util.Random;
 import java.util.stream.Collectors;
+
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
@@ -18,14 +20,15 @@ public class ProbabilitàImpl implements CasellaService{
 	/**
 	 * Variabile per la pescata casuale di una carta Probabilità
 	 */
-	private Random cartaPescata;
+	private UniformRandomProvider cartaPescata;
 	
 	/**
 	 * Costruttore della classe
 	 * Inizializza l'oggetto Random per pescare le carte
 	 */
 	public ProbabilitàImpl() {
-		cartaPescata=new Random();
+		cartaPescata = RandomSource.WELL_1024_A.create();
+		//cartaPescata=new Random();
 	}
 
 	/**

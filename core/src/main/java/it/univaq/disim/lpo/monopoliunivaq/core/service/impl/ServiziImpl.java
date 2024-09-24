@@ -56,12 +56,12 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 		if (servizio.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare il servizio? \n1: Sì, 2: No");
-				int scelta = TastieraSingleton.prendiInput(1, 2);
+				System.out.println("\nVuoi comprare il servizio? \n0: Sì, 1: No");
+				int scelta = TastieraSingleton.prendiInput(0, 1);
 
-				if (scelta == 1) {
+				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);
-				} else { // if(scelta == 2)
+				} else { // if(scelta == 1)
 					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {
