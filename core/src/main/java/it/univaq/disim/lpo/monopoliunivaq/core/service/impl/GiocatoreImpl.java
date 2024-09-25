@@ -74,30 +74,49 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param g     Giocatore che si trova in bancarotta
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
-		g.getMyProprietà().forEach(p -> {
+		//FORSE FARE UN METODO DI SUPPORTO PER NON RIPETERE LE STESSE AZIONI, 
+		//MA SAREBBE UNA COSA DA FARE IN TUTTO IL PROGRAMMA, E DAL PUNTO DI VISTA
+		//PROGETTUALE NON è EFFETTIVAMENTE UN METODO DI GIOCATOREIMPL, IO LO
+		//CHIEDEREI AL PROF
+		
+		// Uso gli iterator per modificare elementi di una lista mentre itero su di essa
+		Iterator<Proprietà> i = g.getMyProprietà().iterator();
+		while (i.hasNext()) {
+			Proprietà p = i.next();
 			p.setAcquistabile(true);
-			p.setNumCase(0);
-			g.getMyProprietà().remove(p);
-		});
-		g.getMyServizi().forEach(s -> {
-			s.setAcquistabile(true);
-			g.getMyServizi().remove(s);
-		});
-		g.getMyStazioni().forEach(st -> {
-			st.setAcquistabile(true);
-			g.getMyStazioni().remove(st);
-		});
-		// CONTROLL0
-		// if (!g.getMyProprietà().isEmpty() || !g.getMyServizi().isEmpty() ||
-		// !g.getMyStazioni().isEmpty())
-		// System.out.println("\u001b[1m\u001b[38;5;196mLA LISTA DEL GIOCATORE NON È
-		// VUOTA" + Colorato.RESET);
+			i.remove();
 
-		TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s è stato eliminato! \nTutte le sue proprietà torneranno disponibili", g.getNome()));
+			ProprietàImpl pi = new ProprietàImpl();
+			pi.aggiornaPrezzo(g, p);
+		}
+		
+		Iterator<Stazioni> it = g.getMyStazioni().iterator();
+		while (it.hasNext()) {
+			Stazioni p = it.next();
+			p.setAcquistabile(true);
+			it.remove();
+
+			ProprietàImpl pi = new ProprietàImpl();
+			pi.aggiornaPrezzo(g, p);
+		}
+		
+		Iterator<Servizi> ite = g.getMyServizi().iterator();
+		while (ite.hasNext()) {
+			Servizi p = ite.next();
+			p.setAcquistabile(true);
+			ite.remove();
+
+			ProprietàImpl pi = new ProprietàImpl();
+			pi.aggiornaPrezzo(g, p);
+		}
+
+		TastieraSingleton.aggiornaLog(String.format(
+				"\nIl giocatore %s è stato eliminato! \nTutte le sue proprietà torneranno disponibili sul tabellone", g.getNome()));
 
 		// Rimuove il giocatore dalla lista
 		gimpl.getGioco().getGiocatori().remove(g);
 	}
+
 
 	/**
 	 * Permette di concludere lo scambio tra 2 giocatori

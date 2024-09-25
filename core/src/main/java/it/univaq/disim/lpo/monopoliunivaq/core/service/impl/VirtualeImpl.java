@@ -199,14 +199,17 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 						Proprietà pRichiesta = gioc.getMyProprietà().stream()
 								.filter(proprietà -> proprietà.getColor().equals(colore)).collect(Collectors.toList())
 								.get(0);
-						if (g.getMyProprietà().size() >= 3) {
-							Proprietà pProposta = g.getMyProprietà().stream()
-									.filter(proprietà -> !(proprietà.getColor().equals(colore)))
-									.collect(Collectors.toList()).get(0);
+						List<Proprietà> propScambiabili = g.getMyProprietà().stream()
+								.filter(proprietà -> !(proprietà.getColor().equals(colore) && !(pi.controllaGruppo(g, proprietà))))
+								.collect(Collectors.toList());
+						// Se ho proprietà di non terzina, propongo uno scambio con quella
+						if (g.getMyProprietà().size() >= 1) {
+							UniformRandomProvider random = RandomSource.WELL_1024_A.create();
+							Proprietà pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
 							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.SCAMBIARE, g, gioc, 0, 0,
 									pProposta, pRichiesta, gimpl);
-
-						} else if (g.getPortafoglio() >= 150) {
+						// Se non posso fare scambi, cerco di comprarla se ho abbastanza soldi
+						} else if (g.getPortafoglio() >= pRichiesta.getPrezzoAcquisto() + 70) {
 							int sProposta = pRichiesta.getPrezzoAcquisto() - 20;
 							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.COMPRARE, g, gioc,
 									sProposta, 0, null, pRichiesta, gimpl);
@@ -217,6 +220,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			}
 		}
 	}
+
 
 	/**
 	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che

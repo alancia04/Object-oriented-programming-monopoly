@@ -68,15 +68,19 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 				if (pr.getColor().equals(proprietà.getColor())) {
 					pr.setNumCase(0);
 					pr.setPrezzoPagamento(pr.getAffittoBase());
-					//OUTPUT???
 				}
-			
-			// E' ovvio che (proprietà.getAcquistabile()), 
-			// resetto i suoi valori
+
+			// Se non ho la terzina e ho richiamato il metodo su quellaproprietà,
+			// vuol dire che l'ho appena venduta, e non viene toccata dal for precedente
 			proprietà.setNumCase(0);
 			proprietà.setPrezzoPagamento(proprietà.getAffittoBase());
+
+			System.out.println(String.format(
+					"%s ha perso la terzina di %s! \nTutte le proprietà della stessa terzina torneranno agli affitti originali",
+					g.getNome(), proprietà.getNome()));
 		}
 	}
+
 
 	/**
 	 * Gestisce le azioni quando un giocatore si trova su una casella "Proprietà".
