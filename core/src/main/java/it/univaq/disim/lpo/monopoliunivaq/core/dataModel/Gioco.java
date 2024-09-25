@@ -97,6 +97,7 @@ public class Gioco implements Serializable{
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
+		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
 		sb.append("\nStato del gioco: ");
 		for (Giocatore elem : giocatori) {
 			sb.append("\n" + elem);
@@ -105,20 +106,34 @@ public class Gioco implements Serializable{
 	        proprietàOrdinate.sort((p1, p2) -> Integer.compare(p1.getNumero(), p2.getNumero()));
 	        
 			sb.append("\n - Proprietà: ");
-			for (Proprietà prop : proprietàOrdinate)
-				sb.append(String.format("\n%s, case: %d, affitto: %d$;", prop.getNome(), prop.getNumCase(), prop.getPrezzoPagamento())); 
-
-			sb.append("\n - Stazioni: ");
-			for (Stazioni prop : elem.getMyStazioni())
-				sb.append(String.format("\n%s, affitto: %d$;", prop.getNome(), prop.getPrezzoPagamento()));
-
+			if (elem.getMyProprietà().isEmpty()) {
+				sb.append(String.format("Non ha proprietà"));
+			} else {
+				for (Proprietà prop : proprietàOrdinate)
+					sb.append(String.format("\n%s, case: %d, affitto: %d$;", prop.getNome(), prop.getNumCase(), prop.getPrezzoPagamento())); 
+			}
+			
 			sb.append("\n - Servizi: ");
-			for (Servizi prop : elem.getMyServizi())
-				sb.append(String.format("\n%s, affitto: %d$ x lancio;", prop.getNome(), prop.getPrezzoPagamento()));
+			if (elem.getMyServizi().isEmpty()) {
+				sb.append(String.format("Non ha servizi"));
+			} else {
+				for (Servizi prop : elem.getMyServizi())
+					sb.append(String.format("\n%s, affitto: %d$ x lancio;", prop.getNome(), prop.getPrezzoPagamento()));
+			}
+			
+			sb.append("\n - Stazioni: ");
+			if (elem.getMyStazioni().isEmpty()) {
+				sb.append(String.format("Non ha stazioni"));
+			} else {
+				for (Stazioni prop : elem.getMyStazioni())
+					sb.append(String.format("\n%s, affitto: %d$;", prop.getNome(), prop.getPrezzoPagamento()));
+			}
+			
 			sb.append("\n");
 		}
 		sb.append("\n");
 		sb.append("\n" + tabellone);
+		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
 		return sb.toString();
 	}
 

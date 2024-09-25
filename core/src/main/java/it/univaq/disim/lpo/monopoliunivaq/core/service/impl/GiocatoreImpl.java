@@ -11,7 +11,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
@@ -44,20 +43,26 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 		sb.append("\nProprietà: ");
 		g.getMyProprietà().stream().sorted(Comparator.comparingInt(Proprietà::getNumero))
-				.forEach(p -> sb.append(p.getNome() + Colorato.RESET));
+				.forEach(p -> sb.append(String.format("%s, " ,p.getNome())));
 		if (!g.getMyProprietà().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
+		else
+			sb.append(" Non ha proprietà");
 
 		sb.append("\nServizi: ");
-		g.getMyServizi().stream().forEach(s -> sb.append(s.getNome() + Colorato.RESET));
-		if (!g.getMyProprietà().isEmpty())
+		g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, " ,s.getNome())));
+		if (!g.getMyServizi().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
+		else
+			sb.append(" Non ha servizi");
 
 		sb.append("\nStazioni: ");
-		g.getMyStazioni().stream().forEach(st -> sb.append(st.getNome() + Colorato.RESET));
-		if (!g.getMyProprietà().isEmpty())
+		g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, " ,st.getNome())));
+		if (!g.getMyStazioni().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-
+		else
+			sb.append(" Non ha stazioni");
+		
 		System.out.println(sb);
 	}
 

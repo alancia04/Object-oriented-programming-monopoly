@@ -67,9 +67,10 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			list = gimpl.getGioco().getGiocatori().stream().map(Giocatore::getNome).collect(Collectors.toList());
 			int n = TastieraSingleton.inputMultiplo(list);
 			Giocatore view = gimpl.getGioco().getGiocatori().get(n);
-
+			System.out.println(String.format("\n- - - - - - - - - - - - - - - - - - - - -"));
 			System.out.println(view); // Stampa tutto tramite toString
 			uI.stampaProprietà(view);
+			System.out.println(String.format("\n- - - - - - - - - - - - - - - - - - - - -"));
 			break;
 		}
 		case 3: { // Visualizza stato partita
@@ -241,7 +242,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			CaselleProprietà pProposta = listaTot.get(n);
 
 			int sRichiesti;
-			System.out.println("Quanti soldi vuoi richiedere? (Inserisci un valore maggiore di 0)");
+			System.out.println(String.format("Quanti soldi vuoi richiedere? (Il giocatore %s ha %d$)", gScambio.getNome(), gScambio.getPortafoglio()));
 			sRichiesti = TastieraSingleton.prendiInput(1, gScambio.getPortafoglio());
 			GiocatoreImpl.getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, 0, sRichiesti, pProposta,
 					null, gimpl);
@@ -255,12 +256,12 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			CaselleProprietà pRichiesta = listaTot.get(n);
 
 			int sProposti;
-			System.out.println("Quanti soldi offri? (Inserisci un valore maggiore di 0)");
+			System.out.println(String.format("Quanti soldi offri? (hai %d$)" , g.getPortafoglio()));
 			sProposti = TastieraSingleton.prendiInput(1, g.getPortafoglio());
 			GiocatoreImpl.getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, sProposti, 0, null,
 					pRichiesta, gimpl);
 		} else if (mod == ModScambi.SCAMBIARE) {
-			System.out.println("Quale proprietà vuoi da " + gScambio.getNome() + " ?");
+			System.out.println(String.format("Quale proprietà vuoi da %s ?", gScambio.getNome()));
 			List<CaselleProprietà> gScambioListaTot = new ArrayList<>();
 			gScambioListaTot.addAll(proprietàScambioOrdinate);
 			gScambioListaTot.addAll(gScambio.getMyStazioni());
