@@ -81,7 +81,6 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		}
 	}
 
-
 	/**
 	 * Gestisce le azioni quando un giocatore si trova su una casella "Proprietà".
 	 * 
@@ -128,7 +127,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 								proprietario.getNome(), g.getNome(), proprietà.getPrezzoPagamento()));
 				try {
 					gi.paga(g, proprietà.getPrezzoPagamento(), gimpl, false);
-				} catch (SoldiInsufficientiException e) {}
+				} catch (SoldiInsufficientiException e) {
+				}
 				// Verifica che nè il giocatore nè il proprietario siano in bancarotta
 				if (gimpl.getGioco().getGiocatori().contains(proprietario)
 						&& gimpl.getGioco().getGiocatori().contains(g)) {
@@ -193,19 +193,26 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		// Rimuove quelle che hanno 4 case
 		terzine.removeAll(terzine.stream().filter(p -> p.getNumCase() == 4).collect(Collectors.toList()));
 		// Ordina in base al numero (cioè al colore)
-		terzine = terzine.stream().sorted(Comparator.comparingInt(Proprietà::getNumero))
-				.collect(Collectors.toList());
+		terzine = terzine.stream().sorted(Comparator.comparingInt(Proprietà::getNumero)).collect(Collectors.toList());
 
 		Proprietà proprietà = null;
+		int n = 0;
 
 		// Viene scelta la proprietà su cui costruire casa
 		if (terzine.isEmpty()) {
 			throw new NoTerzinaException("Non hai alcuna terzina su cui costruire case");
 		} else {
-			int n = 0;
+			// Lista di stringhe contenente le terzine e la possibilità di tornare indietro
+			List<String> scelta = terzine.stream().map(Proprietà::toString).collect(Collectors.toList());
+			scelta.add("\u001B[1;97mINDIETRO\u001B[0m");
+
 			if (!g.getIsVirtuale()) {
 				System.out.println("Su quale proprietà vuoi costruire una casa?");
-				n = TastieraSingleton.inputMultiplo(terzine);
+				n = TastieraSingleton.inputMultiplo(scelta);
+				// Torna indietro
+				if (n == scelta.size() - 1) {
+					return;
+				}
 			} else {
 				UniformRandomProvider casuale = RandomSource.WELL_1024_A.create();
 				n = casuale.nextInt(terzine.size());
@@ -213,7 +220,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			proprietà = terzine.get(n);
 		}
 
-		// Incrementa il numero di case sulla proprietà
+		// Gestione del pagamento per costruire una casa
 		GiocatoreImpl gi = new GiocatoreImpl();
 		try {
 			gi.paga(g, proprietà.getPrezzoCase(), gimpl, true);
@@ -221,15 +228,16 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			TastieraSingleton.aggiornaLog(e.getMessage());
 			return;
 		}
-		// Controlla che il giocatore abbia ancora una terzina
-		// (potrebbe averla venduta per pagare)
+		// Verifica che il giocatore possieda ancora la terzina dopo il pagamento
 		if (controllaGruppo(g, proprietà)) {
-			proprietà.setNumCase(proprietà.getNumCase() + 1);
+			proprietà.setNumCase(proprietà.getNumCase() + 1); // Incrementa il numero di case
 			TastieraSingleton.aggiornaLog(String.format("%s ha costruito una casa su %s. Numero di case: %d",
 					g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
 			modificaCasa(g, proprietà);
-		} else { // Recupera i soldi persi con le case
-			TastieraSingleton.aggiornaLog("Non hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");
+		} else { 
+			// Recupera i soldi spesi se il giocatore non possiede più la terzina
+			TastieraSingleton.aggiornaLog(
+					"Non hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");
 			gi.incassa(g, proprietà.getPrezzoCase());
 		}
 	}

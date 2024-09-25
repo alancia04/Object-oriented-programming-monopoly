@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.Comparator;
+import java.util.Iterator;
 
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
@@ -43,26 +44,26 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 		sb.append("\nProprietà: ");
 		g.getMyProprietà().stream().sorted(Comparator.comparingInt(Proprietà::getNumero))
-				.forEach(p -> sb.append(String.format("%s, " ,p.getNome())));
+				.forEach(p -> sb.append(String.format("%s, ", p.getNome())));
 		if (!g.getMyProprietà().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		else
 			sb.append(" Non ha proprietà");
 
 		sb.append("\nServizi: ");
-		g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, " ,s.getNome())));
+		g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
 		if (!g.getMyServizi().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		else
 			sb.append(" Non ha servizi");
 
 		sb.append("\nStazioni: ");
-		g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, " ,st.getNome())));
+		g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
 		if (!g.getMyStazioni().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		else
 			sb.append(" Non ha stazioni");
-		
+
 		System.out.println(sb);
 	}
 
@@ -74,11 +75,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param g     Giocatore che si trova in bancarotta
 	 */
 	public void bancarotta(GiocoImpl gimpl, Giocatore g) {
-		//FORSE FARE UN METODO DI SUPPORTO PER NON RIPETERE LE STESSE AZIONI, 
-		//MA SAREBBE UNA COSA DA FARE IN TUTTO IL PROGRAMMA, E DAL PUNTO DI VISTA
-		//PROGETTUALE NON è EFFETTIVAMENTE UN METODO DI GIOCATOREIMPL, IO LO
-		//CHIEDEREI AL PROF
-		
+		// FORSE FARE UN METODO DI SUPPORTO PER NON RIPETERE LE STESSE AZIONI,
+		// MA SAREBBE UNA COSA DA FARE IN TUTTO IL PROGRAMMA, E DAL PUNTO DI VISTA
+		// PROGETTUALE NON è EFFETTIVAMENTE UN METODO DI GIOCATOREIMPL, IO LO
+		// CHIEDEREI AL PROF
+
 		// Uso gli iterator per modificare elementi di una lista mentre itero su di essa
 		Iterator<Proprietà> i = g.getMyProprietà().iterator();
 		while (i.hasNext()) {
@@ -89,7 +90,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			ProprietàImpl pi = new ProprietàImpl();
 			pi.aggiornaPrezzo(g, p);
 		}
-		
+
 		Iterator<Stazioni> it = g.getMyStazioni().iterator();
 		while (it.hasNext()) {
 			Stazioni p = it.next();
@@ -99,7 +100,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			ProprietàImpl pi = new ProprietàImpl();
 			pi.aggiornaPrezzo(g, p);
 		}
-		
+
 		Iterator<Servizi> ite = g.getMyServizi().iterator();
 		while (ite.hasNext()) {
 			Servizi p = ite.next();
@@ -111,12 +112,12 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		}
 
 		TastieraSingleton.aggiornaLog(String.format(
-				"\nIl giocatore %s è stato eliminato! \nTutte le sue proprietà torneranno disponibili sul tabellone", g.getNome()));
+				"\nIl giocatore %s è stato eliminato! \nTutte le sue proprietà torneranno disponibili sul tabellone",
+				g.getNome()));
 
 		// Rimuove il giocatore dalla lista
 		gimpl.getGioco().getGiocatori().remove(g);
 	}
-
 
 	/**
 	 * Permette di concludere lo scambio tra 2 giocatori
@@ -136,25 +137,30 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		if (mod == ModScambi.VENDERE) {
 			// mittente cede pProposta, incassa sRichiesta
 			// destinatario prende pProposta, paga sRichiesta
-			incassa(mittente, sRichiesta);
 			try {
 				paga(destinatario, sRichiesta, gimpl, false);
 			} catch (SoldiInsufficientiException e) {
 			}
+			// Verifica se il destinatario è ancora in partita dopo il pagamento
+			if (gimpl.getGioco().getGiocatori().contains(destinatario)) {
+				// Incassa e trasferisci la proprietà
+				incassa(mittente, sRichiesta);
+				aggiungiProprietà(mittente, pProposta, false);
+				aggiungiProprietà(destinatario, pProposta, true);
+			}
 
-			aggiungiProprietà(mittente, pProposta, false);
-			aggiungiProprietà(destinatario, pProposta, true);
 		} else if (mod == ModScambi.COMPRARE) {
 			// mittente prende pRichiesta, paga sProposta
 			// destinatario cede pRichiesta, incassa sProposta
-			incassa(destinatario, sProposta);
 			try {
 				paga(mittente, sProposta, gimpl, false);
 			} catch (SoldiInsufficientiException e) {
 			}
-
+			// Incassa e trasferisci la proprietà
+			incassa(destinatario, sProposta);
 			aggiungiProprietà(mittente, pRichiesta, true);
 			aggiungiProprietà(destinatario, pRichiesta, false);
+
 		} else if (mod == ModScambi.SCAMBIARE) {
 			// mittente cede pProposta, prende pRichiesta
 			// destinatario prende pProposta, cede pRichiesta
@@ -232,7 +238,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param gimpl
 	 */
 	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T proprietà, GiocoImpl gimpl) {
-		
+
 		// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
 		try {
 			paga(g, proprietà.getPrezzoAcquisto(), gimpl, true);
@@ -307,7 +313,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 */
 	@Override
 	public int lancioDadi() {
-		//Random dado = new Random();
+		// Random dado = new Random();
 		UniformRandomProvider dado = RandomSource.WELL_1024_A.create();
 		return dado.nextInt(6) + 1;
 	}
