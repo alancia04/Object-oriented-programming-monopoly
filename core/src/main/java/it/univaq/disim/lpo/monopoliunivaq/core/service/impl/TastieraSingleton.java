@@ -93,7 +93,7 @@ public class TastieraSingleton {
 	}
 
 	public static <T> int inputMultiplo(List<T> lista) {
-		System.out.println("\n - Scegli un numero corrispondente ad una scelta - ");
+		System.out.println("\n\n - Scegli un numero corrispondente ad una scelta - ");
 		int cont = 0;
 		for (T elem : lista)
 			System.out.println(cont++ + ": " + elem);

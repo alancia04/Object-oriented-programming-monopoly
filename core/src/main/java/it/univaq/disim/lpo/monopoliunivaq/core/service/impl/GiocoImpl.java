@@ -22,7 +22,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
 public class GiocoImpl implements SalvataggioFile {
 
 	// E' un po' cheattare, non so ancora bene come gestire dataModel e Impl
-
 	private Gioco gioco;
 	/**
 	 * Istanza di TastieraSingleton per operazioni di input ecc.
@@ -52,7 +51,7 @@ public class GiocoImpl implements SalvataggioFile {
 
 		System.out.println("Benvenuto a MonopoliUnivaq!");
 
-		System.out.println("Cosa vuoi fare?");
+		System.out.print("Cosa vuoi fare?");
 		List<String> list = new ArrayList<>();
 		list.add("Inizia nuova partita");
 		list.add("Carica partita");

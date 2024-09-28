@@ -50,7 +50,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	@Override
 	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T p) {
 		Proprietà proprietà = (Proprietà) p;
-
+		
 		if (controllaGruppo(g, proprietà)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
 			for (Proprietà pr : g.getMyProprietà())
@@ -74,10 +74,6 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			// vuol dire che l'ho appena venduta, e non viene toccata dal for precedente
 			proprietà.setNumCase(0);
 			proprietà.setPrezzoPagamento(proprietà.getAffittoBase());
-
-			System.out.println(String.format(
-					"%s ha perso la terzina di %s! \nTutte le proprietà della stessa terzina torneranno agli affitti originali",
-					g.getNome(), proprietà.getNome()));
 		}
 	}
 
@@ -156,14 +152,17 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	public void modificaCasa(Giocatore g, Proprietà p) {
 		// Calcola il bonus in base al numero di case
 		int bonus = p.getNumCase() * 50;
+		
+		// Controlla che il testo venga inviato solo se vi è un aumento dell'affitto
+		if(p.getPrezzoPagamento()>=bonus)
+			TastieraSingleton.aggiornaLog(String.format(
+					"\nIn base al numero di case, la proprietà %s riceve un bonus sull'affitto di %d$, per un affitto totale di %d$",
+					p.getNome(), bonus, p.getPrezzoPagamento()));
+		
 		// Aggiorna il prezzo di pagamento della proprietà con il bonus
 		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
-																// con terzina, che devi implicitamente avere per
-																// costruire una casa
-		// Aggiorna il log
-		TastieraSingleton.aggiornaLog(String.format(
-				"\nIn base al numero di case, la proprietà %s riceve un bonus sull'affitto di %d$, per un affitto totale di %d$",
-				p.getNome(), bonus, p.getPrezzoPagamento()));
+			                                                   // con terzina, che devi implicitamente avere per
+		                                                       // costruire una casa
 	}
 
 	/**
@@ -231,13 +230,13 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		// Verifica che il giocatore possieda ancora la terzina dopo il pagamento
 		if (controllaGruppo(g, proprietà)) {
 			proprietà.setNumCase(proprietà.getNumCase() + 1); // Incrementa il numero di case
-			TastieraSingleton.aggiornaLog(String.format("%s ha costruito una casa su %s. Numero di case: %d",
+			TastieraSingleton.aggiornaLog(String.format("\n%s ha costruito una casa su %s. Numero di case: %d",
 					g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
 			modificaCasa(g, proprietà);
 		} else { 
 			// Recupera i soldi spesi se il giocatore non possiede più la terzina
 			TastieraSingleton.aggiornaLog(
-					"Non hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");
+					"\nNon hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");
 			gi.incassa(g, proprietà.getPrezzoCase());
 		}
 	}

@@ -10,7 +10,10 @@ import java.awt.Color;
  * 
  */
 public enum ListaProprietà implements Colorato{
-		
+	
+	//Link codice ANSI (modificilo prima, per poterlo implementare nel progetto)
+	//https://talyian.github.io/ansicolors/
+	
 	// Associazione dei colori alle Proprietà
 	
 	P1(new Color (128, 0, 128), 1), // Viola

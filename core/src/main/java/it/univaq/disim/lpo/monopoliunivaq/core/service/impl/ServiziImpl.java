@@ -19,21 +19,23 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 	 */
 	@Override
 	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T servizio) {
+		// DA CONTROLLARE
+		if (g.getMyStazioni().contains(servizio)) {
+			int numeroServiziPosseduti = g.getMyServizi().size();
+			// Calcola il bonus in base al numero di servizi posseduti
+			// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20
+			int bonus = 10 * (numeroServiziPosseduti - 1);
 
-		int numeroServiziPosseduti = g.getMyServizi().size();
-		// Calcola il bonus in base al numero di servizi posseduti
-		// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20
-		int bonus = 10 * (numeroServiziPosseduti - 1);
-
-		// Aggiorna il prezzo di pagamento per ogni servizio posseduto
-		for (Servizi s : g.getMyServizi())
-			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
-		// Aggiorna il log
-		TastieraSingleton.aggiornaLog(String.format(
-				"\nCon una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$. "
-						+ "Il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
-				g.getMyServizi().size(), g.getNome(), bonus, g.getMyServizi().get(0).getPrezzoPagamento()));
-
+			// Aggiorna il prezzo di pagamento per ogni servizio posseduto
+			for (Servizi s : g.getMyServizi())
+				s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
+			// Aggiorna il log
+			TastieraSingleton.aggiornaLog(String.format(
+					"\nCon una combo di %d servizi, ora i servizi di %s ricevono un bonus di %d$. "
+							+ "Il loro affitto ora vale %d$ moltiplicato per il risultato di un lancio di dado",
+					g.getMyServizi().size(), g.getNome(), bonus, g.getMyServizi().get(0).getPrezzoPagamento()));
+	
+		}
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (servizio.getAcquistabile()) {
 			servizio.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST);

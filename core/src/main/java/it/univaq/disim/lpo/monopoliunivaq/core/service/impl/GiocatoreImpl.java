@@ -292,7 +292,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			}
 			impl = new ServiziImpl();
 		}
-		TastieraSingleton.aggiornaLog((aggiungi) ? String.format("%s ora possiede %s", g.getNome(), proprietà.getNome())
+		TastieraSingleton.aggiornaLog((aggiungi) ? String.format("\n%s ora possiede %s", g.getNome(), proprietà.getNome())
 				: String.format("\n%s non possiede più %s", g.getNome(), proprietà.getNome()));
 		impl.aggiornaPrezzo(g, proprietà);
 	}
@@ -357,7 +357,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 				} // else if(n == 0) vai avanti
 			}
 			TastieraSingleton.aggiornaLog(String.format(
-					"\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare la tassa",
+					"\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare",
 					g.getNome()));
 			System.out.println(
 					"\n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)");
@@ -379,7 +379,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		TastieraSingleton.aggiornaLog(String.format("Il giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(),
+		TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(),
 				guadagno, g.getPortafoglio()));
 	}
 }

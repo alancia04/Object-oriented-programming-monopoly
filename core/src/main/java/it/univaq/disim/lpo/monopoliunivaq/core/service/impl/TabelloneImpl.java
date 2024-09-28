@@ -147,7 +147,6 @@ public class TabelloneImpl {
 	    }
 	}
 
-
 	/**
 	 * Metodo per la creazione delle proprietà
 	 * 
@@ -158,5 +157,42 @@ public class TabelloneImpl {
 	public static <T extends CaselleProprietà> T creaProprietà(CreaProprietà<T> cP) {
 		return cP.crea();
 	}
+	
+	/**
+     * Funzione per rimuovere i codici ANSI (colori) dal testo.
+     *
+     * @param testo Il testo da cui rimuovere i codici ANSI
+     * @return Il testo senza codici ANSI
+     */
+    public static String rimuoviAnsi(String testo) {
+        return testo.replaceAll("\\e\\[[;\\d]*m", ""); // Rimuove i codici ANSI
+    }
 
+    /**
+     * Funzione per calcolare la lunghezza del testo ignorando i codici ANSI.
+     *
+     * @param testo Il testo di cui calcolare la lunghezza
+     * @return La lunghezza reale del testo senza i codici ANSI
+     */
+    public static int lunghezzaReale(String testo) {
+        return rimuoviAnsi(testo).length();
+    }
+
+    /**
+     * Funzione per centrare il testo in una cella.
+     *
+     * @param testo Il testo da centrare
+     * @param lunghezzaCella La lunghezza totale della cella in cui centrare il testo
+     * @return Il testo centrato all'interno della cella. Se il testo è più lungo della cella, viene tronco
+     */
+    public static String centraTesto(String testo, int lunghezzaCella) {
+        int lunghezzaTesto = lunghezzaReale(testo); // Calcola la lunghezza effettiva senza i codici ANSI
+
+        if (lunghezzaTesto >= lunghezzaCella) {
+            // Se il testo è più lungo della cella, lo tronchiamo
+            return rimuoviAnsi(testo).substring(0, lunghezzaCella - 1) + " ";
+        }
+        int spazi = (lunghezzaCella - lunghezzaTesto) / 2;
+        return " ".repeat(spazi) + testo + " ".repeat(spazi + (lunghezzaCella - lunghezzaTesto) % 2);
+    }
 }

@@ -65,6 +65,11 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {
 				try {
 					pI.costruisciCasa(g, gimpl);
+	                // Controlla se il bot ha raggiunto 4 case su tutte le proprietà
+	                if (terzine.stream().allMatch(p -> p.getNumCase() == 4)) {
+	                    gimpl.cooldown();
+	                    return; 
+	                }
 				} catch (NoTerzinaException e) {
 				}
 			}
@@ -88,7 +93,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		while (g.getPortafoglio() < costo) {
 
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				throw new NoProprietàException("Non hai proprietà da vendere!");
+				throw new NoProprietàException("\nNon hai proprietà da vendere!");
 
 				// Vendi servizi
 			} else if (!g.getMyServizi().isEmpty()) {
@@ -148,15 +153,14 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 					pI.modificaCasa(g, propScelta);
 					gI.incassa(g, propScelta.getPrezzoCase() / 2);
 					TastieraSingleton.aggiornaLog(
-							String.format("%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
+							String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
 					continue; // Vai al prossimo ciclo
 					
 				// Hai solo terzine senza case (perdi la terzina)
 				} else {
 					daVendere = terzine.get(random.nextInt(terzine.size()));
 					g.getMyProprietà().remove(daVendere);
-					impl = new ProprietàImpl();
-					
+					impl = new ProprietàImpl();				
 				}
 
 			}
@@ -166,7 +170,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			daVendere.setAcquistabile(true);
 			impl.aggiornaPrezzo(g, daVendere);
 			TastieraSingleton.aggiornaLog(
-					String.format("\nLa proprietà %s è tornata disponibile sul tabellone", daVendere.getNome()));
+					String.format("\nLa proprietà %s è tornata disponibile sul tabellone\n", daVendere.getNome()));
 
 		}
 

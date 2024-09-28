@@ -160,20 +160,22 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					if ((propScelta.getNumCase() >= 1)) {
 						propScelta.setNumCase(proprietàOrdinate.get(n).getNumCase() - 1);
 						TastieraSingleton.aggiornaLog(
-								String.format("%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
+								String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
 
 						pI.modificaCasa(g, proprietàOrdinate.get(n));
 						gI.incassa(g, proprietàOrdinate.get(n).getPrezzoCase() / 2);
 						continue; // Vai al prossimo ciclo
 
 					} else { // numCase == 0, stai vendendo la proprietà effettiva
-						g.getMyProprietà().remove(daVendere);
-						impl = new ProprietàImpl();
-
+						ProprietàImpl p = new ProprietàImpl();
+						if(p.controllaGruppo(g, propScelta))
 						TastieraSingleton.aggiornaLog(String.format(
 								"%s ha perso la terzina di %s!"
 										+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 								g.getNome(), daVendere.getNome()));
+						
+						g.getMyProprietà().remove(daVendere);
+						impl = new ProprietàImpl();
 
 					}
 					// Vendi un servizio
@@ -205,7 +207,6 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 	 */
 	@Override
 	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException {
-
 		System.out.println(String.format("%s, scegli con chi effettuare lo scambio", g.getNome()));
 		List<Giocatore> list = new ArrayList<>();
 		list.addAll(gimpl.getGioco().getGiocatori());
@@ -292,6 +293,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					pRichiesta, gimpl);
 
 		} else if (mod == ModScambi.SCAMBIARE) {
+			//NSCF 
 			System.out.println(String.format("Quale proprietà vuoi da %s ?", gScambio.getNome()));
 			List<CaselleProprietà> gScambioListaTot = new ArrayList<>(proprietàScambioOrdinate);
 			gScambioListaTot.addAll(gScambio.getMyStazioni());
