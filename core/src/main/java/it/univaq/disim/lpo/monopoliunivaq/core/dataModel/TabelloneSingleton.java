@@ -9,21 +9,23 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TabelloneImpl;
 
 /**
- * Rappresenta il tabellone di gioco nel MonopoliUnivaq, implementato come singleton.
+ * Rappresenta il tabellone di gioco nel MonopoliUnivaq, implementato come
+ * singleton.
  * <p>
- * Questa classe gestisce le varie caselle del tabellone, incluse le Proprietà, Stazioni, Servizi,
- * e le caselle Azioni: Imprevisti, Probabilità, Tasse, Via e Prigione.
- * Fornisce metodi per accedere a queste caselle e alla mappa di corrispondenza tra 
- * i numeri e le caselle del tabellone.
+ * Questa classe gestisce le varie caselle del tabellone, incluse le Proprietà,
+ * Stazioni, Servizi, e le caselle Azioni: Imprevisti, Probabilità, Tasse, Via e
+ * Prigione. Fornisce metodi per accedere a queste caselle e alla mappa di
+ * corrispondenza tra i numeri e le caselle del tabellone.
  * </p>
  * <p>
- * La classe utilizza il pattern Singleton per garantire che ci sia una sola istanza del tabellone
- * durante il gioco. Implementa inoltre {@link Serializable} per consentire la serializzazione
- * dello stato del tabellone.
+ * La classe utilizza il pattern Singleton per garantire che ci sia una sola
+ * istanza del tabellone durante il gioco. Implementa inoltre
+ * {@link Serializable} per consentire la serializzazione dello stato del
+ * tabellone.
  * </p>
  * 
  */
-@SuppressWarnings("serial")	// Per serialVersionUID
+@SuppressWarnings("serial") // Per serialVersionUID
 public class TabelloneSingleton implements Serializable {
 
 	private static TabelloneSingleton istanza;
@@ -160,6 +162,8 @@ public class TabelloneSingleton implements Serializable {
 	public HashMap<Integer, Casella> getCorrispondenza() {
 		return corrispondenza;
 	}
+	
+	//CERCARE DI TOGLIERE I RIFERIMENTI A TABELLONEIMPL, SEMPRE DA CHIEDERE AL PROF
 
 	/**
 	 * Restituisce una rappresentazione in formato stringa del tabellone. La
@@ -170,78 +174,78 @@ public class TabelloneSingleton implements Serializable {
 	 */
 	@Override
 	public String toString() {
-	    int lunghezzaCella = 15; // Lunghezza di una cella ridotta
-	    int righe = corrispondenza.size() / 4 + 1;
-	    int colonne = (corrispondenza.size() % 4 == 0) ? righe : righe + 1;
+		int lunghezzaCella = 15; // Lunghezza di una cella ridotta
+		int righe = corrispondenza.size() / 4 + 1;
+		int colonne = (corrispondenza.size() % 4 == 0) ? righe : righe + 1;
 
-	    // Creazione della matrice
-	    String[][] tabArray = new String[righe][colonne];
-	    int indice = 0;
+		// Creazione della matrice
+		String[][] tabArray = new String[righe][colonne];
+		int indice = 0;
 
-	    // Lato superiore (da sinistra a destra)
-	    for (int i = 0; i < colonne; i++) {
-	        if (indice < corrispondenza.size()) {
-	            String nome = corrispondenza.get(indice++).getNome();
-	            tabArray[0][i] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
-	        }
-	    }
+		// Lato superiore (da sinistra a destra)
+		for (int i = 0; i < colonne; i++) {
+			if (indice < corrispondenza.size()) {
+				String nome = corrispondenza.get(indice++).getNome();
+				tabArray[0][i] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
+			}
+		}
 
-	    // Lato destro (dall'alto verso il basso)
-	    for (int i = 1; i < righe; i++) {
-	        if (indice < corrispondenza.size()) {
-	            String nome = corrispondenza.get(indice++).getNome();
-	            tabArray[i][colonne - 1] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
-	        }
-	    }
+		// Lato destro (dall'alto verso il basso)
+		for (int i = 1; i < righe; i++) {
+			if (indice < corrispondenza.size()) {
+				String nome = corrispondenza.get(indice++).getNome();
+				tabArray[i][colonne - 1] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
+			}
+		}
 
-	    // Lato inferiore (da destra a sinistra)
-	    for (int i = colonne - 2; i >= 0; i--) {
-	        if (indice < corrispondenza.size()) {
-	            String nome = corrispondenza.get(indice++).getNome();
-	            tabArray[righe - 1][i] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
-	        }
-	    }
+		// Lato inferiore (da destra a sinistra)
+		for (int i = colonne - 2; i >= 0; i--) {
+			if (indice < corrispondenza.size()) {
+				String nome = corrispondenza.get(indice++).getNome();
+				tabArray[righe - 1][i] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
+			}
+		}
 
-	    // Lato sinistro (dal basso verso l'alto)
-	    for (int i = righe - 2; i > 0; i--) {
-	        if (indice < corrispondenza.size()) {
-	            String nome = corrispondenza.get(indice++).getNome();
-	            tabArray[i][0] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
-	        }
-	    }
+		// Lato sinistro (dal basso verso l'alto)
+		for (int i = righe - 2; i > 0; i--) {
+			if (indice < corrispondenza.size()) {
+				String nome = corrispondenza.get(indice++).getNome();
+				tabArray[i][0] = TabelloneImpl.centraTesto(nome, lunghezzaCella);
+			}
+		}
 
-	    StringBuilder sb = new StringBuilder();
-	    sb.append("Tabellone: ----->\n");
+		StringBuilder sb = new StringBuilder();
+		sb.append("Tabellone: ----->\n");
 
-	    // Aggiungi la linea superiore del tabellone
-	    sb.append("+");
-	    for (int j = 0; j < colonne; j++) {
-	        sb.append("-".repeat(lunghezzaCella));
-	        sb.append("+");
-	    }
-	    sb.append("\n");
+		// Aggiungi la linea superiore del tabellone
+		sb.append("+");
+		for (int j = 0; j < colonne; j++) {
+			sb.append("-".repeat(lunghezzaCella));
+			sb.append("+");
+		}
+		sb.append("\n");
 
-	    for (int i = 0; i < righe; i++) {
-	        sb.append("|"); // Inizio della riga
-	        for (int j = 0; j < colonne; j++) {
-	            if (tabArray[i][j] != null) {
-	                sb.append(tabArray[i][j]);
-	            } else {
-	                sb.append(" ".repeat(lunghezzaCella)); // Celle vuote
-	            }
-	            sb.append("|"); // Fine della cella
-	        }
-	        sb.append("\n");
+		for (int i = 0; i < righe; i++) {
+			sb.append("|"); // Inizio della riga
+			for (int j = 0; j < colonne; j++) {
+				if (tabArray[i][j] != null) {
+					sb.append(tabArray[i][j]);
+				} else {
+					sb.append(" ".repeat(lunghezzaCella)); // Celle vuote
+				}
+				sb.append("|"); // Fine della cella
+			}
+			sb.append("\n");
 
-	        // Aggiungi la linea inferiore della riga
-	        sb.append("+");
-	        for (int j = 0; j < colonne; j++) {
-	            sb.append("-".repeat(lunghezzaCella));
-	            sb.append("+");
-	        }
-	        sb.append("\n");
-	    }
+			// Aggiungi la linea inferiore della riga
+			sb.append("+");
+			for (int j = 0; j < colonne; j++) {
+				sb.append("-".repeat(lunghezzaCella));
+				sb.append("+");
+			}
+			sb.append("\n");
+		}
 
-	    return sb.toString();
+		return sb.toString();
 	}
 }

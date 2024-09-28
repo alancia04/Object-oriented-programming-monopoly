@@ -13,6 +13,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
@@ -50,7 +51,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	@Override
 	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T p) {
 		Proprietà proprietà = (Proprietà) p;
-		
+
 		if (controllaGruppo(g, proprietà)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
 			for (Proprietà pr : g.getMyProprietà())
@@ -152,17 +153,16 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	public void modificaCasa(Giocatore g, Proprietà p) {
 		// Calcola il bonus in base al numero di case
 		int bonus = p.getNumCase() * 50;
-		
-		// Controlla che il testo venga inviato solo se vi è un aumento dell'affitto
-		if(p.getPrezzoPagamento()>=bonus)
+
+		// Aggiorna il prezzo di pagamento della proprietà con il bonus
+		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
+																// con terzina, che devi implicitamente avere per
+																// costruire una casa
+
+		if (p.getNumCase() > 0)
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nIn base al numero di case, la proprietà %s riceve un bonus sull'affitto di %d$, per un affitto totale di %d$",
 					p.getNome(), bonus, p.getPrezzoPagamento()));
-		
-		// Aggiorna il prezzo di pagamento della proprietà con il bonus
-		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
-			                                                   // con terzina, che devi implicitamente avere per
-		                                                       // costruire una casa
 	}
 
 	/**
@@ -185,7 +185,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 	 * @throws ProprietàCompletaException Se la proprietà selezionata ha già il
 	 *                                    numero massimo di case
 	 */
-	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoTerzinaException {
+	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine
 		List<Proprietà> terzine = g.getMyProprietà().stream().filter(p -> controllaGruppo(g, p))
 				.collect(Collectors.toList());
@@ -203,7 +203,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		} else {
 			// Lista di stringhe contenente le terzine e la possibilità di tornare indietro
 			List<String> scelta = terzine.stream().map(Proprietà::toString).collect(Collectors.toList());
-			scelta.add("\u001B[1;97mINDIETRO\u001B[0m");
+			scelta.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
 
 			if (!g.getIsVirtuale()) {
 				System.out.println("Su quale proprietà vuoi costruire una casa?");
@@ -215,6 +215,8 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			} else {
 				UniformRandomProvider casuale = RandomSource.WELL_1024_A.create();
 				n = casuale.nextInt(terzine.size());
+				if(g.getPortafoglio() <= terzine.get(n).getPrezzoCase() + 100)
+					throw new SoldiInsufficientiException("");
 			}
 			proprietà = terzine.get(n);
 		}
@@ -233,7 +235,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 			TastieraSingleton.aggiornaLog(String.format("\n%s ha costruito una casa su %s. Numero di case: %d",
 					g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
 			modificaCasa(g, proprietà);
-		} else { 
+		} else {
 			// Recupera i soldi spesi se il giocatore non possiede più la terzina
 			TastieraSingleton.aggiornaLog(
 					"\nNon hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");

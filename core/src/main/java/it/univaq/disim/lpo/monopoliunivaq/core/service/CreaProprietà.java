@@ -12,7 +12,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 public interface CreaProprietà <T extends CaselleProprietà>{
 	
 	/**
-	 * Metodo per la creazione di una prorpietà.
+	 * Metodo per la creazione di una proprietà
 	 * 
 	 * @return Proprietà appena creata
 	 */

@@ -19,28 +19,25 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 	 */
 	@Override
 	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T stazione) {
-		// DA CONTROLLARE
-		if (g.getMyStazioni().contains(stazione)) {
-			int numeroStazioniPossedute = g.getMyStazioni().size();
-			// Calcola il bonus in base al numero di stazioni possedute
-			// 1 stazioni: +0 // 2 stazioni: +50 // 3 stazioni: +100
-			int bonus = 50 * (numeroStazioniPossedute - 1);
+		int numeroStazioniPossedute = g.getMyStazioni().size();
+		// Calcola il bonus in base al numero di stazioni possedute
+		// 1 stazioni: +0 // 2 stazioni: +50 // 3 stazioni: +100
+		int bonus = 50 * (numeroStazioniPossedute - 1);
 
-			// Aggiorna il prezzo di pagamento per ogni stazione posseduta
-			for (Stazioni s : g.getMyStazioni())
-				s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
-			// Aggiorna il log
+		// Aggiorna il prezzo di pagamento per ogni stazione posseduta
+		for (Stazioni s : g.getMyStazioni())
+			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
+		// Aggiorna il log
+		if (numeroStazioniPossedute >= 2)
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nCon una combo di %d stazioni, ora le stazioni di %s ricevono un bonus di %d$. Il loro affitto ora vale %d$",
 					g.getMyStazioni().size(), g.getNome(), bonus, g.getMyStazioni().get(0).getPrezzoPagamento()));
-	
-		}
+
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (stazione.getAcquistabile()) {
 			stazione.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST);
 		}
 	}
-
 
 	/**
 	 * Gestisce le azioni quando un giocatore si trova su una casella "Stazioni"

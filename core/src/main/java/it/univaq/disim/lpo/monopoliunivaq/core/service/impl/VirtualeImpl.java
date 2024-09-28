@@ -48,32 +48,23 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				.collect(Collectors.toList());
 		terzine.removeIf(p -> p.getNumCase() == 4);
 
-		// Se il giocatore non ha terzine, cercherà di completarle tramite scambi,
-		// altrimenti
-		// costruisce case sulle terzine in suo possesso
-		if (terzine.isEmpty()) {
+		try {
+			// Controlla se conviene proprone uno scambio agli altri giocatori
+			propostaScambio(g, gimpl);
+		} catch (NoProprietàException e) {
+		}
+
+		// Se il portafoglio lo permette e terzine non rimane vuota vendendole per
+		// pagare
+		while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {
 			try {
-				// Controlla se conviene proprone uno scambio agli altri giocatori
-				propostaScambio(g, gimpl);
-			} catch (NoProprietàException e) {
-			}
-			gimpl.cooldown();
-			return;
-		} else {
-			// Se il portafoglio lo permette e terzine non rimane vuota vendendole per
-			// pagare
-			while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {
-				try {
-					pI.costruisciCasa(g, gimpl);
-	                // Controlla se il bot ha raggiunto 4 case su tutte le proprietà
-	                if (terzine.stream().allMatch(p -> p.getNumCase() == 4)) {
-	                    gimpl.cooldown();
-	                    return; 
-	                }
-				} catch (NoTerzinaException e) {
-				}
+				pI.costruisciCasa(g, gimpl);
+			} catch (NoTerzinaException | SoldiInsufficientiException e) {
+				gimpl.cooldown();
+				return;
 			}
 		}
+
 		gimpl.cooldown();
 	}
 
@@ -85,7 +76,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException {
 		UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-		//Random random = new Random();
+		// Random random = new Random();
 		CaselleProprietàService impl = null;
 		GiocatoreImpl gI = new GiocatoreImpl();
 		CaselleProprietà daVendere = null;
@@ -93,7 +84,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		while (g.getPortafoglio() < costo) {
 
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				throw new NoProprietàException("\nNon hai proprietà da vendere!");
+				throw new NoProprietàException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
 
 				// Vendi servizi
 			} else if (!g.getMyServizi().isEmpty()) {
@@ -117,19 +108,20 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				List<Proprietà> nonTerzine = new ArrayList<>(g.getMyProprietà());
 				nonTerzine.removeAll(terzine);
 				// Lista delle proprietà con almeno 1 casa
-				List<Proprietà> propConCase = g.getMyProprietà().stream().filter(p -> p.getNumCase() >= 1).collect(Collectors.toList());
-				
+				List<Proprietà> propConCase = g.getMyProprietà().stream().filter(p -> p.getNumCase() >= 1)
+						.collect(Collectors.toList());
+
 				// Se hai proprietà "sfuse"
 				if (!nonTerzine.isEmpty()) {
 					daVendere = nonTerzine.get(random.nextInt(nonTerzine.size()));
 					g.getMyProprietà().remove(daVendere);
 					impl = new ProprietàImpl();
 
-				// Hai solo terzine
-				// Vendi le case delle proprietà, da quelle che ne hanno di meno
-				} else if(propConCase.size() > 0) {
+					// Hai solo terzine
+					// Vendi le case delle proprietà, da quelle che ne hanno di meno
+				} else if (propConCase.size() > 0) {
 					Proprietà propScelta = null;
-					
+
 					List<Proprietà> unaCasa = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 1))
 							.collect(Collectors.toList());
 					List<Proprietà> dueCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 2))
@@ -138,39 +130,43 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 							.collect(Collectors.toList());
 					List<Proprietà> quattroCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 4))
 							.collect(Collectors.toList());
-					
-					if(!unaCasa.isEmpty())
+
+					if (!unaCasa.isEmpty())
 						propScelta = unaCasa.get(random.nextInt(unaCasa.size()));
-					else if(!dueCase.isEmpty())
+					else if (!dueCase.isEmpty())
 						propScelta = dueCase.get(random.nextInt(dueCase.size()));
-					else if(!treCase.isEmpty())
+					else if (!treCase.isEmpty())
 						propScelta = treCase.get(random.nextInt(treCase.size()));
 					else // if(!quattroCase.isEmpty())
 						propScelta = quattroCase.get(random.nextInt(quattroCase.size()));
-					
+
 					// Completo la vendita della casa
+					TastieraSingleton.aggiornaLog(
+							String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
 					propScelta.setNumCase(propScelta.getNumCase() - 1);
 					pI.modificaCasa(g, propScelta);
 					gI.incassa(g, propScelta.getPrezzoCase() / 2);
-					TastieraSingleton.aggiornaLog(
-							String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
 					continue; // Vai al prossimo ciclo
-					
-				// Hai solo terzine senza case (perdi la terzina)
+
+					// Hai solo terzine senza case (perdi la terzina)
 				} else {
 					daVendere = terzine.get(random.nextInt(terzine.size()));
+					TastieraSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
+							+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
+							g.getNome(), daVendere.getNome()));
 					g.getMyProprietà().remove(daVendere);
-					impl = new ProprietàImpl();				
+					impl = new ProprietàImpl();
 				}
 
 			}
-			
+
 			// Completo la vendita di proprietà
+			TastieraSingleton.aggiornaLog(
+					String.format("\n%s ha venduto %s e la proprietà è tornata disponibile sul tabellone\n",
+							g.getNome(), daVendere.getNome()));
 			gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
 			daVendere.setAcquistabile(true);
 			impl.aggiornaPrezzo(g, daVendere);
-			TastieraSingleton.aggiornaLog(
-					String.format("\nLa proprietà %s è tornata disponibile sul tabellone\n", daVendere.getNome()));
 
 		}
 
@@ -204,15 +200,16 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 								.filter(proprietà -> proprietà.getColor().equals(colore)).collect(Collectors.toList())
 								.get(0);
 						List<Proprietà> propScambiabili = g.getMyProprietà().stream()
-								.filter(proprietà -> !(proprietà.getColor().equals(colore) && !(pi.controllaGruppo(g, proprietà))))
+								.filter(proprietà -> !(proprietà.getColor().equals(colore)
+										&& !(pi.controllaGruppo(g, proprietà))))
 								.collect(Collectors.toList());
 						// Se ho proprietà di non terzina, propongo uno scambio con quella
-						if (g.getMyProprietà().size() >= 1) {
+						if (propScambiabili.size() >= 1) {
 							UniformRandomProvider random = RandomSource.WELL_1024_A.create();
 							Proprietà pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
 							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.SCAMBIARE, g, gioc, 0, 0,
 									pProposta, pRichiesta, gimpl);
-						// Se non posso fare scambi, cerco di comprarla se ho abbastanza soldi
+							// Se non posso fare scambi, cerco di comprarla se ho abbastanza soldi
 						} else if (g.getPortafoglio() >= pRichiesta.getPrezzoAcquisto() + 70) {
 							int sProposta = pRichiesta.getPrezzoAcquisto() - 20;
 							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.COMPRARE, g, gioc,
@@ -224,7 +221,6 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			}
 		}
 	}
-
 
 	/**
 	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che

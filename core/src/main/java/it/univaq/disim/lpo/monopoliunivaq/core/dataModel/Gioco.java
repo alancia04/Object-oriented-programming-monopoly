@@ -85,6 +85,9 @@ public class Gioco implements Serializable{
 	public File getLog(){
 		return log;
 	}
+	
+	//SE POSSIAMO USARE stampaProprietà IN GiocatoreImpl, DIPENDE DA COSA DICE IL PROF
+	
 	/**
 	 * Restituisce una rappresentazione in formato stringa dello stato del gioco.
 	 * <p>

@@ -85,29 +85,29 @@ public enum ListaProprietà implements Colorato{
 	@Override
 	public String getAnsiColor() {
 		if (color.equals(Color.RED)) {
-			return "\u001b[1m\u001b[38;5;196m"; // Codice ANSI per il rosso
+			return Colorato.ROSSO; // Codice ANSI per il rosso
 		} else if (color.equals(new Color (184, 115, 51))) {
-			return "\u001b[1m\u001b[38;5;215m"; // Codice ANSI per il rame
+			return Colorato.RAME; // Codice ANSI per il rame
 		} else if (color.equals(Color.BLUE)) {
-			return "\u001b[1m\u001B[34m"; // Codice ANSI per il blu
+			return Colorato.BLU; // Codice ANSI per il blu
 		} else if (color.equals(Color.CYAN)) {
-			return "\u001b[1m\u001B[38;5;51m"; // Codice ANSI per il ciano
+			return Colorato.CIANO; // Codice ANSI per il ciano
 		} else if (color.equals(Color.MAGENTA)) {
-			return "\u001b[1m\u001B[38;5;13m"; // Codice ANSI per il magenta
+			return Colorato.MAGENTA; // Codice ANSI per il magenta
 		} else if (color.equals(new Color (255, 165, 0))) {
-			return "\u001b[1m\u001B[38;5;208m"; // Codice ANSI per l'arancione
+			return Colorato.ARANCIONE; // Codice ANSI per l'arancione
 		} else if (color.equals(new Color (255, 215, 0))) {
-			return "\u001b[1m\u001B[38;5;221m"; // Codice ANSI per l'oro
+			return Colorato.ORO; // Codice ANSI per l'oro
 		} else if (color.equals(Color.GREEN)) {
-			return "\u001b[1m\u001B[32m"; // Codice ANSI per il verde
+			return Colorato.VERDE; // Codice ANSI per il verde
 		} else if (color.equals(Color.GRAY)) {
-			return "\u001b[1m\u001B[38;5;243m"; // Codice ANSI per il grigio medio 
+			return Colorato.GRIGIO; // Codice ANSI per il grigio medio 
 		} else if (color.equals(new Color (123, 27, 2))) {
-			return "\u001b[1m\u001B[38;5;88m"; // Codice ANSI per il granata
+			return Colorato.GRANATA; // Codice ANSI per il granata
 		} else if (color.equals(new Color (255, 192, 203))) {
-			return "\u001b[1m\u001B[38;5;225m"; // Codice ANSI per il rosa
+			return Colorato.ROSA; // Codice ANSI per il rosa
 		} else if (color.equals(new Color (128, 0, 128))) {
-			return "\u001b[1m\u001B[38;5;177m"; // Codice ANSI per il viola
+			return Colorato.VIOLA; // Codice ANSI per il viola
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}

@@ -45,7 +45,7 @@ public enum ListaServizi implements Colorato{
 	@Override
 	public String getAnsiColor() {
 		if (color.equals(new Color(37,109,123))) {
-			return "\u001b[1m\u001b[38;5;6m"; // Codice ANSI per il blu acqua
+			return Colorato.BLU_ACQUA; // Codice ANSI per il blu acqua
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}

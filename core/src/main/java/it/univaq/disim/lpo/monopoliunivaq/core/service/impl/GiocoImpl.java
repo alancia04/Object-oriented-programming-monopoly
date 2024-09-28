@@ -16,6 +16,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaNomiGiocatoriVirtuali;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
 
@@ -71,9 +72,6 @@ public class GiocoImpl implements SalvataggioFile {
 
 			creaGiocatori(n, v);
 			TastieraSingleton.aggiornaLog("\nLa partita è iniziata!\n");
-			for (Giocatore elem : gioco.getGiocatori())
-				System.out.println(elem);
-			System.out.println("");
 
 			TabelloneImpl ti = new TabelloneImpl();
 			ti.creaTabellone(n, this);
@@ -234,7 +232,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	public void finePartita() {
 
-		TastieraSingleton.aggiornaLog(String.format("\n\n @ @ @ Il vincitore della partita è %s @ @ @ ", gioco.getGiocatori().get(0).getNome()));
+		TastieraSingleton.aggiornaLog(String.format("\n\n" + Colorato.ARANCIONE + " @ @ @ Il vincitore della partita è %s @ @ @ " + Colorato.RESET, gioco.getGiocatori().get(0).getNome()));
 
 	}
 	

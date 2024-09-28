@@ -177,6 +177,6 @@ public abstract class Giocatore implements Serializable {
 	 */ 
 	@Override
 	public String toString() {
-		return String.format("Nome: %s - Soldi: %d$ - Posizione: %d", nome, portafoglio, posizione);
+		return String.format("Nome: %s - Soldi: %d$ - Posizione: %s", nome, portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome());
 	}
 }

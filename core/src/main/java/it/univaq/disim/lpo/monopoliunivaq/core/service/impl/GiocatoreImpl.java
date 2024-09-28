@@ -12,6 +12,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
@@ -112,7 +113,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		}
 
 		TastieraSingleton.aggiornaLog(String.format(
-				"\nIl giocatore %s è stato eliminato! \nTutte le sue proprietà torneranno disponibili sul tabellone",
+				"\n" + Colorato.ROSSO + "Il giocatore %s è stato eliminato! " + Colorato.RESET
+				+ "\nTutte le sue proprietà torneranno disponibili sul tabellone",
 				g.getNome()));
 
 		// Rimuove il giocatore dalla lista
@@ -138,8 +140,10 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			// mittente cede pProposta, incassa sRichiesta
 			// destinatario prende pProposta, paga sRichiesta
 			try {
-				paga(destinatario, sRichiesta, gimpl, false);
+				paga(destinatario, sRichiesta, gimpl, true);
 			} catch (SoldiInsufficientiException e) {
+				System.out.println("\nLo scambio è stato annullato!");
+				return;
 			}
 			// Verifica se il destinatario è ancora in partita dopo il pagamento
 			if (gimpl.getGioco().getGiocatori().contains(destinatario)) {
@@ -153,8 +157,10 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			// mittente prende pRichiesta, paga sProposta
 			// destinatario cede pRichiesta, incassa sProposta
 			try {
-				paga(mittente, sProposta, gimpl, false);
+				paga(mittente, sProposta, gimpl, true);
 			} catch (SoldiInsufficientiException e) {
+				System.out.println("\nLo scambio è stato annullato!");
+				return;
 			}
 			// Incassa e trasferisci la proprietà
 			incassa(destinatario, sProposta);
@@ -167,8 +173,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			aggiungiProprietà(mittente, pProposta, false);
 			aggiungiProprietà(destinatario, pProposta, true);
 
-			aggiungiProprietà(mittente, pRichiesta, true);
 			aggiungiProprietà(destinatario, pRichiesta, false);
+			aggiungiProprietà(mittente, pRichiesta, true);
 		}
 
 		TastieraSingleton.aggiornaLog("\n~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~");
@@ -272,6 +278,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 				// Ordina le proprietà dopo averle aggiunte alla lista del giocatore
 				g.getMyProprietà().sort(Comparator.comparingInt(Proprietà::getNumero));
 			} else {
+				ProprietàImpl pi = new ProprietàImpl();
+				if (pi.controllaGruppo(g, (Proprietà)proprietà))
+					TastieraSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
+							+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
+							g.getNome(), proprietà.getNome()));
 				g.getMyProprietà().remove((Proprietà) proprietà);
 			}
 			impl = new ProprietàImpl();

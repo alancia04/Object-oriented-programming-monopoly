@@ -91,7 +91,7 @@ public class TabelloneImpl {
 							TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore,
 							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore,
 							listaProprietà, 
-							TabelloneSingleton.PREZZO_CASA_COST
+							TabelloneSingleton.PREZZO_CASA_COST // Per far aumentare più lentamente il prezzo delle case
 									+ TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1),
 							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore)));
 			// L'affitto base di una proprietà è il suo affitto iniziale
@@ -158,6 +158,8 @@ public class TabelloneImpl {
 		return cP.crea();
 	}
 	
+	//SAREBBE DA METTERE IN QUALCOSA LEGATO AL COLORE, NON IN TABELLONE
+	
 	/**
      * Funzione per rimuovere i codici ANSI (colori) dal testo.
      *
@@ -169,16 +171,6 @@ public class TabelloneImpl {
     }
 
     /**
-     * Funzione per calcolare la lunghezza del testo ignorando i codici ANSI.
-     *
-     * @param testo Il testo di cui calcolare la lunghezza
-     * @return La lunghezza reale del testo senza i codici ANSI
-     */
-    public static int lunghezzaReale(String testo) {
-        return rimuoviAnsi(testo).length();
-    }
-
-    /**
      * Funzione per centrare il testo in una cella.
      *
      * @param testo Il testo da centrare
@@ -186,7 +178,7 @@ public class TabelloneImpl {
      * @return Il testo centrato all'interno della cella. Se il testo è più lungo della cella, viene tronco
      */
     public static String centraTesto(String testo, int lunghezzaCella) {
-        int lunghezzaTesto = lunghezzaReale(testo); // Calcola la lunghezza effettiva senza i codici ANSI
+        int lunghezzaTesto = rimuoviAnsi(testo).length(); // Calcola la lunghezza effettiva senza i codici ANSI
 
         if (lunghezzaTesto >= lunghezzaCella) {
             // Se il testo è più lungo della cella, lo tronchiamo

@@ -10,11 +10,11 @@ public enum ListaStazioni implements Colorato{
 	// Associazione dei colori alle stazioni
 	
 	NORD(Color.BLACK, 1),
-	SUD(Color.BLACK, 2),
+	NORDEST(Color.BLACK, 2),
 	EST(Color.BLACK, 3),
-	OVEST(Color.BLACK, 4),
-	NORDOVEST(Color.BLACK, 7),
-	NORDEST(Color.BLACK, 6);
+	SUD(Color.BLACK, 4),
+	OVEST(Color.BLACK, 5),
+	NORDOVEST(Color.BLACK, 6);
 	
 	private final Color color;
 	private final int numero;
@@ -47,7 +47,7 @@ public enum ListaStazioni implements Colorato{
 	@Override
 	public String getAnsiColor() {
 		if (color.equals(Color.BLACK)) {
-			return "\u001b[1m\u001B[30m"; // Codice ANSI per il nero
+			return Colorato.NERO; // Codice ANSI per il nero
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}
