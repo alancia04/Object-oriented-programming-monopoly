@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
@@ -60,10 +61,9 @@ public class GiocoImpl implements SalvataggioFile {
 		int m = TastieraSingleton.inputMultiplo(list);
 
 		if (m == 0) {
-
-			// Pulizia del log della partita precedente
+			
 			TastieraSingleton.svuotaLog();
-
+			
 			System.out.println("In quanti giocate? (2-6)");
 			int n = TastieraSingleton.prendiInput(2, 6);
 
@@ -83,6 +83,7 @@ public class GiocoImpl implements SalvataggioFile {
 				TastieraSingleton.aggiornaLog("\n" + elem.getNome());
 		} else if (m == 1) {
 			caricaPartita();
+			TabelloneSingleton.getIstanza().setIstanza(gioco.getTabellone());
 			partitaCaricata = true;
 
 			System.out.println("Partita caricata!");
@@ -232,8 +233,18 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	public void finePartita() {
 
-		TastieraSingleton.aggiornaLog(String.format("\n\n" + Colorato.ARANCIONE + " @ @ @ Il vincitore della partita è %s @ @ @ " + Colorato.RESET, gioco.getGiocatori().get(0).getNome()));
-
+		TastieraSingleton.aggiornaLog(String.format("\n\n" + Colorato.MAGENTA + " < < < Il vincitore della partita è %s > > > \n" + Colorato.RESET, gioco.getGiocatori().get(0).getNome()));
+		TastieraSingleton.svuotaLog();
+		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì, 1: No");
+		int scelta = TastieraSingleton.prendiInput(0, 1);
+		if (scelta == 0) {
+			// Reset tabellone per creare una nuova partita
+			TabelloneSingleton.getIstanza().setIstanza(null);
+			GiocoImpl gi=new GiocoImpl(new Gioco());
+			gi.iniziaPartita();
+		} else {
+			System.out.println("\nGrazie per aver giocato a MonopoliUnivaq!");
+		}
 	}
 	
 	/**
@@ -313,7 +324,7 @@ public class GiocoImpl implements SalvataggioFile {
 	@Override
 	public void caricaPartita() {
 		boolean inputValido = false;
-		System.out.println("\nScegli un salvataggio da caricare");
+		System.out.println("\nInserisci il nome di un salvataggio da caricare");
 		while (!inputValido) {
 			String nomeFile = tastiera.leggiStringa();
 			try {
@@ -327,7 +338,6 @@ public class GiocoImpl implements SalvataggioFile {
 				System.out.println("Il file non è stato trovato");
 			} catch (IOException e) {
 				System.out.println("Inserisci un nome valido");
-				System.out.println(e.fillInStackTrace());
 			}
 
 		}

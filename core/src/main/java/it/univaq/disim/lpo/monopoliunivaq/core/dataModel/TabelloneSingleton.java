@@ -78,6 +78,10 @@ public class TabelloneSingleton implements Serializable {
 			istanza = new TabelloneSingleton();
 		return istanza;
 	}
+	
+	public void setIstanza(TabelloneSingleton tab) {
+		istanza = tab;
+	}
 
 	/**
 	 * Restituisce la lista delle proprietà nel tabellone.

@@ -95,7 +95,7 @@ public class ProprietàImpl implements CasellaService, CaselleProprietàService 
 		if (proprietà.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare la proprietà? \n0: Sì, 1: No");
+				System.out.println(String.format("\nVuoi comprare la proprietà? (Hai %d$)\n0: Sì, 1: No", g.getPortafoglio()));
 				int scelta = TastieraSingleton.prendiInput(0, 1);
 				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);

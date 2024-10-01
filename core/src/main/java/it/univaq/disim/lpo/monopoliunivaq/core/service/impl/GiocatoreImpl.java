@@ -98,7 +98,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			p.setAcquistabile(true);
 			it.remove();
 
-			ProprietàImpl pi = new ProprietàImpl();
+			StazioniImpl pi = new StazioniImpl();
 			pi.aggiornaPrezzo(g, p);
 		}
 
@@ -108,14 +108,12 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			p.setAcquistabile(true);
 			ite.remove();
 
-			ProprietàImpl pi = new ProprietàImpl();
+			ServiziImpl pi = new ServiziImpl();
 			pi.aggiornaPrezzo(g, p);
 		}
 
-		TastieraSingleton.aggiornaLog(String.format(
-				"\n" + Colorato.ROSSO + "Il giocatore %s è stato eliminato! " + Colorato.RESET
-				+ "\nTutte le sue proprietà torneranno disponibili sul tabellone",
-				g.getNome()));
+		TastieraSingleton.aggiornaLog(String.format("\n" + Colorato.ROSSO + "Il giocatore %s è stato eliminato! "
+				+ Colorato.RESET + "\nTutte le sue proprietà torneranno disponibili sul tabellone\n", g.getNome()));
 
 		// Rimuove il giocatore dalla lista
 		gimpl.getGioco().getGiocatori().remove(g);
@@ -252,21 +250,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			TastieraSingleton.aggiornaLog(e.getMessage());
 			return;
 		}
-
-		// Controlla se sei stato eliminato con l'ultimo pagamento
-		if (!gimpl.getGioco().getGiocatori().contains(g)) {
-			// Contrassegna la proprietà come acquistabile
-			proprietà.setAcquistabile(true);
-			// Rimuove la proprietà dalla collezione del giocatore
-			aggiungiProprietà(g, proprietà, false);
-			return;
-		}
-
+		
 		// Contrassegna la proprietà come non più acquistabile
 		proprietà.setAcquistabile(false);
 		// Aggiunge la proprietà alla collezione del giocatore
 		aggiungiProprietà(g, proprietà, true);
-
 	}
 
 	public <T extends CaselleProprietà> void aggiungiProprietà(Giocatore g, T proprietà, boolean aggiungi) {
@@ -279,9 +267,10 @@ public class GiocatoreImpl implements Dado, Operazioni {
 				g.getMyProprietà().sort(Comparator.comparingInt(Proprietà::getNumero));
 			} else {
 				ProprietàImpl pi = new ProprietàImpl();
-				if (pi.controllaGruppo(g, (Proprietà)proprietà))
-					TastieraSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
-							+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
+				if (pi.controllaGruppo(g, (Proprietà) proprietà))
+					TastieraSingleton.aggiornaLog(String.format(
+							"%s ha perso la terzina di %s!"
+									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 							g.getNome(), proprietà.getNome()));
 				g.getMyProprietà().remove((Proprietà) proprietà);
 			}
@@ -303,8 +292,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			}
 			impl = new ServiziImpl();
 		}
-		TastieraSingleton.aggiornaLog((aggiungi) ? String.format("\n%s ora possiede %s", g.getNome(), proprietà.getNome())
-				: String.format("\n%s non possiede più %s", g.getNome(), proprietà.getNome()));
+		TastieraSingleton
+				.aggiornaLog((aggiungi) ? String.format("\n%s ora possiede %s", g.getNome(), proprietà.getNome())
+						: String.format("\n%s non possiede più %s", g.getNome(), proprietà.getNome()));
 		impl.aggiornaPrezzo(g, proprietà);
 	}
 
@@ -377,6 +367,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			} catch (NoProprietàException e) {
 				System.out.println(e.getMessage());
 				bancarotta(gimpl, g);
+				throw new SoldiInsufficientiException("");
 			}
 		}
 	}
