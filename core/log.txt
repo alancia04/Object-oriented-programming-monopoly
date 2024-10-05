@@ -1,25 +1,420 @@
 
 La partita è iniziata!
 Tabellone: ----->
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-|      VIA      |  IMPREVISTO   |      [1m[38;5;177mP1[0m       |      [1m[38;5;177mP2[0m       |      [1m[38;5;177mP3[0m       |  PROBABILITà  |     [1m[30mNORD[0m      |
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-|     TASSA     |               |               |               |               |               |      [1m[38;5;51mP4[0m       |
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-|      [1m[38;5;208mP12[0m      |               |               |               |               |               |      [1m[38;5;51mP5[0m       |
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-|      [1m[38;5;208mP11[0m      |               |               |               |               |               |      [1m[38;5;51mP6[0m       |
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-|      [1m[38;5;208mP10[0m      |               |               |               |               |               |  IMPREVISTO   |
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-|    [1m[30mNORDEST[0m    |  PROBABILITà  |      [1m[32mP9[0m       |      [1m[32mP8[0m       |      [1m[32mP7[0m       |   PRIGIONE    |     [1m[38;5;6mACQUA[0m     |
-+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+|               |      $£       |               |               |               |               |               |               |               |
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+|               |      VIA      |  IMPREVISTO   |      [1m[38;5;177mP1[0m       |      [1m[38;5;177mP2[0m       |      [1m[38;5;177mP3[0m       |  PROBABILITà  |     [1m[30mNORD[0m      |               |
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+|               |     TASSA     |                                                                                      [1m[38;5;51mP4[0m       |               |
++---------------+---------------+                                                                                ---------------+---------------+
+|               |      [1m[38;5;208mP12[0m      |                                                                                      [1m[38;5;51mP5[0m       |               |
++---------------+---------------+                                                                                ---------------+---------------+
+|               |      [1m[38;5;208mP11[0m      |                                                                                      [1m[38;5;51mP6[0m       |               |
++---------------+---------------+                                                                                ---------------+---------------+
+|               |      [1m[38;5;208mP10[0m      |                                                                                  IMPREVISTO   |               |
++---------------+---------------+                                                                                ---------------+---------------+
+|               |    [1m[30mNORDEST[0m    |  PROBABILITà  |      [1m[32mP9[0m       |      [1m[32mP8[0m       |      [1m[32mP7[0m       |   PRIGIONE    |     [1m[38;5;6mACQUA[0m     |               |
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+|               |               |               |               |               |               |               |               |               |
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
 
 Ordine dei giocatori: 
-a
-b
- - - - - - Turno di a - - - - - 
-a ha fatto 6 e 4
-a è finito su un Imprevisto! La carta pescata è: 
+Antonino
+Giz
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 5 e 3
+Antonino è finito su [1m[38;5;51mP5[0m - Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+Il giocatore Antonino ha pagato 100$ e ora ha 400$
+
+Antonino ora possiede [1m[38;5;51mP5[0m
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 1 e 3
+Giz è finito su [1m[38;5;177mP3[0m - Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+Il giocatore Giz ha pagato 50$ e ora ha 450$
+
+Giz ora possiede [1m[38;5;177mP3[0m
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 1 e 1
+Antonino è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Antonino ha pagato 50$ e ora ha 350$
+
+Antonino ora possiede [1m[38;5;177mP1[0m
+Antonino ha fatto 1 e 2
+Antonino è finito su [1m[32mP7[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+Il giocatore Antonino ha pagato 150$ e ora ha 200$
+
+Antonino ora possiede [1m[32mP7[0m
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 4 e 5
+Giz è finito su [1m[32mP7[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 60$
+Il giocatore Giz ha pagato 60$ e ora ha 390$
+
+Il giocatore Antonino ha incassato 60$ e ora ha 260$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 3 e 6
+Il giocatore Antonino ha incassato 200$ e ora ha 460$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 4 e 6
+Il giocatore Giz ha incassato 200$ e ora ha 590$
+Giz è finito su un Imprevisto! La carta pescata è: 
+Paga 40$ per ogni casa in tuo possesso. 
+Il giocatore Giz ha pagato 0$ e ora ha 590$
+
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 2 e 2
+Antonino è finito su [1m[38;5;177mP3[0m - Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+La proprietà è posseduta da Giz: Antonino deve pagare un affitto di 20$
+Il giocatore Antonino ha pagato 20$ e ora ha 440$
+
+Il giocatore Giz ha incassato 20$ e ora ha 610$
+Antonino ha fatto 6 e 4
+Antonino è finito su [1m[32mP8[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+Il giocatore Antonino ha pagato 150$ e ora ha 290$
+
+Antonino ora possiede [1m[32mP8[0m
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 5 e 4
+Giz è finito su un Imprevisto! La carta pescata è: 
+Paga 40$ per ogni casa in tuo possesso. 
+Il giocatore Giz ha pagato 0$ e ora ha 610$
+
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 2 e 5
+Il giocatore Antonino ha pagato 100$ e ora ha 190$
+
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 2 e 2
+Giz è finito su [1m[32mP8[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 60$
+Il giocatore Giz ha pagato 60$ e ora ha 550$
+
+Il giocatore Antonino ha incassato 60$ e ora ha 250$
+Giz ha fatto 3 e 6
+Il giocatore Giz ha incassato 200$ e ora ha 750$
+Giz è finito su un Imprevisto! La carta pescata è: 
+Paga 40$ per ogni casa in tuo possesso. 
+Il giocatore Giz ha pagato 0$ e ora ha 750$
+
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 4 e 3
+Il giocatore Antonino ha incassato 200$ e ora ha 450$
+Antonino è finito su [1m[30mNORD[0m, Prezzo: 200$, Affitto: 50$
+Il giocatore Antonino ha pagato 200$ e ora ha 250$
+
+Antonino ora possiede [1m[30mNORD[0m
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 4 e 5
+Giz è finito su un Imprevisto! La carta pescata è: 
+Vai avanti di 3 caselle. 
+Giz è finito su [1m[32mP7[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 60$
+Il giocatore Giz ha pagato 60$ e ora ha 690$
+
+Il giocatore Antonino ha incassato 60$ e ora ha 310$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 1 e 6
+Antonino è finito su [1m[32mP7[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprietà è già in possesso di Antonino
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 6 e 6
+Il giocatore Giz ha incassato 200$ e ora ha 890$
+Giz è finito su [1m[38;5;177mP2[0m - Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+Il giocatore Giz ha pagato 50$ e ora ha 840$
+
+Giz ora possiede [1m[38;5;177mP2[0m
+Giz ha fatto 1 e 2
+Giz è finito su [1m[30mNORD[0m, Prezzo: 200$, Affitto: 50$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 50$
+Il giocatore Giz ha pagato 50$ e ora ha 790$
+
+Il giocatore Antonino ha incassato 50$ e ora ha 360$
+ ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
+
+Mittente: Giz 
+Destinatario: Antonino
+Proposta: 30$ 
+Richiesta: [1m[38;5;177mP1[0m
+
+Antonino ha accettato lo scambio
+Il giocatore Giz ha pagato 30$ e ora ha 760$
+
+Il giocatore Antonino ha incassato 30$ e ora ha 390$
+Antonino non possiede più [1m[38;5;177mP1[0m
+Giz ora possiede [1m[38;5;177mP1[0m
+Giz ha completato la terzina di [1m[38;5;177mP1[0m!
+Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di 40$
+~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 4 e 4
+Il giocatore Antonino ha pagato 100$ e ora ha 290$
+
+Antonino ha fatto 5 e 5
+Il giocatore Antonino ha incassato 200$ e ora ha 490$
+Antonino è finito su [1m[38;5;51mP6[0m - Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+Il giocatore Antonino ha pagato 100$ e ora ha 390$
+
+Antonino ora possiede [1m[38;5;51mP6[0m
+Antonino ha fatto 3 e 4
+Antonino è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+Il giocatore Antonino ha incassato 50$ e ora ha 440$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 4 e 1
+Giz è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150$, Affitto: 20$ x lancio
+Il giocatore Giz ha pagato 150$ e ora ha 610$
+
+Giz ora possiede [1m[38;5;6mACQUA[0mGiz sta costruendo una casa su [1m[38;5;177mP2[0m
+Il giocatore Giz ha pagato 100$ e ora ha 510$
+
+Giz ha costruito una casa su [1m[38;5;177mP2[0m. Numero di case: 1
+In base al numero di case, la proprietà [1m[38;5;177mP2[0m riceve un bonus sull'affitto di 50$, per un affitto totale di 90$Giz sta costruendo una casa su [1m[38;5;177mP3[0m
+Il giocatore Giz ha pagato 100$ e ora ha 410$
+
+Giz ha costruito una casa su [1m[38;5;177mP3[0m. Numero di case: 1
+In base al numero di case, la proprietà [1m[38;5;177mP3[0m riceve un bonus sull'affitto di 50$, per un affitto totale di 90$Giz sta costruendo una casa su [1m[38;5;177mP3[0m
+Il giocatore Giz ha pagato 100$ e ora ha 310$
+
+Giz ha costruito una casa su [1m[38;5;177mP3[0m. Numero di case: 2
+In base al numero di case, la proprietà [1m[38;5;177mP3[0m riceve un bonus sull'affitto di 100$, per un affitto totale di 140$Giz sta costruendo una casa su [1m[38;5;177mP3[0m
+Il giocatore Giz ha pagato 100$ e ora ha 210$
+
+Giz ha costruito una casa su [1m[38;5;177mP3[0m. Numero di case: 3
+In base al numero di case, la proprietà [1m[38;5;177mP3[0m riceve un bonus sull'affitto di 150$, per un affitto totale di 190$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 5 e 1
+Il giocatore Antonino ha incassato 200$ e ora ha 640$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 1 e 1
+Giz è finito su [1m[32mP7[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 60$
+Il giocatore Giz ha pagato 60$ e ora ha 150$
+
+Il giocatore Antonino ha incassato 60$ e ora ha 700$
+Giz ha fatto 1 e 4
+Giz è finito su [1m[38;5;208mP10[0m - Prezzo: 200$ - Affitto: 80$ - Prezzo case: 250$
+Giz non ha acquistato la proprietà
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 2 e 3
+Antonino è finito su una Probabilità! La carta pescata è: 
+Paga 100$ alla banca. 
+Il giocatore Antonino ha pagato 100$ e ora ha 600$
+
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 2 e 3
+Il giocatore Giz ha incassato 200$ e ora ha 350$
+Giz è finito su un Imprevisto! La carta pescata è: 
 Vai indietro di 3 caselle. 
-a è finito su [1m[38;5;51mP4[0m - Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+Il giocatore Giz ha pagato 100$ e ora ha 250$
+Giz sta costruendo una casa su [1m[38;5;177mP1[0m
+Il giocatore Giz ha pagato 100$ e ora ha 150$
+
+Giz ha costruito una casa su [1m[38;5;177mP1[0m. Numero di case: 1
+In base al numero di case, la proprietà [1m[38;5;177mP1[0m riceve un bonus sull'affitto di 50$, per un affitto totale di 90$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 5 e 1
+Antonino è finito su [1m[38;5;6mACQUA[0m, Prezzo: 150$, Affitto: 20$ x lancio
+La proprietà è posseduta da Giz: Antonino deve pagare un affitto di 20$ x dado
+Il giocatore Antonino ha pagato 60$ e ora ha 540$
+
+Il giocatore Giz ha incassato 60$ e ora ha 210$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 3 e 2
+Il giocatore Giz ha incassato 200$ e ora ha 410$
+Giz è finito su [1m[38;5;177mP3[0m - Prezzo: 50$ - Affitto: 190$ - Prezzo case: 100$
+La proprietà è già in possesso di GizGiz sta costruendo una casa su [1m[38;5;177mP3[0m
+Il giocatore Giz ha pagato 100$ e ora ha 310$
+
+Giz ha costruito una casa su [1m[38;5;177mP3[0m. Numero di case: 4
+In base al numero di case, la proprietà [1m[38;5;177mP3[0m riceve un bonus sull'affitto di 200$, per un affitto totale di 240$Giz sta costruendo una casa su [1m[38;5;177mP1[0m
+Il giocatore Giz ha pagato 100$ e ora ha 210$
+
+Giz ha costruito una casa su [1m[38;5;177mP1[0m. Numero di case: 2
+In base al numero di case, la proprietà [1m[38;5;177mP1[0m riceve un bonus sull'affitto di 100$, per un affitto totale di 140$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 4 e 6
+Il giocatore Antonino ha pagato 100$ e ora ha 440$
+
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 3 e 2
+Giz è finito su [1m[38;5;51mP6[0m - Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 40$
+Il giocatore Giz ha pagato 40$ e ora ha 170$
+
+Il giocatore Antonino ha incassato 40$ e ora ha 480$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 5 e 4
+Il giocatore Antonino ha incassato 200$ e ora ha 680$
+Antonino è finito su [1m[38;5;51mP5[0m - Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+La proprietà è già in possesso di Antonino
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 1 e 6
+Giz è finito su una Probabilità! La carta pescata è: 
+Vai a [1m[38;5;208mP12[0m
+Giz è finito su [1m[38;5;208mP12[0m - Prezzo: 200$ - Affitto: 80$ - Prezzo case: 250$
+Giz non ha acquistato la proprietà
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 1 e 1
+Antonino è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Antonino ha pagato 100$ e ora ha 580$
+
+Antonino ora possiede [1m[38;5;51mP4[0m
+Antonino ha completato la terzina di [1m[38;5;51mP4[0m!
+Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di 60$
+Antonino ha fatto 1 e 3
+Antonino è finito su [1m[32mP8[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprietà è già in possesso di AntoninoAntonino sta costruendo una casa su [1m[38;5;51mP4[0m
+Il giocatore Antonino ha pagato 150$ e ora ha 430$
+
+Antonino ha costruito una casa su [1m[38;5;51mP4[0m. Numero di case: 1
+In base al numero di case, la proprietà [1m[38;5;51mP4[0m riceve un bonus sull'affitto di 50$, per un affitto totale di 110$Antonino sta costruendo una casa su [1m[38;5;51mP5[0m
+Il giocatore Antonino ha pagato 150$ e ora ha 280$
+
+Antonino ha costruito una casa su [1m[38;5;51mP5[0m. Numero di case: 1
+In base al numero di case, la proprietà [1m[38;5;51mP5[0m riceve un bonus sull'affitto di 50$, per un affitto totale di 110$Antonino sta costruendo una casa su [1m[38;5;51mP5[0m
+Il giocatore Antonino ha pagato 150$ e ora ha 130$
+
+Antonino ha costruito una casa su [1m[38;5;51mP5[0m. Numero di case: 2
+In base al numero di case, la proprietà [1m[38;5;51mP5[0m riceve un bonus sull'affitto di 100$, per un affitto totale di 160$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 5 e 4
+Il giocatore Giz ha incassato 200$ e ora ha 370$
+Giz è finito su [1m[38;5;51mP4[0m - Prezzo: 100$ - Affitto: 110$ - Prezzo case: 150$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 110$
+Il giocatore Giz ha pagato 110$ e ora ha 260$
+
+Il giocatore Antonino ha incassato 110$ e ora ha 240$Giz sta costruendo una casa su [1m[38;5;177mP1[0m
+Il giocatore Giz ha pagato 100$ e ora ha 160$
+
+Giz ha costruito una casa su [1m[38;5;177mP1[0m. Numero di case: 3
+In base al numero di case, la proprietà [1m[38;5;177mP1[0m riceve un bonus sull'affitto di 150$, per un affitto totale di 190$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 6 e 4
+Il giocatore Antonino ha incassato 200$ e ora ha 440$
+Antonino è finito su [1m[38;5;177mP1[0m - Prezzo: 50$ - Affitto: 190$ - Prezzo case: 100$
+La proprietà è posseduta da Giz: Antonino deve pagare un affitto di 190$
+Il giocatore Antonino ha pagato 190$ e ora ha 250$
+
+Il giocatore Giz ha incassato 190$ e ora ha 350$Antonino sta costruendo una casa su [1m[38;5;51mP6[0m
+Il giocatore Antonino ha pagato 150$ e ora ha 100$
+
+Antonino ha costruito una casa su [1m[38;5;51mP6[0m. Numero di case: 1
+In base al numero di case, la proprietà [1m[38;5;51mP6[0m riceve un bonus sull'affitto di 50$, per un affitto totale di 110$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 5 e 3
+Giz è finito su [1m[32mP9[0m - Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+Il giocatore Giz ha pagato 150$ e ora ha 200$
+
+Giz ora possiede [1m[32mP9[0m
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 5 e 3
+Antonino è finito su un Imprevisto! La carta pescata è: 
+Paga 40$ per ogni casa in tuo possesso. 
+Il giocatore Antonino non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare
+Antonino ha venduto [1m[30mNORD[0m e la proprietà è tornata disponibile sul tabellone
+
+Il giocatore Antonino ha incassato 100$ e ora ha 200$
+Il giocatore Antonino ha pagato 160$ e ora ha 40$
+
+ ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
+
+Mittente: Antonino 
+Destinatario: Giz
+Proposta: [1m[38;5;51mP4[0m 
+Richiesta: [1m[32mP9[0m
+
+Giz ha accettato lo scambioAntonino ha perso la terzina di [1m[38;5;51mP4[0m!
+Le proprietà della stesso colore perdono tutte le case (se ne avevano)
+Antonino non possiede più [1m[38;5;51mP4[0m
+Giz ora possiede [1m[38;5;51mP4[0m
+Giz non possiede più [1m[32mP9[0m
+Antonino ora possiede [1m[32mP9[0m
+Antonino ha completato la terzina di [1m[32mP9[0m!
+Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di 80$
+~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 6 e 6
+Il giocatore Giz ha incassato 200$ e ora ha 400$
+Giz è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+Il giocatore Giz ha incassato 50$ e ora ha 450$
+Giz ha fatto 4 e 4
+Giz è finito su [1m[32mP7[0m - Prezzo: 150$ - Affitto: 80$ - Prezzo case: 200$
+La proprietà è posseduta da Antonino: Giz deve pagare un affitto di 80$
+Il giocatore Giz ha pagato 80$ e ora ha 370$
+
+Il giocatore Antonino ha incassato 80$ e ora ha 120$
+Giz ha fatto 5 e 4
+Il giocatore Giz ha incassato 200$ e ora ha 570$Giz sta costruendo una casa su [1m[38;5;177mP2[0m
+Il giocatore Giz ha pagato 100$ e ora ha 470$
+
+Giz ha costruito una casa su [1m[38;5;177mP2[0m. Numero di case: 2
+In base al numero di case, la proprietà [1m[38;5;177mP2[0m riceve un bonus sull'affitto di 100$, per un affitto totale di 140$Giz sta costruendo una casa su [1m[38;5;177mP2[0m
+Il giocatore Giz ha pagato 100$ e ora ha 370$
+
+Giz ha costruito una casa su [1m[38;5;177mP2[0m. Numero di case: 3
+In base al numero di case, la proprietà [1m[38;5;177mP2[0m riceve un bonus sull'affitto di 150$, per un affitto totale di 190$Giz sta costruendo una casa su [1m[38;5;177mP2[0m
+Il giocatore Giz ha pagato 100$ e ora ha 270$
+
+Giz ha costruito una casa su [1m[38;5;177mP2[0m. Numero di case: 4
+In base al numero di case, la proprietà [1m[38;5;177mP2[0m riceve un bonus sull'affitto di 200$, per un affitto totale di 240$Giz sta costruendo una casa su [1m[38;5;177mP1[0m
+Il giocatore Giz ha pagato 100$ e ora ha 170$
+
+Giz ha costruito una casa su [1m[38;5;177mP1[0m. Numero di case: 4
+In base al numero di case, la proprietà [1m[38;5;177mP1[0m riceve un bonus sull'affitto di 200$, per un affitto totale di 240$
+
+ $ $ $ $ $ Turno di Antonino $ $ $ $ $ 
+Antonino ha fatto 4 e 5
+Antonino è finito su [1m[38;5;208mP11[0m - Prezzo: 200$ - Affitto: 80$ - Prezzo case: 250$
+Antonino non ha acquistato la proprietà
+ ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ 
+
+Mittente: Antonino 
+Destinatario: Giz
+Proposta: [1m[32mP8[0m 
+Richiesta: [1m[38;5;51mP4[0m
+
+Giz ha accettato lo scambioAntonino ha perso la terzina di [1m[32mP8[0m!
+Le proprietà della stesso colore perdono tutte le case (se ne avevano)
+Antonino non possiede più [1m[32mP8[0m
+Giz ora possiede [1m[32mP8[0m
+Giz non possiede più [1m[38;5;51mP4[0m
+Antonino ora possiede [1m[38;5;51mP4[0m
+Antonino ha completato la terzina di [1m[38;5;51mP4[0m!
+Le proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di 60$
+~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~

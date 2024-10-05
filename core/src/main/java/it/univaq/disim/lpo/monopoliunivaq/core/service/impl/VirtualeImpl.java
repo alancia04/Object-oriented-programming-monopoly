@@ -56,7 +56,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
 		// Se il portafoglio lo permette e terzine non rimane vuota vendendole per
 		// pagare
-		while (g.getPortafoglio() >= 250 && !terzine.isEmpty()) {
+		while (controlloSoldi(g, 250) && !terzine.isEmpty()) {
 			try {
 				pI.costruisciCasa(g, gimpl);
 			} catch (NoTerzinaException | SoldiInsufficientiException e) {
@@ -76,12 +76,10 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException {
 		UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-		// Random random = new Random();
 		CaselleProprietàService impl = null;
-		GiocatoreImpl gI = new GiocatoreImpl();
 		CaselleProprietà daVendere = null;
 
-		while (g.getPortafoglio() < costo) {
+		while (!controlloSoldi(g, costo)) {
 
 			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
 				throw new NoProprietàException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
@@ -145,7 +143,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 							String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
 					propScelta.setNumCase(propScelta.getNumCase() - 1);
 					pI.modificaCasa(g, propScelta);
-					gI.incassa(g, propScelta.getPrezzoCase() / 2);
+					incassa(g, propScelta.getPrezzoCase() / 2);
 					continue; // Vai al prossimo ciclo
 
 					// Hai solo terzine senza case (perdi la terzina)
@@ -164,14 +162,14 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			TastieraSingleton.aggiornaLog(
 					String.format("\n%s ha venduto %s e la proprietà è tornata disponibile sul tabellone\n",
 							g.getNome(), daVendere.getNome()));
-			gI.incassa(g, daVendere.getPrezzoAcquisto() / 2);
+			incassa(g, daVendere.getPrezzoAcquisto() / 2);
 			daVendere.setAcquistabile(true);
 			impl.aggiornaPrezzo(g, daVendere);
 
 		}
 
 		try {
-			gI.paga(g, costo, gimpl, false);
+			paga(g, costo, gimpl, false);
 		} catch (SoldiInsufficientiException e) {
 		}
 
@@ -207,12 +205,12 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 						if (propScambiabili.size() >= 1) {
 							UniformRandomProvider random = RandomSource.WELL_1024_A.create();
 							Proprietà pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
-							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.SCAMBIARE, g, gioc, 0, 0,
+							getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.SCAMBIARE, g, gioc, 0, 0,
 									pProposta, pRichiesta, gimpl);
 							// Se non posso fare scambi, cerco di comprarla se ho abbastanza soldi
-						} else if (g.getPortafoglio() >= pRichiesta.getPrezzoAcquisto() + 70) {
+						} else if (controlloSoldi(g, pRichiesta.getPrezzoAcquisto() + 70)) {
 							int sProposta = pRichiesta.getPrezzoAcquisto() - 20;
-							GiocatoreImpl.getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.COMPRARE, g, gioc,
+							getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.COMPRARE, g, gioc,
 									sProposta, 0, null, pRichiesta, gimpl);
 						}
 						return;
@@ -237,12 +235,12 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());
 
-		GiocatoreImpl gI = new GiocatoreImpl();
 		if (mod == ModScambi.VENDERE) { // Il virtuale compra una proprietà
 			// Il virtuale accetta se massimo la proprietà la paga 70 in più del prezzo di
 			// acquisto
 			if (destinatario.getPortafoglio() >= 300 && (pProposta.getPrezzoAcquisto() + 70) - sRichiesta >= 0) {
-				gI.risoluzioneScambio(ModScambi.COMPRARE, destinatario, mittente, sRichiesta, 0, null, pProposta,
+				TastieraSingleton.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
+				risoluzioneScambio(ModScambi.COMPRARE, destinatario, mittente, sRichiesta, 0, null, pProposta,
 						gimpl);
 				return;
 			}
@@ -256,7 +254,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				// con DeMorgan
 				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta).equals(ListaCaselleProprietà.PROPRIETà)
 						|| !pI.controllaGruppo(destinatario, (Proprietà) pRichiesta)) {
-					gI.risoluzioneScambio(ModScambi.VENDERE, destinatario, mittente, 0, sProposta, pRichiesta, null,
+					TastieraSingleton.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
+					risoluzioneScambio(ModScambi.VENDERE, destinatario, mittente, 0, sProposta, pRichiesta, null,
 							gimpl);
 					return;
 				}
@@ -271,7 +270,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				// con DeMorgan
 				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta).equals(ListaCaselleProprietà.PROPRIETà)
 						|| !pI.controllaGruppo(destinatario, (Proprietà) pRichiesta)) {
-					gI.risoluzioneScambio(ModScambi.SCAMBIARE, mittente, destinatario, 0, 0, pProposta, pRichiesta,
+					TastieraSingleton.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
+					risoluzioneScambio(ModScambi.SCAMBIARE, mittente, destinatario, 0, 0, pProposta, pRichiesta,
 							gimpl);
 					return;
 				}

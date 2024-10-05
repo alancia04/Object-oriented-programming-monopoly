@@ -14,7 +14,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
  * </p>
  * 
  */
-public class CaselleProprietàImpl {
+public abstract class CaselleProprietàImpl {
 
 	/**
 	 * Restituisce il tipo di casella Proprietà in base al nome della casella.
@@ -40,7 +40,7 @@ public class CaselleProprietàImpl {
 
 	}
 
-	public static <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà, GiocoImpl gimpl) {
+	public <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà, GiocoImpl gimpl) {
 		for (Giocatore giocatore : gimpl.getGioco().getGiocatori()) {
 			if (giocatore.getMyProprietà().contains(proprietà) || giocatore.getMyStazioni().contains(proprietà)
 					|| giocatore.getMyServizi().contains(proprietà)) {

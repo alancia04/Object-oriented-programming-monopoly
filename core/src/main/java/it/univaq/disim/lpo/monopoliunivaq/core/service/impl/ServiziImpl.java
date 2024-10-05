@@ -8,7 +8,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ServiziImpl implements CasellaService, CaselleProprietàService {
+public class ServiziImpl extends CaselleProprietàImpl implements CasellaService, CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore
@@ -57,7 +57,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 		if (servizio.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare il servizio? \n0: Sì, 1: No");
+				System.out.println(String.format("\nVuoi comprare il servizio? (Hai %d$)\n0: Sì \n1: No", g.getPortafoglio()));
 				int scelta = TastieraSingleton.prendiInput(0, 1);
 
 				if (scelta == 0) {
@@ -68,8 +68,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 			} else {
 				// Gestione per giocatore virtuale
 				// Se il giocatore virtuale ha almeno 2 servizi o abbastanza soldi, acquista
-				if (g.getPortafoglio() >= 200
-						|| (g.getMyServizi().size() >= 2 && g.getPortafoglio() >= servizio.getPrezzoAcquisto())) {
+				if (gi.controlloSoldi(g, servizio.getPrezzoAcquisto() + 100)) {
 					gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);
 				} else {
 					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
@@ -78,7 +77,7 @@ public class ServiziImpl implements CasellaService, CaselleProprietàService {
 		} else {
 			// Gestione dell'affitto se il giocatore non possiede la stazione
 			if (!g.getMyServizi().contains(servizio)) {
-				Giocatore proprietario = CaselleProprietàImpl.trovaProprietario(servizio, gimpl);
+				Giocatore proprietario = trovaProprietario(servizio, gimpl);
 				TastieraSingleton.aggiornaLog(
 						String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d$ x dado",
 								proprietario.getNome(), g.getNome(), servizio.getPrezzoPagamento()));

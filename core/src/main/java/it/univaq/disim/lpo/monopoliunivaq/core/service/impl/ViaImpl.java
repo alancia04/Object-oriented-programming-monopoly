@@ -12,7 +12,7 @@ public class ViaImpl implements CasellaService{
 	 */
 	@Override
 	public void azioni(Giocatore g, GiocoImpl gimpl) {
-		Via via=gimpl.getGioco().getTabellone().getVia();
+		Via via = gimpl.getGioco().getTabellone().getVia();
 		if (via.getPosizioneArrivo() < via.getPosizionePartenza()) {
 			System.out.println(String.format("\n%s ha superato il Via!", g.getNome()));
 			GiocatoreImpl gi = new GiocatoreImpl();

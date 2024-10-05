@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
@@ -12,7 +12,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class ProbabilitàImpl implements CasellaService{
@@ -28,7 +27,6 @@ public class ProbabilitàImpl implements CasellaService{
 	 */
 	public ProbabilitàImpl() {
 		cartaPescata = RandomSource.WELL_1024_A.create();
-		//cartaPescata=new Random();
 	}
 
 	/**
@@ -75,9 +73,13 @@ public class ProbabilitàImpl implements CasellaService{
 			} catch (SoldiInsufficientiException e) {}
 			break;
 		}
-		case VAIAP12: {
-			TastieraSingleton.aggiornaLog("\nVai a P12. ");
-		    Proprietà goal = tab.getListaProprietà().stream().filter(p -> p.getValEnum().equals(ListaProprietà.P12)).collect(Collectors.toList()).get(0);
+		case VAIAPROPRIETàRANDOM: {
+			UniformRandomProvider random = RandomSource.WELL_1024_A.create();
+			List<Proprietà> listaP = tab.getListaProprietà();
+			int index = random.nextInt(listaP.size());
+			
+			Proprietà goal = listaP.get(index);
+			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", goal.getNome()));
 		    // Ottengo la posizione sul tabellone della proprietà P12
 		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
 		        if (entry.getValue().equals(goal)) {

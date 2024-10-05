@@ -8,7 +8,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class StazioniImpl implements CasellaService, CaselleProprietàService {
+public class StazioniImpl extends CaselleProprietàImpl implements CasellaService, CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
@@ -56,7 +56,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 		if (stazioni.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println("\nVuoi comprare la stazione? \n0: Sì, 1: No");
+				System.out.println(String.format("\nVuoi comprare la stazione? (Hai %d$)\n0: Sì \n1: No", g.getPortafoglio()));
 				int scelta = TastieraSingleton.prendiInput(0, 1);
 
 				if (scelta == 0) {
@@ -66,9 +66,8 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 				}
 			} else {
 				// Gestione per giocatore virtuale
-				// Se il giocatore virtuale ha almeno 2 stazioni o abbastanza soldi, acquista
-				if (g.getPortafoglio() >= 300
-						|| (g.getMyStazioni().size() >= 2 && g.getPortafoglio() >= stazioni.getPrezzoAcquisto())) {
+				// Se il giocatore virtuale ha abbastanza soldi in più, acquista
+				if (gi.controlloSoldi(g, stazioni.getPrezzoAcquisto() + 100)) {
 					gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
 				} else {
 					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
@@ -77,7 +76,7 @@ public class StazioniImpl implements CasellaService, CaselleProprietàService {
 		} else {
 			// Gestione dell'affitto se il giocatore non possiede la stazione
 			if (!g.getMyStazioni().contains(stazioni)) {
-				Giocatore proprietario = CaselleProprietàImpl.trovaProprietario(stazioni, gimpl);
+				Giocatore proprietario = trovaProprietario(stazioni, gimpl);
 				TastieraSingleton
 						.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d$",
 								proprietario.getNome(), g.getNome(), stazioni.getPrezzoPagamento()));

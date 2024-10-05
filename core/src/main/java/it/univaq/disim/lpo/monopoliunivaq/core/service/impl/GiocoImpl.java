@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -19,6 +20,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaNomiGiocatoriVirtuali;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
 
 public class GiocoImpl implements SalvataggioFile {
@@ -75,7 +77,7 @@ public class GiocoImpl implements SalvataggioFile {
 
 			TabelloneImpl ti = new TabelloneImpl();
 			ti.creaTabellone(n, this);
-			TastieraSingleton.aggiornaLog(gioco.getTabellone().toString());
+			TastieraSingleton.aggiornaLog(ti.stampaTabellone(this));
 
 			gioco.setGiocatori(ordinaGiocatori(gioco.getGiocatori()));
 			TastieraSingleton.aggiornaLog("\nOrdine dei giocatori: ");
@@ -107,15 +109,21 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	public void creaGiocatori(int n, int v) {
 
-		int c = 0;
-		for (int i = 0; i < v; i++) {
-			gioco.getGiocatori().add(new Virtuale(ListaNomiGiocatoriVirtuali.values()[c].name(), true));
-			c++;
-		}
-
+		List<PedineGiocatori> listaPedine = new ArrayList<>(Arrays.asList(PedineGiocatori.values()));
 		for (int i = 0; i < n - v; i++) {
 			System.out.println("Inserisci nome giocatore: ");
-			gioco.getGiocatori().add(new Umano(tastiera.leggiStringa(), false));
+			String nome = tastiera.leggiStringa();
+			System.out.print("Scegli una pedina: ");
+			PedineGiocatori p = listaPedine.get(TastieraSingleton.inputMultiplo(listaPedine));
+			listaPedine.remove(p);
+			gioco.getGiocatori().add(new Umano(nome, false, p));
+		}
+		
+		int c = 0;
+		for (int i = 0; i < v; i++) {
+			gioco.getGiocatori().add(new Virtuale(ListaNomiGiocatoriVirtuali.values()[c].name(), true, listaPedine.get(0)));
+			listaPedine.remove(listaPedine.get(0));
+			c++;
 		}
 
 	}
@@ -183,20 +191,21 @@ public class GiocoImpl implements SalvataggioFile {
 		while (continuaGioco()) {
 			if (partitaCaricata) { //Se hai appena caricato una partita, rinizi da mosseTurno 
 				partitaCaricata=false; // del giocatore che stava giocando
-				System.out.println(String.format("\n- - - - - Turno di %s - - - - -", gioco.getGTurno().getNome()));
-				GiocatoreImpl.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), this);
+				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
+				System.out.println(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
+				gi.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), this);
 			} else {
 				gioco.setGTurno(
 						(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(indice));
 				indice = gioco.getGiocatori().indexOf(gioco.getGTurno());
+				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
 				TastieraSingleton
-						.aggiornaLog(String.format("\n - - - - - Turno di %s - - - - - ", gioco.getGTurno().getNome()));
+						.aggiornaLog(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
 				gi.spostamento(gioco.getGTurno(), this);
 			}
 		}
 
 		finePartita();
-
 
 	}
 
@@ -235,7 +244,7 @@ public class GiocoImpl implements SalvataggioFile {
 
 		TastieraSingleton.aggiornaLog(String.format("\n\n" + Colorato.MAGENTA + " < < < Il vincitore della partita è %s > > > \n" + Colorato.RESET, gioco.getGiocatori().get(0).getNome()));
 		TastieraSingleton.svuotaLog();
-		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì, 1: No");
+		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì \n1: No");
 		int scelta = TastieraSingleton.prendiInput(0, 1);
 		if (scelta == 0) {
 			// Reset tabellone per creare una nuova partita
@@ -277,7 +286,7 @@ public class GiocoImpl implements SalvataggioFile {
 			break;
 		}
 		case 1: { // Visualizza stato partita
-			System.out.println(gioco);
+			statoGioco();
 			break;
 		}
 		case 2: { // Salva partita
@@ -293,6 +302,18 @@ public class GiocoImpl implements SalvataggioFile {
 		}
 		}
 		cooldown();
+	}
+	
+	public void statoGioco() {
+		
+		StringBuilder sb = new StringBuilder();
+		TabelloneImpl ti = new TabelloneImpl();
+		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
+		sb.append("\n" + gioco);
+		sb.append("\n" + ti.stampaTabellone(this));
+		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
+		System.out.println(sb);
+		
 	}
 
 	

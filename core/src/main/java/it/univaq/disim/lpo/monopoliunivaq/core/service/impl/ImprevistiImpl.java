@@ -28,7 +28,6 @@ public class ImprevistiImpl implements CasellaService {
 	 */
 	public ImprevistiImpl() {
 		cartaPescata = RandomSource.WELL_1024_A.create();
-		//cartaPescata = new Random();
 	}
 
 	/**
@@ -115,13 +114,14 @@ public class ImprevistiImpl implements CasellaService {
 				else {
 					// Gestione per giocatore virtuale
 					ProprietàImpl pi = new ProprietàImpl();
+					VirtualeImpl vi = new VirtualeImpl();
 					for (int i = 0; i < g.getMyProprietà().size() - 1; i++) {
 						// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
 						// ricerca una proprietà dello stesso colore
 						if (g.getMyProprietà().get(i).getColor().equals(g.getMyProprietà().get(i + 1).getColor()) && !pi.controllaGruppo(g, g.getMyProprietà().get(i))) {
 							Color colore = g.getMyProprietà().get(i).getColor();
 							List<Proprietà> proprietàCercata = propLibere.stream().filter(p -> p.getColor().equals(colore)).collect(Collectors.toList());
-							if(proprietàCercata.size() != 0 && g.getPortafoglio() >= proprietàCercata.get(0).getPrezzoAcquisto()) {
+							if(proprietàCercata.size() != 0 && vi.controlloSoldi(g, proprietàCercata.get(0).getPrezzoAcquisto())) {
 								gi.conseguenzaAcquistoProprietà(g, proprietàCercata.get(0), gimpl);
 								return;
 							}
@@ -129,7 +129,6 @@ public class ImprevistiImpl implements CasellaService {
 					}
 					// Se non ha preferenze, ne prende una qualsiasi
 					UniformRandomProvider casuale = RandomSource.WELL_1024_A.create();
-					//Random casuale = new Random();
 					n = casuale.nextInt(propLibere.size());
 					gi.conseguenzaAcquistoProprietà(g, propLibere.get(0), gimpl);
 				}

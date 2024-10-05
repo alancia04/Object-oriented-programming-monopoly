@@ -107,7 +107,6 @@ public class Gioco implements Serializable {
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
 		sb.append("\nStato del gioco: ");
 		for (Giocatore elem : giocatori) {
 			sb.append("\n" + elem);
@@ -143,8 +142,6 @@ public class Gioco implements Serializable {
 			sb.append("\n");
 		}
 		sb.append("\n");
-		sb.append("\n" + tabellone);
-		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
 		return sb.toString();
 	}
 

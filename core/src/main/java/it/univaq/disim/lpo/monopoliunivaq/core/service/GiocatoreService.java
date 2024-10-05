@@ -13,7 +13,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
  * </p>
  * 
  */
-public interface GiocatoreService{
+public interface GiocatoreService {
 	
 	/**
 	 * Gestisce le mosse del turno del giocatore.
@@ -26,7 +26,6 @@ public interface GiocatoreService{
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 */
 	public void mosseTurno(Giocatore g, GiocoImpl gimpl);
-	// ??? Parametro <T extends CasellaProprietà> ???
 	
 	/**
 	 * Gesisce la proposta di uno scambio di caselle Proprietà.

@@ -44,22 +44,20 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		StringBuilder sb = new StringBuilder();
 
 		sb.append("\nProprietà: ");
-		g.getMyProprietà().stream().sorted(Comparator.comparingInt(Proprietà::getNumero))
-				.forEach(p -> sb.append(String.format("%s, ", p.getNome())));
 		if (!g.getMyProprietà().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		else
 			sb.append(" Non ha proprietà");
 
 		sb.append("\nServizi: ");
-		g.getMyServizi().stream().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
+		g.getMyServizi().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
 		if (!g.getMyServizi().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		else
 			sb.append(" Non ha servizi");
 
 		sb.append("\nStazioni: ");
-		g.getMyStazioni().stream().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
+		g.getMyStazioni().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
 		if (!g.getMyStazioni().isEmpty())
 			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
 		else
@@ -131,8 +129,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param pRichiesta
 	 * @param gimpl
 	 */
-	public void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, CaselleProprietà pProposta, CaselleProprietà pRichiesta, GiocoImpl gimpl) {
+	public <U extends CaselleProprietà, V extends Giocatore> void risoluzioneScambio(ModScambi mod, V mittente, V destinatario, int sProposta,
+			int sRichiesta, U pProposta, U pRichiesta, GiocoImpl gimpl) {
 
 		if (mod == ModScambi.VENDERE) {
 			// mittente cede pProposta, incassa sRichiesta
@@ -269,11 +267,11 @@ public class GiocatoreImpl implements Dado, Operazioni {
 				ProprietàImpl pi = new ProprietàImpl();
 				if (pi.controllaGruppo(g, (Proprietà) proprietà))
 					TastieraSingleton.aggiornaLog(String.format(
-							"%s ha perso la terzina di %s!"
+							"\n%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 							g.getNome(), proprietà.getNome()));
 				g.getMyProprietà().remove((Proprietà) proprietà);
-			}
+			}			
 			impl = new ProprietàImpl();
 		} else if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.STAZIONE)) {
 			if (aggiungi) {
@@ -303,7 +301,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param g
 	 * @return
 	 */
-	public static GiocatoreService getUmanoVirtualeImpl(Giocatore g) {
+	public GiocatoreService getUmanoVirtualeImpl(Giocatore g) {
 		return (g.getIsVirtuale()) ? new VirtualeImpl() : new UmanoImpl();
 	}
 
@@ -314,7 +312,6 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 */
 	@Override
 	public int lancioDadi() {
-		// Random dado = new Random();
 		UniformRandomProvider dado = RandomSource.WELL_1024_A.create();
 		return dado.nextInt(6) + 1;
 	}

@@ -126,7 +126,7 @@ public class TastieraSingleton {
 	 */
 	public static void leggiLog(File log) {
 		System.out.println("\n\nEcco il log della partita in corso. ");
-		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % ");
+		System.out.println("\n " + "% ".repeat(70));
 		try {
 			Scanner myReader = new Scanner(log);
 			while (myReader.hasNextLine()) {
@@ -137,7 +137,7 @@ public class TastieraSingleton {
 		} catch (IOException e) {
 			System.out.println("Errore nella lettura del log. ");
 		}
-		System.out.println(" % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % ");
+		System.out.println("\n " + "% ".repeat(50));
 		System.out.println("Fine del log");
 	}
 

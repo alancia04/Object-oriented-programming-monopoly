@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
+
 /**
  * Rappresenta un giocatore nel gioco MonopoliUnivaq.
  * <p>
@@ -31,6 +33,7 @@ public abstract class Giocatore implements Serializable {
 	private List<Proprietà> myProprietà;
 	private List<Stazioni> myStazioni;
 	private List<Servizi> myServizi;
+	private PedineGiocatori pedina;
 	
 	/**
 	 * Costruisce un'istanza di Giocatore con il nome specificato 
@@ -39,7 +42,7 @@ public abstract class Giocatore implements Serializable {
 	 * @param n Il nome del giocatore
 	 * @param v True se il giocatore è virtuale, false altrimenti
 	 */
-	public Giocatore(String n, boolean v) {
+	public Giocatore(String n, boolean v, PedineGiocatori p) {
 		nome = n;
 		posizione = 0;
 		portafoglio = 500;
@@ -49,6 +52,7 @@ public abstract class Giocatore implements Serializable {
 		myProprietà = new ArrayList<>();
 		myStazioni = new ArrayList<>();
 		myServizi = new ArrayList<>();
+		pedina = p;
 	}
 	
 	/**
@@ -111,8 +115,8 @@ public abstract class Giocatore implements Serializable {
 	 * @param p True per mettere il giocatore in prigione, false per liberarlo
 	 * @return Il nuovo stato di prigionia del giocatore
 	 */
-	public boolean setInPrigione(boolean p) {
-		return inPrigione = p;
+	public void setInPrigione(boolean p) {
+		inPrigione = p;
 	}
 
 	/**
@@ -169,6 +173,10 @@ public abstract class Giocatore implements Serializable {
 		return isVirtuale;
 	}
 	
+	public PedineGiocatori getPedina() {
+		return pedina;
+	}
+	
 	/**
 	 * Restituisce una rappresentazione in formato stringa dello stato del giocatore,
 	 * includendo il nome, il saldo del portafoglio e la posizione attuale sul tabellone.
@@ -177,6 +185,6 @@ public abstract class Giocatore implements Serializable {
 	 */ 
 	@Override
 	public String toString() {
-		return String.format("Nome: %s - Soldi: %d$ - Posizione: %s", nome, portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome());
+		return String.format("Nome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome());
 	}
 }
