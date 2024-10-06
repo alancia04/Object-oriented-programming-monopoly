@@ -47,7 +47,7 @@ public enum ListaStazioni implements Colorato{
 	@Override
 	public String getAnsiColor() {
 		if (color.equals(Color.BLACK)) {
-			return Colorato.NERO; // Codice ANSI per il nero
+			return Colorato.NERO_CHIARO; 
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}

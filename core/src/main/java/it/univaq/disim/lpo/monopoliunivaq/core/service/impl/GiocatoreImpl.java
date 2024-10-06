@@ -129,7 +129,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param pRichiesta
 	 * @param gimpl
 	 */
-	public <U extends CaselleProprietà, V extends Giocatore> void risoluzioneScambio(ModScambi mod, V mittente, V destinatario, int sProposta,
+	public <U extends CaselleProprietà> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, U pProposta, U pRichiesta, GiocoImpl gimpl) {
 
 		if (mod == ModScambi.VENDERE) {
@@ -160,8 +160,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			}
 			// Incassa e trasferisci la proprietà
 			incassa(destinatario, sProposta);
-			aggiungiProprietà(mittente, pRichiesta, true);
 			aggiungiProprietà(destinatario, pRichiesta, false);
+			aggiungiProprietà(mittente, pRichiesta, true);
 
 		} else if (mod == ModScambi.SCAMBIARE) {
 			// mittente cede pProposta, prende pRichiesta
@@ -202,9 +202,12 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		// Aggiorna la posizione del giocatore
 		g.setPosizione((g.getPosizione() + dado1 + dado2) % gimpl.getGioco().getTabellone().getCorrispondenza().size());
 		gimpl.getGioco().getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
+		
 		// Verifica se il giocatore ha passato il Via
-		ViaImpl vi = new ViaImpl();
-		vi.azioni(g, gimpl);
+		if (g.getPosizione() !=0) {
+			ViaImpl vi = new ViaImpl();
+			vi.azioni(g, gimpl);
+		}
 
 		// Attiva la casella su cui il giocatore è arrivato
 		TabelloneImpl ti = new TabelloneImpl();

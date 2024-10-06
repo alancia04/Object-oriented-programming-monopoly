@@ -292,7 +292,6 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					pRichiesta, gimpl);
 
 		} else if (mod == ModScambi.SCAMBIARE) {
-			// NSCF
 			System.out.println(String.format("Quale proprietà vuoi da %s ?", gScambio.getNome()));
 			List<CaselleProprietà> gScambioListaTot = new ArrayList<>(proprietàScambioOrdinate);
 			gScambioListaTot.addAll(gScambio.getMyStazioni());

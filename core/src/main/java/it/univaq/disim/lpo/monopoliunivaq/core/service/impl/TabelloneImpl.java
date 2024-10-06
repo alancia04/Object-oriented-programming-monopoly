@@ -47,7 +47,7 @@ public class TabelloneImpl {
 		// Il Via non viene considerato, non si attiva se ci finisci sopra, ma se lo
 		// attraversi
 		if (nomeCasella.equals(ListaCaselleAzioni.VIA.name())) {
-			return;
+			casellaImpl = new ViaImpl();
 		} else if (nomeCasella.equals(ListaCaselleAzioni.IMPREVISTO.name())) {
 			casellaImpl = new ImprevistiImpl();
 		} else if (nomeCasella.equals(ListaCaselleAzioni.PROBABILITà.name())) {
@@ -148,8 +148,7 @@ public class TabelloneImpl {
 				tabellone.getCorrispondenza().put(indice++, tabellone.getImprevisti());
 				tabellone.getCorrispondenza().put(indice++, tabellone.getListaServizi().get(iServizi++));
 				tabellone.getCorrispondenza().put(indice++, tabellone.getPrigioni());
-			}
-			else
+			} else
 				tabellone.getCorrispondenza().put(indice++, tabellone.getTasse());
 
 		}
@@ -244,11 +243,13 @@ public class TabelloneImpl {
 	 */
 
 	public String stampaTabellone(GiocoImpl gimpl) {
+
 		HashMap<Integer, Casella> listaCaselle = gimpl.getGioco().getTabellone().getCorrispondenza();
 		int lunghezzaTab = listaCaselle.size();
 		final int lunghezzaCella = 15; // Lunghezza di una cella ridotta
 		final int colonne = 9; // Spazio massimo per il terminale di Maven
-		int righe = (lunghezzaTab - (colonne - 2) * 2) / 2 + 4; // 4 righe per includere i bordi e i lati superiore e inferiore
+		int righe = (lunghezzaTab - (colonne - 2) * 2) / 2 + 4; // 4 righe per includere i bordi e i lati superiore e
+																// inferiore
 
 		// Creazione della matrice per il tabellone
 		String[][] tabArray = new String[righe][colonne];
@@ -274,11 +275,11 @@ public class TabelloneImpl {
 			String nome = listaCaselle.get(indice++).getNome();
 			tabArray[1][j] = centraTesto(nome, lunghezzaCella);
 		}
-		
+
 		// Allinea le pedine
-		for(int j = 0; j < colonne; j++) {
-			if(tabArray[0][j] != null)
-				tabArray[0][j] = centraTesto(tabArray[0][j], lunghezzaCella);	
+		for (int j = 0; j < colonne; j++) {
+			if (tabArray[0][j] != null)
+				tabArray[0][j] = centraTesto(tabArray[0][j], lunghezzaCella);
 		}
 
 		// Lato destro (dall'alto verso il basso)
@@ -295,11 +296,12 @@ public class TabelloneImpl {
 			String nome = listaCaselle.get(indice++).getNome();
 			tabArray[i][colonne - 2] = centraTesto(nome, lunghezzaCella);
 		}
-		
+
 		// Allinea le pedine
-		for(int i = 0; i < righe; i++) {
-			if(tabArray[i][colonne - 1] != null)
-				tabArray[i][colonne - 1] = tabArray[i][colonne - 1] + " ".repeat(lunghezzaCella - tabArray[i][colonne - 1].length());				
+		for (int i = 0; i < righe; i++) {
+			if (tabArray[i][colonne - 1] != null)
+				tabArray[i][colonne - 1] = tabArray[i][colonne - 1]
+						+ " ".repeat(lunghezzaCella - tabArray[i][colonne - 1].length());
 		}
 
 		// Lato inferiore (da destra a sinistra)
@@ -316,11 +318,11 @@ public class TabelloneImpl {
 			String nome = listaCaselle.get(indice++).getNome();
 			tabArray[righe - 2][j] = centraTesto(nome, lunghezzaCella);
 		}
-		
+
 		// Allinea le pedine
-		for(int j = 0; j < colonne; j++) {
-			if(tabArray[righe - 1][j] != null)
-				tabArray[righe - 1][j] = centraTesto(tabArray[righe - 1][j], lunghezzaCella);	
+		for (int j = 0; j < colonne; j++) {
+			if (tabArray[righe - 1][j] != null)
+				tabArray[righe - 1][j] = centraTesto(tabArray[righe - 1][j], lunghezzaCella);
 		}
 
 		// Lato sinistro (dal basso verso l'alto)
@@ -337,39 +339,17 @@ public class TabelloneImpl {
 			String nome = listaCaselle.get(indice++).getNome();
 			tabArray[i][1] = centraTesto(nome, lunghezzaCella);
 		}
-		
+
 		// Allinea le pedine
-		for(int i = 0; i < righe; i++) {
-			if(tabArray[i][0] != null)
-				tabArray[i][0] = " ".repeat(lunghezzaCella - tabArray[i][0].length()) + tabArray[i][0];				
+		for (int i = 0; i < righe; i++) {
+			if (tabArray[i][0] != null)
+				tabArray[i][0] = " ".repeat(lunghezzaCella - tabArray[i][0].length()) + tabArray[i][0];
 		}
 
 		// Stampa del tabellone
-
 		StringBuilder sb = new StringBuilder();
 		sb.append("Tabellone: ----->\n");
-		
-			/*// Aggiungi la linea inferiore della riga
-			sb.append("+");
-			for (int j = 0; j < colonne; j++) {
-				// Controllo per le celle ai bordi del tabellone
-				if (i == 0 || i == righe - 1 || i == righe - 2 || j == 0 || j == colonne - 1) {
-					// Controllo per le celle centrali
-					// Sistema la centralizzazione dei segni. Escluso per cI/F e rI/F
-					if (i != 0 && j != 0 && i != righe - 1 && i != righe - 2) {
-						sb.append(" ".repeat(colonne - 3)); // colonne-3
-															// righe-2
-						sb.append("+");
-					}
-					sb.append("-".repeat(lunghezzaCella));
-					sb.append("+");
-				} else {
-					sb.append(" ".repeat(lunghezzaCella)); // Spazio per le celle centrali
-				}
-			}
-			sb.append("\n");
-		}*/
-		
+
 		// Aggiunge la linea superiore del tabellone
 		sb.append("+");
 		for (int j = 0; j < colonne; j++) {
@@ -382,29 +362,36 @@ public class TabelloneImpl {
 		for (int i = 0; i < righe; i++) {
 			sb.append("|");
 			for (int j = 0; j < colonne; j++) {
-				if(i == 0 || i == righe - 1 || j == 0 || j == colonne - 1
-						|| i == 1 || i == righe - 2 || j == 1 || j == colonne - 2) {
+				if (i <= 1 || i == righe - 1 || i == righe - 2 || j <= 1 || j == colonne - 1 || j == colonne - 2
+						|| j == colonne - 3) {
 					if (tabArray[i][j] == null) {
 						sb.append(" ".repeat(lunghezzaCella) + "|");
 					} else {
 						sb.append(tabArray[i][j] + "|");
 					}
-				}
-				else
+				} else
 					sb.append(" ".repeat(lunghezzaCella + 1)); // Spazio per le celle centrali
 			}
 			sb.append("\n");
-			
+
 			// Riga inferiore
 			sb.append("+");
 			for (int j = 0; j < colonne; j++) {
 				// Controllo per le celle ai bordi del tabellone
-				if (i == 0 || i == righe - 1 || j == 0 || j == colonne - 1
-						|| i == 1 || i == righe - 2 || j == 1 || j == colonne - 2) {
+				if (i <= 1 || i == righe - 1 || i == righe - 2 || i == righe - 3 || j <= 1 || j == colonne - 1
+						|| j == colonne - 2) {
+
+					// Controllo per le celle centrali, verso il basso e a destra
+					if (i != 0 && i != 1 && i != righe - 1 && i != righe - 2 && i != righe - 3 && j != 0 && j != 1
+							&& j != colonne - 1) {
+						sb.append(" ".repeat(4));
+						sb.append("+");
+					}
+
 					sb.append("-".repeat(lunghezzaCella));
 					sb.append("+");
 				} else {
-					sb.append(" ".repeat(lunghezzaCella + 1)); // Spazio per le celle centrali
+					sb.append(" ".repeat(lunghezzaCella)); // Spazio per le celle centrali
 				}
 			}
 			sb.append("\n");

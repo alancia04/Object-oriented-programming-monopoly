@@ -9,12 +9,20 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
+
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
@@ -32,7 +40,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	private TastieraSingleton tastiera;
 	private boolean partitaCaricata;
-	
+
 	public GiocoImpl(Gioco g) {
 		gioco = g;
 		tastiera = TastieraSingleton.getIstanza();
@@ -63,9 +71,9 @@ public class GiocoImpl implements SalvataggioFile {
 		int m = TastieraSingleton.inputMultiplo(list);
 
 		if (m == 0) {
-			
+
 			TastieraSingleton.svuotaLog();
-			
+
 			System.out.println("In quanti giocate? (2-6)");
 			int n = TastieraSingleton.prendiInput(2, 6);
 
@@ -100,33 +108,81 @@ public class GiocoImpl implements SalvataggioFile {
 	}
 
 	/**
-	 * Crea la lista di giocatori coinvolti nella partita. Per quelli umani richiede
-	 * di inserire dei nomi su console, per quelli virtuali vengono presi dei nomi
-	 * da una enum preimpostata
-	 * 
-	 * @param n Numero di giocatori totale
-	 * @param v Numero di giocatori virtuali
+	 * Crea la lista dei giocatori coinvolti nella partita.
+	 * <p>
+	 * Questo metodo gestisce la creazione dei giocatori, sia umani che virtuali. 
+	 * I nomi dei giocatori virtuali vengono selezionati da una classe enum predefinita 
+	 * e ogni giocatore riceve una pedina unica.
+	 * </p>
+	 * <p>
+	 * I nomi dei giocatori umani devono essere unici. Se un nome è già in uso, 
+	 * verrà richiesta l'inserimento di un nuovo nome. Inoltre, se un giocatore umano 
+	 * sceglie un nome già assegnato a un bot, il bot sarà sostituito con il successivo 
+	 * disponibile nella lista dei bot.
+	 * </p>
+	 *
+	 * @param n Il numero totale di giocatori
+	 * @param v Il numero di giocatori virtuali da includere nella partita
 	 */
 	public void creaGiocatori(int n, int v) {
+	    List<PedineGiocatori> listaPedine = new ArrayList<>(Arrays.asList(PedineGiocatori.values()));
+	    Set<String> nomiGiocatori = new HashSet<>(); // Set per tenere traccia dei nomi già usati
+	    UniformRandomProvider rng = RandomSource.MWC_256.create();
 
-		List<PedineGiocatori> listaPedine = new ArrayList<>(Arrays.asList(PedineGiocatori.values()));
-		for (int i = 0; i < n - v; i++) {
-			System.out.println("Inserisci nome giocatore: ");
-			String nome = tastiera.leggiStringa();
-			System.out.print("Scegli una pedina: ");
-			PedineGiocatori p = listaPedine.get(TastieraSingleton.inputMultiplo(listaPedine));
-			listaPedine.remove(p);
-			gioco.getGiocatori().add(new Umano(nome, false, p));
-		}
-		
-		int c = 0;
-		for (int i = 0; i < v; i++) {
-			gioco.getGiocatori().add(new Virtuale(ListaNomiGiocatoriVirtuali.values()[c].name(), true, listaPedine.get(0)));
-			listaPedine.remove(listaPedine.get(0));
-			c++;
-		}
+	    // Lista dei nomi bot disponibili
+	    List<String> nomiBotDisponibili = new ArrayList<>();
+	    for (ListaNomiGiocatoriVirtuali nomeBot : ListaNomiGiocatoriVirtuali.values()) {
+	        nomiBotDisponibili.add(nomeBot.name());
+	    }
 
+	    // Giocatori umani
+	    for (int i = 0; i < n - v; i++) {
+	        String nome;
+	        boolean nomeValido = false;
+
+	        // Ciclo per richiedere un nome valido (non duplicato)
+	        do {
+	            System.out.println("Inserisci nome giocatore: ");
+	            nome = tastiera.leggiStringa();
+
+	            if (nomiGiocatori.contains(nome)) {
+	                System.out.println("Il nome è già stato preso, per favore scegline un altro.");
+	            } else {
+	                nomeValido = true;
+	            }
+	        } while (!nomeValido);
+
+	        System.out.print("Scegli una pedina: ");
+	        PedineGiocatori p = listaPedine.get(TastieraSingleton.inputMultiplo(listaPedine));
+	        listaPedine.remove(p);
+
+	        // Aggiungi il giocatore umano al gioco
+	        gioco.getGiocatori().add(new Umano(nome, false, p));
+	        nomiGiocatori.add(nome); 
+
+	        // Rimuovi il nome riservato dalla lista dei bot, se presente
+	        nomiBotDisponibili.remove(nome);
+	        System.out.println(String.format("Il giocatore %s ha scelto la pedina: %s", nome, p)); 
+	    }
+
+	    // Assegna ai bot delle pedine random tra quelle rimaste
+	    for (int i = 0; i < v; i++) {
+	        // Seleziona un nome bot in maniera casuale dalla lista
+	        int randomIndex = rng.nextInt(nomiBotDisponibili.size());
+	        String nomeBot = nomiBotDisponibili.get(randomIndex);
+	        // Seleziona una pedina casuale dalla lista
+	        int randomPedinaIndex = rng.nextInt(listaPedine.size());
+	        PedineGiocatori pedinaBot = listaPedine.get(randomPedinaIndex);
+	        // Aggiungi il bot al gioco
+	        gioco.getGiocatori().add(new Virtuale(nomeBot, true, pedinaBot));
+	        listaPedine.remove(pedinaBot);
+	        System.out.println(String.format("Il bot %s ha scelto la pedina: %s", nomeBot, pedinaBot));
+	        // Aggiungi il nome del bot ai nomi già usati
+	        nomiGiocatori.add(nomeBot); 
+	        nomiBotDisponibili.remove(nomeBot); // Rimuovi il nome dalla lista dei bot disponibili
+	    }
 	}
+
 
 	/**
 	 * Data una lista di giocatori, ognuno lancia 2 dadi, chi esegue il lancio
@@ -142,38 +198,37 @@ public class GiocoImpl implements SalvataggioFile {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		System.out.println("\nLanciate i dadi per stabilire l'ordine. ");
 		// Creazione della mappa per registrare i lanci e i giocatori
-	    Map<Integer, List<Giocatore>> mappaLanci = new HashMap<>();
+		Map<Integer, List<Giocatore>> mappaLanci = new HashMap<>();
 
-	    // Esecuzione dei lanci e popolamento della mappa
-	    lista.forEach(elem -> {
-	        int lancio1 = gi.lancioDadi();
-	        int lancio2 = gi.lancioDadi();
-	        int lancioS = lancio1 + lancio2;
-	        System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
-	        
-            // inserisce in mappaLanci la value di lancioS 
-	        mappaLanci.computeIfAbsent(lancioS, k -> new ArrayList<>()).add(elem);
-	    });
+		// Esecuzione dei lanci e popolamento della mappa
+		lista.forEach(elem -> {
+			int lancio1 = gi.lancioDadi();
+			int lancio2 = gi.lancioDadi();
+			int lancioS = lancio1 + lancio2;
+			System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
 
-	    // Ordinamento dei lanci in ordine decrescente
-	    List<Integer> lanciOrdinati = mappaLanci.keySet().stream()
-	                                             .sorted(Comparator.reverseOrder())
-	                                             .collect(Collectors.toList());
+			// inserisce in mappaLanci la value di lancioS
+			mappaLanci.computeIfAbsent(lancioS, k -> new ArrayList<>()).add(elem);
+		});
 
-	    List<Giocatore> classifica = new ArrayList<>();
+		// Ordinamento dei lanci in ordine decrescente
+		List<Integer> lanciOrdinati = mappaLanci.keySet().stream().sorted(Comparator.reverseOrder())
+				.collect(Collectors.toList());
 
-	    // Gestione dei pareggi
-	    for (Integer lancio : lanciOrdinati) {
-	        List<Giocatore> giocatoriConLancio = mappaLanci.get(lancio);
-	        if (giocatoriConLancio.size() > 1) {
-	            System.out.println("\nC'è stato un pareggio!");
-	            classifica.addAll(ordinaGiocatori(giocatoriConLancio));
-	        } else {
-	            classifica.add(giocatoriConLancio.get(0));
-	        }
-	    }
+		List<Giocatore> classifica = new ArrayList<>();
 
-	    return classifica;
+		// Gestione dei pareggi
+		for (Integer lancio : lanciOrdinati) {
+			List<Giocatore> giocatoriConLancio = mappaLanci.get(lancio);
+			if (giocatoriConLancio.size() > 1) {
+				System.out.println("\nC'è stato un pareggio!");
+				classifica.addAll(ordinaGiocatori(giocatoriConLancio));
+			} else {
+				classifica.add(giocatoriConLancio.get(0));
+			}
+		}
+
+		return classifica;
 	}
 
 	// Magari da ottimizzare con generics (?)
@@ -189,14 +244,13 @@ public class GiocoImpl implements SalvataggioFile {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		int indice = 0;
 		while (continuaGioco()) {
-			if (partitaCaricata) { //Se hai appena caricato una partita, rinizi da mosseTurno 
-				partitaCaricata=false; // del giocatore che stava giocando
+			if (partitaCaricata) { // Se hai appena caricato una partita, rinizi da mosseTurno
+				partitaCaricata = false; // del giocatore che stava giocando
 				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
 				System.out.println(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
 				gi.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), this);
 			} else {
-				gioco.setGTurno(
-						(gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(indice));
+				gioco.setGTurno((gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(indice));
 				indice = gioco.getGiocatori().indexOf(gioco.getGTurno());
 				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
 				TastieraSingleton
@@ -212,17 +266,17 @@ public class GiocoImpl implements SalvataggioFile {
 	/**
 	 * Restituisce il nuovo giocatore di turno
 	 * 
-	 * @param indice 
-	 * @return 
+	 * @param indice
+	 * @return
 	 */
 
 	public Giocatore passaggioTurno(int indice) {
-	    
-	    if(gioco.getGiocatori().contains(gioco.getGTurno()))
+
+		if (gioco.getGiocatori().contains(gioco.getGTurno()))
 			return gioco.getGiocatori().get((indice + 1) % gioco.getGiocatori().size());
 		else
-			return gioco.getGiocatori().get(indice % gioco.getGiocatori().size());	 
-	    
+			return gioco.getGiocatori().get(indice % gioco.getGiocatori().size());
+
 	}
 
 	/**
@@ -238,30 +292,85 @@ public class GiocoImpl implements SalvataggioFile {
 	}
 
 	/**
-	 * Restituisce il vincitore della partita
+	 * Gestisce la conclusione della partita e determina il vincitore.
+	 * <p>
+	 * Questo metodo raccoglie e visualizza i colori ANSI delle proprietà, delle
+	 * stazioni e dei servizi posseduti dal giocatore vincitore. Ogni colore è
+	 * rappresentato da un simbolo e viene visualizzato insieme al messaggio di fine
+	 * partita.
+	 * </p>
+	 * <p>
+	 * Dopo aver mostrato il vincitore, il metodo chiede all'utente se desidera
+	 * iniziare una nuova partita o terminare il gioco. Se l'utente sceglie di
+	 * iniziare una nuova partita, il tabellone viene ripristinato per consentire
+	 * una nuova sessione di gioco.
+	 * </p>
+	 * 
 	 */
 	public void finePartita() {
+		// Recupera il primo giocatore come vincitore
+		Giocatore vincitore = gioco.getGiocatori().get(0);
+		List<String> coloriUsati = new ArrayList<>();
+		StringBuilder messaggio = new StringBuilder("\n");
 
-		TastieraSingleton.aggiornaLog(String.format("\n\n" + Colorato.MAGENTA + " < < < Il vincitore della partita è %s > > > \n" + Colorato.RESET, gioco.getGiocatori().get(0).getNome()));
+		// Recupera i colori ANSI delle proprietà del giocatore vincitore
+		for (Proprietà proprietà : vincitore.getMyProprietà()) {
+			String ansiColor = proprietà.getValEnum().getAnsiColor();
+			if (!coloriUsati.contains(ansiColor)) {
+				messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
+				coloriUsati.add(ansiColor);
+			}
+		}
+
+		// Recupera i colori ANSI delle stazioni del giocatore vincitore
+		for (Stazioni stazione : vincitore.getMyStazioni()) {
+			String ansiColor = stazione.getValEnum().getAnsiColor();
+			if (!coloriUsati.contains(ansiColor)) {
+				messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
+				coloriUsati.add(ansiColor);
+			}
+		}
+		
+		// Recupera i colori ANSI dei servizi del giocatore vincitore
+		for (Servizi servizio : vincitore.getMyServizi()) {
+			String ansiColor = servizio.getValEnum().getAnsiColor();
+			if (!coloriUsati.contains(ansiColor)) {
+				messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
+				coloriUsati.add(ansiColor);
+			}
+		}
+
+		// Visualizza il nome del vincitore
+		messaggio.append(
+				String.format(Colorato.BIANCO + " < < < Il vincitore della partita è %s > > > " + Colorato.RESET,
+						gioco.getGiocatori().get(0).getNome()));
+
+		// Aggiunge i colori usati in ordine inverso
+		for (int i = coloriUsati.size() - 1; i >= 0; i--) {
+			messaggio.append(coloriUsati.get(i)).append(" > ").append(Colorato.RESET);
+		}
+
+		TastieraSingleton.aggiornaLog(messaggio.toString());
 		TastieraSingleton.svuotaLog();
-		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì \n1: No");
+		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì, 1: No");
+
 		int scelta = TastieraSingleton.prendiInput(0, 1);
 		if (scelta == 0) {
-			// Reset tabellone per creare una nuova partita
+			// Ripristina il tabellone per creare una nuova partita
 			TabelloneSingleton.getIstanza().setIstanza(null);
-			GiocoImpl gi=new GiocoImpl(new Gioco());
-			gi.iniziaPartita();
+			GiocoImpl gi = new GiocoImpl(new Gioco());
+			gi.iniziaPartita(); // Inizia una nuova partita
 		} else {
 			System.out.println("\nGrazie per aver giocato a MonopoliUnivaq!");
 		}
 	}
-	
+
 	/**
-	 * Metodo richiamato alla fine di ogni turno di un giocatore virtuale, tramite cui
-	 * è possibile controllare lo stato della partita, leggere il file di log e salvare
-	 * la partita in corso. Questo metodo è sttao aggiunto anche per evitare che, in una
-	 * partita di soli giocatori virtuali, questi andassero troppo velocemente con
-	 * le loro mosse, rendendo la partita impossibile da seguire
+	 * Metodo richiamato alla fine di ogni turno di un giocatore virtuale, tramite
+	 * cui è possibile controllare lo stato della partita, leggere il file di log e
+	 * salvare la partita in corso. Questo metodo è sttao aggiunto anche per evitare
+	 * che, in una partita di soli giocatori virtuali, questi andassero troppo
+	 * velocemente con le loro mosse, rendendo la partita impossibile da seguire
 	 */
 	public void cooldown() {
 		List<String> list = new ArrayList<>();
@@ -271,7 +380,7 @@ public class GiocoImpl implements SalvataggioFile {
 		list.add("Leggere il log della partita");
 		list.add("Avanti");
 		int scelta = TastieraSingleton.inputMultiplo(list);
-		
+
 		switch (scelta) {
 		case 0: { // Visualizza giocatore
 			System.out.println("Quale giocatore vuoi visualizzare?");
@@ -303,9 +412,9 @@ public class GiocoImpl implements SalvataggioFile {
 		}
 		cooldown();
 	}
-	
+
 	public void statoGioco() {
-		
+
 		StringBuilder sb = new StringBuilder();
 		TabelloneImpl ti = new TabelloneImpl();
 		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
@@ -313,12 +422,11 @@ public class GiocoImpl implements SalvataggioFile {
 		sb.append("\n" + ti.stampaTabellone(this));
 		sb.append("\n- - - - - - - - - - - - - - - - - - - - -");
 		System.out.println(sb);
-		
+
 	}
 
-	
 	// SalvataggioFile
-	
+
 	/**
 	 * Permette di salvare la partita nello stato corrente in un nuovo file
 	 */

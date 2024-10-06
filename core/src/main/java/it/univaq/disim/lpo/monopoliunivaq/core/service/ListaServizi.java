@@ -8,11 +8,10 @@ import java.awt.Color;
  */
 public enum ListaServizi implements Colorato{
 	
-	// Associazione dei colori ai servizi
-	
-	ACQUA(new Color(37,109,123), 1), // Blu acqua
-	LUCE(new Color(37,109,123), 2),
-	GAS(new Color(37,109,123), 3);
+	// Associazione dei colori ai servizi	
+	ACQUA(new Color(0), 1), 
+	LUCE(new Color(0), 2),
+	GAS(new Color(0), 3);
 	
 	private final Color color;
 	private final int numero;
@@ -44,8 +43,8 @@ public enum ListaServizi implements Colorato{
 	 */
 	@Override
 	public String getAnsiColor() {
-		if (color.equals(new Color(37,109,123))) {
-			return Colorato.BLU_ACQUA; // Codice ANSI per il blu acqua
+		if (color.equals(new Color(0))) {
+			return Colorato.BLU; 
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}
