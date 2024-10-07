@@ -62,7 +62,7 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellaServic
 				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
 				} else { // if(scelta == 1)
-					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
+					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {
 				// Gestione per giocatore virtuale

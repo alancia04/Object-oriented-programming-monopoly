@@ -63,7 +63,7 @@ public class ServiziImpl extends CaselleProprietàImpl implements CasellaService
 				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprietà(g, servizio, gimpl);
 				} else { // if(scelta == 1)
-					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
+					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
 			} else {
 				// Gestione per giocatore virtuale

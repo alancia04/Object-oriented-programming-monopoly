@@ -190,30 +190,58 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				List<Giocatore> nuovaListaGiocatori = new ArrayList<>();
 				nuovaListaGiocatori.addAll(gimpl.getGioco().getGiocatori());
 				nuovaListaGiocatori.remove(g);
-				for (Giocatore gioc : nuovaListaGiocatori) {
-					List<Color> coloriProp = gioc.getMyProprietà().stream().map(Proprietà::getColor)
+				for (Giocatore gScambio : nuovaListaGiocatori) {
+					List<Color> coloriProp = gScambio.getMyProprietà().stream().map(Proprietà::getColor)
 							.collect(Collectors.toList());
 					if (coloriProp.contains(colore)) {
-						Proprietà pRichiesta = gioc.getMyProprietà().stream()
+						Proprietà pRichiesta = gScambio.getMyProprietà().stream()
 								.filter(proprietà -> proprietà.getColor().equals(colore)).collect(Collectors.toList())
 								.get(0);
+						
+						if (g.getMyServizi().size() == 1 && (pRichiesta.getPrezzoAcquisto() - g.getMyServizi().get(0).getPrezzoAcquisto()) < 50) {
+							getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+									g.getMyServizi().get(0), pRichiesta, gimpl);
+						} else {
+							List<Proprietà> propScambiabili = g.getMyProprietà().stream()
+									.filter(proprietà -> (!(proprietà.getColor().equals(colore))
+											&& !(pi.controllaGruppo(g, proprietà))))
+									.collect(Collectors.toList());
+							if (!(propScambiabili.isEmpty())) {
+								UniformRandomProvider random = RandomSource.WELL_1024_A.create();
+								Proprietà pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
+								getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+										pProposta, pRichiesta, gimpl);
+							} else if (g.getMyStazioni().size() == 1 && (pRichiesta.getPrezzoAcquisto() - g.getMyStazioni().get(0).getPrezzoAcquisto()) < 50){
+								getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+										g.getMyStazioni().get(0), pRichiesta, gimpl);
+							} else if (controlloSoldi(g, pRichiesta.getPrezzoAcquisto() + 120)) {
+								int sProposta = pRichiesta.getPrezzoAcquisto() + 20;
+								getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.COMPRARE, g, gScambio,
+										sProposta, 0, null, pRichiesta, gimpl);
+							}
+						}
+						
+						/*
 						List<Proprietà> propScambiabili = g.getMyProprietà().stream()
-								.filter(proprietà -> !(proprietà.getColor().equals(colore)
+								.filter(proprietà -> (!(proprietà.getColor().equals(colore))
 										&& !(pi.controllaGruppo(g, proprietà))))
 								.collect(Collectors.toList());
+						
 						// Se ho proprietà di non terzina, propongo uno scambio con quella
-						if (propScambiabili.size() >= 1) {
+						if (!(propScambiabili.isEmpty())) {
 							UniformRandomProvider random = RandomSource.WELL_1024_A.create();
 							Proprietà pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
 							getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.SCAMBIARE, g, gioc, 0, 0,
 									pProposta, pRichiesta, gimpl);
+									
 							// Se non posso fare scambi, cerco di comprarla se ho abbastanza soldi
 						} else if (controlloSoldi(g, pRichiesta.getPrezzoAcquisto() + 70)) {
-							int sProposta = pRichiesta.getPrezzoAcquisto() - 20;
+							int sProposta = pRichiesta.getPrezzoAcquisto() + 20;
 							getUmanoVirtualeImpl(gioc).rispostaScambio(ModScambi.COMPRARE, g, gioc,
 									sProposta, 0, null, pRichiesta, gimpl);
 						}
 						return;
+						*/
 					}
 				}
 			}
@@ -277,6 +305,6 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 				}
 			}
 		}
-		TastieraSingleton.aggiornaLog(String.format(" %s ha rifiutato lo scambio!", destinatario.getNome()));
+		TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", destinatario.getNome()));
 	}
 }

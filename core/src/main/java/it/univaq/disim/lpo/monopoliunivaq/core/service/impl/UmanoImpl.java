@@ -353,7 +353,6 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			list.add(m.toString());
 		int n = TastieraSingleton.inputMultiplo(list);
 		ModRisposte modRisposta = ModRisposte.values()[n];
-
 		if (modRisposta == ModRisposte.RIFIUTO) {
 			TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", destinatario.getNome()));
 			return;

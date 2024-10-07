@@ -158,8 +158,8 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 
 		if (p.getNumCase() > 0)
 			TastieraSingleton.aggiornaLog(String.format(
-					"\nIn base al numero di case, la proprietà %s riceve un bonus sull'affitto di %d$, per un affitto totale di %d$",
-					p.getNome(), bonus, p.getPrezzoPagamento()));
+					"\nA seguito di lavori su %s, la proprietà ha un affitto totale di %d$",
+					p.getNome(), p.getPrezzoPagamento()));
 	}
 
 	/**

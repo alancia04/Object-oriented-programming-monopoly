@@ -12,40 +12,51 @@ import java.awt.Color;
 public enum ListaProprietà implements Colorato {
     
 	// Associazione dei colori alle Proprietà
-    P1(new Color(0), 1), 
-    P2(new Color(0), 2), 
-    P3(new Color(0), 3), 
-    P4(Color.CYAN, 4),
+    Forlì(new Color(0), 1), 			//Assassin's Creed II
+    Monteriggioni(new Color(0), 2), 
+    Firenze(new Color(0), 3), 
+    
+    P4(Color.CYAN, 4),					//
     P5(Color.CYAN, 5),
     P6(Color.CYAN, 6),
-    P7(Color.GREEN, 7),
-    P8(Color.GREEN, 8),
-    P9(Color.GREEN, 9),
-    P10(new Color(1), 10), 
-    P11(new Color(1), 11), 
-    P12(new Color(1), 12), 
-    P13(Color.RED, 13),
-    P14(Color.RED, 14),
-    P15(Color.RED, 15),
-    P16(new Color(2), 16), 
-    P17(new Color(2), 17), 
-    P18(new Color(2), 18), 
-    P19(Color.MAGENTA, 19),
-    P20(Color.MAGENTA, 20),
-    P21(Color.MAGENTA, 21),
-    P22(Color.BLUE, 22),
-    P23(Color.BLUE, 23),
-    P24(Color.BLUE, 24),
-    P25(new Color(3), 25), 
+    
+    Hijacked(Color.GREEN, 7),			//Black Ops 2
+    Meltdown(Color.GREEN, 8),
+    Promenade(Color.GREEN, 9),	
+    
+    LandeLetali(new Color(1), 10),		//Fortnite
+    PiccoPolare(new Color(1), 11),
+    Pinnacoli(new Color(1), 12),
+    
+    LosSantos(Color.RED, 13),			//GTA5
+    CaioPerico(Color.RED, 14),
+    NorthYankton(Color.RED, 15),
+    
+    ForteMacleod(new Color(2), 16), 	//TheLastOfUs
+    Canmore(new Color(2), 17), 
+    Okotoks(new Color(2), 18), 
+    
+    Attica(Color.MAGENTA, 19),			//Assassin's Creed Odyssey
+    Mykonos(Color.MAGENTA, 19), 
+    Cefalonia(Color.MAGENTA, 19), 
+    
+    Midgard(Color.BLUE, 22),			//GodOfWar
+    LagoDeiNove(Color.BLUE, 23),
+    Alfheim(Color.BLUE, 24), 
+    
+    P25(new Color(3), 25), 				//
     P26(new Color(3), 26), 
     P27(new Color(3), 27), 
-    P28(new Color(4), 28), 
-    P29(new Color(4), 29), 
-    P30(new Color(4), 30), 
-    P31(Color.GRAY, 31), 
-    P32(Color.GRAY, 32), 
-    P33(Color.GRAY, 33), 
-    P34(new Color(5), 34),    
+    
+    Hunted(new Color(4), 28), 			//Black Ops 3
+    Combine(new Color(4), 29), 
+    Nuketown(new Color(4), 30), 
+    
+    NewAustin(Color.GRAY, 31), 			//Red Dead Redemption
+    RioBravo(Color.GRAY, 32), 
+    Ambarino(Color.GRAY, 33), 
+    
+    P34(new Color(5), 34),    			//
     P35(new Color(5), 35), 
     P36(new Color(5), 36); 
     
