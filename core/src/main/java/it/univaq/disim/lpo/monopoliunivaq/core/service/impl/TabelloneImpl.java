@@ -350,22 +350,22 @@ public class TabelloneImpl {
 		StringBuilder sb = new StringBuilder();
 		sb.append("Tabellone: ----->\n");
 
-		// Aggiunge la linea superiore del tabellone
-		sb.append("+");
-		for (int j = 0; j < colonne; j++) {
-			sb.append("-".repeat(lunghezzaCella));
-			sb.append("+");
-		}
 		sb.append("\n");
 
 		// Stampa celle
 		for (int i = 0; i < righe; i++) {
-			sb.append("|");
+
+			sb.append(" ");
 			for (int j = 0; j < colonne; j++) {
 				if (i <= 1 || i == righe - 1 || i == righe - 2 || j <= 1 || j == colonne - 1 || j == colonne - 2
 						|| j == colonne - 3) {
 					if (tabArray[i][j] == null) {
-						sb.append(" ".repeat(lunghezzaCella) + "|");
+
+						if (j != colonne - 1)
+							sb.append(" ".repeat(lunghezzaCella) + "|");
+						else
+							sb.append(" ".repeat(lunghezzaCella));
+
 					} else {
 						sb.append(tabArray[i][j] + "|");
 					}
@@ -375,27 +375,23 @@ public class TabelloneImpl {
 			sb.append("\n");
 
 			// Riga inferiore
-			sb.append("+");
-			for (int j = 0; j < colonne; j++) {
-				// Controllo per le celle ai bordi del tabellone
-				if (i <= 1 || i == righe - 1 || i == righe - 2 || i == righe - 3 || j <= 1 || j == colonne - 1
-						|| j == colonne - 2) {
-
-					// Controllo per le celle centrali, verso il basso e a destra
-					if (i != 0 && i != 1 && i != righe - 1 && i != righe - 2 && i != righe - 3 && j != 0 && j != 1
-							&& j != colonne - 1) {
-						sb.append(" ".repeat(4));
-						sb.append("+");
-					}
-
-					sb.append("-".repeat(lunghezzaCella));
-					sb.append("+");
-				} else {
-					sb.append(" ".repeat(lunghezzaCella)); // Spazio per le celle centrali
-				}
+			if (i < righe - 1) {  // Evita l'ultima riga
+			    sb.append("+");
+			    for (int j = 0; j < colonne; j++) {
+			            if (i <= 1 || i == righe - 2 || i == righe - 3 || j <= 1 || j == colonne - 1 || j == colonne - 2) {
+			                if (i != 0 && i != 1 && i != righe - 1 && i != righe - 2 && i != righe - 3 && j != 0 && j != 1 && j != colonne - 1) {
+			                    sb.append(" ".repeat(4));
+			                    sb.append("+");
+			                }
+			                sb.append("-".repeat(lunghezzaCella));
+			                sb.append("+");
+			            } else {
+			                sb.append(" ".repeat(lunghezzaCella));  // Spazio per le celle centrali
+			            }
+			        }
+			    }
+			    sb.append("\n");
 			}
-			sb.append("\n");
-		}
 
 		return sb.toString();
 	}

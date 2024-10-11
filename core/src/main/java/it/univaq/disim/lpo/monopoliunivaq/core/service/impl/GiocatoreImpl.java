@@ -43,12 +43,15 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	public void stampaProprietà(Giocatore g) {
 		StringBuilder sb = new StringBuilder();
 
-		sb.append("\nProprietà: ");
-		if (!g.getMyProprietà().isEmpty())
-			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-		else
-			sb.append(" Non ha proprietà");
-
+	    // Stampa delle proprietà
+	    sb.append("\nProprietà: ");
+	    g.getMyProprietà().forEach(p -> sb.append(String.format("%s, ", p.getNome())));
+	    if (!g.getMyProprietà().isEmpty()) {
+	        sb.delete(sb.length() - 2, sb.length()); // Elimina ", "
+	    } else {
+	        sb.append(" Non ha proprietà");
+	    }
+	    
 		sb.append("\nServizi: ");
 		g.getMyServizi().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
 		if (!g.getMyServizi().isEmpty())

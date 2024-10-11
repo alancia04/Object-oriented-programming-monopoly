@@ -16,9 +16,9 @@ public enum ListaProprietà implements Colorato {
     Monteriggioni(new Color(0), 2), 
     Firenze(new Color(0), 3), 
     
-    P4(Color.CYAN, 4),					//
-    P5(Color.CYAN, 5),
-    P6(Color.CYAN, 6),
+    PianadiHyrule(Color.CYAN, 4),		//Zelda
+    LagoHylia(Color.CYAN, 5),
+    Termina(Color.CYAN, 6),
     
     Hijacked(Color.GREEN, 7),			//Black Ops 2
     Meltdown(Color.GREEN, 8),
@@ -44,9 +44,9 @@ public enum ListaProprietà implements Colorato {
     LagoDeiNove(Color.BLUE, 23),
     Alfheim(Color.BLUE, 24), 
     
-    P25(new Color(3), 25), 				//
-    P26(new Color(3), 26), 
-    P27(new Color(3), 27), 
+    HowlingCliffs(new Color(3), 25),    //Hollow Knight
+    Deepnest(new Color(3), 26), 
+    CityOfTears(new Color(3), 27), 
     
     Hunted(new Color(4), 28), 			//Black Ops 3
     Combine(new Color(4), 29), 
@@ -56,9 +56,9 @@ public enum ListaProprietà implements Colorato {
     RioBravo(Color.GRAY, 32), 
     Ambarino(Color.GRAY, 33), 
     
-    P34(new Color(5), 34),    			//
-    P35(new Color(5), 35), 
-    P36(new Color(5), 36); 
+    CittàInfame(new Color(5), 34),      //Dark Souls
+    AnorLondo(new Color(5), 35), 
+    LostIzalith(new Color(5), 36); 
     
     private final Color color;  
     private final int numero;    
