@@ -8,6 +8,7 @@ import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
@@ -36,9 +37,9 @@ public class ProbabilitàImpl implements CasellaService{
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
-	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	public void azioni(Giocatore g, Gioco gioco) {
 		
-		TabelloneSingleton tab = gimpl.getGioco().getTabellone();
+		TabelloneSingleton tab = gioco.getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreImpl gi=new GiocatoreImpl();
 		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
@@ -57,7 +58,7 @@ public class ProbabilitàImpl implements CasellaService{
 		case PAGA50:{
 			TastieraSingleton.aggiornaLog("\nPaga 50$ alla banca. ");
 			try {
-				gi.paga(g, 50, gimpl, false);
+				gi.paga(g, 50, false, gioco);
 			} catch (SoldiInsufficientiException e) {}
 			break;
 		}
@@ -69,7 +70,7 @@ public class ProbabilitàImpl implements CasellaService{
 		case PAGA100:{
 			TastieraSingleton.aggiornaLog("\nPaga 100$ alla banca. ");
 			try {
-				gi.paga(g, 100, gimpl, false);
+				gi.paga(g, 100, false, gioco);
 			} catch (SoldiInsufficientiException e) {}
 			break;
 		}
@@ -86,7 +87,7 @@ public class ProbabilitàImpl implements CasellaService{
 		        	g.setPosizione(entry.getKey());
 		        }
 		    }
-            ti.attivaCasella(g, gimpl); // Attiva la casella sulla quale il giocatore si trova ora
+            ti.attivaCasella(g, gioco); // Attiva la casella sulla quale il giocatore si trova ora
             break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
@@ -98,7 +99,7 @@ public class ProbabilitàImpl implements CasellaService{
 			
 			// Imposta la posizone del giocatore sull'ultima proprietà
 			g.setPosizione(j);
-			ti.attivaCasella(g, gimpl);
+			ti.attivaCasella(g, gioco);
 			break;
 		}
 		

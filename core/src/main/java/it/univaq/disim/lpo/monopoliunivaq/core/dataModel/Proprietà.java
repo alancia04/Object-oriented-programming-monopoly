@@ -1,7 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
 
-import java.awt.Color;
-
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
@@ -19,11 +17,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
  * @see ListaProprietà
  */
 @SuppressWarnings("serial") // Per serialVersionUID
-public class Proprietà extends CaselleProprietà {
+public class Proprietà extends CaselleProprietà implements Comparable<Proprietà>{
 
 	private int numCase;
 	private int prezzoCase;
 	private int affittoBase;
+	private ListaProprietà valEnum;
 	
 	/**
 	 * Costruisce una proprietà con i parametri specificati.
@@ -35,11 +34,12 @@ public class Proprietà extends CaselleProprietà {
 	 * @param lp Il gruppo di proprietà a cui appartiene questa proprietà
 	 * @param aB L'affitto base della proprietà senza case
 	 */
-	public Proprietà(String s, int pA, int pP, ListaProprietà ve, int pC, int aB) {
-		super(s, pA, pP, ve);
+	public Proprietà(String s, int pA, int pP, int pC, int aB, ListaProprietà ve) {
+		super(s, pA, pP);
 		numCase = 0;
 		prezzoCase = pC;
 		affittoBase = aB;
+		valEnum = ve;
 	}
 
 	
@@ -91,23 +91,23 @@ public class Proprietà extends CaselleProprietà {
 		return affittoBase;
 	}
 	
-	/**
-	 * Restituisce il colore associato al gruppo di proprietà a cui appartiene la data proprietà.
-	 * 
-	 * @return Il colore del gruppo di proprietà
-	 */
-	public Color getColor() {
-		return getValEnum().getColor();
+	public ListaProprietà getValEnum() {
+		return valEnum;
 	}
 	
-	
-	/**
-	 * Restituisce il numero associato a questa proprietà nella lista di appartenenza.
-	 * 
-	 * @return Il numero della proprietà nel gruppo
-	 */
-	public int getNumero() {
-		return getValEnum().getNumero();
+	@Override
+	public int compareTo(Proprietà p) {
+		// L'ordinamento è alfabetico sui codici ansi, così le proprietà con gli stessi
+		// codici ansi verranno posizionate l'una di fianco all'altra
+		String ansi1 = getValEnum().getAnsiColor();
+		String ansi2 = p.getValEnum().getAnsiColor();
+		for(int i = 0; i < ansi1.length(); i++) {
+			if(ansi1.charAt(i) < ansi2.charAt(i))
+				return -1;
+			if(ansi1.charAt(i) > ansi2.charAt(i))
+				return 1;
+		}
+		return 0;
 	}
 	
 	/**
@@ -118,9 +118,9 @@ public class Proprietà extends CaselleProprietà {
 	 */
 	@Override
 	public String toString() {
-		return String.format("%s - Prezzo: %d$ - Affitto: %d$ - Prezzo case: %d$", getNome(), getPrezzoAcquisto(),
-				getPrezzoPagamento(), prezzoCase);
-
+		//return String.format("%s - Prezzo: %d$ - Affitto: %d$ - Prezzo case: %d$", getNome(), getPrezzoAcquisto(),
+				//getPrezzoPagamento(), prezzoCase);
+		return super.toString() + String.format(" - Prezzo case: %d$", prezzoCase);
 	}
 
 }

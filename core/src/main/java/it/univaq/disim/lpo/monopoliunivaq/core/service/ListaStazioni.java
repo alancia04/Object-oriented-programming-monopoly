@@ -9,24 +9,22 @@ public enum ListaStazioni implements Colorato{
 
 	// Associazione dei colori alle stazioni
 	
-	NORD(Color.BLACK, 1),
-	NORDEST(Color.BLACK, 2),
-	EST(Color.BLACK, 3),
-	SUD(Color.BLACK, 4),
-	OVEST(Color.BLACK, 5),
-	NORDOVEST(Color.BLACK, 6);
+	NintendoSwitch(Color.BLACK),
+	PlayStation5(Color.BLACK),
+	XboxSeriesX(Color.BLACK),
+	GameCube(Color.BLACK),
+	SegaMegaDrive(Color.BLACK),
+	GameBoyAdvance(Color.BLACK);
 	
 	private final Color color;
-	private final int numero;
 	
 	/**
      * Costruttore dell'enum ListaStazioni.
      * 
      * @param color Colore associato alla stazione
      */
-	ListaStazioni(Color color, int numero) {
-		this.color = color;
-		this.numero = numero;
+	ListaStazioni(Color c) {
+		color = c;
 	}
 	
 	/**
@@ -51,11 +49,6 @@ public enum ListaStazioni implements Colorato{
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}
-	}
-	
-	@Override
-	public int getNumero() {
-		return numero;
 	}
 	
 }

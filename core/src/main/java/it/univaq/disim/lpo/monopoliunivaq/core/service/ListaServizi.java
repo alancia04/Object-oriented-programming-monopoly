@@ -9,21 +9,19 @@ import java.awt.Color;
 public enum ListaServizi implements Colorato{
 	
 	// Associazione dei colori ai servizi	
-	ACQUA(new Color(0), 1), 
-	LUCE(new Color(0), 2),
-	GAS(new Color(0), 3);
+	PSPlus(new Color(0)), 
+	XboxGamePass(new Color(0)),
+	NSwitchOnline(new Color(0));
 	
 	private final Color color;
-	private final int numero;
 	
 	/**
      * Costruttore per l'enum ListaServizi.
      * 
      * @param color Colore associato al servizio
      */
-	ListaServizi(Color color, int numero) {
-		this.color = color;
-		this.numero = numero;
+	ListaServizi(Color c) {
+		color = c;
 	}
 	
 	/**
@@ -48,11 +46,6 @@ public enum ListaServizi implements Colorato{
 		} else {
 			return Colorato.RESET; // Codice ANSI per il reset (nessun colore)
 		}
-	}
-	
-	@Override
-	public int getNumero() {
-		return numero;
 	}
 	
 }

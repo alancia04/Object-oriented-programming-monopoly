@@ -32,7 +32,7 @@ public abstract class Casella implements Serializable{
 	 * @param s Il nome della casella
 	 */
 	public Casella(String s) {
-		nome=s;
+		nome = s;
 	}
 	
 	/**
@@ -41,7 +41,7 @@ public abstract class Casella implements Serializable{
 	 * @return Il nome della casella come stringa
 	 */
 	public String getNome() {
-		return nome.toString();
+		return nome;
 	}
 
 }

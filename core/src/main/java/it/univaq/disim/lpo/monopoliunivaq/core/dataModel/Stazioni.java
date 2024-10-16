@@ -28,8 +28,8 @@ public class Stazioni extends CaselleProprietà {
      * @param pA Il prezzo di acquisto della stazione
      * @param pP Il prezzo di pagamento (affitto) della stazione
      */
-	public Stazioni(String s, int pA, int pP, ListaStazioni ve) {
-		super(s, pA, pP, ve);
+	public Stazioni(String s, int pA, int pP) {
+		super(s, pA, pP);
 	}
 	
 	/**
@@ -57,9 +57,9 @@ public class Stazioni extends CaselleProprietà {
      * 
      * @return Una stringa contenente le informazioni sulla stazione
      */
-	@Override
+	/*@Override
 	public String toString() {
-		return String.format("%s, Prezzo: %d$, Affitto: %d$", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());
-	}
+		return String.format("%s, Prezzo: %d$ - Affitto: %d$", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());
+	}*/
 
 }

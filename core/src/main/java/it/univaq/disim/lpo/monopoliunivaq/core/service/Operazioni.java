@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
@@ -22,7 +23,7 @@ public interface Operazioni {
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 * @throws NoProprietàException Se il giocatore non ha proprietà
 	 */
-	public void paga(Giocatore g, int costo, GiocoImpl gimpl, boolean disdire) throws SoldiInsufficientiException;
+	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException;
 	
 	/**
 	 * Fa incassare una certa quantità di soldi al giocatore specificato.

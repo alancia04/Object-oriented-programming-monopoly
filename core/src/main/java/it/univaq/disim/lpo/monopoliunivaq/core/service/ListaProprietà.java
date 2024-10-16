@@ -12,56 +12,55 @@ import java.awt.Color;
 public enum ListaProprietà implements Colorato {
     
 	// Associazione dei colori alle Proprietà
-    Forlì(new Color(0), 1), 			//Assassin's Creed II
-    Monteriggioni(new Color(0), 2), 
-    Firenze(new Color(0), 3), 
+    Forlì(new Color(0)), 			//Assassin's Creed II
+    Monteriggioni(new Color(0)), 
+    Firenze(new Color(0)), 
     
-    PianadiHyrule(Color.CYAN, 4),		//Zelda
-    LagoHylia(Color.CYAN, 5),
-    Termina(Color.CYAN, 6),
+    PianadiHyrule(Color.CYAN),		//Zelda
+    LagoHylia(Color.CYAN),
+    Termina(Color.CYAN),
     
-    Hijacked(Color.GREEN, 7),			//Black Ops 2
-    Meltdown(Color.GREEN, 8),
-    Promenade(Color.GREEN, 9),	
+    Hijacked(Color.GREEN),			//Black Ops 2
+    Meltdown(Color.GREEN),
+    Promenade(Color.GREEN),	
     
-    LandeLetali(new Color(1), 10),		//Fortnite
-    PiccoPolare(new Color(1), 11),
-    Pinnacoli(new Color(1), 12),
+    LandeLetali(new Color(1)),		//Fortnite
+    PiccoPolare(new Color(1)),
+    Pinnacoli(new Color(1)),
     
-    LosSantos(Color.RED, 13),			//GTA5
-    CaioPerico(Color.RED, 14),
-    NorthYankton(Color.RED, 15),
+    LosSantos(Color.RED),			//GTA5
+    CaioPerico(Color.RED),
+    NorthYankton(Color.RED),
     
-    ForteMacleod(new Color(2), 16), 	//TheLastOfUs
-    Canmore(new Color(2), 17), 
-    Okotoks(new Color(2), 18), 
+    ForteMacleod(new Color(2)), 	//TheLastOfUs
+    Canmore(new Color(2)), 
+    Okotoks(new Color(2)), 
     
-    Attica(Color.MAGENTA, 19),			//Assassin's Creed Odyssey
-    Mykonos(Color.MAGENTA, 19), 
-    Cefalonia(Color.MAGENTA, 19), 
+    Attica(Color.MAGENTA),			//Assassin's Creed Odyssey
+    Mykonos(Color.MAGENTA), 
+    Cefalonia(Color.MAGENTA), 
     
-    Midgard(Color.BLUE, 22),			//GodOfWar
-    LagoDeiNove(Color.BLUE, 23),
-    Alfheim(Color.BLUE, 24), 
+    Midgard(Color.BLUE),			//GodOfWar
+    LagoDeiNove(Color.BLUE),
+    Alfheim(Color.BLUE), 
     
-    HowlingCliffs(new Color(3), 25),    //Hollow Knight
-    Deepnest(new Color(3), 26), 
-    CityOfTears(new Color(3), 27), 
+    HowlingCliffs(new Color(3)),    //Hollow Knight
+    Deepnest(new Color(3)), 
+    CityOfTears(new Color(3)), 
     
-    Hunted(new Color(4), 28), 			//Black Ops 3
-    Combine(new Color(4), 29), 
-    Nuketown(new Color(4), 30), 
+    RooftopRun(new Color(4)), 			//Sonic
+    CrisisCity(new Color(4)), 
+    AquariumPark(new Color(4)), 
     
-    NewAustin(Color.GRAY, 31), 			//Red Dead Redemption
-    RioBravo(Color.GRAY, 32), 
-    Ambarino(Color.GRAY, 33), 
+    NewAustin(Color.GRAY), 			//Red Dead Redemption
+    RioBravo(Color.GRAY), 
+    Ambarino(Color.GRAY), 
     
-    CittàInfame(new Color(5), 34),      //Dark Souls
-    AnorLondo(new Color(5), 35), 
-    LostIzalith(new Color(5), 36); 
+    CittàInfame(new Color(5)),      //Dark Souls
+    AnorLondo(new Color(5)), 
+    LostIzalith(new Color(5)); 
     
     private final Color color;  
-    private final int numero;    
     
     /**
      * Costruttore per l'enum ListaProprietà.
@@ -69,9 +68,8 @@ public enum ListaProprietà implements Colorato {
      * @param color Colore associato alla proprietà
      * @param numero Numero identificativo della proprietà
      */
-    ListaProprietà(Color color, int numero) {
-        this.color = color;
-        this.numero = numero;
+    ListaProprietà(Color c) {
+        color = c;
     }
     
     /**
@@ -120,13 +118,4 @@ public enum ListaProprietà implements Colorato {
         }
     }
     
-    /**
-     * Restituisce il numero identificativo associato alla proprietà.
-     * 
-     * @return Numero della proprietà
-     */
-    @Override
-    public int getNumero() {
-        return numero;
-    }
 }

@@ -9,16 +9,17 @@ import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ProprietàImpl extends CaselleProprietàImpl implements CasellaService, CaselleProprietàService {
+public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProprietàService {
 
 	/**
 	 * Verifica se un giocatore possiede tutte le proprietà dello stesso colore
@@ -31,10 +32,10 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 	public boolean controllaGruppo(Giocatore g, Proprietà proprietà) {
 
 		// Recupera il colore della proprietà di riferimento
-		Color coloreProprietà = proprietà.getColor();
+		Color coloreProprietà = proprietà.getValEnum().getColor();
 
 		// Conta quante proprietà dello stesso colore possiede il Giocatore
-		long contatore = g.getMyProprietà().stream().filter(p -> p.getColor().equals(coloreProprietà)).count();
+		long contatore = g.getMyProprietà().stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
 
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
 		return contatore == 3;
@@ -54,10 +55,11 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 		if (controllaGruppo(g, proprietà)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
 			for (Proprietà pr : g.getMyProprietà())
-				if (pr.getColor().equals(proprietà.getColor()))
+				if (pr.getValEnum().getColor().equals(proprietà.getValEnum().getColor()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
+			String terzina = ListaTerzine.getNomeTerzina(proprietà.getValEnum().getColor());
 			TastieraSingleton.aggiornaLog(
-					String.format("\n%s ha completato la terzina di %s!", g.getNome(), proprietà.getNome()));
+					String.format("\n%s ha completato la terzina di %s!", g.getNome(), terzina));
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nLe proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d$",
 					proprietà.getPrezzoPagamento()));
@@ -65,7 +67,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 			// Se non possiede la terzina, resetta il numero di case ed il prezzo di
 			// pagamento
 			for (Proprietà pr : g.getMyProprietà())
-				if (pr.getColor().equals(proprietà.getColor())) {
+				if (pr.getValEnum().getColor().equals(proprietà.getValEnum().getColor())) {
 					pr.setNumCase(0);
 					pr.setPrezzoPagamento(pr.getAffittoBase());
 				}
@@ -83,11 +85,11 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 	 * @parag g Il gioctore che si trova sulla proprietà
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
-	@Override
-	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	/*@Override
+	public void azioni(Giocatore g, Gioco gioco) {
 		TabelloneImpl ti = new TabelloneImpl();
 		// Recupera la proprietà sulla casella in cui si trova il giocatore
-		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g, gimpl);
+		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g, gioco);
 		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), proprietà));
 		GiocatoreImpl gi = new GiocatoreImpl();
 
@@ -97,7 +99,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 				System.out.println(String.format("\nVuoi comprare la proprietà? (Hai %d$)\n0: Sì \n1: No", g.getPortafoglio()));
 				int scelta = TastieraSingleton.prendiInput(0, 1);
 				if (scelta == 0) {
-					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+					gi.conseguenzaAcquistoProprietà(g, proprietà, gioco);
 				} else { // if(scelta == 1)
 					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
@@ -107,7 +109,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 				// Se il giocatore virtuale ha abbastanza soldi in più,
 				// acquista la proprietà
 				if (gi.controlloSoldi(g, proprietà.getPrezzoAcquisto() + 100)) {
-					gi.conseguenzaAcquistoProprietà(g, proprietà, gimpl);
+					gi.conseguenzaAcquistoProprietà(g, proprietà, gioco);
 				} else {
 					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
@@ -115,24 +117,24 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 		} else {
 			// Gestione dell'affitto se il giocatore non possiede la proprietà
 			if (!g.getMyProprietà().contains(proprietà)) {
-				Giocatore proprietario = trovaProprietario(proprietà, gimpl);
+				Giocatore proprietario = trovaProprietario(proprietà, gioco);
 				TastieraSingleton
 						.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d$",
 								proprietario.getNome(), g.getNome(), proprietà.getPrezzoPagamento()));
 				try {
-					gi.paga(g, proprietà.getPrezzoPagamento(), gimpl, false);
+					gi.paga(g, proprietà.getPrezzoPagamento(), false, gioco);
 				} catch (SoldiInsufficientiException e) {
 				}
 				// Verifica che nè il giocatore nè il proprietario siano in bancarotta
-				if (gimpl.getGioco().getGiocatori().contains(proprietario)
-						&& gimpl.getGioco().getGiocatori().contains(g)) {
+				if (gioco.getGiocatori().contains(proprietario)
+						&& gioco.getGiocatori().contains(g)) {
 					gi.incassa(proprietario, proprietà.getPrezzoPagamento());
 				}
 			} else {
 				TastieraSingleton.aggiornaLog(String.format("\nLa proprietà è già in possesso di %s", g.getNome()));
 			}
 		}
-	}
+	}*/
 
 	/**
 	 * Aggiorna il prezzo di pagamento in base al numero di case costruite.
@@ -182,7 +184,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 	 * @throws ProprietàCompletaException Se la proprietà selezionata ha già il
 	 *                                    numero massimo di case
 	 */
-	public void costruisciCasa(Giocatore g, GiocoImpl gimpl) throws NoTerzinaException, SoldiInsufficientiException {
+	public void costruisciCasa(Giocatore g, Gioco gioco) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine
 		List<Proprietà> terzine = g.getMyProprietà().stream().filter(p -> controllaGruppo(g, p))
 				.collect(Collectors.toList());
@@ -215,14 +217,14 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CasellaServ
 				n = casuale.nextInt(terzine.size());
 				if(!gi.controlloSoldi(g, terzine.get(n).getPrezzoCase() + 100))
 					throw new SoldiInsufficientiException("");
-				TastieraSingleton.aggiornaLog(String.format("\n%s sta costruendo una casa su %s", g.getNome(), terzine.get(n).getNome()));
+				TastieraSingleton.aggiornaLog(String.format("\n\n%s sta costruendo una casa su %s", g.getNome(), terzine.get(n).getNome()));
 			}
 			proprietà = terzine.get(n);
 		}
 
 		// Gestione del pagamento per costruire una casa
 		try {
-			gi.paga(g, proprietà.getPrezzoCase(), gimpl, true);
+			gi.paga(g, proprietà.getPrezzoCase(), true, gioco);
 		} catch (SoldiInsufficientiException e) {
 			TastieraSingleton.aggiornaLog(e.getMessage());
 			return;

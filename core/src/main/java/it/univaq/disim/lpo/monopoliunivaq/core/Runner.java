@@ -24,8 +24,9 @@ public class Runner {
      */
 	public static void main(String[] args) {
 		
-		GiocoImpl gimpl=new GiocoImpl(new Gioco());
-		gimpl.iniziaPartita();
+		Gioco g = new Gioco();
+		GiocoImpl gimpl = new GiocoImpl();
+		gimpl.iniziaPartita(g);
 		
 	}
 }

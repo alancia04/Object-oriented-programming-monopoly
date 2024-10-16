@@ -1,5 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+
 /**
  * Interfaccia che definisce i metodi per il salvataggio e il caricamento di una partita.
  * <p>
@@ -13,12 +15,12 @@ public interface SalvataggioFile {
 	/**
 	 * Salva la partita in corso su un nuovo file
 	 */
-	public void salvaPartita();
+	public void salvaPartita(Gioco gioco);
 	
 	/**
 	 * Carica una partita di un file esistente
 	 */
-	public void caricaPartita();
+	public Gioco caricaPartita();
 
 
 }

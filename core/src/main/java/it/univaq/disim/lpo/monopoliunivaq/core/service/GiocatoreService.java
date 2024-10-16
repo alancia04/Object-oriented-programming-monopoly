@@ -2,6 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
@@ -25,7 +26,7 @@ public interface GiocatoreService {
 	 * @param g Giocatore che sta eseguendo il turno
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 */
-	public void mosseTurno(Giocatore g, GiocoImpl gimpl);
+	public void mosseTurno(Giocatore g, Gioco gioco);
 	
 	/**
 	 * Gesisce la proposta di uno scambio di caselle Proprietà.
@@ -38,7 +39,7 @@ public interface GiocatoreService {
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 * @throws NoProprietàException Se il giocatore non ha caselle Proprietà da scambiare
 	 */
-	public void propostaScambio(Giocatore g, GiocoImpl gimpl) throws NoProprietàException; 
+	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietàException; 
 	
 	/**
 	 * Gestisce la vendita di una casella Proprietà.
@@ -51,7 +52,7 @@ public interface GiocatoreService {
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 * @throws NoProprietàException Se il giocatore non ha caselle Proprietà da vendere
 	 */
-	public void vendiProprietà(Giocatore g, int costo, GiocoImpl gimpl) throws NoProprietàException;
+	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietàException;
 	
 	/**
 	 * Gestisce la risposta a una proposta di scambio.
@@ -67,5 +68,5 @@ public interface GiocatoreService {
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 */
 	public <T extends CaselleProprietà> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, T pProposta, T pRichiesta, GiocoImpl gimpl);
+			int sRichiesta, T pProposta, T pRichiesta, Gioco gioco);
 }

@@ -4,11 +4,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class StazioniImpl extends CaselleProprietàImpl implements CasellaService, CaselleProprietàService {
+public class StazioniImpl extends CaselleProprietàImpl implements CaselleProprietàService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
@@ -30,7 +28,7 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellaServic
 		// Aggiorna il log
 		if (numeroStazioniPossedute >= 2)
 			TastieraSingleton.aggiornaLog(String.format(
-					"\nCon una combo di %d stazioni, ora le stazioni di %s ricevono un bonus di %d$. Il loro affitto ora vale %d$",
+					"\nCon una combo di %d unità, ora le consoles di %s ricevono un bonus di %d$. Il loro affitto ora vale %d$",
 					g.getMyStazioni().size(), g.getNome(), bonus, g.getMyStazioni().get(0).getPrezzoPagamento()));
 
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
@@ -45,11 +43,11 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellaServic
 	 * @param g     Il gioctore che si trova sulla stazione
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
-	@Override
-	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	/*@Override
+	public void azioni(Giocatore g, Gioco gioco) {
 		TabelloneImpl ti = new TabelloneImpl();
 		// Recupera la stazione sulla casella in cui si trova il giocatore
-		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g, gimpl);
+		Stazioni stazioni = (Stazioni) ti.controllaPosizione(g, gioco);
 		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), stazioni));
 		GiocatoreImpl gi = new GiocatoreImpl();
 
@@ -60,7 +58,7 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellaServic
 				int scelta = TastieraSingleton.prendiInput(0, 1);
 
 				if (scelta == 0) {
-					gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
+					gi.conseguenzaAcquistoProprietà(g, stazioni, gioco);
 				} else { // if(scelta == 1)
 					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
 				}
@@ -68,7 +66,7 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellaServic
 				// Gestione per giocatore virtuale
 				// Se il giocatore virtuale ha abbastanza soldi in più, acquista
 				if (gi.controlloSoldi(g, stazioni.getPrezzoAcquisto() + 100)) {
-					gi.conseguenzaAcquistoProprietà(g, stazioni, gimpl);
+					gi.conseguenzaAcquistoProprietà(g, stazioni, gioco);
 				} else {
 					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
 				}
@@ -76,23 +74,23 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellaServic
 		} else {
 			// Gestione dell'affitto se il giocatore non possiede la stazione
 			if (!g.getMyStazioni().contains(stazioni)) {
-				Giocatore proprietario = trovaProprietario(stazioni, gimpl);
+				Giocatore proprietario = trovaProprietario(stazioni, gioco);
 				TastieraSingleton
 						.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d$",
 								proprietario.getNome(), g.getNome(), stazioni.getPrezzoPagamento()));
 				try {
-					gi.paga(g, stazioni.getPrezzoPagamento(), gimpl, false);
+					gi.paga(g, stazioni.getPrezzoPagamento(), false, gioco);
 				} catch (SoldiInsufficientiException e) {
 				}
 
 				// Verifica che nè il giocator nè il proprietario siano in bancarotta
-				if (gimpl.getGioco().getGiocatori().contains(proprietario)
-						&& gimpl.getGioco().getGiocatori().contains(g)) {
+				if (gioco.getGiocatori().contains(proprietario)
+						&& gioco.getGiocatori().contains(g)) {
 					gi.incassa(proprietario, stazioni.getPrezzoPagamento());
 				}
 			} else {
 				System.out.println("La stazione è già in tuo possesso");
 			}
 		}
-	}
+	}*/
 }

@@ -24,7 +24,5 @@ public interface Colorato {
 	public Color getColor();
 	
 	public String getAnsiColor();
-	
-	public int getNumero();
 
 }

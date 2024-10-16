@@ -7,6 +7,7 @@ import java.util.List;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
@@ -14,7 +15,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
@@ -28,8 +28,8 @@ public class TabelloneImpl {
 	 * @param g Giocatore
 	 * @return Casella su cui si trova il giocatore
 	 */
-	public Casella controllaPosizione(Giocatore g, GiocoImpl gimpl) {
-		return gimpl.getGioco().getTabellone().getCorrispondenza().get(g.getPosizione());
+	public Casella controllaPosizione(Giocatore g, Gioco gioco) {
+		return gioco.getTabellone().getCorrispondenza().get(g.getPosizione());
 	}
 
 	/**
@@ -39,8 +39,8 @@ public class TabelloneImpl {
 	 * @param g     Giocatore
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
-	public void attivaCasella(Giocatore g, GiocoImpl gimpl) {
-		Casella casella = controllaPosizione(g, gimpl);
+	public void attivaCasella(Giocatore g, Gioco gioco) {
+		Casella casella = controllaPosizione(g, gioco);
 		String nomeCasella = casella.getNome();
 		CasellaService casellaImpl = null;
 
@@ -57,17 +57,18 @@ public class TabelloneImpl {
 		} else if (nomeCasella.equals(ListaCaselleAzioni.PRIGIONE.name())) {
 			casellaImpl = new PrigioniImpl();
 		} else { // La casella è una CasellaProprietà
-			CaselleProprietà casellaP = (CaselleProprietà) casella;
-			if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.STAZIONE)) {
+			/*CaselleProprietà casellaP = (CaselleProprietà) casella;
+			if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.CONSOLE)) {
 				casellaImpl = new StazioniImpl();
-			} else if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.SERVIZIO)) {
+			} else if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.ABBONAMENTO)) {
 				casellaImpl = new ServiziImpl();
 			} else { // if
 						// (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.PROPRIETà))
 				casellaImpl = new ProprietàImpl();
-			}
+			}*/
+			casellaImpl = new CaselleProprietàImpl();
 		}
-		casellaImpl.azioni(g, gimpl);
+		casellaImpl.azioni(g, gioco);
 
 	}
 
@@ -84,8 +85,8 @@ public class TabelloneImpl {
 	 * 
 	 * @param n Numero di giocatori
 	 */
-	public void creaTabellone(int n, GiocoImpl gimpl) {
-		TabelloneSingleton tabellone = gimpl.getGioco().getTabellone();
+	public void creaTabellone(int n, Gioco gioco) {
+		TabelloneSingleton tabellone = gioco.getTabellone();
 
 		// Creazione liste
 		for (int i = 0; i < n * 3 * 2; i++) { // Per ogni giocatore aggiungo 2 terzine (cioè 6=3*2 proprietà)
@@ -95,10 +96,10 @@ public class TabelloneImpl {
 			tabellone.getListaProprietà()
 					.add(creaProprietà(() -> new Proprietà(ListaProprietà.values()[cont - 1].name(),
 							TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore,
-							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, listaProprietà,
+							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, 
 							TabelloneSingleton.PREZZO_CASA_COST // Per far aumentare più lentamente il prezzo delle case
 									+ TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1),
-							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore)));
+							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, listaProprietà)));
 			// L'affitto base di una proprietà è il suo affitto iniziale
 		}
 
@@ -106,16 +107,14 @@ public class TabelloneImpl {
 			int cont = i;
 			tabellone.getListaStazioni()
 					.add(creaProprietà(() -> new Stazioni(ListaStazioni.values()[cont].name(),
-							TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST,
-							ListaStazioni.values()[cont])));
+							TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
 		}
 
 		for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
 			int cont = i;
 			tabellone.getListaServizi()
 					.add(creaProprietà(() -> new Servizi(ListaServizi.values()[cont].name(),
-							TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST,
-							ListaServizi.values()[cont])));
+							TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
 		}
 
 		// Costruzione tabellone
@@ -185,66 +184,9 @@ public class TabelloneImpl {
 	 * 
 	 * @return Una stringa che rappresenta il tabellone
 	 */
+	public String stampaTabellone(Gioco gioco) {
 
-	/*
-	 * public String stampaTabellone(GiocoImpl gimpl) { int lunghezzaCella = 15; //
-	 * Lunghezza di una cella ridotta // int righe = corrispondenza.size() / 4 + 1;
-	 * // Calcolo del numero di righe // int colonne = (corrispondenza.size() % 4 ==
-	 * 0) ? righe : righe + 1; // // Calcolo del numero di colonne // colonne e
-	 * righe sono incrementate di 1 per lo spazio dedicato alle pedine int colonne =
-	 * 8 + 1; // In base allo spazio sul terminale int righe =
-	 * (corrispondenza.size() - colonne * 2) / 2 + 2 + 1;
-	 * 
-	 * // Creazione della matrice per il tabellone String[][] tabArray = new
-	 * String[righe][colonne]; int indice = 0;
-	 * 
-	 * // Lato superiore (da sinistra a destra) for (int i = 1; i < colonne - 2;
-	 * i++) { String nome = corrispondenza.get(indice++).getNome(); tabArray[1][i] =
-	 * TabelloneImpl.centraTesto(nome, lunghezzaCella); }
-	 * 
-	 * // Lato destro (dall'alto verso il basso) for (int i = 2; i < righe - 2; i++)
-	 * { String nome = corrispondenza.get(indice++).getNome(); tabArray[i][colonne -
-	 * 2] = TabelloneImpl.centraTesto(nome, lunghezzaCella); }
-	 * 
-	 * // Lato inferiore (da destra a sinistra) for (int i = colonne - 3; i >= 0;
-	 * i--) { String nome = corrispondenza.get(indice++).getNome(); tabArray[righe -
-	 * 2][i] = TabelloneImpl.centraTesto(nome, lunghezzaCella); }
-	 * 
-	 * // Lato sinistro (dal basso verso l'alto) for (int i = righe - 3; i > 0; i--)
-	 * { String nome = corrispondenza.get(indice++).getNome(); tabArray[i][1] =
-	 * TabelloneImpl.centraTesto(nome, lunghezzaCella); }
-	 * 
-	 * StringBuilder sb = new StringBuilder(); sb.append("Tabellone: ----->\n");
-	 * 
-	 * // Aggiunge la linea superiore del tabellone sb.append("+"); for (int j = 0;
-	 * j < colonne; j++) { sb.append("-".repeat(lunghezzaCella)); sb.append("+"); }
-	 * sb.append("\n");
-	 * 
-	 * // Aggiunge le righe del tabellone for (int i = 0; i < righe; i++) {
-	 * sb.append("|"); // Inizio della riga for (int j = 0; j < colonne; j++) { //
-	 * Controllo per le celle ai bordi del tabellone if (i == 0 || i == righe - 1 ||
-	 * j == 0 || j == colonne - 1 || j == colonne - 2) { if (tabArray[i][j] != null)
-	 * { sb.append(tabArray[i][j]); } else { sb.append(" ".repeat(lunghezzaCella));
-	 * } sb.append("|"); // Fine della cella } else {
-	 * sb.append(" ".repeat(lunghezzaCella + 1)); // Spazio per le celle centrali }
-	 * } sb.append("\n");
-	 * 
-	 * // Aggiungi la linea inferiore della riga sb.append("+"); for (int j = 0; j <
-	 * colonne; j++) { // Controllo per le celle ai bordi del tabellone if (i == 0
-	 * || i == righe - 1 || i == righe - 2 || j == 0 || j == colonne - 1) { //
-	 * Controllo per le celle centrali // Sistema la centralizzazione dei segni.
-	 * Escluso per cI/F e rI/F if (i != 0 && j != 0 && i != righe - 1 && i != righe
-	 * - 2) { sb.append(" ".repeat(colonne - 3)); // colonne-3 // righe-2
-	 * sb.append("+"); } sb.append("-".repeat(lunghezzaCella)); sb.append("+"); }
-	 * else { sb.append(" ".repeat(lunghezzaCella)); // Spazio per le celle centrali
-	 * } } sb.append("\n"); }
-	 * 
-	 * return sb.toString(); }
-	 */
-
-	public String stampaTabellone(GiocoImpl gimpl) {
-
-		HashMap<Integer, Casella> listaCaselle = gimpl.getGioco().getTabellone().getCorrispondenza();
+		HashMap<Integer, Casella> listaCaselle = gioco.getTabellone().getCorrispondenza();
 		int lunghezzaTab = listaCaselle.size();
 		final int lunghezzaCella = 15; // Lunghezza di una cella ridotta
 		final int colonne = 9; // Spazio massimo per il terminale di Maven
@@ -256,7 +198,7 @@ public class TabelloneImpl {
 		int indice = 0;
 		// Mappa posizione-giocatore
 		HashMap<Integer, List<Giocatore>> posGiocatori = new HashMap<>();
-		for (Giocatore g : gimpl.getGioco().getGiocatori()) {
+		for (Giocatore g : gioco.getGiocatori()) {
 			posGiocatori.putIfAbsent(g.getPosizione(), new ArrayList<>());
 			posGiocatori.get(g.getPosizione()).add(g);
 		}

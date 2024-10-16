@@ -28,8 +28,8 @@ public class Servizi extends CaselleProprietà {
 	 * @param pA Il prezzo di acquisto del servizio
 	 * @param pP Il prezzo di pagamento (affitto) del servizio
 	 */
-	public Servizi(String s, int pA, int pP, ListaServizi ve) {
-		super(s, pA, pP, ve);
+	public Servizi(String s, int pA, int pP) {
+		super(s, pA, pP);
 	}
 	
 	/**
@@ -59,7 +59,8 @@ public class Servizi extends CaselleProprietà {
 	 */
 	@Override
 	public String toString() {
-        return String.format("%s, Prezzo: %d$, Affitto: %d$ x lancio", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());
+        //return String.format("%s, Prezzo: %d$ - Affitto: %d$ x lancio", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());
+		return super.toString() + " x lancio";
 	}
 
 

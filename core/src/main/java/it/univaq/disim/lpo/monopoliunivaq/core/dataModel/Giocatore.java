@@ -184,7 +184,34 @@ public abstract class Giocatore implements Serializable {
 	 * @return Una stringa contenente il nome, il saldo del portafoglio e la posizione del giocatore
 	 */ 
 	@Override
-	public String toString() {
-		return String.format("Nome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome());
+	public String toString() {		
+		StringBuilder sb = new StringBuilder();
+		
+		sb.append(String.format("\nNome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome()));
+
+	    // Stampa delle proprietà
+	    sb.append("\nProprietà: ");
+	    getMyProprietà().forEach(p -> sb.append(String.format("%s, ", p.getNome())));
+	    if (!getMyProprietà().isEmpty()) {
+	        sb.delete(sb.length() - 2, sb.length()); // Elimina ", "
+	    } else {
+	        sb.append(" Non ha proprietà");
+	    }
+	    
+		sb.append("\nAbbonamenti: ");
+		getMyServizi().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
+		if (!getMyServizi().isEmpty())
+			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
+		else
+			sb.append(" Non ha abbonamenti");
+
+		sb.append("\nConsoles: ");
+		getMyStazioni().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
+		if (!getMyStazioni().isEmpty())
+			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
+		else
+			sb.append(" Non ha consoles");
+
+		return sb.toString();
 	}
 }

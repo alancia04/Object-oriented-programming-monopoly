@@ -1,6 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
@@ -14,7 +15,7 @@ public class PrigioniImpl implements CasellaService{
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
-	public void azioni(Giocatore g, GiocoImpl gimpl) {
+	public void azioni(Giocatore g, Gioco gioco) {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		g.setInPrigione(true); 
 		
@@ -23,14 +24,14 @@ public class PrigioniImpl implements CasellaService{
 	    	TastieraSingleton.aggiornaLog(String.format("\n%s è finito in prigione!", g.getNome()));
 	    	
 	        // Controlla se il giocatore può uscire dalla prigione
-	        boolean esce = controllaTurno(g, gimpl);
+	        boolean esce = controllaTurno(g, gioco);
 	        if (esce) {
 	        	TastieraSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
 	        	esciPrigione(g); 
-	        	gi.spostamento(g, gimpl); // Continua con il movimento del giocatore
+	        	gi.spostamento(g, gioco); // Continua con il movimento del giocatore
 	        } else {
 	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	 
-		        gi.getUmanoVirtualeImpl(g).mosseTurno(g, gimpl); // Gestisce le mosse del giocatore
+		        gi.getUmanoVirtualeImpl(g).mosseTurno(g, gioco); // Gestisce le mosse del giocatore
 	        }
 	    }
 	}
@@ -53,13 +54,13 @@ public class PrigioniImpl implements CasellaService{
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
 	 */
-	public boolean controllaTurno(Giocatore g, GiocoImpl gimpl) {
+	public boolean controllaTurno(Giocatore g, Gioco gioco) {
 		GiocatoreImpl gi = new GiocatoreImpl();
 		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 4) {
 			try {
-				gi.paga(g, 75, gimpl, false);
+				gi.paga(g, 75, false, gioco);
 			} catch (SoldiInsufficientiException e) {}
 			return true;
 		} else {
