@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Lista delle caselle Azioni. 

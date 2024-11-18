@@ -1,6 +1,8 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.awt.Color;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 
 /**
  * Lista delle Stazioni. 
@@ -13,7 +15,7 @@ public enum ListaStazioni implements Colorato{
 	PlayStation5(Color.BLACK),
 	XboxSeriesX(Color.BLACK),
 	GameCube(Color.BLACK),
-	SegaMegaDrive(Color.BLACK),
+	Wii(Color.BLACK),
 	GameBoyAdvance(Color.BLACK);
 	
 	private final Color color;

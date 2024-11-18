@@ -1,11 +1,10 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
 
 /**
  * Rappresenta il tabellone di gioco nel MonopoliUnivaq, implementato come
@@ -28,12 +27,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
 public class TabelloneSingleton implements Serializable {
 
 	private static TabelloneSingleton istanza;
-	private List<Proprietà> listaProprietà;
+	private List<Proprieta> listaProprietà;
 	private List<Stazioni> listaStazioni;
 	private List<Servizi> listaServizi;
 	private Via via;
 	private Imprevisti imprevisti;
-	private Probabilità probabilità;
+	private Probabilita probabilita;
 	private Tasse tasse;
 	private Prigioni prigioni;
 	private HashMap<Integer, Casella> corrispondenza;
@@ -62,7 +61,7 @@ public class TabelloneSingleton implements Serializable {
 		listaServizi = new ArrayList<>();
 		via = new Via(ListaCaselleAzioni.VIA.name());
 		imprevisti = new Imprevisti(ListaCaselleAzioni.IMPREVISTO.name());
-		probabilità = new Probabilità(ListaCaselleAzioni.PROBABILITà.name());
+		probabilita = new Probabilita(ListaCaselleAzioni.PROBABILITà.name());
 		tasse = new Tasse(ListaCaselleAzioni.TASSA.name());
 		prigioni = new Prigioni(ListaCaselleAzioni.PRIGIONE.name());
 		corrispondenza = new HashMap<>();
@@ -89,7 +88,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La lista delle proprietà
 	 */
-	public List<Proprietà> getListaProprietà() {
+	public List<Proprieta> getListaProprietà() {
 		return listaProprietà;
 	}
 
@@ -134,8 +133,8 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La casella "Probabilità"
 	 */
-	public Probabilità getProbabilità() {
-		return probabilità;
+	public Probabilita getProbabilita() {
+		return probabilita;
 	}
 
 	/**

@@ -1,7 +1,6 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
 
 /**
  * Rappresenta una stazione nel gioco MonopoliUnivaq.
@@ -18,7 +17,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
  * @see ListaStazioni
  */
 @SuppressWarnings("serial") // Per serialVersionUID
-public class Stazioni extends CaselleProprietà {
+public class Stazioni extends CaselleProprieta {
 	
 	/**
      * Costruisce una casella di stazione con il nome specificato, il prezzo di acquisto

@@ -18,14 +18,14 @@ import java.util.stream.Collectors;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Umano;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Virtuale;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Umano;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaNomiGiocatoriVirtuali;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaNomiGiocatoriVirtuali;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
 
@@ -304,7 +304,7 @@ public class GiocoImpl implements SalvataggioFile {
 		StringBuilder messaggio = new StringBuilder("\n");
 
 		// Recupera i colori ANSI delle proprietà del giocatore vincitore
-		for (Proprietà proprietà : vincitore.getMyProprietà()) {
+		for (Proprieta proprietà : vincitore.getMyProprieta()) {
 			String ansiColor = proprietà.getValEnum().getAnsiColor();
 			if (!coloriUsati.contains(ansiColor)) {
 				messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);

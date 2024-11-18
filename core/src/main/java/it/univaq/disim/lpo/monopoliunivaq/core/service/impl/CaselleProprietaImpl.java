@@ -4,13 +4,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaServizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaStazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 /**
@@ -21,20 +21,20 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiExcepti
  * </p>
  * 
  */
-public class CaselleProprietàImpl implements CasellaService {
+public class CaselleProprietaImpl implements CasellaService {
 	
 	@Override
 	public void azioni(Giocatore g, Gioco gioco) {
 		TabelloneImpl ti = new TabelloneImpl();
-		CaselleProprietà casellaProp = (CaselleProprietà) ti.controllaPosizione(g, gioco);
+		CaselleProprieta casellaProp = (CaselleProprieta) ti.controllaPosizione(g, gioco);
 		String tipo = null;
 		// Recupera la CasellaProprietà su cui si trova il giocatore
-		if(CaselleProprietàImpl.getTipoProprietà(casellaProp).equals(ListaCaselleProprietà.PROPRIETà))
-			tipo = ListaCaselleProprietà.PROPRIETà.toString().toLowerCase();
-		else if(CaselleProprietàImpl.getTipoProprietà(casellaProp).equals(ListaCaselleProprietà.CONSOLE))
-			tipo = ListaCaselleProprietà.CONSOLE.toString().toLowerCase();
+		if(CaselleProprietaImpl.getTipoProprieta(casellaProp).equals(ListaCaselleProprieta.PROPRIETA))
+			tipo = ListaCaselleProprieta.PROPRIETA.toString().toLowerCase();
+		else if(CaselleProprietaImpl.getTipoProprieta(casellaProp).equals(ListaCaselleProprieta.CONSOLE))
+			tipo = ListaCaselleProprieta.CONSOLE.toString().toLowerCase();
 		else // if(CaselleProprietàImpl.getTipoProprietà(casellaProp).equals(ListaCaselleProprietà.SERVIZIO))
-			tipo = ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase();
+			tipo = ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase();
 		
 		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), casellaProp));
 		GiocatoreImpl gi = new GiocatoreImpl();
@@ -42,21 +42,21 @@ public class CaselleProprietàImpl implements CasellaService {
 		if (casellaProp.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
-				System.out.println(String.format("\nVuoi comprare %s? (Hai %d$)\n0: Sì \n1: No", (tipo.equals(ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo, g.getPortafoglio()));
+				System.out.println(String.format("\nVuoi comprare %s? (Hai %d$)\n0: Sì \n1: No", (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo, g.getPortafoglio()));
 				int scelta = TastieraSingleton.prendiInput(0, 1);
 
 				if (scelta == 0) {
-					gi.conseguenzaAcquistoProprietà(g, casellaProp, gioco);
+					gi.conseguenzaAcquistoProprieta(g, casellaProp, gioco);
 				} else { // if(scelta == 1)
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
+					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
 				}
 			} else {
 				// Gestione per giocatore virtuale
 				// Se il giocatore virtuale ha abbastanza soldi, acquista
 				if (gi.controlloSoldi(g, casellaProp.getPrezzoAcquisto() + 100)) {
-					gi.conseguenzaAcquistoProprietà(g, casellaProp, gioco);
+					gi.conseguenzaAcquistoProprieta(g, casellaProp, gioco);
 				} else {
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
+					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
 				}
 			}
 		} else {
@@ -65,7 +65,7 @@ public class CaselleProprietàImpl implements CasellaService {
 			if (!proprietario.equals(g)) {	
 				int affitto = 0;
 				
-				if(tipo.equals(ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase())) {
+				if(tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase())) {
 					TastieraSingleton.aggiornaLog(
 							String.format("\nL'abbonamento è posseduto da %s: %s deve pagare un affitto di %d$ x dado",
 									proprietario.getNome(), g.getNome(), casellaProp.getPrezzoPagamento()));
@@ -77,7 +77,7 @@ public class CaselleProprietàImpl implements CasellaService {
 				else {
 					TastieraSingleton.aggiornaLog(
 							String.format("\n%s è posseduta da %s: %s deve pagare un affitto di %d$",
-									(tipo.equals(ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase()) ? "L'" : "La ") + tipo, proprietario.getNome(), g.getNome(), casellaProp.getPrezzoPagamento()));
+									(tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "L'" : "La ") + tipo, proprietario.getNome(), g.getNome(), casellaProp.getPrezzoPagamento()));
 					affitto = casellaProp.getPrezzoPagamento();
 				}
 				
@@ -91,7 +91,7 @@ public class CaselleProprietàImpl implements CasellaService {
 					gi.incassa(proprietario, affitto);
 				}
 			} else {
-				System.out.println(String.format("\n%s è già in tuo possesso", (tipo.equals(ListaCaselleProprietà.ABBONAMENTO.toString().toLowerCase()) ? "L'" : "La ") + tipo));
+				System.out.println(String.format("\n%s è già in tuo possesso", (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "L'" : "La ") + tipo));
 			}
 		}
 	}
@@ -107,22 +107,22 @@ public class CaselleProprietàImpl implements CasellaService {
 	 * @return Il tipo di casella Proprietà corrispondente ai valori di
 	 *         {@link ListaCaselleProprietà}
 	 */
-	public static <T extends CaselleProprietà> ListaCaselleProprietà getTipoProprietà(T cp) {		
+	public static <T extends CaselleProprieta> ListaCaselleProprieta getTipoProprieta(T cp) {		
 		List<String> ls = Arrays.stream(ListaStazioni.values())
                 .map(Enum::toString)
                 .collect(Collectors.toList());
 		if(ls.contains(cp.getNomeStringa()))
-			return ListaCaselleProprietà.CONSOLE;
+			return ListaCaselleProprieta.CONSOLE;
 		
 		//ls.clear();
 		ls = Arrays.stream(ListaServizi.values())
                 .map(Enum::toString)
                 .collect(Collectors.toList());
 		if(ls.contains(cp.getNomeStringa()))
-			return ListaCaselleProprietà.ABBONAMENTO;
+			return ListaCaselleProprieta.ABBONAMENTO;
 		
 		// Altrimenti è una Proprietà
-		return ListaCaselleProprietà.PROPRIETà;
+		return ListaCaselleProprieta.PROPRIETA;
 		
 		/*for (ListaStazioni ls : ListaStazioni.values())
 			if (ls.toString().equals(((CaselleProprietà)cp).getNome()))
@@ -135,9 +135,9 @@ public class CaselleProprietàImpl implements CasellaService {
 
 	}
 
-	public <T extends CaselleProprietà> Giocatore trovaProprietario(T proprietà, Gioco gioco) {
+	public <T extends CaselleProprieta> Giocatore trovaProprietario(T proprietà, Gioco gioco) {
 		for (Giocatore giocatore :gioco.getGiocatori()) {
-			if (giocatore.getMyProprietà().contains(proprietà) || giocatore.getMyStazioni().contains(proprietà)
+			if (giocatore.getMyProprieta().contains(proprietà) || giocatore.getMyStazioni().contains(proprietà)
 					|| giocatore.getMyServizi().contains(proprietà)) {
 				return giocatore; // Restituisce il proprietario della proprietà
 			}

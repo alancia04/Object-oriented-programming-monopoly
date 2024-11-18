@@ -7,19 +7,17 @@ import java.util.stream.Collectors;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaTerzine;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ProprietàCompletaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProprietàService {
+public class ProprietaImpl extends CaselleProprietaImpl implements CaselleProprietaService {
 
 	/**
 	 * Verifica se un giocatore possiede tutte le proprietà dello stesso colore
@@ -29,13 +27,13 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 	 * @param proprietà La proprietà di riferimento per il colore
 	 * @return true se il giocatore ha la terzina, false altrimenti
 	 */
-	public boolean controllaGruppo(Giocatore g, Proprietà proprietà) {
+	public boolean controllaGruppo(Giocatore g, Proprieta proprietà) {
 
 		// Recupera il colore della proprietà di riferimento
 		Color coloreProprietà = proprietà.getValEnum().getColor();
 
 		// Conta quante proprietà dello stesso colore possiede il Giocatore
-		long contatore = g.getMyProprietà().stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
+		long contatore = g.getMyProprieta().stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
 
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
 		return contatore == 3;
@@ -49,33 +47,33 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 	 * @param p La proprietà di riferimento per il colore
 	 */
 	@Override
-	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T p) {
-		Proprietà proprietà = (Proprietà) p;
+	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T p) {
+		Proprieta proprieta = (Proprieta) p;
 
-		if (controllaGruppo(g, proprietà)) {
+		if (controllaGruppo(g, proprieta)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
-			for (Proprietà pr : g.getMyProprietà())
-				if (pr.getValEnum().getColor().equals(proprietà.getValEnum().getColor()))
+			for (Proprieta pr : g.getMyProprieta())
+				if (pr.getValEnum().getColor().equals(proprieta.getValEnum().getColor()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
-			String terzina = ListaTerzine.getNomeTerzina(proprietà.getValEnum().getColor());
+			String terzina = ListaTerzine.getNomeTerzina(proprieta.getValEnum().getColor());
 			TastieraSingleton.aggiornaLog(
 					String.format("\n%s ha completato la terzina di %s!", g.getNome(), terzina));
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nLe proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d$",
-					proprietà.getPrezzoPagamento()));
+					proprieta.getPrezzoPagamento()));
 		} else {
 			// Se non possiede la terzina, resetta il numero di case ed il prezzo di
 			// pagamento
-			for (Proprietà pr : g.getMyProprietà())
-				if (pr.getValEnum().getColor().equals(proprietà.getValEnum().getColor())) {
+			for (Proprieta pr : g.getMyProprieta())
+				if (pr.getValEnum().getColor().equals(proprieta.getValEnum().getColor())) {
 					pr.setNumCase(0);
 					pr.setPrezzoPagamento(pr.getAffittoBase());
 				}
 
 			// Se non ho la terzina e ho richiamato il metodo su quellaproprietà,
 			// vuol dire che l'ho appena venduta, e non viene toccata dal for precedente
-			proprietà.setNumCase(0);
-			proprietà.setPrezzoPagamento(proprietà.getAffittoBase());
+			proprieta.setNumCase(0);
+			proprieta.setPrezzoPagamento(proprieta.getAffittoBase());
 		}
 	}
 
@@ -149,7 +147,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 	 * @param p La proprietà sulla quale viene aggiornata l'affitto in base al
 	 *          numero di case
 	 */
-	public void modificaCasa(Giocatore g, Proprietà p) {
+	public void modificaCasa(Giocatore g, Proprieta p) {
 		// Calcola il bonus in base al numero di case
 		int bonus = p.getNumCase() * 50;
 
@@ -186,14 +184,14 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 	 */
 	public void costruisciCasa(Giocatore g, Gioco gioco) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine
-		List<Proprietà> terzine = g.getMyProprietà().stream().filter(p -> controllaGruppo(g, p))
+		List<Proprieta> terzine = g.getMyProprieta().stream().filter(p -> controllaGruppo(g, p))
 				.collect(Collectors.toList());
 		// Rimuove quelle che hanno 4 case
 		terzine.removeAll(terzine.stream().filter(p -> p.getNumCase() == 4).collect(Collectors.toList()));
 		// Ordina in base al numero (cioè al colore)
 		//terzine = terzine.stream().sorted(Comparator.comparingInt(Proprietà::getNumero)).collect(Collectors.toList());
 
-		Proprietà proprietà = null;
+		Proprieta proprieta = null;
 		GiocatoreImpl gi = new GiocatoreImpl();
 		int n = 0;
 
@@ -202,7 +200,7 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 			throw new NoTerzinaException("Non hai alcuna terzina su cui costruire case");
 		} else {
 			// Lista di stringhe contenente le terzine e la possibilità di tornare indietro
-			List<String> scelta = terzine.stream().map(Proprietà::toString).collect(Collectors.toList());
+			List<String> scelta = terzine.stream().map(Proprieta::toString).collect(Collectors.toList());
 			scelta.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
 
 			if (!g.getIsVirtuale()) {
@@ -219,27 +217,27 @@ public class ProprietàImpl extends CaselleProprietàImpl implements CaselleProp
 					throw new SoldiInsufficientiException("");
 				TastieraSingleton.aggiornaLog(String.format("\n\n%s sta costruendo una casa su %s", g.getNome(), terzine.get(n).getNome()));
 			}
-			proprietà = terzine.get(n);
+			proprieta = terzine.get(n);
 		}
 
 		// Gestione del pagamento per costruire una casa
 		try {
-			gi.paga(g, proprietà.getPrezzoCase(), true, gioco);
+			gi.paga(g, proprieta.getPrezzoCase(), true, gioco);
 		} catch (SoldiInsufficientiException e) {
 			TastieraSingleton.aggiornaLog(e.getMessage());
 			return;
 		}
 		// Verifica che il giocatore possieda ancora la terzina dopo il pagamento
-		if (controllaGruppo(g, proprietà)) {
-			proprietà.setNumCase(proprietà.getNumCase() + 1); // Incrementa il numero di case
+		if (controllaGruppo(g, proprieta)) {
+			proprieta.setNumCase(proprieta.getNumCase() + 1); // Incrementa il numero di case
 			TastieraSingleton.aggiornaLog(String.format("\n%s ha costruito una casa su %s. Numero di case: %d",
-					g.getNome(), proprietà.getNome(), proprietà.getNumCase()));
-			modificaCasa(g, proprietà);
+					g.getNome(), proprieta.getNome(), proprieta.getNumCase()));
+			modificaCasa(g, proprieta);
 		} else {
 			// Recupera i soldi spesi se il giocatore non possiede più la terzina
 			TastieraSingleton.aggiornaLog(
 					"\nNon hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");
-			gi.incassa(g, proprietà.getPrezzoCase());
+			gi.incassa(g, proprieta.getPrezzoCase());
 		}
 		
 	}

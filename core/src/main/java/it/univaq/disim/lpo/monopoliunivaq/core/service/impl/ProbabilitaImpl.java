@@ -6,16 +6,16 @@ import java.util.Map;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProbabilità;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProbabilita;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ProbabilitàImpl implements CasellaService{
+public class ProbabilitaImpl implements CasellaService{
 
 	/**
 	 * Variabile per la pescata casuale di una carta Probabilità
@@ -26,7 +26,7 @@ public class ProbabilitàImpl implements CasellaService{
 	 * Costruttore della classe
 	 * Inizializza l'oggetto Random per pescare le carte
 	 */
-	public ProbabilitàImpl() {
+	public ProbabilitaImpl() {
 		cartaPescata = RandomSource.WELL_1024_A.create();
 	}
 
@@ -45,8 +45,8 @@ public class ProbabilitàImpl implements CasellaService{
 		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
 		
 		// Pesca una carta probabilità casuale
-		int n = cartaPescata.nextInt(ListaProbabilità.values().length);
-		ListaProbabilità probabilità = ListaProbabilità.values()[n];
+		int n = cartaPescata.nextInt(ListaProbabilita.values().length);
+		ListaProbabilita probabilità = ListaProbabilita.values()[n];
 		
 		switch(probabilità) {
 		
@@ -76,10 +76,10 @@ public class ProbabilitàImpl implements CasellaService{
 		}
 		case VAIAPROPRIETàRANDOM: {
 			UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-			List<Proprietà> listaP = tab.getListaProprietà();
+			List<Proprieta> listaP = tab.getListaProprietà();
 			int index = random.nextInt(listaP.size());
 			
-			Proprietà goal = listaP.get(index);
+			Proprieta goal = listaP.get(index);
 			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", goal.getNome()));
 		    // Ottengo la posizione sul tabellone della proprietà P12
 		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
@@ -91,7 +91,7 @@ public class ProbabilitàImpl implements CasellaService{
             break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
-			Proprietà ultimaProprietà = tab.getListaProprietà().get(tab.getListaProprietà().size()-1);
+			Proprieta ultimaProprietà = tab.getListaProprietà().get(tab.getListaProprietà().size()-1);
 			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà.getNome()));
 			int j=tab.getCorrispondenza().size()-1;
 			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà.getNome())))

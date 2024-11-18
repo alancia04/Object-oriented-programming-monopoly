@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Rappresenta una carta di tipo "Probabilità" nel gioco MonopoliUnivaq.
@@ -9,14 +9,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
  * 
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Probabilità extends Carte {
+public class Probabilita extends Carte {
 	
     /**
      * Costruisce una carta Probabilità con il nome specificato.
      * 
      * @param s Il nome della carta
      */
-	public Probabilità(String s) {
+	public Probabilita(String s) {
 		super(s);
 	}
 	

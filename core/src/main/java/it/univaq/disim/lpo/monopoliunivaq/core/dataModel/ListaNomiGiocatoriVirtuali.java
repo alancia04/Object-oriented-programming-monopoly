@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Lista dei giocatori virtuali.
@@ -11,19 +11,19 @@ public enum ListaNomiGiocatoriVirtuali {
 	/**
 	 * Giocatore Giz
 	 */
-	Giz,
+	Jiz,
 	/**
 	 * Giocatore Cocco
 	 */
 	Cocco,
 	/**
-	 * Giocatore Alancia
+	 * Giocatore MrTick
 	 */
-	Alancia,
+	MrTick,
 	/**
-	 * Giocatore Gigi
+	 * Giocatore Master
 	 */
-	Gigi,
+	Master,
 	/**
 	 * Giocatore Raimondo
 	 */

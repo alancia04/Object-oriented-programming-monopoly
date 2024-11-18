@@ -1,9 +1,9 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Lista delle carte Probabilità.
  */
-public enum ListaProbabilità {
+public enum ListaProbabilita {
 	
 	PAGA50,
 	GUADAGNA50,

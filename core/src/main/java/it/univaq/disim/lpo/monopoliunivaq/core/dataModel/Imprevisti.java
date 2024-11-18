@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Rappresenta una carta di tipo "Imprevisti" nel gioco MonopoliUnivaq.

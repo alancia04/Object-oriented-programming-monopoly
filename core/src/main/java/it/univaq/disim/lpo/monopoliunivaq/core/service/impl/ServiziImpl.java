@@ -1,12 +1,12 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 
-public class ServiziImpl extends CaselleProprietàImpl implements CaselleProprietàService {
+public class ServiziImpl extends CaselleProprietaImpl implements CaselleProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore
@@ -16,7 +16,7 @@ public class ServiziImpl extends CaselleProprietàImpl implements CaselleProprie
 	 * @param servizio Un esempio di servizio per ottenere il prezzo aggiornato
 	 */
 	@Override
-	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T servizio) {
+	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T servizio) {
 		int numeroServiziPosseduti = g.getMyServizi().size();
 		// Calcola il bonus in base al numero di servizi posseduti
 		// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20

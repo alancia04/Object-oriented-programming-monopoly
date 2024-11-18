@@ -1,7 +1,6 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
 
 /**
  * Rappresenta una proprietà nel gioco MonopoliUnivaq.
@@ -17,12 +16,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
  * @see ListaProprietà
  */
 @SuppressWarnings("serial") // Per serialVersionUID
-public class Proprietà extends CaselleProprietà implements Comparable<Proprietà>{
+public class Proprieta extends CaselleProprieta implements Comparable<Proprieta>{
 
 	private int numCase;
 	private int prezzoCase;
 	private int affittoBase;
-	private ListaProprietà valEnum;
+	private ListaProprieta valEnum;
 	
 	/**
 	 * Costruisce una proprietà con i parametri specificati.
@@ -34,7 +33,7 @@ public class Proprietà extends CaselleProprietà implements Comparable<Propriet
 	 * @param lp Il gruppo di proprietà a cui appartiene questa proprietà
 	 * @param aB L'affitto base della proprietà senza case
 	 */
-	public Proprietà(String s, int pA, int pP, int pC, int aB, ListaProprietà ve) {
+	public Proprieta(String s, int pA, int pP, int pC, int aB, ListaProprieta ve) {
 		super(s, pA, pP);
 		numCase = 0;
 		prezzoCase = pC;
@@ -50,7 +49,7 @@ public class Proprietà extends CaselleProprietà implements Comparable<Propriet
 	 */
 	@Override
 	public String getNome() {
-		ListaProprietà proprietà = ListaProprietà.valueOf(super.getNome());
+		ListaProprieta proprietà = ListaProprieta.valueOf(super.getNome());
 		String coloreAnsi = proprietà.getAnsiColor();
 		return coloreAnsi + proprietà + Colorato.RESET;
 	}
@@ -91,12 +90,12 @@ public class Proprietà extends CaselleProprietà implements Comparable<Propriet
 		return affittoBase;
 	}
 	
-	public ListaProprietà getValEnum() {
+	public ListaProprieta getValEnum() {
 		return valEnum;
 	}
 	
 	@Override
-	public int compareTo(Proprietà p) {
+	public int compareTo(Proprieta p) {
 		// L'ordinamento è alfabetico sui codici ansi, così le proprietà con gli stessi
 		// codici ansi verranno posizionate l'una di fianco all'altra
 		String ansi1 = getValEnum().getAnsiColor();

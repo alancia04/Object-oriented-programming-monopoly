@@ -1,7 +1,6 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
 
 /**
  * Rappresenta un servizio nel gioco MonopoliUnivaq.
@@ -18,7 +17,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
  * @see ListaServizi
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Servizi extends CaselleProprietà {
+public class Servizi extends CaselleProprieta {
 	
 	/**
 	 * Costruisce una casella di servizio con il nome specificato, il prezzo di acquisto

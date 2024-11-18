@@ -6,19 +6,19 @@ import java.util.Iterator;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Dado;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Operazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
@@ -50,13 +50,13 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		// CHIEDEREI AL PROF
 
 		// Uso gli iterator per modificare elementi di una lista mentre itero su di essa
-		Iterator<Proprietà> i = g.getMyProprietà().iterator();
+		Iterator<Proprieta> i = g.getMyProprieta().iterator();
 		while (i.hasNext()) {
-			Proprietà p = i.next();
+			Proprieta p = i.next();
 			p.setAcquistabile(true);
 			i.remove();
 
-			ProprietàImpl pi = new ProprietàImpl();
+			ProprietaImpl pi = new ProprietaImpl();
 			pi.aggiornaPrezzo(g, p);
 		}
 
@@ -80,8 +80,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			pi.aggiornaPrezzo(g, p);
 		}
 
-		TastieraSingleton.aggiornaLog(String.format("\n" + Colorato.ROSSO + "Il giocatore %s è stato eliminato! "
-				+ Colorato.RESET + "\nTutte le sue proprietà torneranno disponibili sul tabellone\n", g.getNome()));
+		TastieraSingleton.aggiornaLog(String.format("\n" + Colorato.ROSSO + 
+				"Il giocatore %s è stato eliminato! " + Colorato.RESET, g.getNome()));
 
 		// Rimuove il giocatore dalla lista
 		gioco.getGiocatori().remove(g);
@@ -99,7 +99,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param pRichiesta
 	 * @param gimpl
 	 */
-	public <U extends CaselleProprietà> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+	public <U extends CaselleProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, U pProposta, U pRichiesta, Gioco gioco) {
 
 		if (mod == ModScambi.VENDERE) {
@@ -115,8 +115,8 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			if (gioco.getGiocatori().contains(destinatario)) {
 				// Incassa e trasferisci la proprietà
 				incassa(mittente, sRichiesta);
-				aggiungiProprietà(mittente, pProposta, false);
-				aggiungiProprietà(destinatario, pProposta, true);
+				aggiungiProprieta(mittente, pProposta, false);
+				aggiungiProprieta(destinatario, pProposta, true);
 			}
 
 		} else if (mod == ModScambi.COMPRARE) {
@@ -130,17 +130,17 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			}
 			// Incassa e trasferisci la proprietà
 			incassa(destinatario, sProposta);
-			aggiungiProprietà(destinatario, pRichiesta, false);
-			aggiungiProprietà(mittente, pRichiesta, true);
+			aggiungiProprieta(destinatario, pRichiesta, false);
+			aggiungiProprieta(mittente, pRichiesta, true);
 
 		} else if (mod == ModScambi.SCAMBIARE) {
 			// mittente cede pProposta, prende pRichiesta
 			// destinatario prende pProposta, cede pRichiesta
-			aggiungiProprietà(mittente, pProposta, false);
-			aggiungiProprietà(destinatario, pProposta, true);
+			aggiungiProprieta(mittente, pProposta, false);
+			aggiungiProprieta(destinatario, pProposta, true);
 
-			aggiungiProprietà(destinatario, pRichiesta, false);
-			aggiungiProprietà(mittente, pRichiesta, true);
+			aggiungiProprieta(destinatario, pRichiesta, false);
+			aggiungiProprieta(mittente, pRichiesta, true);
 		}
 
 		TastieraSingleton.aggiornaLog("\n~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~");
@@ -212,7 +212,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	 * @param proprietà
 	 * @param gimpl
 	 */
-	public <T extends CaselleProprietà> void conseguenzaAcquistoProprietà(Giocatore g, T proprietà, Gioco gioco) {
+	public <T extends CaselleProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco) {
 
 		// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
 		try {
@@ -225,28 +225,28 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		// Contrassegna la proprietà come non più acquistabile
 		proprietà.setAcquistabile(false);
 		// Aggiunge la proprietà alla collezione del giocatore
-		aggiungiProprietà(g, proprietà, true);
+		aggiungiProprieta(g, proprietà, true);
 	}
 
-	public <T extends CaselleProprietà> void aggiungiProprietà(Giocatore g, T proprietà, boolean aggiungi) {
-		CaselleProprietàService impl = null;
+	public <T extends CaselleProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi) {
+		CaselleProprietaService impl = null;
 
-		if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.PROPRIETà)) {
+		if (CaselleProprietaImpl.getTipoProprieta(proprietà).equals(ListaCaselleProprieta.PROPRIETA)) {
 			if (aggiungi) {
-				g.getMyProprietà().add((Proprietà) proprietà);
+				g.getMyProprieta().add((Proprieta) proprietà);
 				// Ordina le proprietà dopo averle aggiunte alla lista del giocatore
-				Collections.sort(g.getMyProprietà());
+				Collections.sort(g.getMyProprieta());
 			} else {
-				ProprietàImpl pi = new ProprietàImpl();
-				if (pi.controllaGruppo(g, (Proprietà) proprietà))
+				ProprietaImpl pi = new ProprietaImpl();
+				if (pi.controllaGruppo(g, (Proprieta) proprietà))
 					TastieraSingleton.aggiornaLog(String.format(
 							"\n%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 							g.getNome(), proprietà.getNome()));
-				g.getMyProprietà().remove((Proprietà) proprietà);
+				g.getMyProprieta().remove((Proprieta) proprietà);
 			}			
-			impl = new ProprietàImpl();
-		} else if (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.CONSOLE)) {
+			impl = new ProprietaImpl();
+		} else if (CaselleProprietaImpl.getTipoProprieta(proprietà).equals(ListaCaselleProprieta.CONSOLE)) {
 			if (aggiungi) {
 				g.getMyStazioni().add((Stazioni) proprietà);
 			} else {
@@ -334,7 +334,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 					"\n(ipotecando una proprietà, questa tornerà disponibile sul tabellone e si riceverà la metà del suo prezzo originale)");
 			try {
 				getUmanoVirtualeImpl(g).vendiProprietà(g, costo, gioco);
-			} catch (NoProprietàException e) {
+			} catch (NoProprietaException e) {
 				System.out.println(e.getMessage());
 				bancarotta(g, gioco);
 				throw new SoldiInsufficientiException("");

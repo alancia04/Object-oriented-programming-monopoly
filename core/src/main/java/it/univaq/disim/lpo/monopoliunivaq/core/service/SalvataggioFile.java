@@ -1,6 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 
 /**
  * Interfaccia che definisce i metodi per il salvataggio e il caricamento di una partita.

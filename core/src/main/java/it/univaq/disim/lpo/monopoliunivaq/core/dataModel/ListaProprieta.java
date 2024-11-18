@@ -1,6 +1,8 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.awt.Color;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 
 /**
  * Lista delle Proprietà.
@@ -9,7 +11,7 @@ import java.awt.Color;
  * </p>
  * 
  */
-public enum ListaProprietà implements Colorato {
+public enum ListaProprieta implements Colorato {
     
 	// Associazione dei colori alle Proprietà
     Forlì(new Color(0)), 			//Assassin's Creed II
@@ -68,7 +70,7 @@ public enum ListaProprietà implements Colorato {
      * @param color Colore associato alla proprietà
      * @param numero Numero identificativo della proprietà
      */
-    ListaProprietà(Color c) {
+    ListaProprieta(Color c) {
         color = c;
     }
     

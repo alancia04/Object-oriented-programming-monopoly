@@ -1,8 +1,8 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Via;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Via;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 
 public class ViaImpl implements CasellaService{

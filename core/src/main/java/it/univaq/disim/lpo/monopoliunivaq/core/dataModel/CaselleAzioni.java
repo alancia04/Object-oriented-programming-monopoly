@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 /**
  * Classe astratta che rappresenta una casella Azione nel MonopoliUnivaq.
  * <p>

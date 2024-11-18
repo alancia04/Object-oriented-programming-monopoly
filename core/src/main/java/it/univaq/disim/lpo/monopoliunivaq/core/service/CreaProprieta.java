@@ -1,6 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
 
 /**
  * Interfaccia usata per dare diverse implementazioni della creazione
@@ -9,7 +9,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
  * @param <T> Tipo della proprietà da creare (Proprietà/Stazioni/Servizi)
  */
 @FunctionalInterface
-public interface CreaProprietà <T extends CaselleProprietà>{
+public interface CreaProprieta <T extends CaselleProprieta>{
 	
 	/**
 	 * Metodo per la creazione di una proprietà

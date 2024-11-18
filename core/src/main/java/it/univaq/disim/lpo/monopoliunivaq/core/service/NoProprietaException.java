@@ -10,14 +10,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
  * 
  */
 @SuppressWarnings("serial")
-public class NoProprietàException extends Exception {
+public class NoProprietaException extends Exception {
 	
 	/**
      * Costruttore della classe NoProprietàException.
      * 
      * @param m Messaggio di errore associato all'eccezione
      */
-	public NoProprietàException(String m) {
+	public NoProprietaException(String m) {
 		super(m);
 	}
 }

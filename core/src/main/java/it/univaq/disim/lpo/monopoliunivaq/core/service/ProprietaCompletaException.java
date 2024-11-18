@@ -10,14 +10,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
  * 
  */
 @SuppressWarnings("serial")
-public class ProprietàCompletaException extends Exception {
+public class ProprietaCompletaException extends Exception {
 	
 	/**
 	 * Costruttore per l'eccezione ProprietàCompletaException.
 	 * 
 	 * @param m Messaggio associato all'eccezione
 	 */
-	public ProprietàCompletaException(String m) {
+	public ProprietaCompletaException(String m) {
 		super(m);
 	}
 

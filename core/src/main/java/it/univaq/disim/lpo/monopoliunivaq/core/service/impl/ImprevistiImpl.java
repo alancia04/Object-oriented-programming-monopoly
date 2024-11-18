@@ -7,13 +7,13 @@ import java.util.stream.Collectors;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaImprevisti;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaImprevisti;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class ImprevistiImpl implements CasellaService {
@@ -89,7 +89,7 @@ public class ImprevistiImpl implements CasellaService {
 		case PAGAPEROGNICASA: {
 			TastieraSingleton.aggiornaLog("\nPaga 40$ per ogni casa in tuo possesso. ");
 			n = 0;
-			for (Proprietà p : g.getMyProprietà())
+			for (Proprieta p : g.getMyProprieta())
 				n += p.getNumCase();
 			GiocatoreImpl gi = new GiocatoreImpl();
 			try {
@@ -103,31 +103,31 @@ public class ImprevistiImpl implements CasellaService {
 					.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
 			GiocatoreImpl gi = new GiocatoreImpl();
 			try {
-				List<Proprietà> propLibere = tab.getListaProprietà().stream().filter(Proprietà::getAcquistabile)
+				List<Proprieta> propLibere = tab.getListaProprietà().stream().filter(Proprieta::getAcquistabile)
 						.collect(Collectors.toList());
 				if (propLibere.size() == 0)
-					throw new NoProprietàException("\nNon ci sono proprietà libere, quindi incassi 100$");
+					throw new NoProprietaException("\nNon ci sono proprietà libere, quindi incassi 100$");
 
 				// Gestione per giocatore umano
 				if (!g.getIsVirtuale()) {
 					n = TastieraSingleton.inputMultiplo(propLibere);
-					gi.conseguenzaAcquistoProprietà(g, propLibere.get(n), gioco);
+					gi.conseguenzaAcquistoProprieta(g, propLibere.get(n), gioco);
 				} else {
 					// Gestione per giocatore virtuale
-					ProprietàImpl pi = new ProprietàImpl();
+					ProprietaImpl pi = new ProprietaImpl();
 					VirtualeImpl vi = new VirtualeImpl();
-					for (int i = 0; i < g.getMyProprietà().size() - 1; i++) {
+					for (int i = 0; i < g.getMyProprieta().size() - 1; i++) {
 						// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
 						// ricerca una proprietà dello stesso colore
-						if (g.getMyProprietà().get(i).getValEnum().getColor()
-								.equals(g.getMyProprietà().get(i + 1).getValEnum().getColor())
-								&& !pi.controllaGruppo(g, g.getMyProprietà().get(i))) {
-							Color colore = g.getMyProprietà().get(i).getValEnum().getColor();
-							List<Proprietà> proprietàCercata = propLibere.stream()
+						if (g.getMyProprieta().get(i).getValEnum().getColor()
+								.equals(g.getMyProprieta().get(i + 1).getValEnum().getColor())
+								&& !pi.controllaGruppo(g, g.getMyProprieta().get(i))) {
+							Color colore = g.getMyProprieta().get(i).getValEnum().getColor();
+							List<Proprieta> proprietàCercata = propLibere.stream()
 									.filter(p -> p.getValEnum().getColor().equals(colore)).collect(Collectors.toList());
 							if (proprietàCercata.size() != 0
 									&& vi.controlloSoldi(g, proprietàCercata.get(0).getPrezzoAcquisto())) {
-								gi.conseguenzaAcquistoProprietà(g, proprietàCercata.get(0), gioco);
+								gi.conseguenzaAcquistoProprieta(g, proprietàCercata.get(0), gioco);
 								return;
 							}
 						}
@@ -135,9 +135,9 @@ public class ImprevistiImpl implements CasellaService {
 					// Se non ha preferenze, ne prende una qualsiasi
 					UniformRandomProvider casuale = RandomSource.WELL_1024_A.create();
 					n = casuale.nextInt(propLibere.size());
-					gi.conseguenzaAcquistoProprietà(g, propLibere.get(0), gioco);
+					gi.conseguenzaAcquistoProprieta(g, propLibere.get(0), gioco);
 				}
-			} catch (NoProprietàException e) {
+			} catch (NoProprietaException e) {
 				TastieraSingleton.aggiornaLog(e.getMessage());
 				gi.incassa(g, 100);
 			}

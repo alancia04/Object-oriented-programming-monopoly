@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Classe astratta che rappresenta una casella Proprietà nel MonopoliUnivaq.
@@ -14,7 +14,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
  * 
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public abstract class CaselleProprietà extends Casella {
+public abstract class CaselleProprieta extends Casella {
 	
 	private int prezzoAcquisto;
 	private int prezzoPagamento;
@@ -27,7 +27,7 @@ public abstract class CaselleProprietà extends Casella {
 	 * @param pA Il prezzo di acquisto della casella
 	 * @param pP Il prezzo di pagamento della casella
 	 */
-	public CaselleProprietà(String s, int pA, int pP) {
+	public CaselleProprieta(String s, int pA, int pP) {
 		super(s);
 		prezzoAcquisto = pA;
 		prezzoPagamento = pP;

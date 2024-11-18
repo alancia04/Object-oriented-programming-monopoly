@@ -1,6 +1,8 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.awt.Color;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 
 
 /**

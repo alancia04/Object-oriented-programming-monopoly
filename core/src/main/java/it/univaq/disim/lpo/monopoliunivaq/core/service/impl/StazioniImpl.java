@@ -1,12 +1,12 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 
-public class StazioniImpl extends CaselleProprietàImpl implements CaselleProprietàService {
+public class StazioniImpl extends CaselleProprietaImpl implements CaselleProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
@@ -16,7 +16,7 @@ public class StazioniImpl extends CaselleProprietàImpl implements CasellePropri
 	 * @param stazione Un esempio di stazione per ottenere il prezzo aggiornato
 	 */
 	@Override
-	public <T extends CaselleProprietà> void aggiornaPrezzo(Giocatore g, T stazione) {
+	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T stazione) {
 		int numeroStazioniPossedute = g.getMyStazioni().size();
 		// Calcola il bonus in base al numero di stazioni possedute
 		// 1 stazioni: +0 // 2 stazioni: +50 // 3 stazioni: +100

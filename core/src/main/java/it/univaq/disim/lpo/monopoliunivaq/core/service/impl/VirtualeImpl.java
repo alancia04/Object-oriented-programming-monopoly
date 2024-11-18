@@ -8,16 +8,16 @@ import java.util.stream.Collectors;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietàService;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ModScambi;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietàException;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
@@ -42,18 +42,18 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, Gioco gioco) {
-		ProprietàImpl pI = new ProprietàImpl();
+		ProprietaImpl pI = new ProprietaImpl();
 		// Filtra le proprietà del giocatore per trovar quelle che appartengono
 		// a terzine (gruppi di proprietà dello stesso colore)
 		// e rimuove dalla lista le proprietà con 4 case
-		List<Proprietà> terzine = g.getMyProprietà().stream().filter(p -> pI.controllaGruppo(g, p))
+		List<Proprieta> terzine = g.getMyProprieta().stream().filter(p -> pI.controllaGruppo(g, p))
 				.collect(Collectors.toList());
 		terzine.removeIf(p -> p.getNumCase() == 4);
 
 		try {
 			// Controlla se conviene proprone uno scambio agli altri giocatori
 			propostaScambio(g, gioco);
-		} catch (NoProprietàException e) {
+		} catch (NoProprietaException e) {
 		}
 
 		GiocoImpl gimpl = new GiocoImpl();
@@ -77,15 +77,15 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * va in bancarotta
 	 */
 	@Override
-	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietàException {
+	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
 		UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-		CaselleProprietàService impl = null;
-		CaselleProprietà daVendere = null;
+		CaselleProprietaService impl = null;
+		CaselleProprieta daVendere = null;
 
 		while (!controlloSoldi(g, costo)) {
 
-			if (g.getMyProprietà().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
-				throw new NoProprietàException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
+			if (g.getMyProprieta().isEmpty() && g.getMyServizi().isEmpty() && g.getMyStazioni().isEmpty()) {
+				throw new NoProprietaException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
 
 				// Vendi servizi
 			} else if (!g.getMyServizi().isEmpty()) {
@@ -101,35 +101,35 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 
 				// Vendi proprietà
 			} else {
-				ProprietàImpl pI = new ProprietàImpl();
-				List<Proprietà> terzine = g.getMyProprietà().stream().filter(p -> pI.controllaGruppo(g, p))
+				ProprietaImpl pI = new ProprietaImpl();
+				List<Proprieta> terzine = g.getMyProprieta().stream().filter(p -> pI.controllaGruppo(g, p))
 						.collect(Collectors.toList());
 				// Creato una nuova lista avente tutte le proprietà del giocatore, meno le
 				// terzine
-				List<Proprietà> nonTerzine = new ArrayList<>(g.getMyProprietà());
+				List<Proprieta> nonTerzine = new ArrayList<>(g.getMyProprieta());
 				nonTerzine.removeAll(terzine);
 				// Lista delle proprietà con almeno 1 casa
-				List<Proprietà> propConCase = g.getMyProprietà().stream().filter(p -> p.getNumCase() >= 1)
+				List<Proprieta> propConCase = g.getMyProprieta().stream().filter(p -> p.getNumCase() >= 1)
 						.collect(Collectors.toList());
 
 				// Se hai proprietà "sfuse"
 				if (!nonTerzine.isEmpty()) {
 					daVendere = nonTerzine.get(random.nextInt(nonTerzine.size()));
-					g.getMyProprietà().remove(daVendere);
-					impl = new ProprietàImpl();
+					g.getMyProprieta().remove(daVendere);
+					impl = new ProprietaImpl();
 
 					// Hai solo terzine
 					// Vendi le case delle proprietà, da quelle che ne hanno di meno
 				} else if (propConCase.size() > 0) {
-					Proprietà propScelta = null;
+					Proprieta propScelta = null;
 
-					List<Proprietà> unaCasa = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 1))
+					List<Proprieta> unaCasa = g.getMyProprieta().stream().filter(p -> (p.getNumCase() == 1))
 							.collect(Collectors.toList());
-					List<Proprietà> dueCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 2))
+					List<Proprieta> dueCase = g.getMyProprieta().stream().filter(p -> (p.getNumCase() == 2))
 							.collect(Collectors.toList());
-					List<Proprietà> treCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 3))
+					List<Proprieta> treCase = g.getMyProprieta().stream().filter(p -> (p.getNumCase() == 3))
 							.collect(Collectors.toList());
-					List<Proprietà> quattroCase = g.getMyProprietà().stream().filter(p -> (p.getNumCase() == 4))
+					List<Proprieta> quattroCase = g.getMyProprieta().stream().filter(p -> (p.getNumCase() == 4))
 							.collect(Collectors.toList());
 
 					if (!unaCasa.isEmpty())
@@ -156,8 +156,8 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 							"%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 							g.getNome(), daVendere.getNome()));
-					g.getMyProprietà().remove(daVendere);
-					impl = new ProprietàImpl();
+					g.getMyProprieta().remove(daVendere);
+					impl = new ProprietaImpl();
 				}
 
 			}
@@ -180,15 +180,15 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	}
 
 	@Override
-	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietàException {
-		ProprietàImpl pi = new ProprietàImpl();
-		Proprietà propCoppia = null;
-		for (int i = 0; i < g.getMyProprietà().size() - 1; i++) {
+	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException {
+		ProprietaImpl pi = new ProprietaImpl();
+		Proprieta propCoppia = null;
+		for (int i = 0; i < g.getMyProprieta().size() - 1; i++) {
 			// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
 			// ricerca una proprietà dello stesso colore
-			if (g.getMyProprietà().get(i).getValEnum().getColor().equals(g.getMyProprietà().get(i + 1).getValEnum().getColor())
-					&& !pi.controllaGruppo(g, g.getMyProprietà().get(i))) 
-					propCoppia = g.getMyProprietà().get(i);
+			if (g.getMyProprieta().get(i).getValEnum().getColor().equals(g.getMyProprieta().get(i + 1).getValEnum().getColor())
+					&& !pi.controllaGruppo(g, g.getMyProprieta().get(i))) 
+					propCoppia = g.getMyProprieta().get(i);
 		}
 		if(propCoppia == null)
 			return;
@@ -198,10 +198,10 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		nuovaListaGiocatori.addAll(gioco.getGiocatori());
 		nuovaListaGiocatori.remove(g);
 		for (Giocatore gScambio : nuovaListaGiocatori) {
-			List<Color> coloriProp = gScambio.getMyProprietà().stream().map(Proprietà::getValEnum).map(ListaProprietà::getColor)
+			List<Color> coloriProp = gScambio.getMyProprieta().stream().map(Proprieta::getValEnum).map(ListaProprieta::getColor)
 					.collect(Collectors.toList());
 			if (coloriProp.contains(colore)) {
-				Proprietà pRichiesta = gScambio.getMyProprietà().stream()
+				Proprieta pRichiesta = gScambio.getMyProprieta().stream()
 						.filter(proprietà -> proprietà.getValEnum().getColor().equals(colore)).collect(Collectors.toList())
 						.get(0);
 				
@@ -209,13 +209,13 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 					getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
 							g.getMyServizi().get(0), pRichiesta, gioco);
 				} else {
-					List<Proprietà> propScambiabili = g.getMyProprietà().stream()
+					List<Proprieta> propScambiabili = g.getMyProprieta().stream()
 							.filter(proprietà -> (!(proprietà.getValEnum().getColor().equals(colore))
 									&& !(pi.controllaGruppo(g, proprietà))))
 							.collect(Collectors.toList());
 					if (!(propScambiabili.isEmpty())) {
 						UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-						Proprietà pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
+						Proprieta pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
 						getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
 								pProposta, pRichiesta, gioco);
 					} else if (g.getMyStazioni().size() == 1 && (pRichiesta.getPrezzoAcquisto() - g.getMyStazioni().get(0).getPrezzoAcquisto()) < 50){
@@ -236,7 +236,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 	 * gli è stato proposto da un altro giocatore
 	 */
 	@Override
-	public <T extends CaselleProprietà> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario,
+	public <T extends CaselleProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario,
 			int sProposta, int sRichiesta, T pProposta, T pRichiesta, Gioco gioco) {
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
@@ -257,13 +257,13 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		}
 
 		if (mod == ModScambi.COMPRARE) { // Il virtuale vende una proprietà
-			ProprietàImpl pI = new ProprietàImpl();
+			ProprietaImpl pI = new ProprietaImpl();
 			// Verifica se lo scambio conviene
 			if ((sProposta - (pRichiesta.getPrezzoAcquisto() - 20)) >= 0) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta).equals(ListaCaselleProprietà.PROPRIETà)
-						|| !pI.controllaGruppo(destinatario, (Proprietà) pRichiesta)) {
+				if (!CaselleProprietaImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
+						|| !pI.controllaGruppo(destinatario, (Proprieta) pRichiesta)) {
 					TastieraSingleton
 							.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
 					risoluzioneScambio(ModScambi.VENDERE, destinatario, mittente, 0, sProposta, pRichiesta, null,
@@ -274,13 +274,13 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 		}
 
 		if (mod == ModScambi.SCAMBIARE) { // Scambio di proprietà
-			ProprietàImpl pI = new ProprietàImpl();
+			ProprietaImpl pI = new ProprietaImpl();
 			// Verifica se lo scambio conviene
 			if (pRichiesta.getPrezzoAcquisto() - pProposta.getPrezzoAcquisto() < 80) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CaselleProprietàImpl.getTipoProprietà(pRichiesta).equals(ListaCaselleProprietà.PROPRIETà)
-						|| !pI.controllaGruppo(destinatario, (Proprietà) pRichiesta)) {
+				if (!CaselleProprietaImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
+						|| !pI.controllaGruppo(destinatario, (Proprieta) pRichiesta)) {
 					TastieraSingleton
 							.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
 					risoluzioneScambio(ModScambi.SCAMBIARE, mittente, destinatario, 0, 0, pProposta, pRichiesta, gioco);

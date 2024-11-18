@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.dataModel;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ public abstract class Giocatore implements Serializable {
 	private boolean inPrigione;
 	private boolean isVirtuale;
 	private int turniInPrigione;
-	private List<Proprietà> myProprietà;
+	private List<Proprieta> myProprieta;
 	private List<Stazioni> myStazioni;
 	private List<Servizi> myServizi;
 	private PedineGiocatori pedina;
@@ -49,7 +49,7 @@ public abstract class Giocatore implements Serializable {
 		inPrigione = false;
 		isVirtuale = v;
 		turniInPrigione = 0;
-		myProprietà = new ArrayList<>();
+		myProprieta = new ArrayList<>();
 		myStazioni = new ArrayList<>();
 		myServizi = new ArrayList<>();
 		pedina = p;
@@ -142,8 +142,8 @@ public abstract class Giocatore implements Serializable {
 	 * 
 	 * @return La lista delle proprietà
 	 */
-	public List<Proprietà> getMyProprietà() {
-		return myProprietà;
+	public List<Proprieta> getMyProprieta() {
+		return myProprieta;
 	}
 	
 	/**
@@ -190,26 +190,19 @@ public abstract class Giocatore implements Serializable {
 		sb.append(String.format("\nNome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome()));
 
 	    // Stampa delle proprietà
-	    sb.append("\nProprietà: ");
-	    getMyProprietà().forEach(p -> sb.append(String.format("%s, ", p.getNome())));
-	    if (!getMyProprietà().isEmpty()) {
-	        sb.delete(sb.length() - 2, sb.length()); // Elimina ", "
-	    } else {
+	    sb.append("\n- Proprietà: ");
+	    getMyProprieta().forEach(p -> sb.append(String.format("\n%s, case: %s, affitto: %d$;",p.getNome(), p.getNumCase(), p.getPrezzoPagamento())));
+	    if (getMyProprieta().isEmpty())
 	        sb.append(" Non ha proprietà");
-	    }
 	    
-		sb.append("\nAbbonamenti: ");
-		getMyServizi().forEach(s -> sb.append(String.format("%s, ", s.getNome())));
-		if (!getMyServizi().isEmpty())
-			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-		else
+		sb.append("\n- Abbonamenti: ");
+		getMyServizi().forEach(s -> sb.append(String.format("\n%s, affitto: %d$ x lancio;", s.getNome(), s.getPrezzoPagamento())));
+		if (getMyServizi().isEmpty())
 			sb.append(" Non ha abbonamenti");
 
-		sb.append("\nConsoles: ");
-		getMyStazioni().forEach(st -> sb.append(String.format("%s, ", st.getNome())));
-		if (!getMyStazioni().isEmpty())
-			sb.delete(sb.length() - 2, sb.length() - 1); // Elimina ", "
-		else
+		sb.append("\n- Consoles: ");
+		getMyStazioni().forEach(st -> sb.append(String.format("\n%s, affitto: %d$;", st.getNome(), st.getPrezzoPagamento())));
+		if (getMyStazioni().isEmpty())
 			sb.append(" Non ha consoles");
 
 		return sb.toString();

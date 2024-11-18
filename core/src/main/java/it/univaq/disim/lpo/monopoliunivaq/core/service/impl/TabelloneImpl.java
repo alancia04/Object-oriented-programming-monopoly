@@ -4,20 +4,20 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Casella;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.CaselleProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Proprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.Stazioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.dataModel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaCaselleAzioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaProprietà;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaServizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.ListaStazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleAzioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaServizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaStazioni;
 
 public class TabelloneImpl {
 
@@ -51,7 +51,7 @@ public class TabelloneImpl {
 		} else if (nomeCasella.equals(ListaCaselleAzioni.IMPREVISTO.name())) {
 			casellaImpl = new ImprevistiImpl();
 		} else if (nomeCasella.equals(ListaCaselleAzioni.PROBABILITà.name())) {
-			casellaImpl = new ProbabilitàImpl();
+			casellaImpl = new ProbabilitaImpl();
 		} else if (nomeCasella.equals(ListaCaselleAzioni.TASSA.name())) {
 			casellaImpl = new TasseImpl();
 		} else if (nomeCasella.equals(ListaCaselleAzioni.PRIGIONE.name())) {
@@ -66,7 +66,7 @@ public class TabelloneImpl {
 						// (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.PROPRIETà))
 				casellaImpl = new ProprietàImpl();
 			}*/
-			casellaImpl = new CaselleProprietàImpl();
+			casellaImpl = new CaselleProprietaImpl();
 		}
 		casellaImpl.azioni(g, gioco);
 
@@ -92,9 +92,9 @@ public class TabelloneImpl {
 		for (int i = 0; i < n * 3 * 2; i++) { // Per ogni giocatore aggiungo 2 terzine (cioè 6=3*2 proprietà)
 			int cont = i + 1;
 			int fattore = (cont - 1) / 3 + 1;
-			ListaProprietà listaProprietà = ListaProprietà.values()[cont - 1];
+			ListaProprieta listaProprietà = ListaProprieta.values()[cont - 1];
 			tabellone.getListaProprietà()
-					.add(creaProprietà(() -> new Proprietà(ListaProprietà.values()[cont - 1].name(),
+					.add(creaProprieta(() -> new Proprieta(ListaProprieta.values()[cont - 1].name(),
 							TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore,
 							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, 
 							TabelloneSingleton.PREZZO_CASA_COST // Per far aumentare più lentamente il prezzo delle case
@@ -106,14 +106,14 @@ public class TabelloneImpl {
 		for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione
 			int cont = i;
 			tabellone.getListaStazioni()
-					.add(creaProprietà(() -> new Stazioni(ListaStazioni.values()[cont].name(),
+					.add(creaProprieta(() -> new Stazioni(ListaStazioni.values()[cont].name(),
 							TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
 		}
 
 		for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
 			int cont = i;
 			tabellone.getListaServizi()
-					.add(creaProprietà(() -> new Servizi(ListaServizi.values()[cont].name(),
+					.add(creaProprieta(() -> new Servizi(ListaServizi.values()[cont].name(),
 							TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
 		}
 
@@ -135,7 +135,7 @@ public class TabelloneImpl {
 				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
 			}
 
-			tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilità());
+			tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilita());
 
 			tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioni++));
 
@@ -161,7 +161,7 @@ public class TabelloneImpl {
 	 *            lambda-expression)
 	 * @return Proprietà creata
 	 */
-	public <T extends CaselleProprietà> T creaProprietà(CreaProprietà<T> cP) {
+	public <T extends CaselleProprieta> T creaProprieta(CreaProprieta<T> cP) {
 		return cP.crea();
 	}
 
