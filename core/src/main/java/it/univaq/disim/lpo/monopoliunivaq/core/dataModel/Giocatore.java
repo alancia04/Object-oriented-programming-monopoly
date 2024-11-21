@@ -2,7 +2,11 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
 
@@ -30,9 +34,7 @@ public abstract class Giocatore implements Serializable {
 	private boolean inPrigione;
 	private boolean isVirtuale;
 	private int turniInPrigione;
-	private List<Proprieta> myProprieta;
-	private List<Stazioni> myStazioni;
-	private List<Servizi> myServizi;
+	private List<CaselleProprieta> myCaselle;
 	private PedineGiocatori pedina;
 	
 	/**
@@ -49,9 +51,7 @@ public abstract class Giocatore implements Serializable {
 		inPrigione = false;
 		isVirtuale = v;
 		turniInPrigione = 0;
-		myProprieta = new ArrayList<>();
-		myStazioni = new ArrayList<>();
-		myServizi = new ArrayList<>();
+		myCaselle = new ArrayList<>();
 		pedina = p;
 	}
 	
@@ -138,30 +138,12 @@ public abstract class Giocatore implements Serializable {
 	}
 
 	/**
-	 * Restituisce la lista delle proprietà possedute dal giocatore.
+	 * Restituisce la lista delle caselle possedute dal giocatore.
 	 * 
-	 * @return La lista delle proprietà
+	 * @return La lista delle caselle
 	 */
-	public List<Proprieta> getMyProprieta() {
-		return myProprieta;
-	}
-	
-	/**
-	 * Restituisce la lista delle stazioni possedute dal giocatore.
-	 * 
-	 * @return La lista delle stazioni
-	 */
-	public List<Stazioni> getMyStazioni() {
-		return myStazioni;
-	}
-	
-	/**
-	 * Restituisce la lista dei servizi posseduti dal giocatore.
-	 * 
-	 * @return La lista dei servizi
-	 */
-	public List<Servizi> getMyServizi() {
-		return myServizi;
+	public List<CaselleProprieta> getMyCaselle() {
+		return myCaselle;
 	}
 	
 	/**
@@ -184,27 +166,43 @@ public abstract class Giocatore implements Serializable {
 	 * @return Una stringa contenente il nome, il saldo del portafoglio e la posizione del giocatore
 	 */ 
 	@Override
-	public String toString() {		
+	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		
+		StringBuilder sb1 = new StringBuilder(); //stazioni
+		StringBuilder sb2 = new StringBuilder(); //servizi
+
 		sb.append(String.format("\nNome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome()));
-
-	    // Stampa delle proprietà
-	    sb.append("\n- Proprietà: ");
-	    getMyProprieta().forEach(p -> sb.append(String.format("\n%s, case: %s, affitto: %d$;",p.getNome(), p.getNumCase(), p.getPrezzoPagamento())));
-	    if (getMyProprieta().isEmpty())
-	        sb.append(" Non ha proprietà");
-	    
-		sb.append("\n- Abbonamenti: ");
-		getMyServizi().forEach(s -> sb.append(String.format("\n%s, affitto: %d$ x lancio;", s.getNome(), s.getPrezzoPagamento())));
-		if (getMyServizi().isEmpty())
-			sb.append(" Non ha abbonamenti");
-
-		sb.append("\n- Consoles: ");
-		getMyStazioni().forEach(st -> sb.append(String.format("\n%s, affitto: %d$;", st.getNome(), st.getPrezzoPagamento())));
-		if (getMyStazioni().isEmpty())
-			sb.append(" Non ha consoles");
-
-		return sb.toString();
+		sb.append("\nProprietà:");
+		List<Proprieta> listaProprieta = new ArrayList<>();
+		List<String> listaStazioni = Arrays.stream(ListaStazioni.values())
+                .map(Enum::toString)
+                .collect(Collectors.toList());
+		List<String> listaServizi = Arrays.stream(ListaServizi.values())
+                .map(Enum::toString)
+                .collect(Collectors.toList());
+		Iterator<CaselleProprieta> it = myCaselle.iterator();
+		while (it.hasNext()) {
+			CaselleProprieta cP = it.next();
+			if(listaServizi.contains(cP.getNomeStringa())) {
+				sb2.append(String.format("\n%s, affitto: %d$ x lancio;", cP.getNome(), cP.getPrezzoPagamento()));
+			}else if (listaStazioni.contains(cP.getNomeStringa())) {
+				sb1.append(String.format("\n%s, affitto: %d$;", cP.getNome(), cP.getPrezzoPagamento()));
+			}else {
+				listaProprieta.add((Proprieta)cP);
+			}
+		}
+		if (sb2.isEmpty()) {
+			sb2.append(" Non ha abbonamenti");
+		}
+		if (sb1.isEmpty()) {
+			sb1.append(" Non ha consoles");
+		}
+		if (listaProprieta.isEmpty()) {
+			sb.append(" Non ha proprieta");
+		} else {
+			Collections.sort(listaProprieta);
+			listaProprieta.forEach(p -> sb.append((String.format("\n%s, case: %s, affitto: %d$;",p.getNome(), ((Proprieta)p).getNumCase(), p.getPrezzoPagamento()))));
+		}
+		return sb.append("\nConsoles: " + sb1 + "\nAbbonamenti: " + sb2).toString();
 	}
 }

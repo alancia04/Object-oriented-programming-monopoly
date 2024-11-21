@@ -137,8 +137,7 @@ public class CaselleProprietaImpl implements CasellaService {
 
 	public <T extends CaselleProprieta> Giocatore trovaProprietario(T proprietà, Gioco gioco) {
 		for (Giocatore giocatore :gioco.getGiocatori()) {
-			if (giocatore.getMyProprieta().contains(proprietà) || giocatore.getMyStazioni().contains(proprietà)
-					|| giocatore.getMyServizi().contains(proprietà)) {
+			if (giocatore.getMyCaselle().contains(proprietà)) {
 				return giocatore; // Restituisce il proprietario della proprietà
 			}
 		}

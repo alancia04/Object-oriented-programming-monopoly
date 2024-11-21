@@ -17,20 +17,21 @@ public class ServiziImpl extends CaselleProprietaImpl implements CasellePropriet
 	 */
 	@Override
 	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T servizio) {
-		int numeroServiziPosseduti = g.getMyServizi().size();
+		GiocatoreImpl gI = new GiocatoreImpl();
+		int numeroServiziPosseduti = gI.getMyServizi(g).size();
 		// Calcola il bonus in base al numero di servizi posseduti
 		// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20
 		int bonus = 10 * (numeroServiziPosseduti - 1);
 
 		// Aggiorna il prezzo di pagamento per ogni servizio posseduto
-		for (Servizi s : g.getMyServizi())
+		for (Servizi s : gI.getMyServizi(g))
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
 		// Aggiorna il log
 		if (numeroServiziPosseduti >= 2)
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nCon una combo di %d unità, ora gli abbonamenti di %s ricevono un bonus di %d$. "
 							+ "Il loro affitto ora vale %d$ x lancio dado",
-					g.getMyServizi().size(), g.getNome(), bonus, g.getMyServizi().get(0).getPrezzoPagamento()));
+					gI.getMyServizi(g).size(), g.getNome(), bonus, gI.getMyServizi(g).get(0).getPrezzoPagamento()));
 
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (servizio.getAcquistabile()) {

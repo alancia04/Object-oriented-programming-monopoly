@@ -31,9 +31,10 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 
 		// Recupera il colore della proprietà di riferimento
 		Color coloreProprietà = proprietà.getValEnum().getColor();
-
+		GiocatoreImpl gI = new GiocatoreImpl();
+		
 		// Conta quante proprietà dello stesso colore possiede il Giocatore
-		long contatore = g.getMyProprieta().stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
+		long contatore = gI.getMyProprieta(g).stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
 
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
 		return contatore == 3;
@@ -49,10 +50,11 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 	@Override
 	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T p) {
 		Proprieta proprieta = (Proprieta) p;
-
+		GiocatoreImpl gI = new GiocatoreImpl();
+		
 		if (controllaGruppo(g, proprieta)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
-			for (Proprieta pr : g.getMyProprieta())
+			for (Proprieta pr : gI.getMyProprieta(g))
 				if (pr.getValEnum().getColor().equals(proprieta.getValEnum().getColor()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
 			String terzina = ListaTerzine.getNomeTerzina(proprieta.getValEnum().getColor());
@@ -64,7 +66,7 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 		} else {
 			// Se non possiede la terzina, resetta il numero di case ed il prezzo di
 			// pagamento
-			for (Proprieta pr : g.getMyProprieta())
+			for (Proprieta pr : gI.getMyProprieta(g))
 				if (pr.getValEnum().getColor().equals(proprieta.getValEnum().getColor())) {
 					pr.setNumCase(0);
 					pr.setPrezzoPagamento(pr.getAffittoBase());
@@ -184,7 +186,8 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 	 */
 	public void costruisciCasa(Giocatore g, Gioco gioco) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine
-		List<Proprieta> terzine = g.getMyProprieta().stream().filter(p -> controllaGruppo(g, p))
+		GiocatoreImpl gI = new GiocatoreImpl();
+		List<Proprieta> terzine = gI.getMyProprieta(g).stream().filter(p -> controllaGruppo(g, p))
 				.collect(Collectors.toList());
 		// Rimuove quelle che hanno 4 case
 		terzine.removeAll(terzine.stream().filter(p -> p.getNumCase() == 4).collect(Collectors.toList()));

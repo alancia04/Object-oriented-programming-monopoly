@@ -301,10 +301,11 @@ public class GiocoImpl implements SalvataggioFile {
 		// Recupera il primo giocatore come vincitore
 		Giocatore vincitore = gioco.getGiocatori().get(0);
 		List<String> coloriUsati = new ArrayList<>();
-		StringBuilder messaggio = new StringBuilder("\n");
-
+		StringBuilder messaggio = new StringBuilder("\n\n");
+		GiocatoreImpl gI = new GiocatoreImpl();
+		
 		// Recupera i colori ANSI delle proprietà del giocatore vincitore
-		for (Proprieta proprietà : vincitore.getMyProprieta()) {
+		for (Proprieta proprietà : gI.getMyProprieta(vincitore)) {
 			String ansiColor = proprietà.getValEnum().getAnsiColor();
 			if (!coloriUsati.contains(ansiColor)) {
 				messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
@@ -313,14 +314,14 @@ public class GiocoImpl implements SalvataggioFile {
 		}
 
 		// Recupera i colori ANSI delle stazioni del giocatore vincitore
-		if(!vincitore.getMyServizi().isEmpty()) {
+		if(!gI.getMyServizi(vincitore).isEmpty()) {
 			String ansiColor = Colorato.NERO_CHIARO;
 			messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
 			coloriUsati.add(ansiColor);
 		}
 			
 		
-		if(!vincitore.getMyServizi().isEmpty()) {
+		if(!gI.getMyServizi(vincitore).isEmpty()) {
 			String ansiColor = Colorato.BLU;
 			messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
 			coloriUsati.add(ansiColor);

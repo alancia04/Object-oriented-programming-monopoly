@@ -1,7 +1,9 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.List;
 
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
@@ -35,7 +37,56 @@ public class GiocatoreImpl implements Dado, Operazioni {
 	public boolean controlloSoldi(Giocatore g, int costo) {
 		return (g.getPortafoglio() >= costo);
 	}
+	
+	/**
+	 * Restituisce la lista delle proprieta possedute dal giocatore.
+	 * 
+	 * @return La lista delle proprieta
+	 */
+	public List<Proprieta> getMyProprieta (Giocatore g) {
+		List<Proprieta> nuovaLista = new ArrayList<>();
+		Iterator<CaselleProprieta> it = g.getMyCaselle().iterator();
+		while (it.hasNext()) {
+			CaselleProprieta a = it.next();
+			if (CaselleProprietaImpl.getTipoProprieta(a).equals(ListaCaselleProprieta.PROPRIETA))
+				nuovaLista.add((Proprieta)a);
+		}
+		Collections.sort(nuovaLista);
+		return nuovaLista;
+	}
 
+	/**
+	 * Restituisce la lista dei servizi possedute dal giocatore.
+	 * 
+	 * @return La lista dei servizi
+	 */
+	public List<Servizi> getMyServizi (Giocatore g) {
+		List<Servizi> nuovaLista = new ArrayList<>();
+		Iterator<CaselleProprieta> it = g.getMyCaselle().iterator();
+		while (it.hasNext()) {
+			CaselleProprieta a = it.next();
+			if (CaselleProprietaImpl.getTipoProprieta(a).equals(ListaCaselleProprieta.ABBONAMENTO))
+				nuovaLista.add((Servizi)a);
+		}
+		return nuovaLista;
+	}
+	
+	/**
+	 * Restituisce la lista delle stazioni possedute dal giocatore.
+	 * 
+	 * @return La lista delle stazioni
+	 */
+	public List<Stazioni> getMyStazioni (Giocatore g) {
+		List<Stazioni> nuovaLista = new ArrayList<>();
+		Iterator<CaselleProprieta> it = g.getMyCaselle().iterator();
+		while (it.hasNext()) {
+			CaselleProprieta a = it.next();
+			if (CaselleProprietaImpl.getTipoProprieta(a).equals(ListaCaselleProprieta.CONSOLE))
+				nuovaLista.add((Stazioni)a);
+		}
+		return nuovaLista;
+	}
+	
 	/**
 	 * Manda in bancarotta un giocatore eliminandolo dalla lista di giocatori e
 	 * facendo tornare acquistabili le sue proprietà
@@ -50,7 +101,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 		// CHIEDEREI AL PROF
 
 		// Uso gli iterator per modificare elementi di una lista mentre itero su di essa
-		Iterator<Proprieta> i = g.getMyProprieta().iterator();
+		Iterator<Proprieta> i = getMyProprieta(g).iterator();
 		while (i.hasNext()) {
 			Proprieta p = i.next();
 			p.setAcquistabile(true);
@@ -60,7 +111,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			pi.aggiornaPrezzo(g, p);
 		}
 
-		Iterator<Stazioni> it = g.getMyStazioni().iterator();
+		Iterator<Stazioni> it = getMyStazioni(g).iterator();
 		while (it.hasNext()) {
 			Stazioni p = it.next();
 			p.setAcquistabile(true);
@@ -70,7 +121,7 @@ public class GiocatoreImpl implements Dado, Operazioni {
 			pi.aggiornaPrezzo(g, p);
 		}
 
-		Iterator<Servizi> ite = g.getMyServizi().iterator();
+		Iterator<Servizi> ite = getMyServizi(g).iterator();
 		while (ite.hasNext()) {
 			Servizi p = ite.next();
 			p.setAcquistabile(true);
@@ -233,9 +284,9 @@ public class GiocatoreImpl implements Dado, Operazioni {
 
 		if (CaselleProprietaImpl.getTipoProprieta(proprietà).equals(ListaCaselleProprieta.PROPRIETA)) {
 			if (aggiungi) {
-				g.getMyProprieta().add((Proprieta) proprietà);
+				g.getMyCaselle().add((Proprieta) proprietà);
 				// Ordina le proprietà dopo averle aggiunte alla lista del giocatore
-				Collections.sort(g.getMyProprieta());
+				Collections.sort(getMyProprieta(g));
 			} else {
 				ProprietaImpl pi = new ProprietaImpl();
 				if (pi.controllaGruppo(g, (Proprieta) proprietà))
@@ -243,23 +294,23 @@ public class GiocatoreImpl implements Dado, Operazioni {
 							"\n%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 							g.getNome(), proprietà.getNome()));
-				g.getMyProprieta().remove((Proprieta) proprietà);
+				g.getMyCaselle().remove((Proprieta) proprietà);
 			}			
 			impl = new ProprietaImpl();
 		} else if (CaselleProprietaImpl.getTipoProprieta(proprietà).equals(ListaCaselleProprieta.CONSOLE)) {
 			if (aggiungi) {
-				g.getMyStazioni().add((Stazioni) proprietà);
+				g.getMyCaselle().add((Stazioni) proprietà);
 			} else {
-				g.getMyStazioni().remove((Stazioni) proprietà);
+				g.getMyCaselle().remove((Stazioni) proprietà);
 			}
 			impl = new StazioniImpl();
 		} else { // if
 					// (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.ABBONAMENTI))
 					// {
 			if (aggiungi) {
-				g.getMyServizi().add((Servizi) proprietà);
+				g.getMyCaselle().add((Servizi) proprietà);
 			} else {
-				g.getMyServizi().remove((Servizi) proprietà);
+				g.getMyCaselle().remove((Servizi) proprietà);
 			}
 			impl = new ServiziImpl();
 		}

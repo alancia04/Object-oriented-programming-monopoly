@@ -47,7 +47,8 @@ public class ImprevistiImpl implements CasellaService {
 		// Pesca una carta imprevisto casuale
 		int n = cartaPescata.nextInt(ListaImprevisti.values().length);
 		ListaImprevisti imprevisto = ListaImprevisti.values()[n];
-
+		GiocatoreImpl gI = new GiocatoreImpl();
+		
 		switch (imprevisto) {
 
 		case VAIINPRIGIONE: {
@@ -89,7 +90,7 @@ public class ImprevistiImpl implements CasellaService {
 		case PAGAPEROGNICASA: {
 			TastieraSingleton.aggiornaLog("\nPaga 40$ per ogni casa in tuo possesso. ");
 			n = 0;
-			for (Proprieta p : g.getMyProprieta())
+			for (Proprieta p : gI.getMyProprieta(g))
 				n += p.getNumCase();
 			GiocatoreImpl gi = new GiocatoreImpl();
 			try {
@@ -116,13 +117,13 @@ public class ImprevistiImpl implements CasellaService {
 					// Gestione per giocatore virtuale
 					ProprietaImpl pi = new ProprietaImpl();
 					VirtualeImpl vi = new VirtualeImpl();
-					for (int i = 0; i < g.getMyProprieta().size() - 1; i++) {
+					for (int i = 0; i < gI.getMyProprieta(g).size() - 1; i++) {
 						// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
 						// ricerca una proprietà dello stesso colore
-						if (g.getMyProprieta().get(i).getValEnum().getColor()
-								.equals(g.getMyProprieta().get(i + 1).getValEnum().getColor())
-								&& !pi.controllaGruppo(g, g.getMyProprieta().get(i))) {
-							Color colore = g.getMyProprieta().get(i).getValEnum().getColor();
+						if (gI.getMyProprieta(g).get(i).getValEnum().getColor()
+								.equals(gI.getMyProprieta(g).get(i + 1).getValEnum().getColor())
+								&& !pi.controllaGruppo(g, gI.getMyProprieta(g).get(i))) {
+							Color colore = gI.getMyProprieta(g).get(i).getValEnum().getColor();
 							List<Proprieta> proprietàCercata = propLibere.stream()
 									.filter(p -> p.getValEnum().getColor().equals(colore)).collect(Collectors.toList());
 							if (proprietàCercata.size() != 0
