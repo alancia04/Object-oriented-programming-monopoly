@@ -2,10 +2,12 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Prigioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class PrigioniImpl implements CasellaService{
+public class PrigioniImpl implements CasellaService<Prigioni>{
 
 	/**
 	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione"
@@ -15,8 +17,8 @@ public class PrigioniImpl implements CasellaService{
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
-	public void azioni(Giocatore g, Gioco gioco) {
-		GiocatoreImpl gi = new GiocatoreImpl();
+	public void azioni(Prigioni pri, Giocatore g, Gioco gioco) {
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		g.setInPrigione(true); 
 		
 		// Verifica se il giocatore è effettivamente in prigione
@@ -31,7 +33,7 @@ public class PrigioniImpl implements CasellaService{
 	        	gi.spostamento(g, gioco); // Continua con il movimento del giocatore
 	        } else {
 	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	 
-		        gi.getUmanoVirtualeImpl(g).mosseTurno(g, gioco); // Gestisce le mosse del giocatore
+	        	GiocatoreServiceFactory.getGiocatoreService(g.getClass()).mosseTurno(g, gioco); // Gestisce le mosse del giocatore
 	        }
 	    }
 	}
@@ -55,7 +57,8 @@ public class PrigioniImpl implements CasellaService{
 	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
 	 */
 	public boolean controllaTurno(Giocatore g, Gioco gioco) {
-		GiocatoreImpl gi = new GiocatoreImpl();
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+		TabelloneImpl ti = new TabelloneImpl();
 		
 		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
 		if (g.getTurniInPrigione() >= 4) {
@@ -68,12 +71,12 @@ public class PrigioniImpl implements CasellaService{
 			if (g.getTurniInPrigione() >= 1) {
 				
 				// Il giocatore tenta di uscire lanciando i dadi
-				int primoLancio = gi.lancioDadi();
-				int secondoLancio = gi.lancioDadi();
+				int primoLancio = ti.lancioDadi();
+				int secondoLancio = ti.lancioDadi();
 		        TastieraSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d. ", primoLancio, secondoLancio));
 		        
 				// Verifica se i due lanci dei dadi sono uguali
-				if (gi.controllaDadi(primoLancio, secondoLancio)) {
+				if (ti.controllaDadi(primoLancio, secondoLancio)) {
 					return true; // Il giocatore esce dalla prigione
 				}
 			}

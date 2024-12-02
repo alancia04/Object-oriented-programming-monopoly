@@ -5,8 +5,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
-public class ServiziImpl extends CaselleProprietaImpl implements CaselleProprietaService {
+public class ServiziImpl extends CasellaProprietaAbstractImpl<Servizi> implements CaselleProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore
@@ -17,21 +18,21 @@ public class ServiziImpl extends CaselleProprietaImpl implements CasellePropriet
 	 */
 	@Override
 	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T servizio) {
-		GiocatoreImpl gI = new GiocatoreImpl();
-		int numeroServiziPosseduti = gI.getMyServizi(g).size();
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+		int numeroServiziPosseduti = gi.getMyServizi(g).size();
 		// Calcola il bonus in base al numero di servizi posseduti
 		// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20
 		int bonus = 10 * (numeroServiziPosseduti - 1);
 
 		// Aggiorna il prezzo di pagamento per ogni servizio posseduto
-		for (Servizi s : gI.getMyServizi(g))
+		for (Servizi s : gi.getMyServizi(g))
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
 		// Aggiorna il log
 		if (numeroServiziPosseduti >= 2)
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nCon una combo di %d unità, ora gli abbonamenti di %s ricevono un bonus di %d$. "
 							+ "Il loro affitto ora vale %d$ x lancio dado",
-					gI.getMyServizi(g).size(), g.getNome(), bonus, gI.getMyServizi(g).get(0).getPrezzoPagamento()));
+					gi.getMyServizi(g).size(), g.getNome(), bonus, gi.getMyServizi(g).get(0).getPrezzoPagamento()));
 
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (servizio.getAcquistabile()) {

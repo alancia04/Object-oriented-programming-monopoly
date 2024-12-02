@@ -5,8 +5,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
-public class StazioniImpl extends CaselleProprietaImpl implements CaselleProprietaService {
+public class StazioniImpl extends CasellaProprietaAbstractImpl<Stazioni> implements CaselleProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
@@ -17,20 +18,20 @@ public class StazioniImpl extends CaselleProprietaImpl implements CaselleProprie
 	 */
 	@Override
 	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T stazione) {
-		GiocatoreImpl gI = new GiocatoreImpl();
-		int numeroStazioniPossedute = gI.getMyStazioni(g).size();
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+		int numeroStazioniPossedute = gi.getMyStazioni(g).size();
 		// Calcola il bonus in base al numero di stazioni possedute
 		// 1 stazioni: +0 // 2 stazioni: +50 // 3 stazioni: +100
 		int bonus = 50 * (numeroStazioniPossedute - 1);
 
 		// Aggiorna il prezzo di pagamento per ogni stazione posseduta
-		for (Stazioni s : gI.getMyStazioni(g))
+		for (Stazioni s : gi.getMyStazioni(g))
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
 		// Aggiorna il log
 		if (numeroStazioniPossedute >= 2)
 			TastieraSingleton.aggiornaLog(String.format(
 					"\nCon una combo di %d unità, ora le consoles di %s ricevono un bonus di %d$. Il loro affitto ora vale %d$",
-					gI.getMyStazioni(g).size(), g.getNome(), bonus, gI.getMyStazioni(g).get(0).getPrezzoPagamento()));
+					gi.getMyStazioni(g).size(), g.getNome(), bonus, gi.getMyStazioni(g).get(0).getPrezzoPagamento()));
 
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (stazione.getAcquistabile()) {

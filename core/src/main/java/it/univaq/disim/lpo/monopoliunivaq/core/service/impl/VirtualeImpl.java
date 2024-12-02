@@ -13,7 +13,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
@@ -21,7 +20,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
+public class VirtualeImpl extends GiocatoreAbstractImpl {
 
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di decidere cosa fare dopo
@@ -207,7 +206,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 						.get(0);
 				
 				if (getMyServizi(g).size() == 1 && (pRichiesta.getPrezzoAcquisto() - getMyServizi(g).get(0).getPrezzoAcquisto()) < 50) {
-					getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+					GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
 							getMyServizi(g).get(0), pRichiesta, gioco);
 				} else {
 					List<Proprieta> propScambiabili = getMyProprieta(g).stream()
@@ -217,14 +216,14 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 					if (!(propScambiabili.isEmpty())) {
 						UniformRandomProvider random = RandomSource.WELL_1024_A.create();
 						Proprieta pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
-						getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
 								pProposta, pRichiesta, gioco);
 					} else if (getMyStazioni(g).size() == 1 && (pRichiesta.getPrezzoAcquisto() - getMyStazioni(g).get(0).getPrezzoAcquisto()) < 50){
-						getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
 								getMyStazioni(g).get(0), pRichiesta, gioco);
 					} else if (controlloSoldi(g, pRichiesta.getPrezzoAcquisto() + 120)) {
 						int sProposta = pRichiesta.getPrezzoAcquisto() + 20;
-						getUmanoVirtualeImpl(gScambio).rispostaScambio(ModScambi.COMPRARE, g, gScambio,
+						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.COMPRARE, g, gScambio,
 								sProposta, 0, null, pRichiesta, gioco);
 					}
 				}
@@ -263,7 +262,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			if ((sProposta - (pRichiesta.getPrezzoAcquisto() - 20)) >= 0) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CaselleProprietaImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
+				if (!CasellaProprietaAbstractImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
 						|| !pI.controllaGruppo(destinatario, (Proprieta) pRichiesta)) {
 					TastieraSingleton
 							.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
@@ -280,7 +279,7 @@ public class VirtualeImpl extends GiocatoreImpl implements GiocatoreService {
 			if (pRichiesta.getPrezzoAcquisto() - pProposta.getPrezzoAcquisto() < 80) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CaselleProprietaImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
+				if (!CasellaProprietaAbstractImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
 						|| !pI.controllaGruppo(destinatario, (Proprieta) pRichiesta)) {
 					TastieraSingleton
 							.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));

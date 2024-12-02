@@ -25,6 +25,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaNomiGiocatoriVirtuali;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
@@ -185,15 +186,15 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	public static List<Giocatore> ordinaGiocatori(List<Giocatore> lista) {
 
-		GiocatoreImpl gi = new GiocatoreImpl();
+		TabelloneImpl ti = new TabelloneImpl();
 		System.out.println("\nLanciate i dadi per stabilire l'ordine. ");
 		// Creazione della mappa per registrare i lanci e i giocatori
 		Map<Integer, List<Giocatore>> mappaLanci = new HashMap<>();
 
 		// Esecuzione dei lanci e popolamento della mappa
 		lista.forEach(elem -> {
-			int lancio1 = gi.lancioDadi();
-			int lancio2 = gi.lancioDadi();
+			int lancio1 = ti.lancioDadi();
+			int lancio2 = ti.lancioDadi();
 			int lancioS = lancio1 + lancio2;
 			System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
 
@@ -231,20 +232,20 @@ public class GiocoImpl implements SalvataggioFile {
 	 */
 	public void partita(Gioco gioco) {
 
-		GiocatoreImpl gi = new GiocatoreImpl();
 		int indice = 0;
 		while (continuaGioco(gioco)) {
 			if (partitaCaricata) { // Se hai appena caricato una partita, rinizi da mosseTurno
 				partitaCaricata = false; // del giocatore che stava giocando
 				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
 				System.out.println(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
-				gi.getUmanoVirtualeImpl(gioco.getGTurno()).mosseTurno(gioco.getGTurno(), gioco);
+				GiocatoreServiceFactory.getGiocatoreService(gioco.getGTurno().getClass()).mosseTurno(gioco.getGTurno(), gioco);
 			} else {
 				gioco.setGTurno((gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(indice, gioco));
 				indice = gioco.getGiocatori().indexOf(gioco.getGTurno());
 				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
 				TastieraSingleton
 						.aggiornaLog(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
+				GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(gioco.getGTurno().getClass());
 				gi.spostamento(gioco.getGTurno(), gioco);
 			}
 		}
@@ -302,7 +303,7 @@ public class GiocoImpl implements SalvataggioFile {
 		Giocatore vincitore = gioco.getGiocatori().get(0);
 		List<String> coloriUsati = new ArrayList<>();
 		StringBuilder messaggio = new StringBuilder("\n\n");
-		GiocatoreImpl gI = new GiocatoreImpl();
+		GiocatoreService gI = GiocatoreServiceFactory.getGiocatoreService(vincitore.getClass());
 		
 		// Recupera i colori ANSI delle proprietà del giocatore vincitore
 		for (Proprieta proprietà : gI.getMyProprieta(vincitore)) {

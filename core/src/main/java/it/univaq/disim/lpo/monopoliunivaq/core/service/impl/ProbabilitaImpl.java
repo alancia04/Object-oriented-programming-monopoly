@@ -12,10 +12,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProbabilita;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Probabilita;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ProbabilitaImpl implements CasellaService{
+public class ProbabilitaImpl implements CasellaService<Probabilita>{
 
 	/**
 	 * Variabile per la pescata casuale di una carta Probabilità
@@ -37,11 +39,11 @@ public class ProbabilitaImpl implements CasellaService{
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
 	@Override
-	public void azioni(Giocatore g, Gioco gioco) {
+	public void azioni(Probabilita pro, Giocatore g, Gioco gioco) {
 		
 		TabelloneSingleton tab = gioco.getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
-		GiocatoreImpl gi=new GiocatoreImpl();
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
 		
 		// Pesca una carta probabilità casuale

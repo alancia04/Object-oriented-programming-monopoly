@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import org.apache.commons.rng.UniformRandomProvider;
+import org.apache.commons.rng.simple.RandomSource;
+
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
@@ -14,7 +17,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleAzioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaServizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaStazioni;
@@ -28,8 +30,9 @@ public class TabelloneImpl {
 	 * @param g Giocatore
 	 * @return Casella su cui si trova il giocatore
 	 */
-	public Casella controllaPosizione(Giocatore g, Gioco gioco) {
-		return gioco.getTabellone().getCorrispondenza().get(g.getPosizione());
+	@SuppressWarnings("unchecked")
+	public <T extends Casella> T controllaPosizione(Giocatore g, Gioco gioco) {
+		return (T)gioco.getTabellone().getCorrispondenza().get(g.getPosizione());
 	}
 
 	/**
@@ -39,37 +42,12 @@ public class TabelloneImpl {
 	 * @param g     Giocatore
 	 * @param gimpl L'istanza di {@link GiocoImpl}
 	 */
-	public void attivaCasella(Giocatore g, Gioco gioco) {
-		Casella casella = controllaPosizione(g, gioco);
-		String nomeCasella = casella.getNome();
-		CasellaService casellaImpl = null;
+	public <T extends Casella> void attivaCasella(Giocatore g, Gioco gioco) {
+		T casella = controllaPosizione(g, gioco);
+		@SuppressWarnings("unchecked")
+		CasellaService<T> casellaImpl = (CasellaService<T>)CasellaServiceFactory.getCasellaService(casella.getClass());
 
-		// Il Via non viene considerato, non si attiva se ci finisci sopra, ma se lo
-		// attraversi
-		if (nomeCasella.equals(ListaCaselleAzioni.VIA.name())) {
-			casellaImpl = new ViaImpl();
-		} else if (nomeCasella.equals(ListaCaselleAzioni.IMPREVISTO.name())) {
-			casellaImpl = new ImprevistiImpl();
-		} else if (nomeCasella.equals(ListaCaselleAzioni.PROBABILITà.name())) {
-			casellaImpl = new ProbabilitaImpl();
-		} else if (nomeCasella.equals(ListaCaselleAzioni.TASSA.name())) {
-			casellaImpl = new TasseImpl();
-		} else if (nomeCasella.equals(ListaCaselleAzioni.PRIGIONE.name())) {
-			casellaImpl = new PrigioniImpl();
-		} else { // La casella è una CasellaProprietà
-			/*CaselleProprietà casellaP = (CaselleProprietà) casella;
-			if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.CONSOLE)) {
-				casellaImpl = new StazioniImpl();
-			} else if (CaselleProprietàImpl.getTipoProprietà(casellaP).equals(ListaCaselleProprietà.ABBONAMENTO)) {
-				casellaImpl = new ServiziImpl();
-			} else { // if
-						// (CaselleProprietàImpl.getTipoProprietà(nomeCasella).equals(ListaCaselleProprietà.PROPRIETà))
-				casellaImpl = new ProprietàImpl();
-			}*/
-			casellaImpl = new CaselleProprietaImpl();
-		}
-		casellaImpl.azioni(g, gioco);
-
+		casellaImpl.azioni(casella, g, gioco);
 	}
 
 	/**
@@ -369,4 +347,26 @@ public class TabelloneImpl {
 		int spazi = (lunghezzaCella - lunghezzaTesto) / 2;
 		return " ".repeat(spazi) + testo + " ".repeat(spazi + (lunghezzaCella - lunghezzaTesto) % 2);
 	}
+	
+	// Dado
+
+	/**
+	* Questo metodo lancia un dado
+	*/
+	public int lancioDadi() {
+		UniformRandomProvider dado = RandomSource.WELL_1024_A.create();
+		return dado.nextInt(6) + 1;
+	}
+
+	/**
+	* Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero)
+	* 
+	* @param dado1
+	* @param dado2
+	* @return
+	*/
+	public boolean controllaDadi(int dado1, int dado2) {
+		return (dado1 == dado2);
+	}
+	
 }

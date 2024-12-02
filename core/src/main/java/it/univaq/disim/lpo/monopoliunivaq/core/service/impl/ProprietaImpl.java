@@ -13,11 +13,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ProprietaImpl extends CaselleProprietaImpl implements CaselleProprietaService {
+public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> implements CaselleProprietaService {
 
 	/**
 	 * Verifica se un giocatore possiede tutte le proprietà dello stesso colore
@@ -31,10 +32,10 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 
 		// Recupera il colore della proprietà di riferimento
 		Color coloreProprietà = proprietà.getValEnum().getColor();
-		GiocatoreImpl gI = new GiocatoreImpl();
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		
 		// Conta quante proprietà dello stesso colore possiede il Giocatore
-		long contatore = gI.getMyProprieta(g).stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
+		long contatore = gi.getMyProprieta(g).stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
 
 		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
 		return contatore == 3;
@@ -50,7 +51,7 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 	@Override
 	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T p) {
 		Proprieta proprieta = (Proprieta) p;
-		GiocatoreImpl gI = new GiocatoreImpl();
+		GiocatoreService gI = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		
 		if (controllaGruppo(g, proprieta)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
@@ -186,8 +187,8 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 	 */
 	public void costruisciCasa(Giocatore g, Gioco gioco) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine
-		GiocatoreImpl gI = new GiocatoreImpl();
-		List<Proprieta> terzine = gI.getMyProprieta(g).stream().filter(p -> controllaGruppo(g, p))
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+		List<Proprieta> terzine = gi.getMyProprieta(g).stream().filter(p -> controllaGruppo(g, p))
 				.collect(Collectors.toList());
 		// Rimuove quelle che hanno 4 case
 		terzine.removeAll(terzine.stream().filter(p -> p.getNumCase() == 4).collect(Collectors.toList()));
@@ -195,7 +196,6 @@ public class ProprietaImpl extends CaselleProprietaImpl implements CasellePropri
 		//terzine = terzine.stream().sorted(Comparator.comparingInt(Proprietà::getNumero)).collect(Collectors.toList());
 
 		Proprieta proprieta = null;
-		GiocatoreImpl gi = new GiocatoreImpl();
 		int n = 0;
 
 		// Viene scelta la proprietà su cui costruire casa

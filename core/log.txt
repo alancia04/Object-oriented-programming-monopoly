@@ -1,0 +1,175 @@
+
+La partita è iniziata!
+Tabellone: ----->
+
+                |      ₨£₹      |               |               |               |               |               |               |               
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+                |      VIA      |     [95mForlì[0m     | [95mMonteriggioni[0m |    [95mFirenze[0m    |  PROBABILITà  |[90mNintendoSwitch[0m | [36mPianadiHyrule[0m |               
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+                |   PRIGIONE    |                                                                               |   [36mLagoHylia[0m   |               
++---------------+---------------+                                                                               +---------------+---------------+
+                | [34mXboxGamePass[0m  |                                                                               |    [36mTermina[0m    |               
++---------------+---------------+                                                                               +---------------+---------------+
+                |  IMPREVISTO   |                                                                               |  IMPREVISTO   |               
++---------------+---------------+                                                                               +---------------+---------------+
+                |    [33mOkotoks[0m    |                                                                               |    [34mPSPlus[0m     |               
++---------------+---------------+                                                                               +---------------+---------------+
+                |    [33mCanmore[0m    |                                                                               |   PRIGIONE    |               
++---------------+---------------+                                                                               +---------------+---------------+
+                | [33mForteMacleod[0m  |                                                                               |   [32mHijacked[0m    |               
++---------------+---------------+                                                                               +---------------+---------------+
+                |  [90mXboxSeriesX[0m  |                                                                               |   [32mMeltdown[0m    |               
++---------------+---------------+                                                                               +---------------+---------------+
+                |  PROBABILITà  |                                                                               |   [32mPromenade[0m   |               
++---------------+---------------+                                                                               +---------------+---------------+
+                | [31mNorthYankton[0m  |                                                                               |  PROBABILITà  |               
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+                |  [31mCaioPerico[0m   |   [31mLosSantos[0m   |     TASSA     |   [96mPinnacoli[0m   |  [96mPiccoPolare[0m  |  [96mLandeLetali[0m  | [90mPlayStation5[0m  |               
++---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+                |               |               |               |               |               |               |               |               
+
+
+Ordine dei giocatori: 
+Spin
+MrTick
+Giz
+
+ ₨ ₨ ₨ ₨ ₨ Turno di Spin ₨ ₨ ₨ ₨ ₨ 
+Spin ha fatto 2 e 5
+Spin è finito su [36mLagoHylia[0m, Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+Il giocatore Spin ha pagato 100$ e ora ha 400$
+
+Spin ora possiede [36mLagoHylia[0m
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 2 e 2
+MrTick è finito su una Probabilità! La carta pescata è: 
+Vai a [32mPromenade[0m
+MrTick è finito su [32mPromenade[0m, Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+Il giocatore MrTick ha pagato 150$ e ora ha 350$
+
+MrTick ora possiede [32mPromenade[0m
+MrTick ha fatto 5 e 3
+MrTick è finito su [31mCaioPerico[0m, Prezzo: 250$ - Affitto: 100$ - Prezzo case: 300$
+Il giocatore MrTick ha pagato 250$ e ora ha 100$
+
+MrTick ora possiede [31mCaioPerico[0m
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 1 e 1
+Giz è finito su [95mMonteriggioni[0m, Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+Il giocatore Giz ha pagato 50$ e ora ha 450$
+
+Giz ora possiede [95mMonteriggioni[0m
+Giz ha fatto 5 e 3
+Giz è finito su [34mPSPlus[0m, Prezzo: 150$ - Affitto: 20$ x lancio
+Il giocatore Giz ha pagato 150$ e ora ha 300$
+
+Giz ora possiede [34mPSPlus[0m
+
+ ₨ ₨ ₨ ₨ ₨ Turno di Spin ₨ ₨ ₨ ₨ ₨ 
+Spin ha fatto 2 e 6
+Spin è finito su una Probabilità! La carta pescata è: 
+Paga 100$ alla banca. 
+Il giocatore Spin ha pagato 100$ e ora ha 300$
+
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 1 e 5
+MrTick è finito su [33mOkotoks[0m, Prezzo: 300$ - Affitto: 120$ - Prezzo case: 350$
+MrTick non ha acquistato la proprieta
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 2 e 2
+Giz è finito su [32mPromenade[0m, Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+La proprieta è posseduta da MrTick: Giz deve pagare un affitto di 60$
+Il giocatore Giz ha pagato 60$ e ora ha 240$
+
+Il giocatore MrTick ha incassato 60$ e ora ha 160$
+Giz ha fatto 6 e 4
+Giz è finito su una Probabilità! La carta pescata è: 
+Guadagni 50$. 
+Il giocatore Giz ha incassato 50$ e ora ha 290$
+
+ ₨ ₨ ₨ ₨ ₨ Turno di Spin ₨ ₨ ₨ ₨ ₨ 
+Spin ha fatto 6 e 5
+Spin è finito su [33mForteMacleod[0m, Prezzo: 300$ - Affitto: 120$ - Prezzo case: 350$
+Il giocatore Spin ha pagato 300$ e ora ha 0$
+
+Spin ora possiede [33mForteMacleod[0m
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 3 e 3
+Il giocatore MrTick ha incassato 200$ e ora ha 360$
+MrTick è finito su [95mMonteriggioni[0m, Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+La proprieta è posseduta da Giz: MrTick deve pagare un affitto di 20$
+Il giocatore MrTick ha pagato 20$ e ora ha 340$
+
+Il giocatore Giz ha incassato 20$ e ora ha 310$
+MrTick ha fatto 2 e 6
+MrTick è finito su [34mPSPlus[0m, Prezzo: 150$ - Affitto: 20$ x lancio
+L'abbonamento è posseduto da Giz: MrTick deve pagare un affitto di 20$ x dado
+Il giocatore MrTick ha pagato 100$ e ora ha 240$
+
+Il giocatore Giz ha incassato 100$ e ora ha 410$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 4 e 5
+Il giocatore Giz ha incassato 200$ e ora ha 610$
+Giz è finito su [95mForlì[0m, Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+Il giocatore Giz ha pagato 50$ e ora ha 560$
+
+Giz ora possiede [95mForlì[0m
+
+ ₨ ₨ ₨ ₨ ₨ Turno di Spin ₨ ₨ ₨ ₨ ₨ 
+Spin ha fatto 1 e 6
+Il giocatore Spin ha incassato 200$ e ora ha 200$
+Spin è finito su [95mForlì[0m, Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+La proprieta è posseduta da Giz: Spin deve pagare un affitto di 20$
+Il giocatore Spin ha pagato 20$ e ora ha 180$
+
+Il giocatore Giz ha incassato 20$ e ora ha 580$
+[31mIl giocatore Spin è stato eliminato! [0m
+Tutte le sue proprietà torneranno disponibili sul tabellone
+
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 1 e 3
+MrTick è finito su [32mPromenade[0m, Prezzo: 150$ - Affitto: 60$ - Prezzo case: 200$
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 2 e 4
+Giz è finito su [36mLagoHylia[0m, Prezzo: 100$ - Affitto: 40$ - Prezzo case: 150$
+Il giocatore Giz ha pagato 100$ e ora ha 480$
+
+Giz ora possiede [36mLagoHylia[0m
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 6 e 3
+MrTick è finito su [31mNorthYankton[0m, Prezzo: 250$ - Affitto: 100$ - Prezzo case: 300$
+MrTick non ha acquistato la proprieta
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 1 e 2
+Giz è finito su [34mPSPlus[0m, Prezzo: 150$ - Affitto: 20$ x lancio
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 3 e 1
+MrTick è finito su [33mCanmore[0m, Prezzo: 300$ - Affitto: 120$ - Prezzo case: 350$
+MrTick non ha acquistato la proprieta
+
+ £ £ £ £ £ Turno di Giz £ £ £ £ £ 
+Giz ha fatto 5 e 1
+Giz è finito su [90mPlayStation5[0m, Prezzo: 200$ - Affitto: 50$
+Il giocatore Giz ha pagato 200$ e ora ha 280$
+
+Giz ora possiede [90mPlayStation5[0m
+
+ ₹ ₹ ₹ ₹ ₹ Turno di MrTick ₹ ₹ ₹ ₹ ₹ 
+MrTick ha fatto 2 e 4
+Il giocatore MrTick ha incassato 200$ e ora ha 440$
+MrTick è finito su [95mForlì[0m, Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+La proprieta è posseduta da Giz: MrTick deve pagare un affitto di 20$
+Il giocatore MrTick ha pagato 20$ e ora ha 420$
+
+Il giocatore Giz ha incassato 20$ e ora ha 300$

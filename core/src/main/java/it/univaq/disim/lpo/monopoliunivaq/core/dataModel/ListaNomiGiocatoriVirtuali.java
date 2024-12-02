@@ -11,7 +11,7 @@ public enum ListaNomiGiocatoriVirtuali {
 	/**
 	 * Giocatore Giz
 	 */
-	Jiz,
+	Giz,
 	/**
 	 * Giocatore Cocco
 	 */
@@ -21,9 +21,9 @@ public enum ListaNomiGiocatoriVirtuali {
 	 */
 	MrTick,
 	/**
-	 * Giocatore Master
+	 * Giocatore BigFlex
 	 */
-	Master,
+	BigFlex,
 	/**
 	 * Giocatore Raimondo
 	 */

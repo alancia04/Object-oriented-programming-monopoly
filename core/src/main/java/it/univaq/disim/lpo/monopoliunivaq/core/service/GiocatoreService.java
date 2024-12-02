@@ -1,9 +1,15 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
+import java.util.List;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
@@ -68,6 +74,20 @@ public interface GiocatoreService {
 	 * @param pRichiesta Proprietà richiesta dal destinatario
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 */
-	public <T extends CaselleProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, T pProposta, T pRichiesta, Gioco gioco);
+	public <E extends CaselleProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+			int sRichiesta, E pProposta, E pRichiesta, Gioco gioco);
+	
+	public boolean controlloSoldi(Giocatore g, int costo);
+	public List<Proprieta> getMyProprieta (Giocatore g);
+	public List<Servizi> getMyServizi (Giocatore g);
+	public List<Stazioni> getMyStazioni (Giocatore g);
+	public <T extends Casella> void bancarotta(Giocatore g, Gioco gioco);
+	public <U extends CaselleProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+			int sRichiesta, U pProposta, U pRichiesta, Gioco gioco);
+	public void spostamento(Giocatore g, Gioco gioco);
+	public <T extends CaselleProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco);
+	public <T extends CaselleProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi);
+	
+	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException;
+	public void incassa(Giocatore g, int guadagno);
 }

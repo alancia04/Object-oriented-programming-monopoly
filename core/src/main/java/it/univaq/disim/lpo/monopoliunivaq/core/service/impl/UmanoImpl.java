@@ -13,7 +13,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModRisposte;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
@@ -21,7 +20,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
+public class UmanoImpl extends GiocatoreAbstractImpl {
 
 	/**
 	 * Questo metodo permette ad un giocatore umano di decidere cosa fare dopo aver
@@ -268,7 +267,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			System.out.println(String.format("Quanti soldi vuoi richiedere? (Il giocatore %s ha %d$)",
 					gScambio.getNome(), gScambio.getPortafoglio()));
 			sRichiesti = TastieraSingleton.prendiInput(1, Integer.MAX_VALUE);
-			getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, 0, sRichiesti, pProposta,
+			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(mod, g, gScambio, 0, sRichiesti, pProposta,
 					null, gioco);
 
 		} else if (mod == ModScambi.COMPRARE) {
@@ -287,7 +286,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			int sProposti;
 			System.out.println(String.format("Quanti soldi offri? (hai %d$)", g.getPortafoglio()));
 			sProposti = TastieraSingleton.prendiInput(1, g.getPortafoglio());
-			getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, sProposti, 0, null,
+			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(mod, g, gScambio, sProposti, 0, null,
 					pRichiesta, gioco);
 
 		} else if (mod == ModScambi.SCAMBIARE) {
@@ -317,7 +316,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 			}
 			CaselleProprieta pProposta = gListaTot.get(n);
 
-			getUmanoVirtualeImpl(gScambio).rispostaScambio(mod, g, gScambio, 0, 0, pProposta, pRichiesta,
+			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(mod, g, gScambio, 0, 0, pProposta, pRichiesta,
 					gioco);
 		}
 	}
@@ -358,7 +357,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println("A quanto rilanci la sua proprietà?");
 					int rilancio = TastieraSingleton.prendiInput(0, destinatario.getPortafoglio());
-					getUmanoVirtualeImpl(mittente).rispostaScambio(ModScambi.COMPRARE, destinatario,
+					GiocatoreServiceFactory.getGiocatoreService(mittente.getClass()).rispostaScambio(ModScambi.COMPRARE, destinatario,
 							mittente, rilancio, 0, null, pProposta, gioco);
 				}
 
@@ -369,7 +368,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println("A quanto rilanci la tua proprietà?");
 					int rilancio = TastieraSingleton.prendiInput(0, mittente.getPortafoglio());
-					getUmanoVirtualeImpl(mittente).rispostaScambio(ModScambi.VENDERE, destinatario,
+					GiocatoreServiceFactory.getGiocatoreService(mittente.getClass()).rispostaScambio(ModScambi.VENDERE, destinatario,
 							mittente, 0, rilancio, pRichiesta, null, gioco);
 				}
 
@@ -384,7 +383,7 @@ public class UmanoImpl extends GiocatoreImpl implements GiocatoreService {
 					n = TastieraSingleton.inputMultiplo(listaTot);
 					CaselleProprieta pRilancio = listaTot.get(n);
 
-					getUmanoVirtualeImpl(mittente).rispostaScambio(mod, destinatario, mittente, 0, 0,
+					GiocatoreServiceFactory.getGiocatoreService(mittente.getClass()).rispostaScambio(mod, destinatario, mittente, 0, 0,
 							pRichiesta, pRilancio, gioco);
 				}
 
