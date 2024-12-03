@@ -1,15 +1,15 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 /**
@@ -25,7 +25,7 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 	@Override
 	public void azioni(T casella, Giocatore g, Gioco gioco) {
 		TabelloneImpl ti = new TabelloneImpl();
-		CaselleProprieta casellaProp = (CaselleProprieta) casella;
+		CasellaProprieta casellaProp = (CasellaProprieta) casella;
 		String tipo = null;
 		if(CasellaProprietaAbstractImpl.getTipoProprieta(casellaProp).equals(ListaCaselleProprieta.PROPRIETA))
 			tipo = ListaCaselleProprieta.PROPRIETA.toString().toLowerCase();
@@ -105,12 +105,12 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 	 * @return Il tipo di casella Proprietà corrispondente ai valori di
 	 *         {@link ListaCaselleProprietà}
 	 */
-	public static <E extends CaselleProprieta> ListaCaselleProprieta getTipoProprieta(E cp) {		
+	public static <E extends CasellaProprieta> ListaCaselleProprieta getTipoProprieta(E cp) {		
 		if(cp.getClass() == Proprieta.class)
 			return ListaCaselleProprieta.PROPRIETA;
-		if(cp.getClass() == Stazioni.class)
+		if(cp.getClass() == Stazione.class)
 			return ListaCaselleProprieta.CONSOLE;
-		if(cp.getClass() == Servizi.class)
+		if(cp.getClass() == Servizio.class)
 			return ListaCaselleProprieta.ABBONAMENTO;
 		return null;
 		
@@ -145,7 +145,7 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 
 	}
 
-	public <E extends CaselleProprieta> Giocatore trovaProprietario(E proprietà, Gioco gioco) {
+	public <E extends CasellaProprieta> Giocatore trovaProprietario(E proprietà, Gioco gioco) {
 		for (Giocatore giocatore :gioco.getGiocatori()) {
 			if (giocatore.getMyCaselle().contains(proprietà)) {
 				return giocatore; // Restituisce il proprietario della proprietà

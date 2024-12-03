@@ -1,13 +1,13 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
-public class StazioniImpl extends CasellaProprietaAbstractImpl<Stazioni> implements CaselleProprietaService {
+public class StazioneImpl extends CasellaProprietaAbstractImpl<Stazione> implements CasellaProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
@@ -17,7 +17,7 @@ public class StazioniImpl extends CasellaProprietaAbstractImpl<Stazioni> impleme
 	 * @param stazione Un esempio di stazione per ottenere il prezzo aggiornato
 	 */
 	@Override
-	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T stazione) {
+	public <T extends CasellaProprieta> void aggiornaPrezzo(Giocatore g, T stazione) {
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		int numeroStazioniPossedute = gi.getMyStazioni(g).size();
 		// Calcola il bonus in base al numero di stazioni possedute
@@ -25,7 +25,7 @@ public class StazioniImpl extends CasellaProprietaAbstractImpl<Stazioni> impleme
 		int bonus = 50 * (numeroStazioniPossedute - 1);
 
 		// Aggiorna il prezzo di pagamento per ogni stazione posseduta
-		for (Stazioni s : gi.getMyStazioni(g))
+		for (Stazione s : gi.getMyStazioni(g))
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
 		// Aggiorna il log
 		if (numeroStazioniPossedute >= 2)

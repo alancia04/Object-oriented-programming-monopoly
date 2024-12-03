@@ -27,10 +27,10 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaNomiGiocatoriVirtuali;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.SalvataggioFile;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaPedineGiocatori;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocoService;
 
-public class GiocoImpl implements SalvataggioFile {
+public class GiocoImpl implements GiocoService {
 	/**
 	 * Istanza di TastieraSingleton per operazioni di input ecc.
 	 */
@@ -91,6 +91,7 @@ public class GiocoImpl implements SalvataggioFile {
 			System.out.println(gioco);
 		} else { // if(m==2)
 			System.out.println("Alla prossima!");
+			TastieraSingleton.svuotaLog();
 			return;
 		}
 
@@ -116,7 +117,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 * @param v Il numero di giocatori virtuali da includere nella partita
 	 */
 	public void creaGiocatori(int n, int v, Gioco gioco) {
-	    List<PedineGiocatori> listaPedine = new ArrayList<>(Arrays.asList(PedineGiocatori.values()));
+	    List<ListaPedineGiocatori> listaPedine = new ArrayList<>(Arrays.asList(ListaPedineGiocatori.values()));
 	    Set<String> nomiGiocatori = new HashSet<>(); // Set per tenere traccia dei nomi già usati
 	    UniformRandomProvider rng = RandomSource.MWC_256.create();
 
@@ -144,7 +145,7 @@ public class GiocoImpl implements SalvataggioFile {
 	        } while (!nomeValido);
 
 	        System.out.print("Scegli una pedina: ");
-	        PedineGiocatori p = listaPedine.get(TastieraSingleton.inputMultiplo(listaPedine));
+	        ListaPedineGiocatori p = listaPedine.get(TastieraSingleton.inputMultiplo(listaPedine));
 	        listaPedine.remove(p);
 
 	        // Aggiungi il giocatore umano al gioco
@@ -163,7 +164,7 @@ public class GiocoImpl implements SalvataggioFile {
 	        String nomeBot = nomiBotDisponibili.get(randomIndex);
 	        // Seleziona una pedina casuale dalla lista
 	        int randomPedinaIndex = rng.nextInt(listaPedine.size());
-	        PedineGiocatori pedinaBot = listaPedine.get(randomPedinaIndex);
+	        ListaPedineGiocatori pedinaBot = listaPedine.get(randomPedinaIndex);
 	        // Aggiungi il bot al gioco
 	        gioco.getGiocatori().add(new Virtuale(nomeBot, true, pedinaBot));
 	        listaPedine.remove(pedinaBot);
@@ -361,6 +362,7 @@ public class GiocoImpl implements SalvataggioFile {
 	 * velocemente con le loro mosse, rendendo la partita impossibile da seguire
 	 */
 	public void cooldown(Gioco gioco) {
+		/*
 		List<String> list = new ArrayList<>();
 		list.add("Visualizzare lo stato di un giocatore");
 		list.add("Visualizzare lo stato della partita");
@@ -398,7 +400,7 @@ public class GiocoImpl implements SalvataggioFile {
 			return;
 		}
 		}
-		cooldown(gioco);
+		cooldown(gioco);*/
 	}
 
 	public void statoGioco(Gioco gioco) {

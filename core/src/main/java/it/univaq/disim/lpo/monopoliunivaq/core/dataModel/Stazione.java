@@ -17,7 +17,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
  * @see ListaStazioni
  */
 @SuppressWarnings("serial") // Per serialVersionUID
-public class Stazioni extends CaselleProprieta {
+public class Stazione extends CasellaProprieta {
 	
 	/**
      * Costruisce una casella di stazione con il nome specificato, il prezzo di acquisto
@@ -27,7 +27,7 @@ public class Stazioni extends CaselleProprieta {
      * @param pA Il prezzo di acquisto della stazione
      * @param pP Il prezzo di pagamento (affitto) della stazione
      */
-	public Stazioni(String s, int pA, int pP) {
+	public Stazione(String s, int pA, int pP) {
 		super(s, pA, pP);
 	}
 	

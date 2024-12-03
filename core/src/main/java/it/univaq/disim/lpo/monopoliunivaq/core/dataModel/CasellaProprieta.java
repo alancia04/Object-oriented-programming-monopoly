@@ -14,7 +14,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * 
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public abstract class CaselleProprieta extends Casella {
+public abstract class CasellaProprieta extends Casella {
 	
 	private int prezzoAcquisto;
 	private int prezzoPagamento;
@@ -27,7 +27,7 @@ public abstract class CaselleProprieta extends Casella {
 	 * @param pA Il prezzo di acquisto della casella
 	 * @param pP Il prezzo di pagamento della casella
 	 */
-	public CaselleProprieta(String s, int pA, int pP) {
+	public CasellaProprieta(String s, int pA, int pP) {
 		super(s);
 		prezzoAcquisto = pA;
 		prezzoPagamento = pP;

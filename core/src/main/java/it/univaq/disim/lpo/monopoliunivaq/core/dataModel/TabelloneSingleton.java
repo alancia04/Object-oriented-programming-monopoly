@@ -28,13 +28,13 @@ public class TabelloneSingleton implements Serializable {
 
 	private static TabelloneSingleton istanza;
 	private List<Proprieta> listaProprietà;
-	private List<Stazioni> listaStazioni;
-	private List<Servizi> listaServizi;
+	private List<Stazione> listaStazioni;
+	private List<Servizio> listaServizi;
 	private Via via;
-	private Imprevisti imprevisti;
+	private Imprevisto imprevisti;
 	private Probabilita probabilita;
-	private Tasse tasse;
-	private Prigioni prigioni;
+	private Tassa tasse;
+	private Prigione prigioni;
 	private HashMap<Integer, Casella> corrispondenza;
 
 	public static final int PREZZO_ACQUISTO_COST = 50;
@@ -62,10 +62,10 @@ public class TabelloneSingleton implements Serializable {
 		listaStazioni = new ArrayList<>();
 		listaServizi = new ArrayList<>();
 		via = new Via(ListaCaselleAzioni.VIA.name());
-		imprevisti = new Imprevisti(ListaCaselleAzioni.IMPREVISTO.name());
+		imprevisti = new Imprevisto(ListaCaselleAzioni.IMPREVISTO.name());
 		probabilita = new Probabilita(ListaCaselleAzioni.PROBABILITà.name());
-		tasse = new Tasse(ListaCaselleAzioni.TASSA.name());
-		prigioni = new Prigioni(ListaCaselleAzioni.PRIGIONE.name());
+		tasse = new Tassa(ListaCaselleAzioni.TASSA.name());
+		prigioni = new Prigione(ListaCaselleAzioni.PRIGIONE.name());
 		corrispondenza = new HashMap<>();
 	}
 
@@ -99,7 +99,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La lista delle stazioni
 	 */
-	public List<Stazioni> getListaStazioni() {
+	public List<Stazione> getListaStazioni() {
 		return listaStazioni;
 	}
 
@@ -108,7 +108,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La lista dei servizi
 	 */
-	public List<Servizi> getListaServizi() {
+	public List<Servizio> getListaServizi() {
 		return listaServizi;
 	}
 
@@ -126,7 +126,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La casella "Imprevisti"
 	 */
-	public Imprevisti getImprevisti() {
+	public Imprevisto getImprevisti() {
 		return imprevisti;
 	}
 
@@ -144,7 +144,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La casella "Tasse".
 	 */
-	public Prigioni getPrigioni() {
+	public Prigione getPrigioni() {
 		return prigioni;
 	}
 
@@ -153,7 +153,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La casella "Prigioni"
 	 */
-	public Tasse getTasse() {
+	public Tassa getTasse() {
 		return tasse;
 	}
 

@@ -16,7 +16,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
  * @see ListaProprietà
  */
 @SuppressWarnings("serial") // Per serialVersionUID
-public class Proprieta extends CaselleProprieta implements Comparable<Proprieta>{
+public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>{
 
 	private int numCase;
 	private int prezzoCase;

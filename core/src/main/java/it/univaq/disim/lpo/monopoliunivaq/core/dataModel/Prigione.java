@@ -8,14 +8,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * </p>
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Prigioni extends CaselleAzioni {
+public class Prigione extends CasellaAzione {
 	
 	/**
      * Costruisce una casella Prigioni con il nome specificato.
      * 
      * @param s Il nome della casella
      */
-	public Prigioni(String s) {
+	public Prigione(String s) {
 		super(s);
 	}
     

@@ -10,7 +10,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
  * </p>
  * 
  */
-public interface SalvataggioFile {
+public interface GiocoService {
 	
 	/**
 	 * Salva la partita in corso su un nuovo file

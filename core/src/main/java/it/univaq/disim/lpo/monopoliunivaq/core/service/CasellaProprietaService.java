@@ -1,6 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 
 /**
@@ -11,7 +11,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
  * </p>
  * 
  */
-public interface CaselleProprietaService{
+public interface CasellaProprietaService{
 	
     /**
      * Aggiorna il prezzo associato alla casella specificata in base alle
@@ -21,6 +21,6 @@ public interface CaselleProprietaService{
      * @param p La casella Proprietà, Stazione o Servizio da aggiornare
      * @param <T> Tipo di casella che estende CaselleProprietà
      */
-	public <E extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, E p);
+	public <E extends CasellaProprieta> void aggiornaPrezzo(Giocatore g, E p);
 
 }

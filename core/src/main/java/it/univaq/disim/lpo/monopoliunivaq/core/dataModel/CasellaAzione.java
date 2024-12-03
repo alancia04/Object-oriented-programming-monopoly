@@ -19,14 +19,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * @see Via
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public abstract class CaselleAzioni extends Casella {
+public abstract class CasellaAzione extends Casella {
 	
 	/**
 	 * Costruisce una casella Azione con il nome specificato.
 	 * 
 	 * @param s Il nome della casella Azione
 	 */
-	public CaselleAzioni(String s) {
+	public CasellaAzione(String s) {
 		super(s);
 	}
 

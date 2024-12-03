@@ -9,7 +9,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * 
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Probabilita extends Carte {
+public class Probabilita extends Carta {
 	
     /**
      * Costruisce una carta Probabilità con il nome specificato.

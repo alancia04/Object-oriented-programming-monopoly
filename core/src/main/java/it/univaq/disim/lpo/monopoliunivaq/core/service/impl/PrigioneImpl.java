@@ -1,0 +1,39 @@
+package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Prigione;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
+
+public class PrigioneImpl implements CasellaService<Prigione>{
+
+	/**
+	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione"
+	 * Verifica se il giocatore è già in prigione e se può uscire
+	 * 
+	 * @param g Il giocatore che si trova sulla casella "Prigione"
+	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 */
+	@Override
+	public void azioni(Prigione pri, Giocatore g, Gioco gioco) {
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+		g.setInPrigione(true); 
+		
+		// Verifica se il giocatore è effettivamente in prigione
+	    if (g.getInPrigione()) {
+	    	TastieraSingleton.aggiornaLog(String.format("\n%s è finito in prigione!", g.getNome()));
+	    	
+	        // Controlla se il giocatore può uscire dalla prigione
+	        boolean esce = gi.controllaTurno(g, gioco);
+	        if (esce) {
+	        	TastieraSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
+	        	gi.esciPrigione(g);
+	        	gi.spostamento(g, gioco); // Continua con il movimento del giocatore
+	        } else {
+	        	TastieraSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));	 
+	        	GiocatoreServiceFactory.getGiocatoreService(g.getClass()).mosseTurno(g, gioco); // Gestisce le mosse del giocatore
+	        }
+	    }
+	}
+}

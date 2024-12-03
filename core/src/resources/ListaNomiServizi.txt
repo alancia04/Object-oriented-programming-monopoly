@@ -1,0 +1,3 @@
+PSPlus
+XboxGamePass
+NSwitchOnline

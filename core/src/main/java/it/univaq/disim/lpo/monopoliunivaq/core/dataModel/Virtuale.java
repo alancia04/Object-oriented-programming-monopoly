@@ -1,7 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
-
 /**
  * Rappresenta un giocatore virtuale nel gioco MonopoliUnivaq.
  * <p>
@@ -20,7 +18,7 @@ public class Virtuale extends Giocatore {
      * @param n Nome del giocatore
      * @param v Indica se il giocatore è virtuale, true
      */
-	public Virtuale(String n, boolean v, PedineGiocatori p) {
+	public Virtuale(String n, boolean v, ListaPedineGiocatori p) {
 		super(n, v, p);
 	}
 

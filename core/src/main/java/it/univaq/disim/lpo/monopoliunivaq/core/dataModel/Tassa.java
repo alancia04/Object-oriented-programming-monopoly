@@ -9,14 +9,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * 
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Tasse extends CaselleAzioni {
+public class Tassa extends CasellaAzione {
 	
     /**
      * Costruttore della casella Tasse.
      * 
      * @param s Nome della casella
      */
-	public Tasse(String s) {
+	public Tassa(String s) {
 		super(s);
 	}
 	

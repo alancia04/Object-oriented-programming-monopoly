@@ -1,13 +1,13 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
-public class ServiziImpl extends CasellaProprietaAbstractImpl<Servizi> implements CaselleProprietaService {
+public class ServizioImpl extends CasellaProprietaAbstractImpl<Servizio> implements CasellaProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore
@@ -17,7 +17,7 @@ public class ServiziImpl extends CasellaProprietaAbstractImpl<Servizi> implement
 	 * @param servizio Un esempio di servizio per ottenere il prezzo aggiornato
 	 */
 	@Override
-	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T servizio) {
+	public <T extends CasellaProprieta> void aggiornaPrezzo(Giocatore g, T servizio) {
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		int numeroServiziPosseduti = gi.getMyServizi(g).size();
 		// Calcola il bonus in base al numero di servizi posseduti
@@ -25,7 +25,7 @@ public class ServiziImpl extends CasellaProprietaAbstractImpl<Servizi> implement
 		int bonus = 10 * (numeroServiziPosseduti - 1);
 
 		// Aggiorna il prezzo di pagamento per ogni servizio posseduto
-		for (Servizi s : gi.getMyServizi(g))
+		for (Servizio s : gi.getMyServizi(g))
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
 		// Aggiorna il log
 		if (numeroServiziPosseduti >= 2)

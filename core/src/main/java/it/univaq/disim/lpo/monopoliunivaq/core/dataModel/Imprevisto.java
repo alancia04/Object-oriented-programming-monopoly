@@ -9,14 +9,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * 
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Imprevisti extends Carte {
+public class Imprevisto extends Carta {
 	
     /**
      * Costruisce una carta Imprevisti con il nome specifico.
      * 
      * @param s Il nome della carta
      */
-	public Imprevisti(String s) {
+	public Imprevisto(String s) {
 		super(s);
 	}
     /**

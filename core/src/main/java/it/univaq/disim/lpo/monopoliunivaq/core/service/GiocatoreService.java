@@ -3,13 +3,13 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 import java.util.List;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
@@ -62,6 +62,23 @@ public interface GiocatoreService {
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException;
 	
 	/**
+	 * Gestisce l'uscita del giocatore dalla prigione, ripristinando il suo stato
+	 * 
+	 * @param g
+	 */
+	public void esciPrigione (Giocatore g);
+	
+	/**
+	 * Controlla se il giocatore può uscire dalla prigione
+	 * Il giocatore può uscire pagando una somma o lanciando i dadi
+	 * 
+	 * @param g Il giocatore che deve uscire dalla prigione
+	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
+	 */
+	public boolean controllaTurno(Giocatore g, Gioco gioco);
+	
+	/**
 	 * Gestisce la risposta a una proposta di scambio.
 	 * 
 	 * @param <T>
@@ -74,19 +91,19 @@ public interface GiocatoreService {
 	 * @param pRichiesta Proprietà richiesta dal destinatario
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 */
-	public <E extends CaselleProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+	public <E extends CasellaProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, E pProposta, E pRichiesta, Gioco gioco);
 	
 	public boolean controlloSoldi(Giocatore g, int costo);
 	public List<Proprieta> getMyProprieta (Giocatore g);
-	public List<Servizi> getMyServizi (Giocatore g);
-	public List<Stazioni> getMyStazioni (Giocatore g);
+	public List<Servizio> getMyServizi (Giocatore g);
+	public List<Stazione> getMyStazioni (Giocatore g);
 	public <T extends Casella> void bancarotta(Giocatore g, Gioco gioco);
-	public <U extends CaselleProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+	public <U extends CasellaProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, U pProposta, U pRichiesta, Gioco gioco);
 	public void spostamento(Giocatore g, Gioco gioco);
-	public <T extends CaselleProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco);
-	public <T extends CaselleProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi);
+	public <T extends CasellaProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco);
+	public <T extends CasellaProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi);
 	
 	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException;
 	public void incassa(Giocatore g, int guadagno);

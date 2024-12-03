@@ -1,0 +1,6 @@
+NintendoSwitch
+PlayStation5
+XboxSeriesX
+GameCube
+Wii
+GameBoyAdvance

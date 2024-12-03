@@ -6,13 +6,13 @@ import java.util.Iterator;
 import java.util.List;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
@@ -43,29 +43,80 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	@Override
 	public List<Proprieta> getMyProprieta (Giocatore g) {
 		List<Proprieta> nuovaLista = new ArrayList<>();
-		Iterator<CaselleProprieta> it = g.getMyCaselle().iterator();
+		Iterator<CasellaProprieta> it = g.getMyCaselle().iterator();
 		while (it.hasNext()) {
-			CaselleProprieta a = it.next();
+			CasellaProprieta a = it.next();
 			if (CasellaProprietaAbstractImpl.getTipoProprieta(a).equals(ListaCaselleProprieta.PROPRIETA))
 				nuovaLista.add((Proprieta)a);
 		}
 		Collections.sort(nuovaLista);
 		return nuovaLista;
 	}
-
+	
+	/**
+	 * Controlla se il giocatore può uscire dalla prigione
+	 * Il giocatore può uscire pagando una somma o lanciando i dadi
+	 * 
+	 * @param g Il giocatore che deve uscire dalla prigione
+	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
+	 */
+	@Override
+	public boolean controllaTurno(Giocatore g, Gioco gioco) {
+		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+		TabelloneImpl ti = new TabelloneImpl();
+		
+		// Se il giocatore ha trascorso 3 turni in prigione, paga per uscire
+		if (g.getTurniInPrigione() >= 4) {
+			try {
+				gi.paga(g, 75, false, gioco);
+			} catch (SoldiInsufficientiException e) {}
+			return true;
+		} else {
+			// Turno 0 sicuro non esce
+			if (g.getTurniInPrigione() >= 1) {
+				
+				// Il giocatore tenta di uscire lanciando i dadi
+				int primoLancio = ti.lancioDadi();
+				int secondoLancio = ti.lancioDadi();
+		        TastieraSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d. ", primoLancio, secondoLancio));
+		        
+				// Verifica se i due lanci dei dadi sono uguali
+				if (ti.controllaDadi(primoLancio, secondoLancio)) {
+					return true; // Il giocatore esce dalla prigione
+				}
+			}
+			
+			// Incrementa i turni in prigione se il giocatore non riesce ad uscire
+			g.setTurniInPrigione(g.getTurniInPrigione() + 1);
+			return false; // Il giocatore rimane in prigione
+		}	
+	}
+	
+	/**
+	 * Gestisce l'uscita del giocatore dalla prigione, ripristinando il suo stato
+	 * 
+	 * @param g
+	 */
+	@Override
+	public void esciPrigione (Giocatore g) {
+		g.setInPrigione(false); 
+		g.setTurniInPrigione(0); // Reset dei turni in prigione
+	}
+	
 	/**
 	 * Restituisce la lista dei servizi possedute dal giocatore.
 	 * 
 	 * @return La lista dei servizi
 	 */
 	@Override
-	public List<Servizi> getMyServizi (Giocatore g) {
-		List<Servizi> nuovaLista = new ArrayList<>();
-		Iterator<CaselleProprieta> it = g.getMyCaselle().iterator();
+	public List<Servizio> getMyServizi (Giocatore g) {
+		List<Servizio> nuovaLista = new ArrayList<>();
+		Iterator<CasellaProprieta> it = g.getMyCaselle().iterator();
 		while (it.hasNext()) {
-			CaselleProprieta a = it.next();
+			CasellaProprieta a = it.next();
 			if (CasellaProprietaAbstractImpl.getTipoProprieta(a).equals(ListaCaselleProprieta.ABBONAMENTO))
-				nuovaLista.add((Servizi)a);
+				nuovaLista.add((Servizio)a);
 		}
 		return nuovaLista;
 	}
@@ -76,13 +127,13 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	 * @return La lista delle stazioni
 	 */
 	@Override
-	public List<Stazioni> getMyStazioni (Giocatore g) {
-		List<Stazioni> nuovaLista = new ArrayList<>();
-		Iterator<CaselleProprieta> it = g.getMyCaselle().iterator();
+	public List<Stazione> getMyStazioni (Giocatore g) {
+		List<Stazione> nuovaLista = new ArrayList<>();
+		Iterator<CasellaProprieta> it = g.getMyCaselle().iterator();
 		while (it.hasNext()) {
-			CaselleProprieta a = it.next();
+			CasellaProprieta a = it.next();
 			if (CasellaProprietaAbstractImpl.getTipoProprieta(a).equals(ListaCaselleProprieta.CONSOLE))
-				nuovaLista.add((Stazioni)a);
+				nuovaLista.add((Stazione)a);
 		}
 		return nuovaLista;
 	}
@@ -97,13 +148,13 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	@Override
 	public <T extends Casella> void bancarotta(Giocatore g, Gioco gioco) {
 		// Uso gli iterator per modificare elementi di una lista mentre itero su di essa
-		Iterator<CaselleProprieta> i = g.getMyCaselle().iterator();
+		Iterator<CasellaProprieta> i = g.getMyCaselle().iterator();
 		while (i.hasNext()) {
-			CaselleProprieta p = i.next();
+			CasellaProprieta p = i.next();
 			p.setAcquistabile(true);
 			i.remove();
 
-			CaselleProprietaService pi = (CaselleProprietaService)CasellaServiceFactory.getCasellaService(p.getClass());
+			CasellaProprietaService pi = (CasellaProprietaService)CasellaServiceFactory.getCasellaService(p.getClass());
 			pi.aggiornaPrezzo(g, p);
 		}
 
@@ -127,7 +178,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	 * @param gimpl
 	 */
 	@Override
-	public <U extends CaselleProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
+	public <U extends CasellaProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
 			int sRichiesta, U pProposta, U pRichiesta, Gioco gioco) {
 
 		if (mod == ModScambi.VENDERE) {
@@ -242,7 +293,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	 * @param gimpl
 	 */
 	@Override
-	public <T extends CaselleProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco) {
+	public <T extends CasellaProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco) {
 
 		// Il metodo paga gestisce il pagamento e la vendita di proprietà se necessario
 		try {
@@ -259,8 +310,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	}
 
 	@Override
-	public <T extends CaselleProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi) {
-		CaselleProprietaService impl = null;
+	public <T extends CasellaProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi) {
+		CasellaProprietaService impl = null;
 
 		if (CasellaProprietaAbstractImpl.getTipoProprieta(proprietà).equals(ListaCaselleProprieta.PROPRIETA)) {
 			if (aggiungi) {
@@ -279,20 +330,20 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 			impl = new ProprietaImpl();
 		} else if (CasellaProprietaAbstractImpl.getTipoProprieta(proprietà).equals(ListaCaselleProprieta.CONSOLE)) {
 			if (aggiungi) {
-				g.getMyCaselle().add((Stazioni) proprietà);
+				g.getMyCaselle().add((Stazione) proprietà);
 			} else {
-				g.getMyCaselle().remove((Stazioni) proprietà);
+				g.getMyCaselle().remove((Stazione) proprietà);
 			}
-			impl = new StazioniImpl();
+			impl = new StazioneImpl();
 		} else { // if
 					// (CaselleProprietàImpl.getTipoProprietà(proprietà).equals(ListaCaselleProprietà.ABBONAMENTI))
 					// {
 			if (aggiungi) {
-				g.getMyCaselle().add((Servizi) proprietà);
+				g.getMyCaselle().add((Servizio) proprietà);
 			} else {
-				g.getMyCaselle().remove((Servizi) proprietà);
+				g.getMyCaselle().remove((Servizio) proprietà);
 			}
-			impl = new ServiziImpl();
+			impl = new ServizioImpl();
 		}
 		TastieraSingleton
 				.aggiornaLog((aggiungi) ? String.format("\n%s ora possiede %s", g.getNome(), proprietà.getNome())

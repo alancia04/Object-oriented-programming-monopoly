@@ -8,8 +8,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.PedineGiocatori;
-
 /**
  * Rappresenta un giocatore nel gioco MonopoliUnivaq.
  * <p>
@@ -34,8 +32,8 @@ public abstract class Giocatore implements Serializable {
 	private boolean inPrigione;
 	private boolean isVirtuale;
 	private int turniInPrigione;
-	private List<CaselleProprieta> myCaselle;
-	private PedineGiocatori pedina;
+	private List<CasellaProprieta> myCaselle;
+	private ListaPedineGiocatori pedina;
 	
 	/**
 	 * Costruisce un'istanza di Giocatore con il nome specificato 
@@ -44,7 +42,7 @@ public abstract class Giocatore implements Serializable {
 	 * @param n Il nome del giocatore
 	 * @param v True se il giocatore è virtuale, false altrimenti
 	 */
-	public Giocatore(String n, boolean v, PedineGiocatori p) {
+	public Giocatore(String n, boolean v, ListaPedineGiocatori p) {
 		nome = n;
 		posizione = 0;
 		portafoglio = 500;
@@ -142,7 +140,7 @@ public abstract class Giocatore implements Serializable {
 	 * 
 	 * @return La lista delle caselle
 	 */
-	public List<CaselleProprieta> getMyCaselle() {
+	public List<CasellaProprieta> getMyCaselle() {
 		return myCaselle;
 	}
 	
@@ -155,7 +153,7 @@ public abstract class Giocatore implements Serializable {
 		return isVirtuale;
 	}
 	
-	public PedineGiocatori getPedina() {
+	public ListaPedineGiocatori getPedina() {
 		return pedina;
 	}
 	
@@ -180,9 +178,9 @@ public abstract class Giocatore implements Serializable {
 		List<String> listaServizi = Arrays.stream(ListaServizi.values())
                 .map(Enum::toString)
                 .collect(Collectors.toList());
-		Iterator<CaselleProprieta> it = myCaselle.iterator();
+		Iterator<CasellaProprieta> it = myCaselle.iterator();
 		while (it.hasNext()) {
-			CaselleProprieta cP = it.next();
+			CasellaProprieta cP = it.next();
 			if(listaServizi.contains(cP.getNomeStringa())) {
 				sb2.append(String.format("\n%s, affitto: %d$ x lancio;", cP.getNome(), cP.getPrezzoPagamento()));
 			}else if (listaStazioni.contains(cP.getNomeStringa())) {

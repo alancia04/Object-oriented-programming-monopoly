@@ -17,7 +17,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
  * @see ListaServizi
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public class Servizi extends CaselleProprieta {
+public class Servizio extends CasellaProprieta {
 	
 	/**
 	 * Costruisce una casella di servizio con il nome specificato, il prezzo di acquisto
@@ -27,7 +27,7 @@ public class Servizi extends CaselleProprieta {
 	 * @param pA Il prezzo di acquisto del servizio
 	 * @param pP Il prezzo di pagamento (affitto) del servizio
 	 */
-	public Servizi(String s, int pA, int pP) {
+	public Servizio(String s, int pA, int pP) {
 		super(s, pA, pP);
 	}
 	

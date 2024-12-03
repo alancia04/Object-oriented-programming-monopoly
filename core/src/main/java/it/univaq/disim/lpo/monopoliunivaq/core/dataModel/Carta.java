@@ -15,14 +15,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * @see CaselleAzioni
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
-public abstract class Carte extends CaselleAzioni {
+public abstract class Carta extends CasellaAzione {
 	
 	/**
 	 * Costruisce una carta con il nome specificato.
 	 * 
 	 * @param s Il nome della carta
 	 */
-	public Carte(String s) {
+	public Carta(String s) {
 		super(s);
 	}
 

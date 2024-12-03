@@ -7,18 +7,18 @@ import java.util.stream.Collectors;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> implements CaselleProprietaService {
+public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> implements CasellaProprietaService {
 
 	/**
 	 * Verifica se un giocatore possiede tutte le proprietà dello stesso colore
@@ -49,7 +49,7 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	 * @param p La proprietà di riferimento per il colore
 	 */
 	@Override
-	public <T extends CaselleProprieta> void aggiornaPrezzo(Giocatore g, T p) {
+	public <T extends CasellaProprieta> void aggiornaPrezzo(Giocatore g, T p) {
 		Proprieta proprieta = (Proprieta) p;
 		GiocatoreService gI = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		

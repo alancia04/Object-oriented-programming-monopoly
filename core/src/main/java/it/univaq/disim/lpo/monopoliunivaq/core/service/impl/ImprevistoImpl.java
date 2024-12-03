@@ -9,7 +9,7 @@ import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Imprevisti;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Imprevisto;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Via;
@@ -19,7 +19,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaImprevisti;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
-public class ImprevistiImpl implements CasellaService<Imprevisti> {
+public class ImprevistoImpl implements CasellaService<Imprevisto> {
 
 	/**
 	 * Variabile per la pescata casuale di una carta Imprevisto
@@ -29,7 +29,7 @@ public class ImprevistiImpl implements CasellaService<Imprevisti> {
 	/**
 	 * Costruttore della classe Inizializza l'oggetto Random per pescare le carte
 	 */
-	public ImprevistiImpl() {
+	public ImprevistoImpl() {
 		cartaPescata = RandomSource.WELL_1024_A.create();
 	}
 
@@ -40,7 +40,7 @@ public class ImprevistiImpl implements CasellaService<Imprevisti> {
 	 * @param gioco L'istanza di {@linkGiocoImpl}
 	 */
 	@Override
-	public void azioni(Imprevisti imp, Giocatore g, Gioco gioco) {
+	public void azioni(Imprevisto imp, Giocatore g, Gioco gioco) {
 
 		TabelloneSingleton tab = gioco.getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();

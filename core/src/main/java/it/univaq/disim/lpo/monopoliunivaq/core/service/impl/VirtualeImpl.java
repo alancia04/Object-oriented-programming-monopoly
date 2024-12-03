@@ -8,11 +8,11 @@ import java.util.stream.Collectors;
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaselleProprietaService;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
@@ -78,8 +78,8 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
 		UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-		CaselleProprietaService impl = null;
-		CaselleProprieta daVendere = null;
+		CasellaProprietaService impl = null;
+		CasellaProprieta daVendere = null;
 
 		while (!controlloSoldi(g, costo)) {
 
@@ -90,13 +90,13 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 			} else if (!getMyServizi(g).isEmpty()) {
 				daVendere = getMyServizi(g).get(random.nextInt(getMyServizi(g).size()));
 				g.getMyCaselle().remove(daVendere);
-				impl = new ServiziImpl();
+				impl = new ServizioImpl();
 
 				// Vendi stazioni
 			} else if (!getMyStazioni(g).isEmpty()) {
 				daVendere = getMyStazioni(g).get(random.nextInt(getMyStazioni(g).size()));
 				g.getMyCaselle().remove(daVendere);
-				impl = new StazioniImpl();
+				impl = new StazioneImpl();
 
 				// Vendi proprietà
 			} else {
@@ -236,7 +236,7 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	 * gli è stato proposto da un altro giocatore
 	 */
 	@Override
-	public <T extends CaselleProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario,
+	public <T extends CasellaProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario,
 			int sProposta, int sRichiesta, T pProposta, T pRichiesta, Gioco gioco) {
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");

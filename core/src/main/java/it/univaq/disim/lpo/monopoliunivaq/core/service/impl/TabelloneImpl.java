@@ -8,12 +8,12 @@ import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazioni;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprieta;
@@ -84,14 +84,14 @@ public class TabelloneImpl {
 		for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione
 			int cont = i;
 			tabellone.getListaStazioni()
-					.add(creaProprieta(() -> new Stazioni(ListaStazioni.values()[cont].name(),
+					.add(creaProprieta(() -> new Stazione(ListaStazioni.values()[cont].name(),
 							TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
 		}
 
 		for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
 			int cont = i;
 			tabellone.getListaServizi()
-					.add(creaProprieta(() -> new Servizi(ListaServizi.values()[cont].name(),
+					.add(creaProprieta(() -> new Servizio(ListaServizi.values()[cont].name(),
 							TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
 		}
 
@@ -139,7 +139,7 @@ public class TabelloneImpl {
 	 *            lambda-expression)
 	 * @return Proprietà creata
 	 */
-	public <T extends CaselleProprieta> T creaProprieta(CreaProprieta<T> cP) {
+	public <T extends CasellaProprieta> T creaProprieta(CreaProprieta<T> cP) {
 		return cP.crea();
 	}
 

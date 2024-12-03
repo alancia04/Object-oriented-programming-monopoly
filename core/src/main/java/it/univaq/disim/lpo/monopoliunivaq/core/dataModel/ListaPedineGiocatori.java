@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Lista delle pedine presenti nel gioco.
@@ -8,7 +8,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
  * </p>
  * 
  */
-public enum PedineGiocatori {
+public enum ListaPedineGiocatori {
 	/**
 	 * Dollaro Statunitense
 	 */
