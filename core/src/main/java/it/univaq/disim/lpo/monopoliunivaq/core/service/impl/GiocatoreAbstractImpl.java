@@ -5,11 +5,11 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
@@ -146,7 +146,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	 * @param g     Giocatore che si trova in bancarotta
 	 */
 	@Override
-	public <T extends Casella> void bancarotta(Giocatore g, Gioco gioco) {
+	public void bancarotta(Giocatore g, Gioco gioco) {
 		// Uso gli iterator per modificare elementi di una lista mentre itero su di essa
 		Iterator<CasellaProprieta> i = g.getMyCaselle().iterator();
 		while (i.hasNext()) {
@@ -178,48 +178,47 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	 * @param gimpl
 	 */
 	@Override
-	public <U extends CasellaProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, U pProposta, U pRichiesta, Gioco gioco) {
+	public void risoluzioneScambio(Scambio s) {
 
-		if (mod == ModScambi.VENDERE) {
+		if (s.getMod() == ModScambi.VENDERE) {
 			// mittente cede pProposta, incassa sRichiesta
 			// destinatario prende pProposta, paga sRichiesta
 			try {
-				paga(destinatario, sRichiesta, true, gioco);
+				paga(s.getDestinatario(), s.getsRichiesta(), true, s.getGioco());
 			} catch (SoldiInsufficientiException e) {
 				System.out.println("\nLo scambio è stato annullato!");
 				return;
 			}
 			// Verifica se il destinatario è ancora in partita dopo il pagamento
-			if (gioco.getGiocatori().contains(destinatario)) {
+			if (s.getGioco().getGiocatori().contains(s.getDestinatario())) {
 				// Incassa e trasferisci la proprietà
-				incassa(mittente, sRichiesta);
-				aggiungiProprieta(mittente, pProposta, false);
-				aggiungiProprieta(destinatario, pProposta, true);
+				incassa(s.getMittente(), s.getsRichiesta());
+				aggiungiProprieta(s.getMittente(), s.getpProposta(), false);
+				aggiungiProprieta(s.getDestinatario(), s.getpProposta(), true);
 			}
 
-		} else if (mod == ModScambi.COMPRARE) {
+		} else if (s.getMod() == ModScambi.COMPRARE) {
 			// mittente prende pRichiesta, paga sProposta
 			// destinatario cede pRichiesta, incassa sProposta
 			try {
-				paga(mittente, sProposta, true, gioco);
+				paga(s.getMittente(), s.getsProposta(), true, s.getGioco());
 			} catch (SoldiInsufficientiException e) {
 				System.out.println("\nLo scambio è stato annullato!");
 				return;
 			}
 			// Incassa e trasferisci la proprietà
-			incassa(destinatario, sProposta);
-			aggiungiProprieta(destinatario, pRichiesta, false);
-			aggiungiProprieta(mittente, pRichiesta, true);
+			incassa(s.getDestinatario(), s.getsProposta());
+			aggiungiProprieta(s.getDestinatario(), s.getpRichiesta(), false);
+			aggiungiProprieta(s.getMittente(), s.getpRichiesta(), true);
 
-		} else if (mod == ModScambi.SCAMBIARE) {
+		} else if (s.getMod() == ModScambi.SCAMBIARE) {
 			// mittente cede pProposta, prende pRichiesta
 			// destinatario prende pProposta, cede pRichiesta
-			aggiungiProprieta(mittente, pProposta, false);
-			aggiungiProprieta(destinatario, pProposta, true);
+			aggiungiProprieta(s.getMittente(), s.getpProposta(), false);
+			aggiungiProprieta(s.getDestinatario(), s.getpProposta(), true);
 
-			aggiungiProprieta(destinatario, pRichiesta, false);
-			aggiungiProprieta(mittente, pRichiesta, true);
+			aggiungiProprieta(s.getDestinatario(), s.getpRichiesta(), false);
+			aggiungiProprieta(s.getMittente(), s.getpRichiesta(), true);
 		}
 
 		TastieraSingleton.aggiornaLog("\n~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~");

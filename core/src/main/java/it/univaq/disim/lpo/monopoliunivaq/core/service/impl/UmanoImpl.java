@@ -9,6 +9,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
@@ -267,8 +268,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			System.out.println(String.format("Quanti soldi vuoi richiedere? (Il giocatore %s ha %d$)",
 					gScambio.getNome(), gScambio.getPortafoglio()));
 			sRichiesti = TastieraSingleton.prendiInput(1, Integer.MAX_VALUE);
-			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(mod, g, gScambio, 0, sRichiesti, pProposta,
-					null, gioco);
+			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(mod, g, gScambio, 0, sRichiesti, pProposta, null, gioco));
 
 		} else if (mod == ModScambi.COMPRARE) {
 			System.out.println("Quale proprietà vuoi comprare?");
@@ -286,8 +286,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			int sProposti;
 			System.out.println(String.format("Quanti soldi offri? (hai %d$)", g.getPortafoglio()));
 			sProposti = TastieraSingleton.prendiInput(1, g.getPortafoglio());
-			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(mod, g, gScambio, sProposti, 0, null,
-					pRichiesta, gioco);
+			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(mod, g, gScambio, sProposti, 0 , null, pRichiesta, gioco));
 
 		} else if (mod == ModScambi.SCAMBIARE) {
 			System.out.println(String.format("Quale proprietà vuoi da %s ?", gScambio.getNome()));
@@ -316,8 +315,8 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			}
 			CasellaProprieta pProposta = gListaTot.get(n);
 
-			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(mod, g, gScambio, 0, 0, pProposta, pRichiesta,
-					gioco);
+			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(mod, g, gScambio, 0, 0, pProposta, pRichiesta,
+					gioco));
 		}
 	}
 
@@ -326,65 +325,64 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	 * gli è stato proposto da un altro giocatore
 	 */
 	@Override
-	public <T extends CasellaProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario,
-			int sProposta, int sRichiesta, T pProposta, T pRichiesta, Gioco gioco) {
+	public void rispostaScambio(Scambio s) {
 		// mittente è il giocatore che lancia la proposta,
 		// destinatario è quello che la riceve e che ora deve rispondere
 
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
-		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
+		sb.append(String.format("\nMittente: %s \nDestinatario: %s", s.getMittente().getNome(), s.getDestinatario().getNome()));
 		sb.append(String.format("\nProposta: %s \nRichiesta: %s\n",
-				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
-				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
+				((s.getsProposta() == 0) ? s.getpProposta().getNome() : s.getsProposta() + "$"),
+				((s.getsRichiesta() == 0) ? s.getpRichiesta().getNome() : s.getsRichiesta() + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());
 
-		System.out.println(String.format("\n%s, cosa vuoi fare?", destinatario.getNome()));
+		System.out.println(String.format("\n%s, cosa vuoi fare?", s.getDestinatario().getNome()));
 		List<String> list = new ArrayList<>();
 		for (ModRisposte m : ModRisposte.values())
 			list.add(m.toString());
 		int n = TastieraSingleton.inputMultiplo(list);
 		ModRisposte modRisposta = ModRisposte.values()[n];
 		if (modRisposta == ModRisposte.RIFIUTO) {
-			TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", destinatario.getNome()));
+			TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", s.getDestinatario().getNome()));
 			return;
 		} else {
 
-			if (mod == ModScambi.VENDERE) { // Cioè destinatario deve comprare
+			if (s.getMod() == ModScambi.VENDERE) { // Cioè destinatario deve comprare
 
 				if (modRisposta == ModRisposte.ACCETTO) {
-					risoluzioneScambio(mod, mittente, destinatario, 0, sRichiesta, pProposta, null, gioco);
+					risoluzioneScambio(new Scambio(s.getMod(), s.getMittente(), s.getDestinatario(), 0, s.getsRichiesta(), s.getpProposta(), null, s.getGioco()));
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println("A quanto rilanci la sua proprietà?");
-					int rilancio = TastieraSingleton.prendiInput(0, destinatario.getPortafoglio());
-					GiocatoreServiceFactory.getGiocatoreService(mittente.getClass()).rispostaScambio(ModScambi.COMPRARE, destinatario,
-							mittente, rilancio, 0, null, pProposta, gioco);
+					int rilancio = TastieraSingleton.prendiInput(0, s.getDestinatario().getPortafoglio());
+					GiocatoreServiceFactory.getGiocatoreService(s.getMittente().getClass()).rispostaScambio(new Scambio(ModScambi.COMPRARE, s.getDestinatario(),
+							s.getMittente(), rilancio, 0, null, s.getpProposta(), s.getGioco()));
 				}
 
-			} else if (mod == ModScambi.COMPRARE) { // Cioè destinataio deve vendere
+			} else if (s.getMod() == ModScambi.COMPRARE) { // Cioè destinataio deve vendere
 
 				if (modRisposta == ModRisposte.ACCETTO) {
-					risoluzioneScambio(mod, mittente, destinatario, sProposta, 0, null, pRichiesta, gioco);
+					risoluzioneScambio(new Scambio(s.getMod(), s.getMittente(), s.getDestinatario(), s.getsProposta(), 0, null, s.getpRichiesta(), s.getGioco()));
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println("A quanto rilanci la tua proprietà?");
-					int rilancio = TastieraSingleton.prendiInput(0, mittente.getPortafoglio());
-					GiocatoreServiceFactory.getGiocatoreService(mittente.getClass()).rispostaScambio(ModScambi.VENDERE, destinatario,
-							mittente, 0, rilancio, pRichiesta, null, gioco);
+					int rilancio = TastieraSingleton.prendiInput(0, s.getMittente().getPortafoglio());
+					GiocatoreServiceFactory.getGiocatoreService(s.getMittente().getClass()).rispostaScambio(new Scambio(ModScambi.VENDERE, s.getDestinatario(),
+							s.getMittente(), 0, rilancio, s.getpRichiesta(), null, s.getGioco()));
 				}
 
-			} else if (mod == ModScambi.SCAMBIARE) {
+			} else if (s.getMod() == ModScambi.SCAMBIARE) {
 
 				if (modRisposta == ModRisposte.ACCETTO) {
-					risoluzioneScambio(mod, mittente, destinatario, 0, 0, pProposta, pRichiesta, gioco);
+					risoluzioneScambio(new Scambio(s.getMod(), s.getMittente(), s.getDestinatario(), 0, 0, s.getpProposta(), s.getpRichiesta(), s.getGioco()));
 				} else if (modRisposta == ModRisposte.RILANCIO) {
-					System.out.println(String.format("Quale proprietà vuoi da %s in cambio di %s", mittente.getNome(),
-							pRichiesta.getNome()));
-					List<CasellaProprieta> listaTot = mittente.getMyCaselle();
+					System.out.println(String.format("Quale proprietà vuoi da %s in cambio di %s", s.getMittente().getNome(),
+							s.getpRichiesta().getNome()));
+					List<CasellaProprieta> listaTot = s.getMittente().getMyCaselle();
 					n = TastieraSingleton.inputMultiplo(listaTot);
 					CasellaProprieta pRilancio = listaTot.get(n);
 
-					GiocatoreServiceFactory.getGiocatoreService(mittente.getClass()).rispostaScambio(mod, destinatario, mittente, 0, 0,
-							pRichiesta, pRilancio, gioco);
+					GiocatoreServiceFactory.getGiocatoreService(s.getMittente().getClass()).rispostaScambio(new Scambio(s.getMod(), s.getDestinatario(), s.getMittente(), 0, 0,
+							s.getpRichiesta(), pRilancio, s.getGioco()));
 				}
 
 			}

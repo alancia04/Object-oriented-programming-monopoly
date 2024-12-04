@@ -2,12 +2,11 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 import java.util.List;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Casella;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
@@ -46,7 +45,7 @@ public interface GiocatoreService {
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 * @throws NoProprietàException Se il giocatore non ha caselle Proprietà da scambiare
 	 */
-	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException; 
+	public <T extends CasellaProprieta>void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException; 
 	
 	/**
 	 * Gestisce la vendita di una casella Proprietà.
@@ -91,16 +90,14 @@ public interface GiocatoreService {
 	 * @param pRichiesta Proprietà richiesta dal destinatario
 	 * @param gimpl L'stanza di {@link GiocoImpl}
 	 */
-	public <E extends CasellaProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, E pProposta, E pRichiesta, Gioco gioco);
+	public void rispostaScambio(Scambio s);
 	
 	public boolean controlloSoldi(Giocatore g, int costo);
 	public List<Proprieta> getMyProprieta (Giocatore g);
 	public List<Servizio> getMyServizi (Giocatore g);
 	public List<Stazione> getMyStazioni (Giocatore g);
-	public <T extends Casella> void bancarotta(Giocatore g, Gioco gioco);
-	public <U extends CasellaProprieta> void risoluzioneScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta,
-			int sRichiesta, U pProposta, U pRichiesta, Gioco gioco);
+	public void bancarotta(Giocatore g, Gioco gioco);
+	public void risoluzioneScambio(Scambio s);
 	public void spostamento(Giocatore g, Gioco gioco);
 	public <T extends CasellaProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco);
 	public <T extends CasellaProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi);

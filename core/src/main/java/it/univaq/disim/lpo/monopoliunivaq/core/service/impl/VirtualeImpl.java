@@ -12,6 +12,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
@@ -206,8 +207,8 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 						.get(0);
 				
 				if (getMyServizi(g).size() == 1 && (pRichiesta.getPrezzoAcquisto() - getMyServizi(g).get(0).getPrezzoAcquisto()) < 50) {
-					GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
-							getMyServizi(g).get(0), pRichiesta, gioco);
+					GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+							getMyServizi(g).get(0), pRichiesta, gioco));
 				} else {
 					List<Proprieta> propScambiabili = getMyProprieta(g).stream()
 							.filter(proprietà -> (!(proprietà.getValEnum().getColor().equals(colore))
@@ -216,15 +217,15 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 					if (!(propScambiabili.isEmpty())) {
 						UniformRandomProvider random = RandomSource.WELL_1024_A.create();
 						Proprieta pProposta = propScambiabili.get(random.nextInt(propScambiabili.size()));
-						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
-								pProposta, pRichiesta, gioco);
+						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+								pProposta, pRichiesta, gioco));
 					} else if (getMyStazioni(g).size() == 1 && (pRichiesta.getPrezzoAcquisto() - getMyStazioni(g).get(0).getPrezzoAcquisto()) < 50){
-						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
-								getMyStazioni(g).get(0), pRichiesta, gioco);
+						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
+								getMyStazioni(g).get(0), pRichiesta, gioco));
 					} else if (controlloSoldi(g, pRichiesta.getPrezzoAcquisto() + 120)) {
 						int sProposta = pRichiesta.getPrezzoAcquisto() + 20;
-						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(ModScambi.COMPRARE, g, gScambio,
-								sProposta, 0, null, pRichiesta, gioco);
+						GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(ModScambi.COMPRARE, g, gScambio,
+								sProposta, 0, null, pRichiesta, gioco));
 					}
 				}
 			}
@@ -236,58 +237,57 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	 * gli è stato proposto da un altro giocatore
 	 */
 	@Override
-	public <T extends CasellaProprieta> void rispostaScambio(ModScambi mod, Giocatore mittente, Giocatore destinatario,
-			int sProposta, int sRichiesta, T pProposta, T pRichiesta, Gioco gioco) {
+	public void rispostaScambio(Scambio s) {
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
-		sb.append(String.format("\nMittente: %s \nDestinatario: %s", mittente.getNome(), destinatario.getNome()));
+		sb.append(String.format("\nMittente: %s \nDestinatario: %s", s.getMittente().getNome(), s.getDestinatario().getNome()));
 		sb.append(String.format("\nProposta: %s \nRichiesta: %s\n",
-				((sProposta == 0) ? pProposta.getNome() : sProposta + "$"),
-				((sRichiesta == 0) ? pRichiesta.getNome() : sRichiesta + "$")));
+				((s.getsProposta() == 0) ? s.getpProposta().getNome() : s.getsProposta() + "$"),
+				((s.getsRichiesta() == 0) ? s.getpRichiesta().getNome() : s.getsRichiesta() + "$")));
 		TastieraSingleton.aggiornaLog(sb.toString());
 
-		if (mod == ModScambi.VENDERE) { // Il virtuale compra una proprietà
+		if (s.getMod() == ModScambi.VENDERE) { // Il virtuale compra una proprietà
 			// Il virtuale accetta se massimo la proprietà la paga 70 in più del prezzo di
 			// acquisto
-			if ((pProposta.getPrezzoAcquisto() + 70) - sRichiesta >= 0) {
-				TastieraSingleton.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
-				risoluzioneScambio(ModScambi.COMPRARE, destinatario, mittente, sRichiesta, 0, null, pProposta, gioco);
+			if ((s.getpProposta().getPrezzoAcquisto() + 70) - s.getsRichiesta() >= 0) {
+				TastieraSingleton.aggiornaLog(String.format("\n%s ha accettato lo scambio", s.getDestinatario().getNome()));
+				risoluzioneScambio(new Scambio(ModScambi.COMPRARE, s.getDestinatario(), s.getMittente(), s.getsRichiesta(), 0, null, s.getpProposta(), s.getGioco()));
 				return;
 			}
 		}
 
-		if (mod == ModScambi.COMPRARE) { // Il virtuale vende una proprietà
+		if (s.getMod() == ModScambi.COMPRARE) { // Il virtuale vende una proprietà
 			ProprietaImpl pI = new ProprietaImpl();
 			// Verifica se lo scambio conviene
-			if ((sProposta - (pRichiesta.getPrezzoAcquisto() - 20)) >= 0) {
+			if ((s.getsProposta() - (s.getpRichiesta().getPrezzoAcquisto() - 20)) >= 0) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CasellaProprietaAbstractImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
-						|| !pI.controllaGruppo(destinatario, (Proprieta) pRichiesta)) {
+				if (!CasellaProprietaAbstractImpl.getTipoProprieta(s.getpRichiesta()).equals(ListaCaselleProprieta.PROPRIETA)
+						|| !pI.controllaGruppo(s.getDestinatario(), (Proprieta) s.getpRichiesta())) {
 					TastieraSingleton
-							.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
-					risoluzioneScambio(ModScambi.VENDERE, destinatario, mittente, 0, sProposta, pRichiesta, null,
-							gioco);
+							.aggiornaLog(String.format("\n%s ha accettato lo scambio", s.getDestinatario().getNome()));
+					risoluzioneScambio(new Scambio(ModScambi.VENDERE, s.getDestinatario(), s.getMittente(), 0, s.getsProposta(), s.getpRichiesta(), null,
+							s.getGioco()));
 					return;
 				}
 			}
 		}
 
-		if (mod == ModScambi.SCAMBIARE) { // Scambio di proprietà
+		if (s.getMod() == ModScambi.SCAMBIARE) { // Scambio di proprietà
 			ProprietaImpl pI = new ProprietaImpl();
 			// Verifica se lo scambio conviene
-			if (pRichiesta.getPrezzoAcquisto() - pProposta.getPrezzoAcquisto() < 80) {
+			if (s.getpRichiesta().getPrezzoAcquisto() - s.getpProposta().getPrezzoAcquisto() < 80) {
 				// Se è una proprietà e ha la terzina, non fa lo scambio; rovescio la condizione
 				// con DeMorgan
-				if (!CasellaProprietaAbstractImpl.getTipoProprieta(pRichiesta).equals(ListaCaselleProprieta.PROPRIETA)
-						|| !pI.controllaGruppo(destinatario, (Proprieta) pRichiesta)) {
+				if (!CasellaProprietaAbstractImpl.getTipoProprieta(s.getpRichiesta()).equals(ListaCaselleProprieta.PROPRIETA)
+						|| !pI.controllaGruppo(s.getDestinatario(), (Proprieta) s.getpRichiesta())) {
 					TastieraSingleton
-							.aggiornaLog(String.format("\n%s ha accettato lo scambio", destinatario.getNome()));
-					risoluzioneScambio(ModScambi.SCAMBIARE, mittente, destinatario, 0, 0, pProposta, pRichiesta, gioco);
+							.aggiornaLog(String.format("\n%s ha accettato lo scambio", s.getDestinatario().getNome()));
+					risoluzioneScambio(new Scambio(ModScambi.SCAMBIARE, s.getMittente(), s.getDestinatario(), 0, 0, s.getpProposta(), s.getpRichiesta(), s.getGioco()));
 					return;
 				}
 			}
 		}
-		TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", destinatario.getNome()));
+		TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", s.getDestinatario().getNome()));
 	}
 }
