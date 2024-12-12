@@ -77,23 +77,24 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 			break;
 		}
 		case VAIAPROPRIETàRANDOM: {
-			UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-			List<Proprieta> listaP = tab.getListaProprietà();
-			int index = random.nextInt(listaP.size());
-			
-			Proprieta goal = listaP.get(index);
-			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", goal.getNome()));
-		    // Ottengo la posizione sul tabellone della proprietà P12
+		    UniformRandomProvider random = RandomSource.WELL_1024_A.create();
+		    List<Proprieta> listaP = tab.getListaProprieta(); 
+		    int index = random.nextInt(listaP.size());
+		    
+		    Proprieta goal = listaP.get(index);
+		    TastieraSingleton.aggiornaLog(String.format("\nVai a %s", goal.getNome()));
+
+		    // Ottieni la posizione sul tabellone della proprietà selezionata
 		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
 		        if (entry.getValue().equals(goal)) {
-		        	g.setPosizione(entry.getKey());
+		            g.setPosizione(entry.getKey());
 		        }
 		    }
-            ti.attivaCasella(g, gioco); // Attiva la casella sulla quale il giocatore si trova ora
-            break;
+		    ti.attivaCasella(g, gioco); // Attiva la casella sulla quale il giocatore si trova ora
+		    break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
-			Proprieta ultimaProprietà = tab.getListaProprietà().get(tab.getListaProprietà().size()-1);
+			Proprieta ultimaProprietà = tab.getListaProprieta().get(tab.getListaProprieta().size()-1);
 			TastieraSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà.getNome()));
 			int j=tab.getCorrispondenza().size()-1;
 			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà.getNome())))

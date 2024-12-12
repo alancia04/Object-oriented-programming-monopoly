@@ -2,11 +2,11 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import java.util.stream.Collectors;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 
 /**
  * Rappresenta un giocatore nel gioco MonopoliUnivaq.
@@ -172,12 +172,8 @@ public abstract class Giocatore implements Serializable {
 		sb.append(String.format("\nNome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome()));
 		sb.append("\nProprietà:");
 		List<Proprieta> listaProprieta = new ArrayList<>();
-		List<String> listaStazioni = Arrays.stream(ListaStazioni.values())
-                .map(Enum::toString)
-                .collect(Collectors.toList());
-		List<String> listaServizi = Arrays.stream(ListaServizi.values())
-                .map(Enum::toString)
-                .collect(Collectors.toList());
+		List<String> listaStazioni = CaricatoreLista.caricaStazioni();
+		List<String> listaServizi = CaricatoreLista.caricaServizi();
 		Iterator<CasellaProprieta> it = myCaselle.iterator();
 		while (it.hasNext()) {
 			CasellaProprieta cP = it.next();

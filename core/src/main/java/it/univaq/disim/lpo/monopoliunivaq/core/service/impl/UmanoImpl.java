@@ -3,6 +3,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
@@ -12,9 +13,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModRisposte;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
@@ -172,7 +173,12 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					} else { // numCase == 0, stai vendendo la proprietà effettiva
 						ProprietaImpl p = new ProprietaImpl();
 						if (p.controllaGruppo(g, propScelta)) {
-							String terzina = ListaTerzine.getNomeTerzina(propScelta.getValEnum().getColor());
+							// Carica la mappa delle terzine
+					        Map<String, List<String>> mappaTerzine = CaricatoreLista.caricaTerzine();
+					        // Ottieni la lista delle righe per il colore specificato
+					        List<String> righeColore = mappaTerzine.get(propScelta.getColore());					        
+					        // Prendi la prima riga come nome della terzina
+				            String terzina = righeColore.get(0);
 							TastieraSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 									g.getNome(), terzina));

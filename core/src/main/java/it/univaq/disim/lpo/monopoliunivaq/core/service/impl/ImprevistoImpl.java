@@ -1,6 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import java.awt.Color;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,12 +9,12 @@ import org.apache.commons.rng.simple.RandomSource;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Imprevisto;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaImprevisti;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Via;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaImprevisti;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
@@ -108,7 +107,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			TastieraSingleton
 					.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
 			try {
-				List<Proprieta> propLibere = tab.getListaProprietà().stream().filter(Proprieta::getAcquistabile)
+				List<Proprieta> propLibere = tab.getListaProprieta().stream().filter(Proprieta::getAcquistabile)
 						.collect(Collectors.toList());
 				if (propLibere.size() == 0)
 					throw new NoProprietaException("\nNon ci sono proprietà libere, quindi incassi 100$");
@@ -124,12 +123,12 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 					for (int i = 0; i < gI.getMyProprieta(g).size() - 1; i++) {
 						// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
 						// ricerca una proprietà dello stesso colore
-						if (gI.getMyProprieta(g).get(i).getValEnum().getColor()
-								.equals(gI.getMyProprieta(g).get(i + 1).getValEnum().getColor())
+						if (gI.getMyProprieta(g).get(i).getColore()
+								.equals(gI.getMyProprieta(g).get(i + 1).getColore())
 								&& !pi.controllaGruppo(g, gI.getMyProprieta(g).get(i))) {
-							Color colore = gI.getMyProprieta(g).get(i).getValEnum().getColor();
+							String colore = gI.getMyProprieta(g).get(i).getColore();
 							List<Proprieta> proprietàCercata = propLibere.stream()
-									.filter(p -> p.getValEnum().getColor().equals(colore)).collect(Collectors.toList());
+									.filter(p -> p.getColore().equals(colore)).collect(Collectors.toList());
 							if (proprietàCercata.size() != 0
 									&& vi.controlloSoldi(g, proprietàCercata.get(0).getPrezzoAcquisto())) {
 								gI.conseguenzaAcquistoProprieta(g, proprietàCercata.get(0), gioco);

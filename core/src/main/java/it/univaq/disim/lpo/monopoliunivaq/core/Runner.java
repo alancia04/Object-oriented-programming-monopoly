@@ -23,10 +23,9 @@ public class Runner {
      * @param args Argomenti della riga di comando
      */
 	public static void main(String[] args) {
-		
+        
 		Gioco g = new Gioco();
 		GiocoImpl gimpl = new GiocoImpl();
 		gimpl.iniziaPartita(g);
-		
 	}
 }

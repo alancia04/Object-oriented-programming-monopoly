@@ -1,0 +1,10 @@
+Nel seguente elenco verranno considerate solo le righe piene e non contenenti il simbolo: *
+(l'ordine dei colori è fisso)*
+
+************************************ Colore.NERO_CHIARO ****************************************
+NintendoSwitch
+PlayStation5
+XboxSeriesX
+GameCube
+Wii
+GameBoyAdvance

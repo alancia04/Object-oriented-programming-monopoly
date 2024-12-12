@@ -1,5 +1,8 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
+import java.util.List;
+
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 
 /**
@@ -42,10 +45,17 @@ public class Stazione extends CasellaProprieta {
      */
 	@Override
 	public String getNome() {
-		ListaStazioni stazioni = ListaStazioni.valueOf(super.getNome());
-		String coloreAnsi = stazioni.getAnsiColor();
-		return coloreAnsi + stazioni + Colorato.RESET;
-	}
+		
+        List<String> stazioni = CaricatoreLista.caricaStazioni();
+        
+        // Trova il nome della stazione nella lista contenente già il colore ANSI
+        String nomeStazione = stazioni.stream()
+                                      .filter(nome -> nome.contains(super.getNome())) // Filtra per il nome della casella
+                                      .findFirst()
+                                      .orElse(super.getNome());
+
+        return nomeStazione + Colorato.RESET;
+    }
 	
 	/**
      * Restituisce una rappresentazione in formato stringa della stazione.

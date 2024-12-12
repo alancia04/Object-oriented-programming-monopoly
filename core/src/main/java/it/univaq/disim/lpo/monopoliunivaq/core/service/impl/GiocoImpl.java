@@ -24,9 +24,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Virtuale;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaNomiGiocatoriVirtuali;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaPedineGiocatori;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocoService;
 
@@ -121,11 +121,11 @@ public class GiocoImpl implements GiocoService {
 	    Set<String> nomiGiocatori = new HashSet<>(); // Set per tenere traccia dei nomi già usati
 	    UniformRandomProvider rng = RandomSource.MWC_256.create();
 
-	    // Lista dei nomi bot disponibili
-	    List<String> nomiBotDisponibili = new ArrayList<>();
-	    for (ListaNomiGiocatoriVirtuali nomeBot : ListaNomiGiocatoriVirtuali.values()) {
-	        nomiBotDisponibili.add(nomeBot.name());
-	    }
+	 // Carica i nomi dei bot da file
+	    List<String> nomiGiocatoriVirtuali = CaricatoreLista.caricaGiocatoriVirtuali(); 
+
+	    // Lista dei nomi bot disponibili (se vuoi fare una selezione casuale)
+	    List<String> nomiBotDisponibili = new ArrayList<>(nomiGiocatoriVirtuali);
 
 	    // Giocatori umani
 	    for (int i = 0; i < n - v; i++) {
@@ -308,7 +308,7 @@ public class GiocoImpl implements GiocoService {
 		
 		// Recupera i colori ANSI delle proprietà del giocatore vincitore
 		for (Proprieta proprietà : gI.getMyProprieta(vincitore)) {
-			String ansiColor = proprietà.getValEnum().getAnsiColor();
+			String ansiColor = proprietà.getColore();
 			if (!coloriUsati.contains(ansiColor)) {
 				messaggio.append(ansiColor).append(" < ").append(Colorato.RESET);
 				coloriUsati.add(ansiColor);

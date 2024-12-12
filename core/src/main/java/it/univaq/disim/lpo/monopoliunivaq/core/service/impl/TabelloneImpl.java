@@ -3,6 +3,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.rng.UniformRandomProvider;
 import org.apache.commons.rng.simple.RandomSource;
@@ -15,11 +16,9 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaServizi;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaStazioni;
 
 public class TabelloneImpl {
 
@@ -65,35 +64,56 @@ public class TabelloneImpl {
 	 */
 	public void creaTabellone(int n, Gioco gioco) {
 		TabelloneSingleton tabellone = gioco.getTabellone();
+		// Carica la mappa delle proprietà con colori
+		Map<String, List<String>> mappaProprieta = CaricatoreLista.caricaProprieta();
 
-		// Creazione liste
-		for (int i = 0; i < n * 3 * 2; i++) { // Per ogni giocatore aggiungo 2 terzine (cioè 6=3*2 proprietà)
-			int cont = i + 1;
-			int fattore = (cont - 1) / 3 + 1;
-			ListaProprieta listaProprietà = ListaProprieta.values()[cont - 1];
-			tabellone.getListaProprietà()
-					.add(creaProprieta(() -> new Proprieta(ListaProprieta.values()[cont - 1].name(),
-							TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore,
-							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, 
-							TabelloneSingleton.PREZZO_CASA_COST // Per far aumentare più lentamente il prezzo delle case
-									+ TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1),
-							TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, listaProprietà)));
-			// L'affitto base di una proprietà è il suo affitto iniziale
+		int cont = 0; // Contatore per le proprietà
+		int proprietaPerGiocatore = 6; // Numero di proprietà per giocatore
+
+		// Creazione delle proprietà, in base a n * 6 (6 proprietà per giocatore)
+		for (String colore : mappaProprieta.keySet()) {
+		    List<String> proprietaList = mappaProprieta.get(colore);
+
+		    // Aggiungi le proprietà per ogni giocatore
+		    for (String nomeProprieta : proprietaList) {
+		    	int fattore = (cont - 1) / 3 + 1; // Calcolo del fattore per determinare i prezzi
+
+		        // Aggiungi la proprietà al tabellone
+		        tabellone.getListaProprieta().add(creaProprieta(() -> new Proprieta(
+		                nomeProprieta, 
+		                TabelloneSingleton.PREZZO_ACQUISTO_COST * fattore, 
+		                TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore,
+		                TabelloneSingleton.PREZZO_CASA_COST // Per far aumentare più lentamente il prezzo delle case
+		                + TabelloneSingleton.PREZZO_ACQUISTO_COST * (fattore - 1), 
+		                TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, colore
+		                // L'affitto base di una proprietà è il suo affitto iniziale
+		        		)));
+		        cont++; // Incrementa il contatore per ogni proprietà
+		    }
+		    if (cont == proprietaPerGiocatore * n) {
+		        break;
+		    }
 		}
 
-		for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione
-			int cont = i;
-			tabellone.getListaStazioni()
-					.add(creaProprieta(() -> new Stazione(ListaStazioni.values()[cont].name(),
-							TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
-		}
+	    List<String> stazioni = CaricatoreLista.caricaStazioni();
+	    for (int i = 0; i < n; i++) { // Per ogni giocatore aggiungo 1 stazione
+	        if (i < stazioni.size()) {
+	            String nomeStazione = stazioni.get(i); // Ottieni il nome della stazione
+	            tabellone.getListaStazioni()
+	                    .add(creaProprieta(() -> new Stazione(nomeStazione,
+	                            TabelloneSingleton.PREZZO_STAZIONE_COST, TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST)));
+	        }
+	    }
 
-		for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
-			int cont = i;
-			tabellone.getListaServizi()
-					.add(creaProprieta(() -> new Servizio(ListaServizi.values()[cont].name(),
-							TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
-		}
+	    List<String> servizi = CaricatoreLista.caricaServizi();
+	    for (int i = 0; i < (n + 1) / 2; i++) { // Ogni 2 giocatori aggiungo 1 servizio
+	        if (i < servizi.size()) {
+	            String nomeServizio = servizi.get(i); // Ottieni il nome del servizio
+	            tabellone.getListaServizi()
+	                    .add(creaProprieta(() -> new Servizio(nomeServizio,
+	                            TabelloneSingleton.PREZZO_SERVIZI_COST, TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST)));
+	        }
+	    }
 
 		// Costruzione tabellone
 		int indice = 0;
@@ -110,7 +130,7 @@ public class TabelloneImpl {
 		for (int i = 0; i < n; i++) { // Per ogni giocatore ripeto il set di Caselle
 
 			for (int j = 0; j < 3; j++) {
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
+				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprieta().get(iProprietà++));
 			}
 
 			tabellone.getCorrispondenza().put(indice++, tabellone.getProbabilita());
@@ -118,7 +138,7 @@ public class TabelloneImpl {
 			tabellone.getCorrispondenza().put(indice++, tabellone.getListaStazioni().get(iStazioni++));
 
 			for (int j = 0; j < 3; j++) {
-				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprietà().get(iProprietà++));
+				tabellone.getCorrispondenza().put(indice++, tabellone.getListaProprieta().get(iProprietà++));
 			}
 
 			if (i % 2 == 0) {

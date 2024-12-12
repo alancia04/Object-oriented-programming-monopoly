@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import java.awt.Color;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.apache.commons.rng.UniformRandomProvider;
@@ -11,10 +11,10 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaTerzine;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
@@ -31,14 +31,14 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	public boolean controllaGruppo(Giocatore g, Proprieta proprietà) {
 
 		// Recupera il colore della proprietà di riferimento
-		Color coloreProprietà = proprietà.getValEnum().getColor();
-		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
-		
-		// Conta quante proprietà dello stesso colore possiede il Giocatore
-		long contatore = gi.getMyProprieta(g).stream().filter(p -> p.getValEnum().getColor().equals(coloreProprietà)).count();
+	    String coloreProprietà = proprietà.getColore();
+	    GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
+	    
+	    // Conta quante proprietà dello stesso colore possiede il Giocatore
+	    long contatore = gi.getMyProprieta(g).stream().filter(p -> p.getColore().equals(coloreProprietà)).count();
 
-		// Verifica se il giocatore possiede tutte le proprietà dello stesso colore
-		return contatore == 3;
+	    // Verifica se il giocatore possiede tutte le proprietà dello stesso colore
+	    return contatore == 3; 
 	}
 
 	/**
@@ -56,19 +56,26 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 		if (controllaGruppo(g, proprieta)) {
 			// Se il giocatore possiede la terzina aggiorna il prezzo di pagamento
 			for (Proprieta pr : gI.getMyProprieta(g))
-				if (pr.getValEnum().getColor().equals(proprieta.getValEnum().getColor()))
+				if (pr.getColore().equals(proprieta.getColore()))
 					pr.setPrezzoPagamento(pr.getAffittoBase() + 20);
-			String terzina = ListaTerzine.getNomeTerzina(proprieta.getValEnum().getColor());
-			TastieraSingleton.aggiornaLog(
-					String.format("\n%s ha completato la terzina di %s!", g.getNome(), terzina));
-			TastieraSingleton.aggiornaLog(String.format(
-					"\nLe proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d$",
-					proprieta.getPrezzoPagamento()));
+			
+			// Carica la mappa delle terzine
+	        Map<String, List<String>> mappaTerzine = CaricatoreLista.caricaTerzine();
+	        // Ottieni la lista delle righe per il colore specificato
+	        List<String> righeColore = mappaTerzine.get(proprieta.getColore());
+	        
+	        // Prendi la prima riga come nome della terzina
+            String terzina = righeColore.get(0);
+            TastieraSingleton.aggiornaLog(
+                String.format("\n%s ha completato la terzina di %s!", g.getNome(), terzina));
+            TastieraSingleton.aggiornaLog(String.format(
+                "\nLe proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d$",
+                proprieta.getPrezzoPagamento()));
 		} else {
 			// Se non possiede la terzina, resetta il numero di case ed il prezzo di
 			// pagamento
 			for (Proprieta pr : gI.getMyProprieta(g))
-				if (pr.getValEnum().getColor().equals(proprieta.getValEnum().getColor())) {
+				if (pr.getColore().equals(proprieta.getColore())) {
 					pr.setNumCase(0);
 					pr.setPrezzoPagamento(pr.getAffittoBase());
 				}

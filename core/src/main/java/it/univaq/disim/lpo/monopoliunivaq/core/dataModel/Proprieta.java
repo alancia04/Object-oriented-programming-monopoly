@@ -21,7 +21,7 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	private int numCase;
 	private int prezzoCase;
 	private int affittoBase;
-	private ListaProprieta valEnum;
+	private String colore; // Colore della proprietà, derivato dalla mappa
 	
 	/**
 	 * Costruisce una proprietà con i parametri specificati.
@@ -33,13 +33,13 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	 * @param lp Il gruppo di proprietà a cui appartiene questa proprietà
 	 * @param aB L'affitto base della proprietà senza case
 	 */
-	public Proprieta(String s, int pA, int pP, int pC, int aB, ListaProprieta ve) {
-		super(s, pA, pP);
-		numCase = 0;
-		prezzoCase = pC;
-		affittoBase = aB;
-		valEnum = ve;
-	}
+    public Proprieta(String s, int pA, int pP, int pC, int aB, String colore) {
+        super(s, pA, pP);
+        numCase = 0;
+        prezzoCase = pC;
+        affittoBase = aB;
+        this.colore = colore; // Assegna il colore della proprietà
+    }
 
 	
 	/**
@@ -47,12 +47,11 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	 * 
 	 * @return Il nome della proprietà colorato con il suo codice ANSI
 	 */
-	@Override
-	public String getNome() {
-		ListaProprieta proprietà = ListaProprieta.valueOf(super.getNome());
-		String coloreAnsi = proprietà.getAnsiColor();
-		return coloreAnsi + proprietà + Colorato.RESET;
-	}
+    @Override
+    public String getNome() {
+        // Usa il colore associato nella mappa
+        return colore + super.getNome() + Colorato.RESET;
+    }
 	
 	/**
 	 * Restituisce il numero di case costruite sulla data proprietà.
@@ -90,24 +89,15 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 		return affittoBase;
 	}
 	
-	public ListaProprieta getValEnum() {
-		return valEnum;
-	}
+    // Restituisce il colore associato alla proprietà
+    public String getColore() {
+        return colore;
+    }
 	
-	@Override
-	public int compareTo(Proprieta p) {
-		// L'ordinamento è alfabetico sui codici ansi, così le proprietà con gli stessi
-		// codici ansi verranno posizionate l'una di fianco all'altra
-		String ansi1 = getValEnum().getAnsiColor();
-		String ansi2 = p.getValEnum().getAnsiColor();
-		for(int i = 0; i < ansi1.length(); i++) {
-			if(ansi1.charAt(i) < ansi2.charAt(i))
-				return -1;
-			if(ansi1.charAt(i) > ansi2.charAt(i))
-				return 1;
-		}
-		return 0;
-	}
+    @Override
+    public int compareTo(Proprieta p) {
+        return this.getColore().compareTo(p.getColore());
+    }
 	
 	/**
 	 * Restituisce una rappresentazione in formato stringa della proprietà.

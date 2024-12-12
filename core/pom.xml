@@ -117,11 +117,7 @@
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>3.10.0</version>
 				<configuration>
-					<!--  <additionalparam></additionalparam> -->
 					<encoding>UTF-8</encoding>
-					<!--
-					<helpfile>PERCORSOFILE/template-documentazione-progetto.docx</helpfile> -->
-					<!--  <stylesheetfile></stylesheetfile> -->
 					<show>public</show>
 					<outputDirectory>${project.build.directory}/javadoc</outputDirectory>
 				</configuration>
@@ -140,5 +136,5 @@
 			</plugin>
 		</plugins>
 	</reporting>
-
+	
 </project>

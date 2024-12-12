@@ -1,6 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -11,12 +10,11 @@ import org.apache.commons.rng.simple.RandomSource;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Gioco;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProprieta;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
@@ -186,32 +184,34 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 		for (int i = 0; i < getMyProprieta(g).size() - 1; i++) {
 			// Se ha 2 proprietà dello stesso colore (su cui non ha già una terzina),
 			// ricerca una proprietà dello stesso colore
-			if (getMyProprieta(g).get(i).getValEnum().getColor().equals(getMyProprieta(g).get(i + 1).getValEnum().getColor())
+			if (getMyProprieta(g).get(i).getColore().equals(getMyProprieta(g).get(i + 1).getColore())
 					&& !pi.controllaGruppo(g, getMyProprieta(g).get(i))) 
 					propCoppia = getMyProprieta(g).get(i);
 		}
 		if(propCoppia == null)
 			return;
 			
-		Color colore = propCoppia.getValEnum().getColor();
+		String colore = propCoppia.getColore();
 		List<Giocatore> nuovaListaGiocatori = new ArrayList<>();
 		nuovaListaGiocatori.addAll(gioco.getGiocatori());
 		nuovaListaGiocatori.remove(g);
 		for (Giocatore gScambio : nuovaListaGiocatori) {
-			List<Color> coloriProp = 
-					getMyProprieta(gScambio).stream().map(Proprieta::getValEnum).map(ListaProprieta::getColor)
-					.collect(Collectors.toList());
-			if (coloriProp.contains(colore)) {
-				Proprieta pRichiesta = getMyProprieta(gScambio).stream()
-						.filter(proprietà -> proprietà.getValEnum().getColor().equals(colore)).collect(Collectors.toList())
-						.get(0);
-				
+			// Estrai il colore dalle proprietà del giocatore, senza usare getValEnum()
+		    List<String> coloriProp = getMyProprieta(gScambio).stream()
+		            .map(Proprieta::getColore)  // Usa getColore() direttamente
+		            .collect(Collectors.toList());
+
+		    if (coloriProp.contains(colore)) {
+		        Proprieta pRichiesta = getMyProprieta(gScambio).stream()
+		                .filter(proprietà -> proprietà.getColore().equals(colore)) // Usa getColore() per il confronto
+		                .collect(Collectors.toList())
+		                .get(0); // Prendi la prima proprietà che corrisponde al colore
 				if (getMyServizi(g).size() == 1 && (pRichiesta.getPrezzoAcquisto() - getMyServizi(g).get(0).getPrezzoAcquisto()) < 50) {
 					GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(ModScambi.SCAMBIARE, g, gScambio, 0, 0,
 							getMyServizi(g).get(0), pRichiesta, gioco));
 				} else {
 					List<Proprieta> propScambiabili = getMyProprieta(g).stream()
-							.filter(proprietà -> (!(proprietà.getValEnum().getColor().equals(colore))
+							.filter(proprietà -> (!(proprietà.getColore().equals(colore))
 									&& !(pi.controllaGruppo(g, proprietà))))
 							.collect(Collectors.toList());
 					if (!(propScambiabili.isEmpty())) {

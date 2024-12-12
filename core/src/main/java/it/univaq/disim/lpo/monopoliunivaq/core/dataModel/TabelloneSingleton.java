@@ -27,7 +27,7 @@ import java.util.List;
 public class TabelloneSingleton implements Serializable {
 
 	private static TabelloneSingleton istanza;
-	private List<Proprieta> listaProprietà;
+	private List<Proprieta> listaProprieta;
 	private List<Stazione> listaStazioni;
 	private List<Servizio> listaServizi;
 	private Via via;
@@ -58,7 +58,7 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 */
 	private TabelloneSingleton() {
-		listaProprietà = new ArrayList<>();
+		listaProprieta = new ArrayList<>();
 		listaStazioni = new ArrayList<>();
 		listaServizi = new ArrayList<>();
 		via = new Via(ListaCaselleAzioni.VIA.name());
@@ -90,8 +90,8 @@ public class TabelloneSingleton implements Serializable {
 	 * 
 	 * @return La lista delle proprietà
 	 */
-	public List<Proprieta> getListaProprietà() {
-		return listaProprietà;
+	public List<Proprieta> getListaProprieta() {
+		return listaProprieta;
 	}
 
 	/**
@@ -109,7 +109,7 @@ public class TabelloneSingleton implements Serializable {
 	 * @return La lista dei servizi
 	 */
 	public List<Servizio> getListaServizi() {
-		return listaServizi;
+		return  listaServizi;
 	}
 
 	/**

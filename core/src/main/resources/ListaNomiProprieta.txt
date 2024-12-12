@@ -1,0 +1,62 @@
+Nel seguente elenco verranno considerate solo le righe piene e non contenenti il simbolo: *
+(l'ordine dei colori è fisso)*
+
+******************************* Colore.MAGENTA_CHIARO *******************************
+Forlì
+Monteriggioni
+Firenze
+
+*********************************** Colore.CIANO ***********************************
+PianadiHyrule
+LagoHylia
+Termina
+
+*********************************** Colore.VERDE ***********************************
+Hijacked
+Meltdown
+Promenade
+
+******************************** Colore.CIANO_CHIARO ********************************
+LandeLetali
+PiccoPolare
+Pinnacoli
+
+*********************************** Colore.ROSSO ***********************************
+LosSantos
+CaioPerico
+NorthYankton
+
+********************************** Colore.GIALLO **********************************
+ForteMacleod
+Canmore
+Okotoks
+
+********************************** Colore.MAGENTA **********************************
+Attica
+Mykonos
+Cefalonia
+
+********************************** Colore.BLU_CHIARO **********************************
+Midgard
+LagoDeiNove
+Alfheim
+
+******************************** Colore.BIANCO_CHIARO ********************************
+HowlingCliffs
+Deepnest
+CityOfTears
+
+******************************** Colore.VERDE_CHIARO ********************************
+RooftopRun
+CrisisCity
+AquariumPark
+
+******************************** Colore.ROSSO_CHIARO ********************************
+NewAustin
+RioBravo
+Ambarino
+
+******************************* Colore.GIALLO_CHIARO *******************************
+CittàInfame
+AnorLondo
+LostIzalith
