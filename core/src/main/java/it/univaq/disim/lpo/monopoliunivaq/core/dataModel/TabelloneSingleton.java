@@ -47,7 +47,7 @@ public class TabelloneSingleton implements Serializable {
 	public static final int PREZZO_SERVIZI_COST = 150;
 	public static final int PREZZO_PAGAMENTO_SERVIZI_COST = 20;
 	
-	public static final int IMPORTO_TASSA = 20;
+	public static final int IMPORTO_TASSA = 150;
 
 	/**
 	 * Costruttore privato per garantire il pattern Singleton.

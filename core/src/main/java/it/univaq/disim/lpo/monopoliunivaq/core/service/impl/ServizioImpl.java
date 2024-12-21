@@ -29,10 +29,11 @@ public class ServizioImpl extends CasellaProprietaAbstractImpl<Servizio> impleme
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
 		// Aggiorna il log
 		if (numeroServiziPosseduti >= 2)
-			TastieraSingleton.aggiornaLog(String.format(
+			TerminaleSingleton.aggiornaLog(String.format(
 					"\nCon una combo di %d unità, ora gli abbonamenti di %s ricevono un bonus di %d$. "
 							+ "Il loro affitto ora vale %d$ x lancio dado",
 					gi.getMyServizi(g).size(), g.getNome(), bonus, gi.getMyServizi(g).get(0).getPrezzoPagamento()));
+		TerminaleSingleton.shortSleep();
 
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (servizio.getAcquistabile()) {

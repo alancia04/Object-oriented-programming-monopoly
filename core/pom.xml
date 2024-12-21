@@ -51,7 +51,13 @@
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-rng-simple</artifactId>
-			</dependency>
+		</dependency>
+		<!-- Libreria Jansi -->
+		<dependency>
+   			<groupId>org.fusesource.jansi</groupId>
+    		<artifactId>jansi</artifactId>
+    		<version>2.4.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>

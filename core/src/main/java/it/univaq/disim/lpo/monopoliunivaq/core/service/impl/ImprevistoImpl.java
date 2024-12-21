@@ -43,7 +43,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 
 		TabelloneSingleton tab = gioco.getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
-		TastieraSingleton
+		TerminaleSingleton
 				.aggiornaLog(String.format("\n%s è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
 
 		// Pesca una carta imprevisto casuale
@@ -54,14 +54,16 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 		switch (imprevisto) {
 
 		case VAIINPRIGIONE: {
-			TastieraSingleton.aggiornaLog("\nAvanza fino alla Prigione più vicina. ");
+			TerminaleSingleton.aggiornaLog("\nAvanza fino alla Prigione più vicina. ");
+			TerminaleSingleton.longSleep();
 			while (!(tab.getCorrispondenza().get(g.getPosizione()).getNome().equals(tab.getPrigioni().getNome())))
 				g.setPosizione((g.getPosizione() + 1) % tab.getCorrispondenza().size());
 			ti.attivaCasella(g, gioco);
 			break;
 		}
 		case AVANTI3: {
-			TastieraSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
+			TerminaleSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
+			TerminaleSingleton.longSleep();
 			// Verifica se ha superato il Via
 			Via via = tab.getVia();
 			via.setPosizionePartenza(g.getPosizione());
@@ -74,7 +76,8 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			break;
 		}
 		case DIETRO3: {
-			TastieraSingleton.aggiornaLog("\nVai indietro di 3 caselle. ");
+			TerminaleSingleton.aggiornaLog("\nVai indietro di 3 caselle. ");
+			TerminaleSingleton.longSleep();
 			g.setPosizione((g.getPosizione() - 3));
 			// Se n<0, n%x sarà sempre n, quindi non serve mettere % sopra
 			if (g.getPosizione() < 0)
@@ -83,8 +86,8 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			break;
 		}
 		case VAIALVIA: {
-			TastieraSingleton.aggiornaLog("\nVai al via. ");
-			
+			TerminaleSingleton.aggiornaLog("\nVai al via. ");
+			TerminaleSingleton.longSleep();
 			tab.getVia().setPosizionePartenza(g.getPosizione());
 			g.setPosizione(0);
 			tab.getVia().setPosizioneArrivo(0);
@@ -93,7 +96,8 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			break;
 		}
 		case PAGAPEROGNICASA: {
-			TastieraSingleton.aggiornaLog("\nPaga 40$ per ogni casa in tuo possesso. ");
+			TerminaleSingleton.aggiornaLog("\nPaga 40$ per ogni casa in tuo possesso. ");
+			TerminaleSingleton.longSleep();
 			n = 0;
 			for (Proprieta p : gI.getMyProprieta(g))
 				n += p.getNumCase();
@@ -104,8 +108,9 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			break;
 		}
 		case COMPRAPROPRIETàLIBERA: { // Non si può rifiutare di comprare
-			TastieraSingleton
+			TerminaleSingleton
 					.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
+			TerminaleSingleton.longSleep();
 			try {
 				List<Proprieta> propLibere = tab.getListaProprieta().stream().filter(Proprieta::getAcquistabile)
 						.collect(Collectors.toList());
@@ -114,7 +119,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 
 				// Gestione per giocatore umano
 				if (!g.getIsVirtuale()) {
-					n = TastieraSingleton.inputMultiplo(propLibere);
+					n = TerminaleSingleton.inputMultiplo(propLibere);
 					gI.conseguenzaAcquistoProprieta(g, propLibere.get(n), gioco);
 				} else {
 					// Gestione per giocatore virtuale
@@ -142,7 +147,8 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 					gI.conseguenzaAcquistoProprieta(g, propLibere.get(0), gioco);
 				}
 			} catch (NoProprietaException e) {
-				TastieraSingleton.aggiornaLog(e.getMessage());
+				TerminaleSingleton.aggiornaLog(e.getMessage());
+				TerminaleSingleton.shortSleep();
 				gI.incassa(g, 100);
 			}
 			break;

@@ -21,6 +21,7 @@ public class TassaImpl implements CasellaService<Tassa> {
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		
 		System.out.println(String.format("\nIl giocatore %s è finito sulla tassa" , g.getNome()));
+		TerminaleSingleton.longSleep();
 		// Detrarre l'importo della tassa dal denaro del giocatore
 		try {
 			gi.paga(g, TabelloneSingleton.IMPORTO_TASSA, false, gioco);

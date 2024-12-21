@@ -29,9 +29,10 @@ public class StazioneImpl extends CasellaProprietaAbstractImpl<Stazione> impleme
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_STAZIONI_COST + bonus);
 		// Aggiorna il log
 		if (numeroStazioniPossedute >= 2)
-			TastieraSingleton.aggiornaLog(String.format(
+			TerminaleSingleton.aggiornaLog(String.format(
 					"\nCon una combo di %d unità, ora le consoles di %s ricevono un bonus di %d$. Il loro affitto ora vale %d$",
 					gi.getMyStazioni(g).size(), g.getNome(), bonus, gi.getMyStazioni(g).get(0).getPrezzoPagamento()));
+		TerminaleSingleton.shortSleep();
 
 		// Se la stazione passata è stata venduta, il prezzo torna quello originale
 		if (stazione.getAcquistabile()) {

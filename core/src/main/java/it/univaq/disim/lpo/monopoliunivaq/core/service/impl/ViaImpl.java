@@ -16,6 +16,7 @@ public class ViaImpl implements CasellaService<Via>{
 	public void azioni(Via via, Giocatore g, Gioco gioco) {
 		if (via.getPosizioneArrivo() < via.getPosizionePartenza()) {
 			System.out.println(String.format("\n%s ha superato il Via!", g.getNome()));
+			TerminaleSingleton.shortSleep();
 			GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 			gi.incassa(g, 200);
 		}

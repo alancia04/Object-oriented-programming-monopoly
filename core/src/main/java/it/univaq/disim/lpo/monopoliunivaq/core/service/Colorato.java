@@ -1,8 +1,6 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
-import java.awt.Color;
-
-public interface Colorato {
+public abstract class Colorato {
 	//Modificati i colori in base alle esigenze del terminale 
 	public static final String ROSSO = "\u001B[31m";
 	public static final String ROSSO_CHIARO = "\u001B[91m";
@@ -20,9 +18,4 @@ public interface Colorato {
 	public static final String BIANCO_CHIARO = "\u001B[97m";
 	public static final String BIANCO = "\u001B[1;37m";
 	public static final String RESET = "\u001B[0m";
-	
-	public Color getColor();
-	
-	public String getAnsiColor();
-
 }

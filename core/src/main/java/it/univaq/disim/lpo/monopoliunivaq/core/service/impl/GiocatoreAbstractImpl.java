@@ -79,8 +79,9 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 				// Il giocatore tenta di uscire lanciando i dadi
 				int primoLancio = ti.lancioDadi();
 				int secondoLancio = ti.lancioDadi();
-		        TastieraSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d. ", primoLancio, secondoLancio));
-		        
+				TerminaleSingleton.aggiornaLog(String.format("\nLancio dei dadi: %d e %d. ", primoLancio, secondoLancio));
+				TerminaleSingleton.longSleep();
+				
 				// Verifica se i due lanci dei dadi sono uguali
 				if (ti.controllaDadi(primoLancio, secondoLancio)) {
 					return true; // Il giocatore esce dalla prigione
@@ -158,8 +159,9 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 			pi.aggiornaPrezzo(g, p);
 		}
 
-		TastieraSingleton.aggiornaLog(String.format("\n" + Colorato.ROSSO + 
+		TerminaleSingleton.aggiornaLog(String.format("\n" + Colorato.ROSSO + 
 				"Il giocatore %s è stato eliminato! " + Colorato.RESET, g.getNome()));
+		TerminaleSingleton.longSleep();
 
 		// Rimuove il giocatore dalla lista
 		gioco.getGiocatori().remove(g);
@@ -187,6 +189,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 				paga(s.getDestinatario(), s.getsRichiesta(), true, s.getGioco());
 			} catch (SoldiInsufficientiException e) {
 				System.out.println("\nLo scambio è stato annullato!");
+				TerminaleSingleton.longSleep();
 				return;
 			}
 			// Verifica se il destinatario è ancora in partita dopo il pagamento
@@ -204,6 +207,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 				paga(s.getMittente(), s.getsProposta(), true, s.getGioco());
 			} catch (SoldiInsufficientiException e) {
 				System.out.println("\nLo scambio è stato annullato!");
+				TerminaleSingleton.longSleep();
 				return;
 			}
 			// Incassa e trasferisci la proprietà
@@ -221,7 +225,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 			aggiungiProprieta(s.getMittente(), s.getpRichiesta(), true);
 		}
 
-		TastieraSingleton.aggiornaLog("\n~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~");
+		TerminaleSingleton.aggiornaLog("\n~ ~ ~ ~ ~ Lo scambio si è concluso! ~ ~ ~ ~ ~");
+		TerminaleSingleton.longSleep();
 	}
 
 	/**
@@ -246,7 +251,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 		// Lancia i dadi
 		int dado1 = tip.lancioDadi();
 		int dado2 = tip.lancioDadi();
-		TastieraSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
+		TerminaleSingleton.aggiornaLog(String.format("\n%s ha fatto %d e %d", g.getNome(), dado1, dado2));
+		TerminaleSingleton.shortSleep();
 
 		// Aggiorna la posizione del giocatore
 		g.setPosizione((g.getPosizione() + dado1 + dado2) % gioco.getTabellone().getCorrispondenza().size());
@@ -273,6 +279,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 			// non è in bancarotta
 			if (tip.controllaDadi(dado1, dado2) && gioco.getGiocatori().contains(g)) {
 				System.out.println(String.format("\n\n%s lancia nuovamente i dadi", g.getNome()));
+				TerminaleSingleton.longSleep();
 				spostamento(g, gioco); // Rilancia i dadi
 			} else {
 				// Chiamata a mosseTurno solo se non ha già eseguito le mosse
@@ -298,7 +305,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 		try {
 			paga(g, proprietà.getPrezzoAcquisto(), true, gioco);
 		} catch (SoldiInsufficientiException e) {
-			TastieraSingleton.aggiornaLog(e.getMessage());
+			TerminaleSingleton.aggiornaLog(e.getMessage());
+			TerminaleSingleton.longSleep();
 			return;
 		}
 		
@@ -320,10 +328,11 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 			} else {
 				ProprietaImpl pi = new ProprietaImpl();
 				if (pi.controllaGruppo(g, (Proprieta) proprietà))
-					TastieraSingleton.aggiornaLog(String.format(
+					TerminaleSingleton.aggiornaLog(String.format(
 							"\n%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 							g.getNome(), proprietà.getNome()));
+				TerminaleSingleton.shortSleep();
 				g.getMyCaselle().remove((Proprieta) proprietà);
 			}			
 			impl = new ProprietaImpl();
@@ -344,9 +353,10 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 			}
 			impl = new ServizioImpl();
 		}
-		TastieraSingleton
+		TerminaleSingleton
 				.aggiornaLog((aggiungi) ? String.format("\n%s ora possiede %s", g.getNome(), proprietà.getNome())
 						: String.format("\n%s non possiede più %s", g.getNome(), proprietà.getNome()));
+		TerminaleSingleton.longSleep();
 		impl.aggiornaPrezzo(g, proprietà);
 	}
 
@@ -365,18 +375,21 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException {
 		if (controlloSoldi(g, costo)) {
 			g.setPortafoglio(g.getPortafoglio() - costo);
-			TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d$ e ora ha %d$\n", g.getNome(),
+			TerminaleSingleton.aggiornaLog(String.format("\nIl giocatore %s ha pagato %d$ e ora ha %d$\n", g.getNome(),
 					costo, g.getPortafoglio()));
+			TerminaleSingleton.shortSleep();
 		} else {
 			if (disdire && !g.getIsVirtuale()) {
-				System.out.println("\n\nNon hai abbastanza soldi per pagare." + "\n0: Pago vendendo le mie proprietà"
-						+ "\n1: Rinuncio");
-				int n = TastieraSingleton.prendiInput(0, 1);
+				List<String> list = new ArrayList<>();
+				System.out.println("\n\nNon hai abbastanza soldi per pagare.");
+				list.add("Pago vendendo le mie proprietà");
+				list.add("Rinuncio");
+				int n = TerminaleSingleton.inputMultiplo(list);
 				if (n == 1) {
 					throw new SoldiInsufficientiException(String.format("%s ha rinunciato a pagare", g.getNome()));
 				} // else if(n == 0) vai avanti
 			}
-			TastieraSingleton.aggiornaLog(String.format(
+			TerminaleSingleton.aggiornaLog(String.format(
 					"\nIl giocatore %s non ha abbastanza soldi e deve ipotecare delle proprietà finché non riuscirà a pagare",
 					g.getNome()));
 			System.out.println(
@@ -400,7 +413,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	@Override
 	public void incassa(Giocatore g, int guadagno) {
 		g.setPortafoglio(g.getPortafoglio() + guadagno);
-		TastieraSingleton.aggiornaLog(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(),
+		TerminaleSingleton.aggiornaLog(String.format("\nIl giocatore %s ha incassato %d$ e ora ha %d$", g.getNome(),
 				guadagno, g.getPortafoglio()));
+		TerminaleSingleton.shortSleep();
 	}
 }

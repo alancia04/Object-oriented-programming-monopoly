@@ -26,6 +26,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Umano;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.FileErratoException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaPedineGiocatori;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocoService;
@@ -34,11 +35,11 @@ public class GiocoImpl implements GiocoService {
 	/**
 	 * Istanza di TastieraSingleton per operazioni di input ecc.
 	 */
-	private TastieraSingleton tastiera;
+	private TerminaleSingleton tastiera;
 	private boolean partitaCaricata;
 
 	public GiocoImpl() {
-		tastiera = TastieraSingleton.getIstanza();
+		tastiera = TerminaleSingleton.getIstanza();
 		partitaCaricata = false;
 	}
 
@@ -52,49 +53,68 @@ public class GiocoImpl implements GiocoService {
 	 */
 	public void iniziaPartita(Gioco gioco) {
 
-		System.out.println("Benvenuto a MonopoliUnivaq!");
+		TerminaleSingleton.aCapo();
+		System.out.println(Colorato.BIANCO + " - Benvenuto a MonopoliUnivaq! - " + Colorato.RESET);
 
 		System.out.print("Cosa vuoi fare?");
 		List<String> list = new ArrayList<>();
 		list.add("Inizia nuova partita");
 		list.add("Carica partita");
 		list.add("Abbandona");
-		int m = TastieraSingleton.inputMultiplo(list);
+		int m = TerminaleSingleton.inputMultiplo(list);
 
 		if (m == 0) {
 
-			TastieraSingleton.svuotaLog();
+			TerminaleSingleton.svuotaLog();
 
 			System.out.println("In quanti giocate? (2-6)");
-			int n = TastieraSingleton.prendiInput(2, 6);
+			int n = TerminaleSingleton.prendiInput(2, 6);
 
 			System.out.println("Quanti giocatori virtuali?");
-			int v = TastieraSingleton.prendiInput(0, n);
+			int v = TerminaleSingleton.prendiInput(0, n);
+			
+			try {
+				CaricatoreLista.testFile(n, v);
+			} catch (FileErratoException e) {
+				System.out.println(e.getMessage());
+				return;
+			}
 
 			creaGiocatori(n, v, gioco);
-			TastieraSingleton.aggiornaLog("\nLa partita è iniziata!\n");
+			TerminaleSingleton.longSleep();
+			TerminaleSingleton.aggiornaLog("\nLa partita è iniziata!\n");
+			TerminaleSingleton.longSleep();
 
 			TabelloneImpl ti = new TabelloneImpl();
 			ti.creaTabellone(n, gioco);
-			TastieraSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 
 			gioco.setGiocatori(ordinaGiocatori(gioco.getGiocatori()));
-			TastieraSingleton.aggiornaLog("\nOrdine dei giocatori: ");
-			for (Giocatore elem : gioco.getGiocatori())
-				TastieraSingleton.aggiornaLog("\n" + elem.getNome());
+			TerminaleSingleton.longSleep();
+			TerminaleSingleton.aggiornaLog("\nOrdine dei giocatori: ");
+			TerminaleSingleton.longSleep();
+			for (Giocatore elem : gioco.getGiocatori()) {
+				TerminaleSingleton.aggiornaLog("\n" + elem.getNome());
+				TerminaleSingleton.shortSleep();
+			}
+			TerminaleSingleton.longSleep();
 		} else if (m == 1) {
 			gioco = caricaPartita();
 			TabelloneSingleton.getIstanza().setIstanza(gioco.getTabellone());
 			partitaCaricata = true;
 
 			System.out.println("Partita caricata!");
+			TerminaleSingleton.longSleep();
 			System.out.println(gioco);
 		} else { // if(m==2)
 			System.out.println("Alla prossima!");
-			TastieraSingleton.svuotaLog();
+			TerminaleSingleton.svuotaLog();
 			return;
 		}
-
+		
+		System.out.println("\n\nPremi INVIO per iniziare");
+		tastiera.enter();
 		partita(gioco);
 
 	}
@@ -145,7 +165,7 @@ public class GiocoImpl implements GiocoService {
 	        } while (!nomeValido);
 
 	        System.out.print("Scegli una pedina: ");
-	        ListaPedineGiocatori p = listaPedine.get(TastieraSingleton.inputMultiplo(listaPedine));
+	        ListaPedineGiocatori p = listaPedine.get(TerminaleSingleton.inputMultiplo(listaPedine));
 	        listaPedine.remove(p);
 
 	        // Aggiungi il giocatore umano al gioco
@@ -155,6 +175,7 @@ public class GiocoImpl implements GiocoService {
 	        // Rimuovi il nome riservato dalla lista dei bot, se presente
 	        nomiBotDisponibili.remove(nome);
 	        System.out.println(String.format("Il giocatore %s ha scelto la pedina: %s", nome, p)); 
+	        TerminaleSingleton.longSleep();
 	    }
 
 	    // Assegna ai bot delle pedine random tra quelle rimaste
@@ -169,6 +190,7 @@ public class GiocoImpl implements GiocoService {
 	        gioco.getGiocatori().add(new Virtuale(nomeBot, true, pedinaBot));
 	        listaPedine.remove(pedinaBot);
 	        System.out.println(String.format("Il bot %s ha scelto la pedina: %s", nomeBot, pedinaBot));
+	        TerminaleSingleton.shortSleep();
 	        // Aggiungi il nome del bot ai nomi già usati
 	        nomiGiocatori.add(nomeBot); 
 	        nomiBotDisponibili.remove(nomeBot); // Rimuovi il nome dalla lista dei bot disponibili
@@ -189,6 +211,7 @@ public class GiocoImpl implements GiocoService {
 
 		TabelloneImpl ti = new TabelloneImpl();
 		System.out.println("\nLanciate i dadi per stabilire l'ordine. ");
+		TerminaleSingleton.longSleep();
 		// Creazione della mappa per registrare i lanci e i giocatori
 		Map<Integer, List<Giocatore>> mappaLanci = new HashMap<>();
 
@@ -197,11 +220,13 @@ public class GiocoImpl implements GiocoService {
 			int lancio1 = ti.lancioDadi();
 			int lancio2 = ti.lancioDadi();
 			int lancioS = lancio1 + lancio2;
+			TerminaleSingleton.shortSleep();
 			System.out.println(String.format("Lancio di %s: %d, %d = %d", elem.getNome(), lancio1, lancio2, lancioS));
 
 			// inserisce in mappaLanci la value di lancioS
 			mappaLanci.computeIfAbsent(lancioS, k -> new ArrayList<>()).add(elem);
 		});
+		TerminaleSingleton.longSleep();
 
 		// Ordinamento dei lanci in ordine decrescente
 		List<Integer> lanciOrdinati = mappaLanci.keySet().stream().sorted(Comparator.reverseOrder())
@@ -214,6 +239,7 @@ public class GiocoImpl implements GiocoService {
 			List<Giocatore> giocatoriConLancio = mappaLanci.get(lancio);
 			if (giocatoriConLancio.size() > 1) {
 				System.out.println("\nC'è stato un pareggio!");
+				TerminaleSingleton.longSleep();
 				classifica.addAll(ordinaGiocatori(giocatoriConLancio));
 			} else {
 				classifica.add(giocatoriConLancio.get(0));
@@ -235,17 +261,20 @@ public class GiocoImpl implements GiocoService {
 
 		int indice = 0;
 		while (continuaGioco(gioco)) {
+			TerminaleSingleton.aCapo();
 			if (partitaCaricata) { // Se hai appena caricato una partita, rinizi da mosseTurno
 				partitaCaricata = false; // del giocatore che stava giocando
 				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
 				System.out.println(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
+				TerminaleSingleton.longSleep();
 				GiocatoreServiceFactory.getGiocatoreService(gioco.getGTurno().getClass()).mosseTurno(gioco.getGTurno(), gioco);
 			} else {
 				gioco.setGTurno((gioco.getGTurno() == null) ? gioco.getGiocatori().get(0) : passaggioTurno(indice, gioco));
 				indice = gioco.getGiocatori().indexOf(gioco.getGTurno());
 				String spazi = (gioco.getGTurno().getPedina().toString() + " ").repeat(5);
-				TastieraSingleton
+				TerminaleSingleton
 						.aggiornaLog(String.format("\n\n %sTurno di %s %s", spazi, gioco.getGTurno().getNome(), spazi));
+				TerminaleSingleton.longSleep();
 				GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(gioco.getGTurno().getClass());
 				gi.spostamento(gioco.getGTurno(), gioco);
 			}
@@ -339,11 +368,11 @@ public class GiocoImpl implements GiocoService {
 			messaggio.append(coloriUsati.get(i)).append(" > ").append(Colorato.RESET);
 		}
 
-		TastieraSingleton.aggiornaLog(messaggio.toString());
-		TastieraSingleton.svuotaLog();
+		TerminaleSingleton.aggiornaLog(messaggio.toString());
+		TerminaleSingleton.svuotaLog();
 		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì \n1: No");
 
-		int scelta = TastieraSingleton.prendiInput(0, 1);
+		int scelta = TerminaleSingleton.prendiInput(0, 1);
 		if (scelta == 0) {
 			// Ripristina il tabellone per creare una nuova partita
 			gioco.getTabellone().setIstanza(null);
@@ -362,29 +391,30 @@ public class GiocoImpl implements GiocoService {
 	 * velocemente con le loro mosse, rendendo la partita impossibile da seguire
 	 */
 	public void cooldown(Gioco gioco) {
-		/*
 		List<String> list = new ArrayList<>();
 		list.add("Visualizzare lo stato di un giocatore");
 		list.add("Visualizzare lo stato della partita");
 		list.add("Salvare la partita");
 		list.add("Leggere il log della partita");
 		list.add("Avanti");
-		int scelta = TastieraSingleton.inputMultiplo(list);
+		int scelta = TerminaleSingleton.inputMultiplo(list);
 
 		switch (scelta) {
 		case 0: { // Visualizza giocatore
 			System.out.println("Quale giocatore vuoi visualizzare?");
 			list.clear();
 			list = gioco.getGiocatori().stream().map(Giocatore::getNome).collect(Collectors.toList());
-			int n = TastieraSingleton.inputMultiplo(list);
+			int n = TerminaleSingleton.inputMultiplo(list);
 			Giocatore view = gioco.getGiocatori().get(n);
-
+			
+			TerminaleSingleton.aCapo();
 			System.out.println("\n" + (" -").repeat(20));
 			System.out.println(view); // Stampa tutto tramite toString
 			System.out.println("\n" + (" -").repeat(20));
 			break;
 		}
 		case 1: { // Visualizza stato partita
+			TerminaleSingleton.aCapo();
 			statoGioco(gioco);
 			break;
 		}
@@ -393,14 +423,15 @@ public class GiocoImpl implements GiocoService {
 			break;
 		}
 		case 3: { // Leggi log
-			TastieraSingleton.leggiLog(gioco.getLog());
+			TerminaleSingleton.aCapo();
+			TerminaleSingleton.leggiLog(gioco.getLog());
 			break;
 		}
 		case 4: { // Prosegui con il turno del virtuale
 			return;
 		}
 		}
-		cooldown(gioco);*/
+		cooldown(gioco);
 	}
 
 	public void statoGioco(Gioco gioco) {
@@ -424,15 +455,18 @@ public class GiocoImpl implements GiocoService {
 	public void salvaPartita(Gioco gioco) {
 		System.out.println("\nScegli un nome per il tuo salvataggio");
 		try {
-			String nomeFile = TastieraSingleton.getIstanza().leggiStringa();
+			String nomeFile = TerminaleSingleton.getIstanza().leggiStringa();
 			FileOutputStream fos = new FileOutputStream(nomeFile);
 			ObjectOutputStream oos = new ObjectOutputStream(fos);
 			oos.writeObject(gioco);
 			oos.close();
 			System.out.println("\nSalvataggio in corso...");
+			TerminaleSingleton.longSleep();
 			System.out.println("Partita salvata!");
+			TerminaleSingleton.longSleep();
 		} catch (IOException e) {
 			System.out.println("C'è stato un errore nel salvare la partita");
+			TerminaleSingleton.longSleep();
 		}
 	}
 
@@ -455,8 +489,10 @@ public class GiocoImpl implements GiocoService {
 				inputValido = true;
 			} catch (ClassNotFoundException e) {
 				System.out.println("Il file non è stato trovato");
+				TerminaleSingleton.longSleep();
 			} catch (IOException e) {
 				System.out.println("Inserisci un nome valido");
+				TerminaleSingleton.shortSleep();
 			}
 
 		}

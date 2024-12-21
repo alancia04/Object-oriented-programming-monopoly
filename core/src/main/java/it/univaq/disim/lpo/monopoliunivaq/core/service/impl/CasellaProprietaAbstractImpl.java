@@ -34,19 +34,21 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 		else // if(CaselleProprietàImpl.getTipoProprietà(casellaProp).equals(ListaCaselleProprietà.ABBONAMENTO))
 			tipo = ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase();
 		
-		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), casellaProp));
+		TerminaleSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), casellaProp));
+		TerminaleSingleton.shortSleep();
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 
 		if (casellaProp.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
 				System.out.println(String.format("\nVuoi comprare %s? (Hai %d$)\n0: Sì \n1: No", (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo, g.getPortafoglio()));
-				int scelta = TastieraSingleton.prendiInput(0, 1);
+				int scelta = TerminaleSingleton.prendiInput(0, 1);
 
 				if (scelta == 0) {
 					gi.conseguenzaAcquistoProprieta(g, casellaProp, gioco);
 				} else { // if(scelta == 1)
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
+					TerminaleSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
+					TerminaleSingleton.longSleep();
 				}
 			} else {
 				// Gestione per giocatore virtuale
@@ -54,7 +56,8 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 				if (gi.controlloSoldi(g, casellaProp.getPrezzoAcquisto() + 100)) {
 					gi.conseguenzaAcquistoProprieta(g, casellaProp, gioco);
 				} else {
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
+					TerminaleSingleton.aggiornaLog(String.format("\n%s non ha acquistato %s", g.getNome(), (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "l'" : "la ") + tipo));
+					TerminaleSingleton.shortSleep();
 				}
 			}
 		} else {
@@ -64,18 +67,21 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 				int affitto = 0;
 				
 				if(tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase())) {
-					TastieraSingleton.aggiornaLog(
+					TerminaleSingleton.aggiornaLog(
 							String.format("\nL'abbonamento è posseduto da %s: %s deve pagare un affitto di %d$ x dado",
 									proprietario.getNome(), g.getNome(), casellaProp.getPrezzoPagamento()));
+					TerminaleSingleton.longSleep();
 					int molt = ti.lancioDadi();
 					System.out.println(String.format("\n%s ha tirato il dado ed è uscito %d: l'affitto è di %d$",
 						g.getNome(), molt, molt * casellaProp.getPrezzoPagamento()));
+					TerminaleSingleton.shortSleep();
 					affitto = molt * casellaProp.getPrezzoPagamento();
 				}
 				else {
-					TastieraSingleton.aggiornaLog(
+					TerminaleSingleton.aggiornaLog(
 							String.format("\n%s è posseduta da %s: %s deve pagare un affitto di %d$",
 									(tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "L'" : "La ") + tipo, proprietario.getNome(), g.getNome(), casellaProp.getPrezzoPagamento()));
+					TerminaleSingleton.longSleep();
 					affitto = casellaProp.getPrezzoPagamento();
 				}
 				
@@ -90,6 +96,7 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 				}
 			} else {
 				System.out.println(String.format("\n%s è già in tuo possesso", (tipo.equals(ListaCaselleProprieta.ABBONAMENTO.toString().toLowerCase()) ? "L'" : "La ") + tipo));
+				TerminaleSingleton.longSleep();
 			}
 		}
 	}

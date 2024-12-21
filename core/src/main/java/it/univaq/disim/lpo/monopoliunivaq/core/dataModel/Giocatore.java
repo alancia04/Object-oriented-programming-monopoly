@@ -178,9 +178,9 @@ public abstract class Giocatore implements Serializable {
 		while (it.hasNext()) {
 			CasellaProprieta cP = it.next();
 			if(listaServizi.contains(cP.getNomeStringa())) {
-				sb2.append(String.format("\n%s, affitto: %d$ x lancio;", cP.getNome(), cP.getPrezzoPagamento()));
+				sb2.append(String.format("\n- %s, affitto: %d$ x lancio;", cP.getNome(), cP.getPrezzoPagamento()));
 			}else if (listaStazioni.contains(cP.getNomeStringa())) {
-				sb1.append(String.format("\n%s, affitto: %d$;", cP.getNome(), cP.getPrezzoPagamento()));
+				sb1.append(String.format("\n- %s, affitto: %d$;", cP.getNome(), cP.getPrezzoPagamento()));
 			}else {
 				listaProprieta.add((Proprieta)cP);
 			}
@@ -195,7 +195,7 @@ public abstract class Giocatore implements Serializable {
 			sb.append(" Non ha proprieta");
 		} else {
 			Collections.sort(listaProprieta);
-			listaProprieta.forEach(p -> sb.append((String.format("\n%s, case: %s, affitto: %d$;",p.getNome(), ((Proprieta)p).getNumCase(), p.getPrezzoPagamento()))));
+			listaProprieta.forEach(p -> sb.append((String.format("\n- %s, case: %s, affitto: %d$;",p.getNome(), ((Proprieta)p).getNumCase(), p.getPrezzoPagamento()))));
 		}
 		return sb.append("\nConsoles: " + sb1 + "\nAbbonamenti: " + sb2).toString();
 	}

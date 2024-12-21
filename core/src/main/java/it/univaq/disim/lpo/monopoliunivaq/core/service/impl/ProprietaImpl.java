@@ -66,11 +66,13 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	        
 	        // Prendi la prima riga come nome della terzina
             String terzina = righeColore.get(0);
-            TastieraSingleton.aggiornaLog(
+            TerminaleSingleton.aggiornaLog(
                 String.format("\n%s ha completato la terzina di %s!", g.getNome(), terzina));
-            TastieraSingleton.aggiornaLog(String.format(
+            TerminaleSingleton.shortSleep();
+            TerminaleSingleton.aggiornaLog(String.format(
                 "\nLe proprietà della stessa terzina riceveranno un bonus di 20$ sull'affitto, per un valore totale di %d$",
                 proprieta.getPrezzoPagamento()));
+            TerminaleSingleton.longSleep();
 		} else {
 			// Se non possiede la terzina, resetta il numero di case ed il prezzo di
 			// pagamento
@@ -167,9 +169,10 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 																// costruire una casa
 
 		if (p.getNumCase() > 0)
-			TastieraSingleton.aggiornaLog(String.format(
+			TerminaleSingleton.aggiornaLog(String.format(
 					"\nA seguito di lavori su %s, la proprietà ha un affitto totale di %d$",
 					p.getNome(), p.getPrezzoPagamento()));
+		TerminaleSingleton.shortSleep();
 	}
 
 	/**
@@ -215,7 +218,7 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 
 			if (!g.getIsVirtuale()) {
 				System.out.println("Su quale proprietà vuoi costruire una casa?");
-				n = TastieraSingleton.inputMultiplo(scelta);
+				n = TerminaleSingleton.inputMultiplo(scelta);
 				// Torna indietro
 				if (n == scelta.size() - 1) {
 					return;
@@ -225,7 +228,8 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 				n = casuale.nextInt(terzine.size());
 				if(!gi.controlloSoldi(g, terzine.get(n).getPrezzoCase() + 100))
 					throw new SoldiInsufficientiException("");
-				TastieraSingleton.aggiornaLog(String.format("\n\n%s sta costruendo una casa su %s", g.getNome(), terzine.get(n).getNome()));
+				TerminaleSingleton.aggiornaLog(String.format("\n\n%s sta costruendo una casa su %s", g.getNome(), terzine.get(n).getNome()));
+				TerminaleSingleton.shortSleep();
 			}
 			proprieta = terzine.get(n);
 		}
@@ -234,19 +238,22 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 		try {
 			gi.paga(g, proprieta.getPrezzoCase(), true, gioco);
 		} catch (SoldiInsufficientiException e) {
-			TastieraSingleton.aggiornaLog(e.getMessage());
+			TerminaleSingleton.aggiornaLog(e.getMessage());
+			TerminaleSingleton.longSleep();
 			return;
 		}
 		// Verifica che il giocatore possieda ancora la terzina dopo il pagamento
 		if (controllaGruppo(g, proprieta)) {
 			proprieta.setNumCase(proprieta.getNumCase() + 1); // Incrementa il numero di case
-			TastieraSingleton.aggiornaLog(String.format("\n%s ha costruito una casa su %s. Numero di case: %d",
+			TerminaleSingleton.aggiornaLog(String.format("\n%s ha costruito una casa su %s. Numero di case: %d",
 					g.getNome(), proprieta.getNome(), proprieta.getNumCase()));
+			TerminaleSingleton.shortSleep();
 			modificaCasa(g, proprieta);
 		} else {
 			// Recupera i soldi spesi se il giocatore non possiede più la terzina
-			TastieraSingleton.aggiornaLog(
+			TerminaleSingleton.aggiornaLog(
 					"\nNon hai più la terzina della proprietà su cui volevi costruire la casa! Recuperi i soldi per la sua costruzione");
+			TerminaleSingleton.shortSleep();
 			gi.incassa(g, proprieta.getPrezzoCase());
 		}
 		

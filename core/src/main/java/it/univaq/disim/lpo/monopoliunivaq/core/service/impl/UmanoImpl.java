@@ -51,7 +51,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		list.add("Leggere il log della partita");
 		list.add("Passare il turno");
 		list.add("Abbandona la partita");
-		int scelta = TastieraSingleton.inputMultiplo(list);
+		int scelta = TerminaleSingleton.inputMultiplo(list);
 
 		switch (scelta) {
 		case 0: { // Costruisci case
@@ -60,6 +60,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 				pi.costruisciCasa(g, gioco);
 			} catch (NoTerzinaException | SoldiInsufficientiException e) {
 				System.out.println(e.getMessage());
+				TerminaleSingleton.longSleep();
 			}
 			break;
 		}
@@ -68,6 +69,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 				propostaScambio(g, gioco);
 			} catch (NoProprietaException e) {
 				System.out.println(e.getMessage());
+				TerminaleSingleton.longSleep();
 			}
 			break;
 		}
@@ -75,8 +77,9 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			System.out.println("Quale giocatore vuoi visualizzare?");
 			list.clear();
 			list = gioco.getGiocatori().stream().map(Giocatore::getNome).collect(Collectors.toList());
-			int n = TastieraSingleton.inputMultiplo(list);
+			int n = TerminaleSingleton.inputMultiplo(list);
 			Giocatore view = gioco.getGiocatori().get(n);
+			TerminaleSingleton.aCapo();
 			System.out.println("\n" + (" -").repeat(20));
 			System.out.println(view); // Stampa tutto tramite toString
 			System.out.println("\n" + (" -").repeat(20));
@@ -84,6 +87,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		}
 		case 3: { // Visualizza stato partita
 			GiocoImpl gimpl = new GiocoImpl();
+			TerminaleSingleton.aCapo();
 			gimpl.statoGioco(gioco);
 			break;
 		}
@@ -93,7 +97,8 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			break;
 		}
 		case 5: { // Leggi log
-			TastieraSingleton.leggiLog(gioco.getLog());
+			TerminaleSingleton.aCapo();
+			TerminaleSingleton.leggiLog(gioco.getLog());
 			break;
 		}
 		case 6: { // Passa il turno
@@ -101,8 +106,9 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		}
 		case 7: { // Abbandona
 			bancarotta(g, gioco);
-			TastieraSingleton.aggiornaLog(String.format("\nTutte le sue proprietà"
+			TerminaleSingleton.aggiornaLog(String.format("\nTutte le sue proprietà"
 					+ " torneranno disponibili sul tabellone\n"));
+			TerminaleSingleton.shortSleep();
 			return;
 		}
 		}
@@ -152,7 +158,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 							(s.getPrezzoAcquisto() / 2)));
 					mappa.put(cont++, s);
 				}
-				int n = TastieraSingleton.prendiInput(0, cont);
+				int n = TerminaleSingleton.prendiInput(0, cont);
 				CasellaProprieta daVendere = mappa.get(n);
 
 				// Vendi una proprietà
@@ -162,8 +168,9 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 
 					// Vendi 1 casa su quella proprietà
 					if ((propScelta.getNumCase() >= 1)) {
-						TastieraSingleton.aggiornaLog(
+						TerminaleSingleton.aggiornaLog(
 								String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
+						TerminaleSingleton.shortSleep();
 
 						propScelta.setNumCase(propScelta.getNumCase() - 1);
 						pI.modificaCasa(g, propScelta);
@@ -179,9 +186,10 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					        List<String> righeColore = mappaTerzine.get(propScelta.getColore());					        
 					        // Prendi la prima riga come nome della terzina
 				            String terzina = righeColore.get(0);
-							TastieraSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
+				            TerminaleSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
 									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
 									g.getNome(), terzina));
+				            TerminaleSingleton.shortSleep();
 						}
 						
 						g.getMyCaselle().remove(daVendere);
@@ -198,8 +206,9 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					impl = new StazioneImpl();
 				}
 
-				TastieraSingleton.aggiornaLog(
+				TerminaleSingleton.aggiornaLog(
 						String.format("\n%s ha venduto %s e la proprietà è tornata disponibile sul tabellone\n", g.getNome(), daVendere.getNome()));
+				TerminaleSingleton.shortSleep();
 				incassa(g, daVendere.getPrezzoAcquisto() / 2);
 				daVendere.setAcquistabile(true);
 				impl.aggiornaPrezzo(g, daVendere);
@@ -224,7 +233,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		// Aggiungi l'opzione per tornare indietro
 		List<String> giocatori = list.stream().map(Giocatore::getNome).collect(Collectors.toList());
 		giocatori.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
-		int n = TastieraSingleton.inputMultiplo(giocatori);
+		int n = TerminaleSingleton.inputMultiplo(giocatori);
 		if (n == giocatori.size() - 1) {
 			return;
 		}
@@ -235,16 +244,18 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		for (ModScambi m : ModScambi.values())
 			listaMod.add(m.toString());
 
-		n = TastieraSingleton.inputMultiplo(listaMod);
+		n = TerminaleSingleton.inputMultiplo(listaMod);
 		ModScambi mod = ModScambi.values()[n];
 
 		// Eccezione se g non ha proprietà da scambiare o vendere
 		if (mod != ModScambi.COMPRARE && g.getMyCaselle().isEmpty())
 			throw new NoProprietaException("Non hai proprietà da vendere o scambiare");
+		TerminaleSingleton.shortSleep();
 
 		// Eccezione se gScambio non ha proprietà e vuoi comprare o scambiare da lui
 		if (mod != ModScambi.VENDERE && gScambio.getMyCaselle().isEmpty())
 			throw new NoProprietaException("Il giocatore scelto non ha proprietà da vendere o scambiare");
+		TerminaleSingleton.shortSleep();
 
 		List<CasellaProprieta> gListaTot = new ArrayList<>();
 		gListaTot.addAll(getMyProprieta(g));
@@ -258,12 +269,13 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		if (mod == ModScambi.VENDERE) {
 			if (g.getMyCaselle().isEmpty())
 				throw new NoProprietaException("\nNon hai proprietà da vendere!");
+			TerminaleSingleton.shortSleep();
 			System.out.println("Quale proprietà vuoi vendere?");
 			List<String> scelteMieProprietà = gListaTot.stream().map(CasellaProprieta::toString)
 					.collect(Collectors.toList());
 			// Aggiunge "INDIETRO"
 			scelteMieProprietà.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
-			n = TastieraSingleton.inputMultiplo(scelteMieProprietà);
+			n = TerminaleSingleton.inputMultiplo(scelteMieProprietà);
 			// Torna indietro
 			if (n == scelteMieProprietà.size() - 1) {
 				return;
@@ -273,7 +285,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			int sRichiesti;
 			System.out.println(String.format("Quanti soldi vuoi richiedere? (Il giocatore %s ha %d$)",
 					gScambio.getNome(), gScambio.getPortafoglio()));
-			sRichiesti = TastieraSingleton.prendiInput(1, Integer.MAX_VALUE);
+			sRichiesti = TerminaleSingleton.prendiInput(1, Integer.MAX_VALUE);
 			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(mod, g, gScambio, 0, sRichiesti, pProposta, null, gioco));
 
 		} else if (mod == ModScambi.COMPRARE) {
@@ -282,7 +294,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					.collect(Collectors.toList());
 			// Aggiunge "INDIETRO"
 			scelteProprietàScambio.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
-			n = TastieraSingleton.inputMultiplo(scelteProprietàScambio);
+			n = TerminaleSingleton.inputMultiplo(scelteProprietàScambio);
 			// Torna indietro
 			if (n == scelteProprietàScambio.size() - 1) {
 				return;
@@ -291,7 +303,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 
 			int sProposti;
 			System.out.println(String.format("Quanti soldi offri? (hai %d$)", g.getPortafoglio()));
-			sProposti = TastieraSingleton.prendiInput(1, g.getPortafoglio());
+			sProposti = TerminaleSingleton.prendiInput(1, g.getPortafoglio());
 			GiocatoreServiceFactory.getGiocatoreService(gScambio.getClass()).rispostaScambio(new Scambio(mod, g, gScambio, sProposti, 0 , null, pRichiesta, gioco));
 
 		} else if (mod == ModScambi.SCAMBIARE) {
@@ -301,7 +313,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			// Aggiunge "INDIETRO"
 			scelteProprietàScambio.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
 
-			n = TastieraSingleton.inputMultiplo(scelteProprietàScambio);
+			n = TerminaleSingleton.inputMultiplo(scelteProprietàScambio);
 			// Torna indietro
 			if (n == scelteProprietàScambio.size() - 1) {
 				return;
@@ -314,7 +326,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 			// Aggiunge "INDIETRO"
 			scelteMieProprietà.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
 
-			n = TastieraSingleton.inputMultiplo(scelteMieProprietà);
+			n = TerminaleSingleton.inputMultiplo(scelteMieProprietà);
 			// Torna indietro
 			if (n == scelteMieProprietà.size() - 1) {
 				return;
@@ -335,22 +347,24 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 		// mittente è il giocatore che lancia la proposta,
 		// destinatario è quello che la riceve e che ora deve rispondere
 
-		StringBuilder sb = new StringBuilder();
-		sb.append("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
-		sb.append(String.format("\nMittente: %s \nDestinatario: %s", s.getMittente().getNome(), s.getDestinatario().getNome()));
-		sb.append(String.format("\nProposta: %s \nRichiesta: %s\n",
+		System.out.println("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
+		TerminaleSingleton.longSleep();
+		System.out.println(String.format("\nMittente: %s \nDestinatario: %s", s.getMittente().getNome(), s.getDestinatario().getNome()));
+		TerminaleSingleton.shortSleep();
+		System.out.println(String.format("\nProposta: %s \nRichiesta: %s\n",
 				((s.getsProposta() == 0) ? s.getpProposta().getNome() : s.getsProposta() + "$"),
 				((s.getsRichiesta() == 0) ? s.getpRichiesta().getNome() : s.getsRichiesta() + "$")));
-		TastieraSingleton.aggiornaLog(sb.toString());
+		TerminaleSingleton.shortSleep();
 
 		System.out.println(String.format("\n%s, cosa vuoi fare?", s.getDestinatario().getNome()));
 		List<String> list = new ArrayList<>();
 		for (ModRisposte m : ModRisposte.values())
 			list.add(m.toString());
-		int n = TastieraSingleton.inputMultiplo(list);
+		int n = TerminaleSingleton.inputMultiplo(list);
 		ModRisposte modRisposta = ModRisposte.values()[n];
 		if (modRisposta == ModRisposte.RIFIUTO) {
-			TastieraSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", s.getDestinatario().getNome()));
+			TerminaleSingleton.aggiornaLog(String.format("%s ha rifiutato lo scambio!", s.getDestinatario().getNome()));
+			TerminaleSingleton.longSleep();
 			return;
 		} else {
 
@@ -360,7 +374,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					risoluzioneScambio(new Scambio(s.getMod(), s.getMittente(), s.getDestinatario(), 0, s.getsRichiesta(), s.getpProposta(), null, s.getGioco()));
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println("A quanto rilanci la sua proprietà?");
-					int rilancio = TastieraSingleton.prendiInput(0, s.getDestinatario().getPortafoglio());
+					int rilancio = TerminaleSingleton.prendiInput(0, s.getDestinatario().getPortafoglio());
 					GiocatoreServiceFactory.getGiocatoreService(s.getMittente().getClass()).rispostaScambio(new Scambio(ModScambi.COMPRARE, s.getDestinatario(),
 							s.getMittente(), rilancio, 0, null, s.getpProposta(), s.getGioco()));
 				}
@@ -371,7 +385,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					risoluzioneScambio(new Scambio(s.getMod(), s.getMittente(), s.getDestinatario(), s.getsProposta(), 0, null, s.getpRichiesta(), s.getGioco()));
 				} else if (modRisposta == ModRisposte.RILANCIO) {
 					System.out.println("A quanto rilanci la tua proprietà?");
-					int rilancio = TastieraSingleton.prendiInput(0, s.getMittente().getPortafoglio());
+					int rilancio = TerminaleSingleton.prendiInput(0, s.getMittente().getPortafoglio());
 					GiocatoreServiceFactory.getGiocatoreService(s.getMittente().getClass()).rispostaScambio(new Scambio(ModScambi.VENDERE, s.getDestinatario(),
 							s.getMittente(), 0, rilancio, s.getpRichiesta(), null, s.getGioco()));
 				}
@@ -384,7 +398,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 					System.out.println(String.format("Quale proprietà vuoi da %s in cambio di %s", s.getMittente().getNome(),
 							s.getpRichiesta().getNome()));
 					List<CasellaProprieta> listaTot = s.getMittente().getMyCaselle();
-					n = TastieraSingleton.inputMultiplo(listaTot);
+					n = TerminaleSingleton.inputMultiplo(listaTot);
 					CasellaProprieta pRilancio = listaTot.get(n);
 
 					GiocatoreServiceFactory.getGiocatoreService(s.getMittente().getClass()).rispostaScambio(new Scambio(s.getMod(), s.getDestinatario(), s.getMittente(), 0, 0,

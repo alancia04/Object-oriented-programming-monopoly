@@ -107,40 +107,7 @@ public class Gioco implements Serializable {
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		sb.append("\nStato del gioco: \n");
-		/*for (Giocatore elem : giocatori) {
-			sb.append("\n" + elem);
-			// Ordina le proprietà del giocatore per numero
-			List<Proprietà> proprietàOrdinate = new ArrayList<>(elem.getMyProprietà());
-
-			sb.append("\n - Proprietà: ");
-			if (elem.getMyProprietà().isEmpty()) {
-				sb.append(String.format("Non ha proprietà"));
-			} else {
-				for (Proprietà prop : proprietàOrdinate)
-					sb.append(String.format("\n%s, case: %d, affitto: %d$;", prop.getNome(), prop.getNumCase(),
-							prop.getPrezzoPagamento()));
-			}
-
-			sb.append("\n - Abbonamenti: ");
-			if (elem.getMyServizi().isEmpty()) {
-				sb.append(String.format("Non ha abbonamenti"));
-			} else {
-				for (Servizi prop : elem.getMyServizi())
-					sb.append(String.format("\n%s, affitto: %d$ x lancio;", prop.getNome(), prop.getPrezzoPagamento()));
-			}
-
-			sb.append("\n - Consoles: ");
-			if (elem.getMyStazioni().isEmpty()) {
-				sb.append(String.format("Non ha consoles"));
-			} else {
-				for (Stazioni prop : elem.getMyStazioni())
-					sb.append(String.format("\n%s, affitto: %d$;", prop.getNome(), prop.getPrezzoPagamento()));
-			}
-
-			sb.append("\n");
-		}*/
-		
+		sb.append("\nStato del gioco: \n");		
 		for (Giocatore elem : giocatori) {
 			sb.append(elem + "\n");
 		}
