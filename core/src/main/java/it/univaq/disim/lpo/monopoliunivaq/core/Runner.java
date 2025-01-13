@@ -6,8 +6,8 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 /**
  * La classe {@code Runner} è il punto di ingresso per l'esecuzione dell'applicazione.
  * <p>
- * Il metodo {@link #main(String[])} crea un'istanza di {@link GiocoImpl} utilizzando una nuova
- * istanza di {@link Gioco} e avvia la partita chiamando il metodo {@link GiocoImpl#iniziaPartita()}.
+ * Il metodo main crea un'istanza di {@link GiocoImpl} utilizzando una nuova
+ * istanza di {@link Gioco} e avvia la partita chiamando il metodo iniziaPartita.
  * </p>
  * 
  */
@@ -17,7 +17,7 @@ public class Runner {
      * Metodo principale per avviare l'applicazione.
      * <p>
      * Crea un'istanza di {@link GiocoImpl} con un nuovo oggetto {@link Gioco} e
-     * inizia la partita utilizzando il metodo {@link GiocoImpl#iniziaPartita()}.
+     * inizia la partita utilizzando il metodo iniziaPartita.
      * </p>
      * 
      * @param args Argomenti della riga di comando

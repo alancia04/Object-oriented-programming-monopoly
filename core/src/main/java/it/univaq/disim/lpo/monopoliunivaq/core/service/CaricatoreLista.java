@@ -15,9 +15,21 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TerminaleSingleton;
 /**
  * Classe che gestisce il caricamento di liste e mappe da file di testo.
  * Consente di associare colori alle stringhe caricate.
+ * 
  */
 public abstract class CaricatoreLista {
-
+	
+	/**
+     * Costruttore predefinito della classe CaricatoreLista.
+     * <p>
+     * Inserito esclusivamente per Javadoc. 
+     * Non ha parametri.
+     * </p>
+     */
+    public CaricatoreLista() {
+    	
+    }
+    
 	/**
 	 * Carica la lista dei nomi dei giocatori virtuali da un file di testo. Ogni
 	 * riga rappresenta un giocatore.
@@ -25,7 +37,7 @@ public abstract class CaricatoreLista {
 	 * @return Una lista di nomi di giocatori virtuali.
 	 */
 	public static List<String> caricaGiocatoriVirtuali() {
-		return caricaColore("ListaNomiGiocatoriVirtuali.txt");
+		return caricaComponente("ListaNomiGiocatoriVirtuali.txt");
 	}
 
 	/**
@@ -56,7 +68,7 @@ public abstract class CaricatoreLista {
 				Colorato.VERDE_CHIARO, Colorato.ROSSO_CHIARO, Colorato.GIALLO_CHIARO };
 
 		// Carica le righe dalla lista, associando ogni riga al suo colore
-		List<String> righe = caricaColore("ListaNomiTerzine.txt", colori);
+		List<String> righe = caricaComponente("ListaNomiTerzine.txt", colori);
 		// Crea una mappa per associare ogni colore alle righe corrispondenti
 		Map<String, List<String>> mappa = new LinkedHashMap<>();
 		// Aggiunge ogni colore e le sue righe corrispondenti nella mappa
@@ -78,7 +90,7 @@ public abstract class CaricatoreLista {
 	 * @return Una lista di nomi di servizi.
 	 */
 	public static List<String> caricaServizi() {
-		return caricaColore("ListaNomiServizi.txt", Colorato.BLU);
+		return caricaComponente("ListaNomiServizi.txt", Colorato.BLU);
 	}
 
 	/**
@@ -88,7 +100,7 @@ public abstract class CaricatoreLista {
 	 * @return Una lista di nomi di stazioni.
 	 */
 	public static List<String> caricaStazioni() {
-		return caricaColore("ListaNomiStazioni.txt", Colorato.NERO_CHIARO);
+		return caricaComponente("ListaNomiStazioni.txt", Colorato.NERO_CHIARO);
 	}
 
 	/**
@@ -97,7 +109,7 @@ public abstract class CaricatoreLista {
 	 * 
 	 * @param fileName Il nome del file da cui caricare le proprietà.
 	 * @param colori   I colori da associare ai gruppi di proprietà.
-	 * @return Una mappa di proprietà associate a colori.
+	 * @return Una mappa contenente i colori e le proprietà associate.
 	 */
 	private static Map<String, List<String>> caricaMappaProprieta(String fileName, String... colori) {
 		Map<String, List<String>> mappaProprieta = new LinkedHashMap<>();
@@ -140,15 +152,14 @@ public abstract class CaricatoreLista {
 	}
 
 	/**
-	 * Carica una lista di stringhe da un file di testo, associando a ciascuna
-	 * stringa un colore specificato. Se non vengono specificati colori, restituisce
-	 * le stringhe senza alcuna modifica.
+	 * Carica una lista di stringhe da un file di testo. Può opzionalmente associare
+	 * colori alle stringhe.
 	 * 
 	 * @param fileName Il nome del file da cui caricare le stringhe.
 	 * @param colori   I colori da associare alle stringhe (opzionale).
-	 * @return Una lista di stringhe con i colori associati.
+	 * @return Una lista di stringhe con o senza colori associati.
 	 */
-	private static List<String> caricaColore(String fileName, String... colori) {
+	private static List<String> caricaComponente(String fileName, String... colori) {
 		List<String> lista = new ArrayList<>();
 		ClassLoader classLoader = CaricatoreLista.class.getClassLoader();
 
@@ -183,7 +194,15 @@ public abstract class CaricatoreLista {
 
 		return lista;
 	}
-
+	
+	/**
+	 * Verifica che i file di configurazione contengano un numero sufficiente di
+	 * righe per la partita corrente.
+	 * 
+	 * @param n Numero di proprietà richieste.
+	 * @param v Numero di giocatori virtuali richiesti.
+	 * @throws FileErratoException Se un file non contiene abbastanza righe.
+	 */
 	public static void testFile(int n, int v) throws FileErratoException {
 		String riga;
 		ClassLoader classLoader = CaricatoreLista.class.getClassLoader();

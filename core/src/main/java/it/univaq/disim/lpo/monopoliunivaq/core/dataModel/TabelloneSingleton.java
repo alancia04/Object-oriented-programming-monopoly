@@ -22,6 +22,7 @@ import java.util.List;
  * tabellone.
  * </p>
  * 
+ * @serial
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public class TabelloneSingleton implements Serializable {
@@ -73,7 +74,7 @@ public class TabelloneSingleton implements Serializable {
 	 * Restituisce l'istanza singleton del tabellone. Se non esiste, viene creata
 	 * una nuova istanza.
 	 * 
-	 * @return L'istanza singleton del tabellone
+	 * @return L'istanza singleton del tabellone.
 	 */
 	public static TabelloneSingleton getIstanza() {
 		if (istanza == null)
@@ -88,7 +89,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la lista delle proprietà nel tabellone.
 	 * 
-	 * @return La lista delle proprietà
+	 * @return La lista delle proprietà.
 	 */
 	public List<Proprieta> getListaProprieta() {
 		return listaProprieta;
@@ -97,7 +98,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la lista delle stazioni nel tabellone.
 	 * 
-	 * @return La lista delle stazioni
+	 * @return La lista delle stazioni.
 	 */
 	public List<Stazione> getListaStazioni() {
 		return listaStazioni;
@@ -106,7 +107,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la lista dei servizi nel tabellone.
 	 * 
-	 * @return La lista dei servizi
+	 * @return La lista dei servizi.
 	 */
 	public List<Servizio> getListaServizi() {
 		return  listaServizi;
@@ -115,7 +116,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la casella "Via" del tabellone.
 	 * 
-	 * @return La casella "Via"
+	 * @return La casella "Via".
 	 */
 	public Via getVia() {
 		return via;
@@ -124,7 +125,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la casella "Imprevisti" del tabellone.
 	 * 
-	 * @return La casella "Imprevisti"
+	 * @return La casella "Imprevisti".
 	 */
 	public Imprevisto getImprevisti() {
 		return imprevisti;
@@ -133,7 +134,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la casella "Probabilità" del tabellone.
 	 * 
-	 * @return La casella "Probabilità"
+	 * @return La casella "Probabilità".
 	 */
 	public Probabilita getProbabilita() {
 		return probabilita;
@@ -151,7 +152,7 @@ public class TabelloneSingleton implements Serializable {
 	/**
 	 * Restituisce la casella "Prigioni" del tabellone.
 	 * 
-	 * @return La casella "Prigioni"
+	 * @return La casella "Prigioni".
 	 */
 	public Tassa getTasse() {
 		return tasse;
@@ -161,7 +162,7 @@ public class TabelloneSingleton implements Serializable {
 	 * Restituisce la mappa di corrispondenza tra i numeri e le caselle del
 	 * tabellone.
 	 * 
-	 * @return La mappa di corrispondenza
+	 * @return La mappa di corrispondenza.
 	 */
 	public HashMap<Integer, Casella> getCorrispondenza() {
 		return corrispondenza;

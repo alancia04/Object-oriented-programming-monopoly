@@ -18,6 +18,7 @@ import java.util.List;
  * 
  * @see TabelloneSingleton
  * @see Giocatore
+ * @serial
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public class Gioco implements Serializable {
@@ -30,6 +31,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Costruisce un'istanza di Gioco inizializzando il tabellone, la lista di
 	 * giocatori, il giocatore corrente e il file di log.
+	 * 
 	 */
 	public Gioco() {
 		tabellone = TabelloneSingleton.getIstanza();
@@ -41,7 +43,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Restituisce il tabellone del gioco.
 	 * 
-	 * @return Il tabellone del gioco
+	 * @return Il tabellone del gioco.
 	 */
 	public TabelloneSingleton getTabellone() {
 		return tabellone;
@@ -50,7 +52,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Restituisce la lista dei giocatori.
 	 * 
-	 * @return La lista dei giocatori
+	 * @return La lista dei giocatori.
 	 */
 	public List<Giocatore> getGiocatori() {
 		return giocatori;
@@ -59,7 +61,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Imposta la lista dei giocatori.
 	 * 
-	 * @param l La nuova lista dei giocatori
+	 * @param l La nuova lista dei giocatori.
 	 */
 	public void setGiocatori(List<Giocatore> l) {
 		giocatori = l;
@@ -68,7 +70,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Restituisce il giocatore del turno attuale.
 	 * 
-	 * @return Il giocatore del turno attuale
+	 * @return Il giocatore del turno attuale.
 	 */
 	public Giocatore getGTurno() {
 		return gTurno;
@@ -77,7 +79,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Imposta il giocatore del turno attuale.
 	 * 
-	 * @param g Il giocatore del turno attuale
+	 * @param g Il giocatore del turno attuale.
 	 */
 	public void setGTurno(Giocatore g) {
 		gTurno = g;
@@ -86,7 +88,7 @@ public class Gioco implements Serializable {
 	/**
 	 * Restituisce il file di log del gioco.
 	 * 
-	 * @return Il file di log del gioco
+	 * @return Il file di log del gioco.
 	 */
 	public File getLog() {
 		return log;
@@ -94,7 +96,6 @@ public class Gioco implements Serializable {
 
 	// SE POSSIAMO USARE stampaProprietà IN GiocatoreImpl, DIPENDE DA COSA DICE IL
 	// PROF
-
 	/**
 	 * Restituisce una rappresentazione in formato stringa dello stato del gioco.
 	 * <p>
@@ -102,7 +103,7 @@ public class Gioco implements Serializable {
 	 * e servizi, e lo stato attuale del tabellone.
 	 * </p>
 	 * 
-	 * @return Una stringa contenete lo stato del gioco
+	 * @return Una stringa contenete lo stato del gioco.
 	 */
 	@Override
 	public String toString() {

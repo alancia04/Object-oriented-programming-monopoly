@@ -3,7 +3,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 /**
  * Rappresenta una casella di tipo "Via" nel gioco MonopoliUnivaq.
  * <p>
- * Questa classe estende {@link CaselleAzioni} e rappresenta una casella del tabellone
+ * Questa classe estende {@link CasellaAzione} e rappresenta una casella del tabellone
  * che può avere una posizione di partenza e di arrivo specifiche.
  * </p>
  * 
@@ -17,7 +17,7 @@ public class Via extends CasellaAzione {
     /**
      * Costruttore della casella Via.
      * 
-     * @param s Nome della casella
+     * @param s Nome della casella.
      */
 	public Via(String s) {
 		super(s);
@@ -26,7 +26,7 @@ public class Via extends CasellaAzione {
     /**
      * Restituisce la posizione di partenza della casella Via.
      * 
-     * @return La posizione di partenza
+     * @return La posizione di partenza.
      */
 	public int getPosizionePartenza() {
 		return posizionePartenza;
@@ -35,7 +35,7 @@ public class Via extends CasellaAzione {
     /**
      * Imposta la posizione di partenza della casella Via.
      * 
-     * @param p La nuova posizione di partenza
+     * @param p La nuova posizione di partenza.
      */
 	public void setPosizionePartenza(int p) {
 		this.posizionePartenza=p;
@@ -44,7 +44,7 @@ public class Via extends CasellaAzione {
     /**
      * Restituisce la posizione di arrivo della casella Via.
      * 
-     * @return La posizione di arrivo
+     * @return La posizione di arrivo.
      */
 	public int getPosizioneArrivo() {
 		return posizioneArrivo;
@@ -53,7 +53,7 @@ public class Via extends CasellaAzione {
     /**
      * Imposta la posizione di arrivo della casella Via.
      * 
-     * @param p La nuova posizione di arrivo
+     * @param p La nuova posizione di arrivo.
      */
 	public void setPosizioneArrivo(int p) {
 		this.posizioneArrivo=p;
@@ -62,7 +62,7 @@ public class Via extends CasellaAzione {
     /**
      * Restituisce una rappresentazione in formato stringa della casella Via.
      * 
-     * @return La rappresentazione stringa della casella Via
+     * @return La rappresentazione stringa della casella Via.
      */	
 	@Override
 	public String toString() {

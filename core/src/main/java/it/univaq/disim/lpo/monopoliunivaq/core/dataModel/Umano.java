@@ -15,8 +15,8 @@ public class Umano extends Giocatore {
     /**
      * Costruttore di un giocatore umano.
      * 
-     * @param n Nome del giocatore
-     * @param v Indica se il giocatore è virtuale, false
+     * @param n Nome del giocatore.
+     * @param v Indica se il giocatore è virtuale, false.
      */
 	public Umano(String n, boolean v, ListaPedineGiocatori p) {
 		super(n, v, p);

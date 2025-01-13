@@ -23,9 +23,9 @@ public abstract class CasellaProprieta extends Casella {
 	/**
 	 * Costruisce una casella Proprietà con il nome, il prezzo di acquisto e il prezzo di pagamento.
 	 * 
-	 * @param s Il nome della casella
-	 * @param pA Il prezzo di acquisto della casella
-	 * @param pP Il prezzo di pagamento della casella
+	 * @param s Il nome della casella.
+	 * @param pA Il prezzo di acquisto della casella.
+	 * @param pP Il prezzo di pagamento della casella.
 	 */
 	public CasellaProprieta(String s, int pA, int pP) {
 		super(s);
@@ -33,12 +33,11 @@ public abstract class CasellaProprieta extends Casella {
 		prezzoPagamento = pP;
 		acquistabile = true;
 	}
-
 	
 	/**
 	 * Restituisce il prezzo di acquisto della casella.
 	 * 
-	 * @return Il prezzo di acquisto della casella
+	 * @return Il prezzo di acquisto della casella.
 	 */
 	public int getPrezzoAcquisto() {
 		return prezzoAcquisto;
@@ -47,7 +46,7 @@ public abstract class CasellaProprieta extends Casella {
 	/**
 	 * Restituisce il prezzo di pagamento della casella.
 	 * 
-	 * @return Il prezzo di pagamento della casella
+	 * @return Il prezzo di pagamento della casella.
 	 */
 	public int getPrezzoPagamento() {
 		return prezzoPagamento;
@@ -56,7 +55,7 @@ public abstract class CasellaProprieta extends Casella {
 	/**
 	 * Imposta il prezzo di pagamento della casella.
 	 * 
-	 * @param  p Il prezzo di pagamaneto da impostare
+	 * @param  p Il prezzo di pagamaneto da impostare.
 	 */
 	public void setPrezzoPagamento(int p) {
 		prezzoPagamento=p;
@@ -65,7 +64,7 @@ public abstract class CasellaProprieta extends Casella {
 	/**
 	 * Restituisce se la casella è acquistabile.
 	 * 
-	 * @return True se la casella è acquistabile, false altrimenti
+	 * @return True se la casella è acquistabile, false altrimenti.
 	 */
 	public boolean getAcquistabile() {
 		return acquistabile;
@@ -74,16 +73,27 @@ public abstract class CasellaProprieta extends Casella {
 	/**
 	 * Imposta se la casella è acquistabile.
 	 * 
-	 * @param b True se la casella deve essre acquistabile, false altrimenti
+	 * @param b True se la casella deve essre acquistabile, false altrimenti.
 	 */
 	public void setAcquistabile(boolean b) {
 		acquistabile=b;
 	}
 	
+	/**
+	 * Restituisce in formato stringa il nome della casella Proprietà.
+	 * 
+	 * @return Il nome, formato stringa, della casella Proprietà.
+	 */
 	public String getNomeStringa() {
 		return super.getNome();
 	}
 	
+	/**
+	 * Restituisce una rappresentazione in formato stringa della casella Proprietà.
+	 * 
+	 * @return Una stringa contenente il nome della proprietà, 
+	 * il prezzo di acquisto e l'affitto
+	 */
 	@Override
 	public String toString() {
 		return String.format("%s, Prezzo: %d$ - Affitto: %d$", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());

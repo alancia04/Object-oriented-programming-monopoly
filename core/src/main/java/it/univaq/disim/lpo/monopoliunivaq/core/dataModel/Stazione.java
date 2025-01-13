@@ -5,7 +5,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
 /**
  * Rappresenta una stazione nel gioco MonopoliUnivaq.
  * <p>
- * Questa classe estende {@link CaselleProprietà} e rappresenta una casella Proprietà
+ * Questa classe estende {@link CasellaProprieta} e rappresenta una casella Proprietà
  * che può essere posseduta dai giocatori. 
  * </p>
  * <p>
@@ -14,7 +14,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
  * a una determinata lista.
  * </p>
  * 
- * @see ListaStazioni
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public class Stazione extends CasellaProprieta {
@@ -23,9 +22,9 @@ public class Stazione extends CasellaProprieta {
      * Costruisce una casella di stazione con il nome specificato, il prezzo di acquisto
      * e il prezzo di pagamento (affitto).
      * 
-     * @param s Il nome della stazione
-     * @param pA Il prezzo di acquisto della stazione
-     * @param pP Il prezzo di pagamento (affitto) della stazione
+     * @param s Il nome della stazione.
+     * @param pA Il prezzo di acquisto della stazione.
+     * @param pP Il prezzo di pagamento (affitto) della stazione.
      */
 	public Stazione(String s, int pA, int pP) {
 		super(s, pA, pP);
@@ -38,7 +37,7 @@ public class Stazione extends CasellaProprieta {
      * restituisce il nome della stazione formattato con il codice colore ANSI.
      * </p>
      * 
-     * @return Il nome della stazione colorato con il codice ANSI
+     * @return Il nome della stazione colorato con il codice ANSI.
      */
 	@Override
 	public String getNome() {

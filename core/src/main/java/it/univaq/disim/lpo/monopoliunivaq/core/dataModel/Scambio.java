@@ -1,88 +1,188 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
-public class Scambio  {
-	
-	private ModScambi mod;
-	private Giocatore mittente;
-	private Giocatore destinatario;
-	private int sProposta;
-	private int sRichiesta;
-	private CasellaProprieta pProposta;
-	private CasellaProprieta pRichiesta;
-	private Gioco gioco;
-	
-	public Scambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta, int sRichiesta,
-			CasellaProprieta pProposta, CasellaProprieta pRichiesta, Gioco gioco) {
-		this.mod = mod;
-		this.mittente = mittente;
-		this.destinatario = destinatario;
-		this.sProposta = sProposta;
-		this.sRichiesta = sRichiesta;
-		this.pProposta = pProposta;
-		this.pRichiesta = pRichiesta;
-		this.gioco = gioco;
-	}
+/**
+ * Rappresenta una proposta di scambio tra due giocatori.
+ * <p>
+ * Questa classe contiene i dettagli di uno scambio, inclusi i giocatori coinvolti, 
+ * le somme di denaro proposte e richieste, e le proprietà oggetto dello scambio.
+ * </p>
+ * 
+ */
+public class Scambio {
 
-	public ModScambi getMod() {
-		return mod;
-	}
+    private ModScambi mod; // Modalità dello scambio
+    private Giocatore mittente; // Giocatore che propone lo scambio
+    private Giocatore destinatario; // Giocatore che riceve la proposta
+    private int sProposta; // Somma di denaro proposta dal mittente
+    private int sRichiesta; // Somma di denaro richiesta dal destinatario
+    private CasellaProprieta pProposta; // Proprietà proposta dal mittente
+    private CasellaProprieta pRichiesta; // Proprietà richiesta dal destinatario
+    private Gioco gioco; //L'istanza del gioco corrente.
 
-	public void setMod(ModScambi mod) {
-		this.mod = mod;
-	}
+    /**
+     * Crea una nuova proposta di scambio.
+     * 
+     * @param mod La modalità dello scambio.
+     * @param mittente Il giocatore che propone lo scambio.
+     * @param destinatario Il giocatore che riceve la proposta.
+     * @param sProposta La somma di denaro proposta dal mittente.
+     * @param sRichiesta La somma di denaro richiesta dal destinatario.
+     * @param pProposta La proprietà proposta dal mittente.
+     * @param pRichiesta La proprietà richiesta dal destinatario.
+     * @param gioco Lo stato del gioco durante lo scambio.
+     */
+    public Scambio(ModScambi mod, Giocatore mittente, Giocatore destinatario, int sProposta, int sRichiesta,
+                   CasellaProprieta pProposta, CasellaProprieta pRichiesta, Gioco gioco) {
+        this.mod = mod;
+        this.mittente = mittente;
+        this.destinatario = destinatario;
+        this.sProposta = sProposta;
+        this.sRichiesta = sRichiesta;
+        this.pProposta = pProposta;
+        this.pRichiesta = pRichiesta;
+        this.gioco = gioco;
+    }
 
-	public Giocatore getMittente() {
-		return mittente;
-	}
+    /**
+     * Restituisce la modalità dello scambio.
+     * 
+     * @return La modalità dello scambio.
+     */
+    public ModScambi getMod() {
+        return mod;
+    }
 
-	public void setMittente(Giocatore mittente) {
-		this.mittente = mittente;
-	}
+    /**
+     * Imposta la modalità dello scambio.
+     * 
+     * @param mod La modalità dello scambio.
+     */
+    public void setMod(ModScambi mod) {
+        this.mod = mod;
+    }
 
-	public Giocatore getDestinatario() {
-		return destinatario;
-	}
+    /**
+     * Restituisce il giocatore che propone lo scambio.
+     * 
+     * @return Il giocatore che propone lo scambio.
+     */
+    public Giocatore getMittente() {
+        return mittente;
+    }
 
-	public void setDestinatario(Giocatore destinatario) {
-		this.destinatario = destinatario;
-	}
+    /**
+     * Imposta il giocatore che propone lo scambio.
+     * 
+     * @param mittente Il giocatore che propone lo scambio.
+     */
+    public void setMittente(Giocatore mittente) {
+        this.mittente = mittente;
+    }
 
-	public int getsProposta() {
-		return sProposta;
-	}
+    /**
+     * Restituisce il giocatore destinatario della proposta.
+     * 
+     * @return Il giocatore destinatario.
+     */
+    public Giocatore getDestinatario() {
+        return destinatario;
+    }
 
-	public void setsProposta(int sProposta) {
-		this.sProposta = sProposta;
-	}
+    /**
+     * Imposta il giocatore destinatario della proposta.
+     * 
+     * @param destinatario Il giocatore destinatario.
+     */
+    public void setDestinatario(Giocatore destinatario) {
+        this.destinatario = destinatario;
+    }
 
-	public int getsRichiesta() {
-		return sRichiesta;
-	}
+    /**
+     * Restituisce la somma di denaro proposta dal mittente.
+     * 
+     * @return La somma proposta.
+     */
+    public int getsProposta() {
+        return sProposta;
+    }
 
-	public void setsRichiesta(int sRichiesta) {
-		this.sRichiesta = sRichiesta;
-	}
+    /**
+     * Imposta la somma di denaro proposta dal mittente.
+     * 
+     * @param sProposta La somma proposta.
+     */
+    public void setsProposta(int sProposta) {
+        this.sProposta = sProposta;
+    }
 
-	public CasellaProprieta getpProposta() {
-		return pProposta;
-	}
+    /**
+     * Restituisce la somma di denaro richiesta dal destinatario.
+     * 
+     * @return La somma richiesta.
+     */
+    public int getsRichiesta() {
+        return sRichiesta;
+    }
 
-	public void setpProposta(CasellaProprieta pProposta) {
-		this.pProposta = pProposta;
-	}
+    /**
+     * Imposta la somma di denaro richiesta dal destinatario.
+     * 
+     * @param sRichiesta La somma richiesta.
+     */
+    public void setsRichiesta(int sRichiesta) {
+        this.sRichiesta = sRichiesta;
+    }
 
-	public CasellaProprieta getpRichiesta() {
-		return pRichiesta;
-	}
+    /**
+     * Restituisce la proprietà proposta dal mittente.
+     * 
+     * @return La proprietà proposta.
+     */
+    public CasellaProprieta getpProposta() {
+        return pProposta;
+    }
 
-	public void setpRichiesta(CasellaProprieta pRichiesta) {
-		this.pRichiesta = pRichiesta;
-	}
+    /**
+     * Imposta la proprietà proposta dal mittente.
+     * 
+     * @param pProposta La proprietà proposta.
+     */
+    public void setpProposta(CasellaProprieta pProposta) {
+        this.pProposta = pProposta;
+    }
 
+    /**
+     * Restituisce la proprietà richiesta dal destinatario.
+     * 
+     * @return La proprietà richiesta.
+     */
+    public CasellaProprieta getpRichiesta() {
+        return pRichiesta;
+    }
+
+    /**
+     * Imposta la proprietà richiesta dal destinatario.
+     * 
+     * @param pRichiesta La proprietà richiesta.
+     */
+    public void setpRichiesta(CasellaProprieta pRichiesta) {
+        this.pRichiesta = pRichiesta;
+    }
+    
+    /**
+     * Restituisce l'istanza corrente del gioco.
+     * 
+     * @return Lo stato attuale del gioco.
+     */
 	public Gioco getGioco() {
 		return gioco;
 	}
-
+	
+	/**
+	 * Imposta l'istanza del gioco.
+	 * 
+	 * @param gioco Da impostare come stato attuale del gioco.
+	 */
 	public void setGioco(Gioco gioco) {
 		this.gioco = gioco;
 	}

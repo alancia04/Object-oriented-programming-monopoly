@@ -3,7 +3,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 /**
  * Classe astratta che rappresenta una carta nel gioco MonopoliUnivaq.
  * <p>
- * Questa classe estende {@link CaselleAzioni} e funge da base per tutte le
+ * Questa classe estende {@link CasellaAzione} e funge da base per tutte le
  * carte presenti nel gioco. Le carte possono introdurre eventi speciali o azioni 
  * che influenzano il corso della partita.
  * </p>
@@ -12,7 +12,6 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * che devono essere eseguite quando una carta viene pescata o utilizzata nel gioco.
  * </p>
  * 
- * @see CaselleAzioni
  */
 @SuppressWarnings("serial")	// Per serialVersionUID
 public abstract class Carta extends CasellaAzione {
@@ -20,7 +19,7 @@ public abstract class Carta extends CasellaAzione {
 	/**
 	 * Costruisce una carta con il nome specificato.
 	 * 
-	 * @param s Il nome della carta
+	 * @param s Il nome della carta.
 	 */
 	public Carta(String s) {
 		super(s);

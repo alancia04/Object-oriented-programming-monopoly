@@ -141,10 +141,10 @@ public class GiocoImpl implements GiocoService {
 	    Set<String> nomiGiocatori = new HashSet<>(); // Set per tenere traccia dei nomi già usati
 	    UniformRandomProvider rng = RandomSource.MWC_256.create();
 
-	 // Carica i nomi dei bot da file
+	    // Carica i nomi dei bot da file
 	    List<String> nomiGiocatoriVirtuali = CaricatoreLista.caricaGiocatoriVirtuali(); 
 
-	    // Lista dei nomi bot disponibili (se vuoi fare una selezione casuale)
+	    // Lista dei nomi bot disponibili
 	    List<String> nomiBotDisponibili = new ArrayList<>(nomiGiocatoriVirtuali);
 
 	    // Giocatori umani

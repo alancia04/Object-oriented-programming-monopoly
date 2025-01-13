@@ -21,7 +21,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
  * e ripristinare il suo stato durante il gioco.
  * </p>
  * 
- * @serial serialVersionUID
+ * @serial 
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public abstract class Giocatore implements Serializable {
@@ -56,7 +56,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce il nome del giocatore.
 	 * 
-	 * @return Il nome del giocatore
+	 * @return Il nome del giocatore.
 	 */
 	public String getNome() {
 		return nome;
@@ -65,7 +65,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce la posizione attuale del giocatore sul tabellone di gioco.
 	 * 
-	 * @return La posizione del giocatore
+	 * @return La posizione del giocatore.
 	 */
 	public int getPosizione() {
 		return posizione;
@@ -74,7 +74,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Imposta la posizione del giocatore sul tabellone di gioco.
 	 * 
-	 * @param p La nuova posizione del giocatore
+	 * @param p La nuova posizione del giocatore.
 	 */
 	public void setPosizione(int p) {
 		posizione = p;
@@ -83,7 +83,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce il saldo del portafoglio del giocatore.
 	 * 
-	 * @return Il saldo del portafoglio del giocatore
+	 * @return Il saldo del portafoglio del giocatore.
 	 */
 	public int getPortafoglio() {
 		return portafoglio;
@@ -92,7 +92,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Imposta il saldo del portafoglio del giocatore.
 	 * 
-	 * @param p Il nuovo saldo del portafoglio del giocatore
+	 * @param p Il nuovo saldo del portafoglio del giocatore.
 	 */
 	public void setPortafoglio(int p) {
 		portafoglio = p;
@@ -101,7 +101,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce true se il giocatore è in prigione, false altrimenti.
 	 * 
-	 * @return True se il giocatore è in prigione, false altrimenti
+	 * @return True se il giocatore è in prigione, false altrimenti.
 	 */
 	public boolean getInPrigione() {
 		return inPrigione;
@@ -110,8 +110,8 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Imposta lo stato di prigionia del giocatore.
 	 * 
-	 * @param p True per mettere il giocatore in prigione, false per liberarlo
-	 * @return Il nuovo stato di prigionia del giocatore
+	 * @param p True per mettere il giocatore in prigione, false per liberarlo.
+	 * @return Il nuovo stato di prigionia del giocatore.
 	 */
 	public void setInPrigione(boolean p) {
 		inPrigione = p;
@@ -120,7 +120,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce il numero dei turni del giocatore in prigione.
 	 * 
-	 * @return Il numero di turni in prigione
+	 * @return Il numero di turni in prigione.
 	 */
 	public int getTurniInPrigione() {
 		return turniInPrigione;
@@ -129,7 +129,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Imposta il numero dei turni del giocatore in prigione.
 	 * 
-	 * @param t Il nuovo numero di turni in prigione
+	 * @param t Il nuovo numero di turni in prigione.
 	 */
 	public void setTurniInPrigione(int t) {
 		turniInPrigione = t;
@@ -138,7 +138,7 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce la lista delle caselle possedute dal giocatore.
 	 * 
-	 * @return La lista delle caselle
+	 * @return La lista delle caselle.
 	 */
 	public List<CasellaProprieta> getMyCaselle() {
 		return myCaselle;
@@ -147,12 +147,17 @@ public abstract class Giocatore implements Serializable {
 	/**
 	 * Restituisce true se il giocatore è virtuale, false altrimenti.
 	 * 
-	 * @return True se il giocatore è virtuale, false altrimenti
+	 * @return True se il giocatore è virtuale, false altrimenti.
 	 */
 	public boolean getIsVirtuale() {
 		return isVirtuale;
 	}
 	
+	/**
+	 * Restituisce la pedina scelta dal giocatore.
+	 * 
+	 * @return La pedina acquisita dal giocatore.
+	 */
 	public ListaPedineGiocatori getPedina() {
 		return pedina;
 	}
@@ -161,7 +166,7 @@ public abstract class Giocatore implements Serializable {
 	 * Restituisce una rappresentazione in formato stringa dello stato del giocatore,
 	 * includendo il nome, il saldo del portafoglio e la posizione attuale sul tabellone.
 	 * 
-	 * @return Una stringa contenente il nome, il saldo del portafoglio e la posizione del giocatore
+	 * @return Una stringa contenente il nome, il saldo del portafoglio e la posizione del giocatore.
 	 */ 
 	@Override
 	public String toString() {

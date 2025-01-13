@@ -9,13 +9,13 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
  * </p>
  * <p>
  * Essendo una classe astratta, CaselleAzioni fornisce una struttura comune per le
- * sue sottoclassi concrete, tra cui: {@link Carta}, {@link Prigione}, {@link Tasse} e {@link Via}.
+ * sue sottoclassi concrete, tra cui: {@link Carta}, {@link Prigione}, {@link Tassa} e {@link Via}.
  * </p>
  * 
  * @see Casella
  * @see Carta
  * @see Prigione
- * @see Tasse
+ * @see Tassa
  * @see Via
  */
 @SuppressWarnings("serial")	// Per serialVersionUID

@@ -9,7 +9,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.GiocoImpl;
 
 /**
  * Interfaccia che definisce i metodi comuni a UmanoImpl e VirtualeImpl,
@@ -29,41 +28,41 @@ public interface GiocatoreService {
 	 * come il lancio dei dadi e lo spostamento sul tabellone.
 	 * </p>
 	 * 
-	 * @param g Giocatore che sta eseguendo il turno
-	 * @param gimpl L'stanza di {@link GiocoImpl}
+	 * @param g Giocatore che sta eseguendo il turno.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	public void mosseTurno(Giocatore g, Gioco gioco);
 	
 	/**
-	 * Gesisce la proposta di uno scambio di caselle Proprietà.
+	 * Gestisce la proposta di uno scambio di caselle Proprietà.
 	 * <p>
 	 * Questo metodo permette al giocatore di proporre uno scambio di casella Proprietà
 	 * con un altro giocatore durante la partita.
 	 * </p>
 	 * 
-	 * @param g Giocatore che sta proponendo lo scambio
-	 * @param gimpl L'stanza di {@link GiocoImpl}
-	 * @throws NoProprietàException Se il giocatore non ha caselle Proprietà da scambiare
+	 * @param g Il giocatore che sta proponendo lo scambio.
+	 * @param gioco L'istanza del gioco corrente.
+	 * @throws NoProprietaException Se il giocatore non ha caselle Proprietà da scambiare.
 	 */
 	public <T extends CasellaProprieta>void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException; 
 	
 	/**
 	 * Gestisce la vendita di una casella Proprietà.
 	 * <p>
-	 * Questo metodo permette al giocatore di vendere una proprietà per ottenere denaro.
+	 * Questo metodo permette al giocatore di vendere una proprietà in cambio di denaro.
 	 * </p>
 	 * 
-	 * @param g Giocatore che sta vendendo una casella Proprietà
-	 * @param costo Denaro ottenuto dalla vendita
-	 * @param gimpl L'stanza di {@link GiocoImpl}
-	 * @throws NoProprietàException Se il giocatore non ha caselle Proprietà da vendere
+	 * @param g Il giocatore che sta vendendo la proprietà.
+	 * @param costo La somma di denaro ricevuta dalla vendita.
+	 * @param gioco L'istanza del gioco corrente.
+	 * @throws NoProprietaException Se il giocatore non possiede caselle Proprietà da vendere.
 	 */
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException;
 	
 	/**
 	 * Gestisce l'uscita del giocatore dalla prigione, ripristinando il suo stato
 	 * 
-	 * @param g
+	 * @param g Il giocatore che esce dalla prigione.
 	 */
 	public void esciPrigione (Giocatore g);
 	
@@ -72,23 +71,19 @@ public interface GiocatoreService {
 	 * Il giocatore può uscire pagando una somma o lanciando i dadi
 	 * 
 	 * @param g Il giocatore che deve uscire dalla prigione
-	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @param gioco L'istanza del gioco corrente.
 	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
 	 */
 	public boolean controllaTurno(Giocatore g, Gioco gioco);
 	
 	/**
 	 * Gestisce la risposta a una proposta di scambio.
+	 * <p>
+	 * Questo metodo elabora una proposta di scambio tra due giocatori, inclusa la somma di denaro e/o
+	 * le proprietà coinvolte nello scambio.
+	 * </p>
 	 * 
-	 * @param <T>
-	 * @param mod Modalità dello scambio
-	 * @param mittente Giocatore che ha inviato la proposta di scambio
-	 * @param destinatario Giocatore che ha ricevuto la proposta di scambio
-	 * @param sProposta Somma di denaro proposta dal mittente
-	 * @param sRichiesta Somma di denaro richiesto dal destinatario
-	 * @param pProposta Proprietà richiesta dal mittente
-	 * @param pRichiesta Proprietà richiesta dal destinatario
-	 * @param gimpl L'stanza di {@link GiocoImpl}
+	 * @param s La classe {@link Scambio} contenente i dettagli della proposta di scambio.
 	 */
 	public void rispostaScambio(Scambio s);
 	
@@ -99,9 +94,11 @@ public interface GiocatoreService {
 	public void bancarotta(Giocatore g, Gioco gioco);
 	public void risoluzioneScambio(Scambio s);
 	public void spostamento(Giocatore g, Gioco gioco);
+
 	public <T extends CasellaProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco);
 	public <T extends CasellaProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi);
 	
 	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException;
 	public void incassa(Giocatore g, int guadagno);
+
 }

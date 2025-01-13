@@ -241,7 +241,7 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	 */
 	@Override
 	public void rispostaScambio(Scambio s) {
-		System.out.println("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~ \n");
+		System.out.println("\n ~ ~ ~ ~ ~ Nuovo scambio proposto! ~ ~ ~ ~ ~");
 		TerminaleSingleton.longSleep();
 		System.out.println(String.format("\nMittente: %s \nDestinatario: %s", s.getMittente().getNome(), s.getDestinatario().getNome()));
 		TerminaleSingleton.shortSleep();
