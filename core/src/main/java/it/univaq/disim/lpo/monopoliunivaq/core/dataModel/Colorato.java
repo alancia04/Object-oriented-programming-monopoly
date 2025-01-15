@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Classe astratta che definisce costanti di colore per la personalizzazione

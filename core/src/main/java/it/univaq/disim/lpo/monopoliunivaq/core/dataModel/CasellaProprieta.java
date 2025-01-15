@@ -19,6 +19,7 @@ public abstract class CasellaProprieta extends Casella {
 	private int prezzoAcquisto;
 	private int prezzoPagamento;
 	private boolean acquistabile;
+	private String colore;
 	
 	/**
 	 * Costruisce una casella Proprietà con il nome, il prezzo di acquisto e il prezzo di pagamento.
@@ -27,11 +28,12 @@ public abstract class CasellaProprieta extends Casella {
 	 * @param pA Il prezzo di acquisto della casella.
 	 * @param pP Il prezzo di pagamento della casella.
 	 */
-	public CasellaProprieta(String s, int pA, int pP) {
+	public CasellaProprieta(String s, int pA, int pP, String c) {
 		super(s);
 		prezzoAcquisto = pA;
 		prezzoPagamento = pP;
 		acquistabile = true;
+		colore = c;
 	}
 	
 	/**
@@ -86,6 +88,15 @@ public abstract class CasellaProprieta extends Casella {
 	 */
 	public String getNomeStringa() {
 		return super.getNome();
+	}
+	
+	/**
+	 * Restituisce il colore associato alla casella proprietà
+	 * 
+	 * @return Il colore della proprietà.
+	 */
+	public String getColore() {
+		return colore;
 	}
 	
 	/**

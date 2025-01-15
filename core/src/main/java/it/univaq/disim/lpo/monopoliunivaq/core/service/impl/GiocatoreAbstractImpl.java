@@ -13,7 +13,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;

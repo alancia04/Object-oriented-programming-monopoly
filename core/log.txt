@@ -2,44 +2,38 @@
 La partita è iniziata!
 Tabellone: ----->
 
-                |      ฿£ç      |               |               |               |               |               |               |               
+                |      £₹       |               |               |               |               |               |               |               
 +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-                |      VIA      |     [95mForlì[0m     | [95mMonteriggioni[0m |    [95mFirenze[0m    |  PROBABILITà  |[90m[90mNintendoSwitch[0m[0m | [36mPianadiHyrule[0m |               
+                |      VIA      |  IMPREVISTO   |     [95mForlì[0m     | [95mMonteriggioni[0m |    [95mFirenze[0m    |  PROBABILITà  |[90m[90mNintendoSwitch[0m[0m |               
 +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-                |   PRIGIONE    |                                                                               |   [36mLagoHylia[0m   |               
+                |     TASSA     |                                                                               | [36mPianadiHyrule[0m |               
 +---------------+---------------+                                                                               +---------------+---------------+
-                | [34m[34mXboxGamePass[0m[0m  |                                                                               |    [36mTermina[0m    |               
+                |   [96mPinnacoli[0m   |                                                                               |   [36mLagoHylia[0m   |               
 +---------------+---------------+                                                                               +---------------+---------------+
-                |  IMPREVISTO   |                                                                               |  IMPREVISTO   |               
+                |  [96mPiccoPolare[0m  |                                                                               |    [36mTermina[0m    |               
 +---------------+---------------+                                                                               +---------------+---------------+
-                |    [33mOkotoks[0m    |                                                                               |    [34m[34mPSPlus[0m[0m     |               
-+---------------+---------------+                                                                               +---------------+---------------+
-                |    [33mCanmore[0m    |                                                                               |   PRIGIONE    |               
-+---------------+---------------+                                                                               +---------------+---------------+
-                | [33mForteMacleod[0m  |                                                                               |   [32mHijacked[0m    |               
-+---------------+---------------+                                                                               +---------------+---------------+
-                |  [90m[90mXboxSeriesX[0m[0m  |                                                                               |   [32mMeltdown[0m    |               
-+---------------+---------------+                                                                               +---------------+---------------+
-                |  PROBABILITà  |                                                                               |   [32mPromenade[0m   |               
-+---------------+---------------+                                                                               +---------------+---------------+
-                | [31mNorthYankton[0m  |                                                                               |  PROBABILITà  |               
+                |  [96mLandeLetali[0m  |                                                                               |  IMPREVISTO   |               
 +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
-                |  [31mCaioPerico[0m   |   [31mLosSantos[0m   |     TASSA     |   [96mPinnacoli[0m   |  [96mPiccoPolare[0m  |  [96mLandeLetali[0m  | [90m[90mPlayStation5[0m[0m  |               
+                | [90m[90mPlayStation5[0m[0m  |  PROBABILITà  |   [32mPromenade[0m   |   [32mMeltdown[0m    |   [32mHijacked[0m    |   PRIGIONE    |    [34m[34mPSPlus[0m[0m     |               
 +---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
                 |               |               |               |               |               |               |               |               
 
 
 Ordine dei giocatori: 
-Giz
-BigFlex
+Cocco
 Antonino
 
- ฿ ฿ ฿ ฿ ฿ Turno di Giz ฿ ฿ ฿ ฿ ฿ 
-Giz ha fatto 6 e 5
-Giz è finito in prigione! Turni in prigione: 0
+ ₹ ₹ ₹ ₹ ₹ Turno di Cocco ₹ ₹ ₹ ₹ ₹ 
+Cocco ha fatto 4 e 3
+Cocco è finito su [36mPianadiHyrule[0m, Prezzo: 50$ - Affitto: 20$ - Prezzo case: 100$
+Il giocatore Cocco ha pagato 50$ e ora ha 450$
 
- ç ç ç ç ç Turno di BigFlex ç ç ç ç ç 
-BigFlex ha fatto 6 e 3
-BigFlex è finito su un Imprevisto! La carta pescata è: 
-Vai al via. 
-Il giocatore BigFlex ha incassato 200$ e ora ha 700$
+Cocco ora possiede [36mPianadiHyrule[0m
+
+ £ £ £ £ £ Turno di Antonino £ £ £ £ £ 
+Antonino ha fatto 4 e 6
+Antonino è finito su un Imprevisto! La carta pescata è: 
+Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ 
+Il giocatore Antonino ha pagato 50$ e ora ha 450$
+
+Antonino ora possiede [95mForlì[0m

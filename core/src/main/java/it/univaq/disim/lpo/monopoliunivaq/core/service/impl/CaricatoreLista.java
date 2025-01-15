@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.service;
+package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -10,7 +10,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.impl.TerminaleSingleton;
+import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Colorato;
+import it.univaq.disim.lpo.monopoliunivaq.core.service.FileErratoException;
 
 /**
  * Classe che gestisce il caricamento di liste e mappe da file di testo.

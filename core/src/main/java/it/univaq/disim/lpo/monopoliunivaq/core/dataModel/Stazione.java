@@ -1,7 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-
 /**
  * Rappresenta una stazione nel gioco MonopoliUnivaq.
  * <p>
@@ -27,7 +25,7 @@ public class Stazione extends CasellaProprieta {
      * @param pP Il prezzo di pagamento (affitto) della stazione.
      */
 	public Stazione(String s, int pA, int pP) {
-		super(s, pA, pP);
+		super(s, pA, pP, Colorato.NERO_CHIARO);
 	}
 	
 	/**
@@ -41,7 +39,7 @@ public class Stazione extends CasellaProprieta {
      */
 	@Override
 	public String getNome() {
-		return Colorato.NERO_CHIARO + super.getNome() + Colorato.RESET;
+		return getColore() + super.getNome() + Colorato.RESET;
     }
 	
 	/**

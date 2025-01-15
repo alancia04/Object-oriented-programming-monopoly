@@ -6,8 +6,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CaricatoreLista;
-
 /**
  * Rappresenta un giocatore nel gioco MonopoliUnivaq.
  * <p>
@@ -171,37 +169,35 @@ public abstract class Giocatore implements Serializable {
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		StringBuilder sb1 = new StringBuilder(); //stazioni
-		StringBuilder sb2 = new StringBuilder(); //servizi
+		StringBuilder sb1 = new StringBuilder(); //proprietà
+		StringBuilder sb2 = new StringBuilder(); //stazioni
+		StringBuilder sb3 = new StringBuilder(); //servizi
 
 		sb.append(String.format("\nNome: %s - Pedina: %s - Soldi: %d$ - Posizione: %s", nome, pedina.toString(), portafoglio, TabelloneSingleton.getIstanza().getCorrispondenza().get(posizione).getNome()));
-		sb.append("\nProprietà:");
-		List<Proprieta> listaProprieta = new ArrayList<>();
-		List<String> listaStazioni = CaricatoreLista.caricaStazioni();
-		List<String> listaServizi = CaricatoreLista.caricaServizi();
 		Iterator<CasellaProprieta> it = myCaselle.iterator();
+		List<Proprieta> listaProp = new ArrayList<>();
 		while (it.hasNext()) {
 			CasellaProprieta cP = it.next();
-			if(listaServizi.contains(cP.getNomeStringa())) {
-				sb2.append(String.format("\n- %s, affitto: %d$ x lancio;", cP.getNome(), cP.getPrezzoPagamento()));
-			}else if (listaStazioni.contains(cP.getNomeStringa())) {
-				sb1.append(String.format("\n- %s, affitto: %d$;", cP.getNome(), cP.getPrezzoPagamento()));
-			}else {
-				listaProprieta.add((Proprieta)cP);
+			if(cP.getColore().equals(Colorato.BLU)) { // è un servizio
+				sb3.append(String.format("\n- %s, affitto: %d$ x lancio;", cP.getNome(), cP.getPrezzoPagamento()));
+			}else if (cP.getColore().equals(Colorato.NERO_CHIARO)) { // è una stazione
+				sb2.append(String.format("\n- %s, affitto: %d$;", cP.getNome(), cP.getPrezzoPagamento()));
+			}else { // è una proprietà
+				listaProp.add((Proprieta)cP);
 			}
 		}
-		if (sb2.isEmpty()) {
-			sb2.append(" Non ha abbonamenti");
-		}
-		if (sb1.isEmpty()) {
-			sb1.append(" Non ha consoles");
-		}
-		if (listaProprieta.isEmpty()) {
-			sb.append(" Non ha proprieta");
+		if (listaProp.isEmpty()) {
+			sb1.append(" Non ha proprietà");
 		} else {
-			Collections.sort(listaProprieta);
-			listaProprieta.forEach(p -> sb.append((String.format("\n- %s, case: %s, affitto: %d$;",p.getNome(), ((Proprieta)p).getNumCase(), p.getPrezzoPagamento()))));
+			Collections.sort(listaProp);
+			listaProp.forEach(p -> sb1.append((String.format("\n- %s, case: %s, affitto: %d$;",p.getNome(), ((Proprieta)p).getNumCase(), p.getPrezzoPagamento()))));
 		}
-		return sb.append("\nConsoles: " + sb1 + "\nAbbonamenti: " + sb2).toString();
+		if (sb2.isEmpty()) {
+			sb2.append(" Non ha consoles");
+		}
+		if (sb3.isEmpty()) {
+			sb3.append(" Non ha abbonamenti");
+		}
+		return sb.append("\nProprietà:" + sb1 + "\nConsoles: " + sb2 + "\nAbbonamenti: " + sb3).toString();
 	}
 }

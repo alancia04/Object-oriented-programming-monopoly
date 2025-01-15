@@ -1,7 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-
 /**
  * Rappresenta un servizio nel gioco MonopoliUnivaq.
  * <p>
@@ -27,7 +25,7 @@ public class Servizio extends CasellaProprieta {
 	 * @param pP Il prezzo di pagamento (affitto) del servizio.
 	 */
 	public Servizio(String s, int pA, int pP) {
-		super(s, pA, pP);
+		super(s, pA, pP, Colorato.BLU);
 	}
 	
 	/**
@@ -41,7 +39,7 @@ public class Servizio extends CasellaProprieta {
 	 */
 	@Override
 	public String getNome() {
-        return Colorato.BLU + super.getNome() + Colorato.RESET; 
+        return getColore() + super.getNome() + Colorato.RESET; 
     }
 	
 	/**

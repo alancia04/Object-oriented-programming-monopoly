@@ -1,7 +1,5 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
-import it.univaq.disim.lpo.monopoliunivaq.core.service.Colorato;
-
 /**
  * Rappresenta una proprietà nel gioco MonopoliUnivaq.
  * <p>
@@ -18,7 +16,6 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	private int numCase;
 	private int prezzoCase;
 	private int affittoBase;
-	private String colore; // Colore della proprietà, derivato dalla mappa
 	
 	/**
 	 * Costruisce una proprietà con i parametri specificati.
@@ -31,11 +28,10 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	 * @param aB L'affitto base della proprietà senza case.
 	 */
     public Proprieta(String s, int pA, int pP, int pC, int aB, String colore) {
-        super(s, pA, pP);
+        super(s, pA, pP, colore);
         numCase = 0;
         prezzoCase = pC;
         affittoBase = aB;
-        this.colore = colore; // Assegna il colore della proprietà
     }
 
 	
@@ -47,7 +43,7 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
     @Override
     public String getNome() {
         // Usa il colore associato nella mappa
-        return colore + super.getNome() + Colorato.RESET;
+        return getColore() + super.getNome() + Colorato.RESET;
     }
 	
 	/**
@@ -85,15 +81,6 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	public int getAffittoBase() {
 		return affittoBase;
 	}
-	
-	/**
-	 * Restituisce il colore associato alla proprietà
-	 * 
-	 * @return Il colore della proprietà.
-	 */
-    public String getColore() {
-        return colore;
-    }
 	/**
 	 * Compara il colore della proprietà con altra.
 	 */
