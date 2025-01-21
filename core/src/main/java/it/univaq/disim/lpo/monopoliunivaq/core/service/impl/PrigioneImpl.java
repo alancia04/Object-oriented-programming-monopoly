@@ -11,9 +11,10 @@ public class PrigioneImpl implements CasellaService<Prigione>{
 	/**
 	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione"
 	 * Verifica se il giocatore è già in prigione e se può uscire
-	 * 
-	 * @param g Il giocatore che si trova sulla casella "Prigione"
-	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * +
+	 * @param pri	L'istanza della classe
+	 * @param g 	Il giocatore che si trova sulla casella "Prigione"
+	 * @param gioco L'istanza del gioco corrente
 	 */
 	@Override
 	public void azioni(Prigione pri, Giocatore g, Gioco gioco) {
@@ -22,7 +23,7 @@ public class PrigioneImpl implements CasellaService<Prigione>{
 		
 		// Verifica se il giocatore è effettivamente in prigione
 	    if (g.getInPrigione()) {
-	    	TerminaleSingleton.aggiornaLog(String.format("\n%s è finito in prigione!", g.getNome()));
+	    	TerminaleSingleton.aggiornaLog(String.format("\n%s è finito in prigione! ", g.getNome()));
 	    	TerminaleSingleton.longSleep();
 	        // Controlla se il giocatore può uscire dalla prigione
 	        boolean esce = gi.controllaTurno(g, gioco);
@@ -32,7 +33,7 @@ public class PrigioneImpl implements CasellaService<Prigione>{
 	        	gi.esciPrigione(g);
 	        	gi.spostamento(g, gioco); // Continua con il movimento del giocatore
 	        } else {
-	        	TerminaleSingleton.aggiornaLog(String.format(" Turni in prigione: %d", g.getTurniInPrigione() - 1));
+	        	TerminaleSingleton.aggiornaLog(String.format("Turni in prigione: %d", g.getTurniInPrigione() - 1));
 	        	TerminaleSingleton.shortSleep();
 	        	GiocatoreServiceFactory.getGiocatoreService(g.getClass()).mosseTurno(g, gioco); // Gestisce le mosse del giocatore
 	        }

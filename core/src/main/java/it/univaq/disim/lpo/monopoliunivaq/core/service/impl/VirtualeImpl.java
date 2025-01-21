@@ -36,7 +36,7 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	 * </p>
 	 * 
 	 * @param g     Giocatore virtuale che sta eseguendo il turno
-	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @param gioco	L'istanza del gioco corrente
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, Gioco gioco) {
@@ -70,9 +70,14 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	}
 
 	/**
-	 * Questo metodo permette di vendere delle proprietà nel caso in cui non si
-	 * hanno abbastanza soldi per pagare, se non si dispone di alcuna proprietà si
-	 * va in bancarotta
+	 * Questo metodo permette ad un giocatore virtuale di vendere delle proprietà 
+	 * nel caso in cui non si hanno abbastanza soldi per pagare, se non si dispone 
+	 * di alcuna proprietà si va in bancarotta
+	 * 
+	 * @param g		Il giocatore virtuale che vende le proprietà
+	 * @param costo	L'importo che deve pagare
+	 * @param gioco	L'istanza del gioco corrente
+	 * @throws NoProprietaException	Se il giocatore non possiede caselle Proprietà da vendere.
 	 */
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
@@ -179,7 +184,15 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 		}
 
 	}
-
+	
+	/**
+	 * Permette ad un giocatore virtuale di proporre uno scambio cosi da 
+	 * completare una terzina 
+	 * 
+	 * @param g		Il giocatore che propone lo scambio
+	 * @param gioco	L'istanza del gioco corrente
+	 * @throws NoProprietaException	Se il giocatore non possiede proprietà
+	 */
 	@Override
 	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException {
 		ProprietaImpl pi = new ProprietaImpl();
@@ -236,8 +249,10 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	}
 
 	/**
-	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che
+	 * Questo metodo permette ad un giocatore virtuale di rispondere ad uno scambio che
 	 * gli è stato proposto da un altro giocatore
+	 * 
+	 * @param s	Lo scambio a cui rispondere
 	 */
 	@Override
 	public void rispostaScambio(Scambio s) {

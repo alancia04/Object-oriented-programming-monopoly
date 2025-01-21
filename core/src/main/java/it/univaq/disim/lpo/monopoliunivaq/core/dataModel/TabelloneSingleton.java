@@ -82,6 +82,11 @@ public class TabelloneSingleton implements Serializable {
 		return istanza;
 	}
 
+	/**
+	 * Setta l'unica istanza del tabellone al parametro
+	 * 
+	 * @param tab Tabellone da caricare
+	 */
 	public void setIstanza(TabelloneSingleton tab) {
 		istanza = tab;
 	}

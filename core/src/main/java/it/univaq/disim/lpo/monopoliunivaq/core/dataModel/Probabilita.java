@@ -1,4 +1,4 @@
-package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
+	package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
  * Rappresenta una carta di tipo "Probabilità" nel gioco MonopoliUnivaq.

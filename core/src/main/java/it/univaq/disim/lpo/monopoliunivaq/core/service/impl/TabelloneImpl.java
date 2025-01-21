@@ -25,7 +25,8 @@ public class TabelloneImpl {
 	 * Verifica su quale casella si trova il Giocatore passato come parametro,
 	 * utilizzando la sua posizione
 	 * 
-	 * @param g Giocatore
+	 * @param g 	Giocatore del quale si vuole verificare la posizione
+	 * @param gioco	L'istanza del gioco corrente
 	 * @return Casella su cui si trova il giocatore
 	 */
 	@SuppressWarnings("unchecked")
@@ -38,13 +39,13 @@ public class TabelloneImpl {
 	 * dopo uno spostamento
 	 * 
 	 * @param g     Giocatore
-	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @param gioco L'istanza del gioco corrente
 	 */
 	public <T extends Casella> void attivaCasella(Giocatore g, Gioco gioco) {
 		T casella = controllaPosizione(g, gioco);
 		@SuppressWarnings("unchecked")
 		CasellaService<T> casellaImpl = (CasellaService<T>)CasellaServiceFactory.getCasellaService(casella.getClass());
-
+		
 		casellaImpl.azioni(casella, g, gioco);
 	}
 
@@ -59,7 +60,8 @@ public class TabelloneImpl {
 	 * un insieme di caselle con un ordine preimpostato viene inserito nel tabellone
 	 * un numero di volte pari al numero di giocarori
 	 * 
-	 * @param n Numero di giocatori
+	 * @param n 	Numero di giocatori
+	 * @param gioco	L'istanza del gioco corrente
 	 */
 	public void creaTabellone(int n, Gioco gioco) {
 		TabelloneSingleton tabellone = gioco.getTabellone();
@@ -153,8 +155,7 @@ public class TabelloneImpl {
 	/**
 	 * Metodo per la creazione delle proprietà
 	 * 
-	 * @param <T> Tipo della proprietà da creare (Proprietà/Stazione/Servizio)
-	 * @param c   PMetodo per la creazione della proprietà (tramite
+	 * @param cP  Metodo per la creazione della proprietà (tramite
 	 *            lambda-expression)
 	 * @return Proprietà creata
 	 */
@@ -179,6 +180,7 @@ public class TabelloneImpl {
 	 * con spazi vuoti.
 	 * </p>
 	 * 
+	 * @param gioco	L'istanza del gioco corrente
 	 * @return Una stringa che rappresenta il tabellone
 	 */
 	public String stampaTabellone(Gioco gioco) {
@@ -287,7 +289,7 @@ public class TabelloneImpl {
 
 		// Stampa del tabellone
 		StringBuilder sb = new StringBuilder();
-		sb.append("Tabellone: ----->\n");
+		sb.append("\nTabellone: ----->\n");
 
 		sb.append("\n");
 
@@ -335,8 +337,6 @@ public class TabelloneImpl {
 		return sb.toString();
 	}
 
-	// SAREBBE DA METTERE IN QUALCOSA LEGATO AL COLORE, NON IN TABELLONEIMPL
-
 	/**
 	 * Funzione per rimuovere i codici ANSI (colori) dal testo.
 	 *
@@ -371,6 +371,8 @@ public class TabelloneImpl {
 
 	/**
 	* Questo metodo lancia un dado
+	* 
+	* @return Il valore del dado
 	*/
 	public int lancioDadi() {
 		UniformRandomProvider dado = RandomSource.WELL_1024_A.create();
@@ -380,9 +382,9 @@ public class TabelloneImpl {
 	/**
 	* Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero)
 	* 
-	* @param dado1
-	* @param dado2
-	* @return
+	* @param dado1	Il primo dado lanciato
+	* @param dado2	Il secondo dado lanciato
+	* @return True se i 2 dadi hanno lo stesso valore, false altrimenti
 	*/
 	public boolean controllaDadi(int dado1, int dado2) {
 		return (dado1 == dado2);

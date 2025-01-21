@@ -41,19 +41,4 @@ public class Stazione extends CasellaProprieta {
 	public String getNome() {
 		return getColore() + super.getNome() + Colorato.RESET;
     }
-	
-	/**
-     * Restituisce una rappresentazione in formato stringa della stazione.
-     * <p>
-     * La stringa include il nome della stazione colorato, il prezzo di acquisto e
-     * il prezzo di pagamento (affitto).
-     * </p>
-     * 
-     * @return Una stringa contenente le informazioni sulla stazione
-     */
-	/*@Override
-	public String toString() {
-		return String.format("%s, Prezzo: %d$ - Affitto: %d$", getNome(), getPrezzoAcquisto(), getPrezzoPagamento());
-	}*/
-
 }

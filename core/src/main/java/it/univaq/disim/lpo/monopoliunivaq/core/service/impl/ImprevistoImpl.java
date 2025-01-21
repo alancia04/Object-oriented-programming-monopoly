@@ -35,16 +35,17 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 	/**
 	 * Pesca una carta casuale dal mazzo degli Imprevisto e la esegue
 	 * 
+	 * @param imp 	L'istanza della classe
 	 * @param g     Il giocatore che pesca la carta Imprevisto
-	 * @param gioco L'istanza di {@linkGiocoImpl}
+	 * @param gioco L'istanza del gioco corrente
 	 */
 	@Override
 	public void azioni(Imprevisto imp, Giocatore g, Gioco gioco) {
-
 		TabelloneSingleton tab = gioco.getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
-		TerminaleSingleton
-				.aggiornaLog(String.format("\n%s è finito su un Imprevisto! La carta pescata è: ", g.getNome()));
+		
+		TerminaleSingleton.aggiornaLog(String.format("\n%s è finito su un Imprevisto!", g.getNome()));
+		TerminaleSingleton.aggiornaLog(String.format("\nLa carta pescata è: "));
 
 		// Pesca una carta imprevisto casuale
 		int n = cartaPescata.nextInt(ListaImprevisti.values().length);
@@ -54,21 +55,25 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 		switch (imprevisto) {
 
 		case VAIINPRIGIONE: {
-			TerminaleSingleton.aggiornaLog("\nAvanza fino alla Prigione più vicina. ");
+			TerminaleSingleton.aggiornaLog("Avanza fino alla Prigione più vicina. ");
 			TerminaleSingleton.longSleep();
 			while (!(tab.getCorrispondenza().get(g.getPosizione()).getNome().equals(tab.getPrigioni().getNome())))
 				g.setPosizione((g.getPosizione() + 1) % tab.getCorrispondenza().size());
+			TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 			ti.attivaCasella(g, gioco);
 			break;
 		}
 		case AVANTI3: {
-			TerminaleSingleton.aggiornaLog("\nVai avanti di 3 caselle. ");
+			TerminaleSingleton.aggiornaLog("Vai avanti di 3 caselle. ");
 			TerminaleSingleton.longSleep();
 			// Verifica se ha superato il Via
 			Via via = tab.getVia();
 			via.setPosizionePartenza(g.getPosizione());
 			g.setPosizione((g.getPosizione() + 3) % tab.getCorrispondenza().size());
 			via.setPosizioneArrivo(g.getPosizione());
+			TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 			ViaImpl vi = new ViaImpl();
 			vi.azioni(via, g, gioco);
 
@@ -76,27 +81,30 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			break;
 		}
 		case DIETRO3: {
-			TerminaleSingleton.aggiornaLog("\nVai indietro di 3 caselle. ");
+			TerminaleSingleton.aggiornaLog("Vai indietro di 3 caselle. ");
 			TerminaleSingleton.longSleep();
 			g.setPosizione((g.getPosizione() - 3));
 			// Se n<0, n%x sarà sempre n, quindi non serve mettere % sopra
 			if (g.getPosizione() < 0)
-				g.setPosizione(gioco.getTabellone().getCorrispondenza().size() + (g.getPosizione() + 1));
+				g.setPosizione(gioco.getTabellone().getCorrispondenza().size() + g.getPosizione());
+			TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 			ti.attivaCasella(g, gioco);
 			break;
 		}
 		case VAIALVIA: {
-			TerminaleSingleton.aggiornaLog("\nVai al via. ");
+			TerminaleSingleton.aggiornaLog("Vai al via. ");
 			TerminaleSingleton.longSleep();
 			tab.getVia().setPosizionePartenza(g.getPosizione());
 			g.setPosizione(0);
 			tab.getVia().setPosizioneArrivo(0);
-			
+			TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 			ti.attivaCasella(g, gioco);
 			break;
 		}
 		case PAGAPEROGNICASA: {
-			TerminaleSingleton.aggiornaLog("\nPaga 40$ per ogni casa in tuo possesso. ");
+			TerminaleSingleton.aggiornaLog("Paga 40$ per ogni casa in tuo possesso. ");
 			TerminaleSingleton.longSleep();
 			n = 0;
 			for (Proprieta p : gI.getMyProprieta(g))
@@ -109,7 +117,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 		}
 		case COMPRAPROPRIETàLIBERA: { // Non si può rifiutare di comprare
 			TerminaleSingleton
-					.aggiornaLog("\nCompra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
+					.aggiornaLog("Compra una delle Proprietà acquistabili; se non ce ne sono, guadagni 100$ ");
 			TerminaleSingleton.longSleep();
 			try {
 				List<Proprieta> propLibere = tab.getListaProprieta().stream().filter(Proprieta::getAcquistabile)

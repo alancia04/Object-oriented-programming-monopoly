@@ -13,8 +13,8 @@ public class TassaImpl implements CasellaService<Tassa> {
 	/**
 	 * Gestisce le azioni quando un giocatore si trova su una casella "Tasse"
 	 * 
-	 * @param g Il giocatore che si trova sulla tassa
-	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @param g 	Il giocatore che si trova sulla tassa
+	 * @param gioco L'istanza del gioco corrente
 	 */
 	@Override
 	public void azioni(Tassa t, Giocatore g, Gioco gioco) {
@@ -22,6 +22,7 @@ public class TassaImpl implements CasellaService<Tassa> {
 		
 		System.out.println(String.format("\nIl giocatore %s è finito sulla tassa" , g.getNome()));
 		TerminaleSingleton.longSleep();
+		
 		// Detrarre l'importo della tassa dal denaro del giocatore
 		try {
 			gi.paga(g, TabelloneSingleton.IMPORTO_TASSA, false, gioco);

@@ -22,10 +22,16 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
 public class UmanoImpl extends GiocatoreAbstractImpl {
-
+	
 	/**
-	 * Questo metodo permette ad un giocatore umano di decidere cosa fare dopo aver
-	 * lanciato i dadi
+	 * Gestisce le mosse del turno del giocatore.
+	 * <p>
+	 * Questo metodo viene utilizzato per eseguire le azioni del giocatore nel corso del suo turno,
+	 * come il lancio dei dadi e lo spostamento sul tabellone.
+	 * </p>
+	 * 
+	 * @param g Giocatore che sta eseguendo il turno.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, Gioco gioco) {
@@ -115,9 +121,15 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	}
 
 	/**
-	 * Questo metodo permette di vendere delle proprietà nel caso in cui non si
-	 * hanno abbastanza soldi per pagare un altro giocatore, se non si dispone di
-	 * alcuna proprietà si va in bancarotta
+	 * Gestisce la vendita di una casella Proprietà.
+	 * <p>
+	 * Questo metodo permette al giocatore di vendere una proprietà in cambio di denaro.
+	 * </p>
+	 * 
+	 * @param g 	Il giocatore che sta vendendo la proprietà.
+	 * @param costo La somma di denaro ricevuta dalla vendita.
+	 * @param gioco L'istanza del gioco corrente.
+	 * @throws NoProprietaException Se il giocatore non possiede caselle Proprietà da vendere.
 	 */
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
@@ -220,8 +232,15 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	}
 
 	/**
-	 * Questo metodo permette ad un giocatore umano di proporre uno scambio ad un
-	 * altro giocatore
+	 * Gestisce la proposta di uno scambio di caselle Proprietà.
+	 * <p>
+	 * Questo metodo permette al giocatore di proporre uno scambio di casella Proprietà
+	 * con un altro giocatore durante la partita.
+	 * </p>
+	 * 
+	 * @param g Il giocatore che sta proponendo lo scambio.
+	 * @param gioco L'istanza del gioco corrente.
+	 * @throws NoProprietaException Se il giocatore non ha caselle Proprietà da scambiare.
 	 */
 	@Override
 	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException {
@@ -338,8 +357,13 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	}
 
 	/**
-	 * Questo metodo permette ad un giocatore umano di rispondere ad uno scambio che
-	 * gli è stato proposto da un altro giocatore
+	 * Gestisce la risposta a una proposta di scambio.
+	 * <p>
+	 * Questo metodo elabora una proposta di scambio tra due giocatori, inclusa la somma di denaro e/o
+	 * le proprietà coinvolte nello scambio.
+	 * </p>
+	 * 
+	 * @param s Lo scambio a cui rispondere
 	 */
 	@Override
 	public void rispostaScambio(Scambio s) {

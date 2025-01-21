@@ -7,6 +7,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
 public class GiocatoreServiceFactory {
 	
+	/**
+	 * Ritorna il tipo di un giocatore
+	 * 
+	 * @param c	Il giocatore del quale si vuole sapere il tipo
+	 * @return Il tipo di un giocatore se è umano o virtuale
+	 */
 	public static <T extends Giocatore> GiocatoreService getGiocatoreService(Class<T> c) {
 		if(c == Virtuale.class)
 			return new VirtualeImpl();

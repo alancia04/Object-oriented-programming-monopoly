@@ -14,6 +14,12 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 
 public class CasellaServiceFactory {
 	
+	/**
+	 * Restituisce il tipo di una casella
+	 * 
+	 * @param c	Una casella service
+	 * @return	Ritorna il tipo di una casella (Via, Imprevisto, Probabilità, Tassa o Prigione)
+	 */
 	public static <T extends Casella> CasellaService<? extends Casella> getCasellaService(Class<T> c) {
 		if(c == Via.class)
 			return new ViaImpl();
@@ -28,6 +34,12 @@ public class CasellaServiceFactory {
 		return (CasellaService<?>)CasellaServiceFactory.getCasellaProprietaService(c);
 	}
 	
+	/**
+	 * Restituisce il tipo di una casella
+	 * 
+	 * @param c Una casella proprietà
+	 * @return Ritorna il tipo di una casella (Proprietà, Stazione o Servizio)
+	 */
 	public static <T extends Casella> CasellaProprietaService getCasellaProprietaService(Class<T> c) {
 		if(c == Proprieta.class)
 			return new ProprietaImpl();

@@ -34,16 +34,15 @@ public class TerminaleSingleton {
 			istanza = new TerminaleSingleton();
 		return istanza;
 	}
-
+	
+	/**
+	 * Restituisce l'unica istanza dello Scanner
+	 * 
+	 * @return La sola istanza di Scanner
+	 */
 	public Scanner getScanner() {
 		return keyboard;
 	}
-
-	/*
-	 * public void disposeScanner() { scanner.close(); }
-	 * 
-	 * @Override public void close() throws IOException { scanner.close(); }
-	 */
 
 	/**
 	 * Legge un Integer da console
@@ -63,7 +62,11 @@ public class TerminaleSingleton {
 		return keyboard.next();
 	}
 	
-	public void enter() {
+	/**
+	 * Permette di aspettare che l'utente prema invio
+	 * 
+	 */
+	public static void enter() {
 		try {
 			System.in.read();
 		} catch (IOException e) {
@@ -76,7 +79,6 @@ public class TerminaleSingleton {
 	 * nell'intervallo definito; se l'input non è valido, viene chiesto di
 	 * reinserire un altro valore (gstione tramite eccezioni)
 	 * 
-	 * @param i
 	 * @param minMinimo  dell'intervallo
 	 * @param maxMassimo dell'intervallo
 	 * @return L'Integer preso correttamente
@@ -103,6 +105,12 @@ public class TerminaleSingleton {
 		return n;
 	}
 
+	/**
+	 * Permette di far scegliere all'utente cosa fare tramite un menù a tendina
+	 * 
+	 * @param lista	La lista delle possibili scelte
+	 * @return Il valore corrispondente alla scelta
+	 */
 	public static <T> int inputMultiplo(List<T> lista) {
 		System.out.println("\n\n - Scegli un numero corrispondente ad una scelta - ");
 		int cont = 0;
@@ -135,6 +143,8 @@ public class TerminaleSingleton {
 
 	/**
 	 * Legge il file di log della partita in corso
+	 * 
+	 * @param log	Il log da leggere
 	 */
 	public static void leggiLog(File log) {
 		System.out.println("\n\nEcco il log della partita in corso. ");
@@ -167,22 +177,33 @@ public class TerminaleSingleton {
 		}
 	}
 	
+	/**
+	 * permette di attendere tra un output e un altro sul terminale
+	 * un tempo corto
+	 */
 	public static void shortSleep() {
 		try {
-			Thread.sleep(1000);
+			Thread.sleep(850);
 		} catch (InterruptedException e) {
 			return;
 		}	
 	}
 	
+	/**
+	 * permette di attendere tra un output e un altro sul terminale
+	 * un tempo lungo
+	 * 
+	 */
 	public static void longSleep() {
 		try {
-			Thread.sleep(2000);
+			Thread.sleep(1500);
 		} catch (InterruptedException e) {
 			return;
 		}	
 	}
-	
+	/**
+	 * Permette di resettare l'output sul terminale
+	 */
 	public static void aCapo() {
 		AnsiConsole.out().print("\033[H\033[2J");
 		AnsiConsole.out().flush();

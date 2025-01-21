@@ -44,7 +44,7 @@ public interface GiocatoreService {
 	 * @param gioco L'istanza del gioco corrente.
 	 * @throws NoProprietaException Se il giocatore non ha caselle Proprietà da scambiare.
 	 */
-	public <T extends CasellaProprieta>void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException; 
+	public <T extends CasellaProprieta> void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException; 
 	
 	/**
 	 * Gestisce la vendita di una casella Proprietà.
@@ -87,18 +87,108 @@ public interface GiocatoreService {
 	 */
 	public void rispostaScambio(Scambio s);
 	
+	/**
+	 * Questo metodo controlla se un giocatore ha la quantità di soldi necessaria
+	 * prima di pagare
+	 * 
+	 * @param g     Giocatore che deve pagare
+	 * @param costo Soldi da pagare
+	 * @return True se ha abbastanza soldi, false altrimenti
+	 */
 	public boolean controlloSoldi(Giocatore g, int costo);
+	
+	/**
+	 * Restituisce la lista delle proprieta possedute dal giocatore.
+	 * 
+	 * @param g Il giocatore del quale si vuole la lista delle proprieta
+	 * @return 	La lista delle proprieta
+	 */
 	public List<Proprieta> getMyProprieta (Giocatore g);
+	
+	/**
+	 * Restituisce la lista dei servizi possedute dal giocatore.
+	 * 
+	 * @param g Il giocatore del quale si vuole la lista dei servizi
+	 * @return 	La lista dei servizi
+	 */
 	public List<Servizio> getMyServizi (Giocatore g);
+	
+	/**
+	 * Restituisce la lista delle stazioni possedute dal giocatore.
+	 * 
+	 * @param g Il giocatore del quale si vuole la lista delle stazioni
+	 * @return 	La lista delle stazioni
+	 */
 	public List<Stazione> getMyStazioni (Giocatore g);
+	
+	/**
+	 * Manda in bancarotta un giocatore eliminandolo dalla lista di giocatori e
+	 * facendo tornare acquistabili le sue proprietà
+	 * 
+	 * @param g     Giocatore che si trova in bancarotta
+	 * @param gioco	L'istanza del gioco corrente
+	 */
 	public void bancarotta(Giocatore g, Gioco gioco);
+	
+	/**
+	 * Permette di concludere lo scambio tra 2 giocatori
+	 * 
+	 * @param s	Lo scambio in esecuzione
+	 */
 	public void risoluzioneScambio(Scambio s);
+	
+	/**
+	 * Questo metodo lancia 2 dadi, il giocatore così si sposta sul tabellone e
+	 * viene attivata la casella sulla quale arriva, se i 2 dadi hanno lo stesso
+	 * numero allora il giocatore può tirare nuovamente, altrimenti ha la
+	 * possibilità di decidere quale azione compiere prima di passare il turno
+	 * 
+	 * @param g     Giocatore di turno
+	 * @param gioco L'istanza del gioco corrente
+	 */
 	public void spostamento(Giocatore g, Gioco gioco);
 
+	/**
+	 * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un
+	 * giocatore aggiungendola alla sua lista di proprietà e rendendola non più
+	 * acquistabile
+	 * 
+	 * @param g	Il giocatore che ha acquistato la proprieta
+	 * @param proprietà	La proprietà che è stata acquistata
+	 * @param gioco 	L'istanza del gioco corrente
+	 */
 	public <T extends CasellaProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco);
+	
+	/**
+	 * Questo metodo verifica il tipo della casella, poi aggiunge o rimuove la
+	 * proprieta dalla lista del giocatore a seconda se aggiungi sia true (aggiunge)
+	 * oppure false (rimuove)
+	 * 
+	 * @param g			Il giocatore al quale va aggiunta/rimossa la proprietà
+	 * @param proprietà	La proprietà da aggiungere/rimuovere
+	 * @param aggiungi	True se la proprietà è da aggiungere, false se è da rimuovere
+	 */
 	public <T extends CasellaProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi);
 	
+	/**
+	 * Questo metodo permette ad un giocatore di pagare, ma se non ha abbastanza
+	 * soldi deve vendere delle proprietà (se disdire == true, puoi rinunciare a
+	 * pagare)
+	 * 
+	 * @param g			Il giocatore che deve pagare
+	 * @param costo		Importo da pagare
+	 * @param disdire	True permette al giocatore di rinunciare a pagare
+	 * @param gioco		L'istanza del gioco corrente
+	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi
+	 */
 	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException;
+	
+	/**
+	 * Questo metodo permette ad un giocatore di incassare soldi
+	 * 
+	 * @param g			Il giocatore che incassa
+	 * @param guadagno 	Importo da incassare
+	 */
 	public void incassa(Giocatore g, int guadagno);
 
 }

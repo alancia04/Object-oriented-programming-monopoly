@@ -24,8 +24,8 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 	 * @param pA Il prezzo di acquisto della proprietà.
 	 * @param pP Il prezzo di pagamento (affitto base) della proprietà.
 	 * @param pC Il prezzo di costruzione di una casa sulla proprietà.
-	 * @param lp Il gruppo di proprietà a cui appartiene questa proprietà.
 	 * @param aB L'affitto base della proprietà senza case.
+	 * @param colore Il colore della proprieta
 	 */
     public Proprieta(String s, int pA, int pP, int pC, int aB, String colore) {
         super(s, pA, pP, colore);
@@ -82,7 +82,11 @@ public class Proprieta extends CasellaProprieta implements Comparable<Proprieta>
 		return affittoBase;
 	}
 	/**
-	 * Compara il colore della proprietà con altra.
+	 * Compara il colore di una proprietà con un'altra.
+	 * 
+	 * @param p	Proprieta da comparare con il this
+	 * 
+	 * @return un intero maggiore di 0, minore di 0 o uguale a 0
 	 */
     @Override
     public int compareTo(Proprieta p) {

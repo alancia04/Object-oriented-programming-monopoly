@@ -27,6 +27,7 @@ public abstract class CasellaProprieta extends Casella {
 	 * @param s Il nome della casella.
 	 * @param pA Il prezzo di acquisto della casella.
 	 * @param pP Il prezzo di pagamento della casella.
+	 * @param c	Il colore della casella
 	 */
 	public CasellaProprieta(String s, int pA, int pP, String c) {
 		super(s);

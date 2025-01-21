@@ -94,8 +94,6 @@ public class Gioco implements Serializable {
 		return log;
 	}
 
-	// SE POSSIAMO USARE stampaProprietà IN GiocatoreImpl, DIPENDE DA COSA DICE IL
-	// PROF
 	/**
 	 * Restituisce una rappresentazione in formato stringa dello stato del gioco.
 	 * <p>
@@ -112,9 +110,7 @@ public class Gioco implements Serializable {
 		for (Giocatore elem : giocatori) {
 			sb.append(elem + "\n");
 		}
-		
-		//sb.append(tabellone);
-		
+				
 		sb.append("\n");
 		return sb.toString();
 	}

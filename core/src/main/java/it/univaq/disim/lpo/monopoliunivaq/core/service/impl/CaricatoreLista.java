@@ -35,7 +35,7 @@ public abstract class CaricatoreLista {
 	 * Carica la lista dei nomi dei giocatori virtuali da un file di testo. Ogni
 	 * riga rappresenta un giocatore.
 	 * 
-	 * @return Una lista di nomi di giocatori virtuali.
+	 * @return La lista di nomi di giocatori virtuali.
 	 */
 	public static List<String> caricaGiocatoriVirtuali() {
 		return caricaComponente("ListaNomiGiocatoriVirtuali.txt");
@@ -45,7 +45,7 @@ public abstract class CaricatoreLista {
 	 * Carica la mappa delle proprietà con i rispettivi colori associati da un file
 	 * di testo. Ogni colore è associato a un gruppo di tre righe (proprietà).
 	 * 
-	 * @return Una mappa dove le chiavi sono i colori e i valori sono le liste delle
+	 * @return La mappa dove le chiavi sono i colori e i valori sono le liste delle
 	 *         proprietà corrispondenti.
 	 */
 	public static Map<String, List<String>> caricaProprieta() {
@@ -59,7 +59,7 @@ public abstract class CaricatoreLista {
 	 * Ogni riga è associata a un colore specifico in base all'ordine dei colori
 	 * forniti.
 	 * 
-	 * @return Una mappa dove le chiavi sono i colori e i valori sono le righe delle
+	 * @return La mappa dove le chiavi sono i colori e i valori sono le righe delle
 	 *         terzine corrispondenti.
 	 */
 	public static Map<String, List<String>> caricaTerzine() {
@@ -88,7 +88,7 @@ public abstract class CaricatoreLista {
 	 * Carica la lista dei nomi dei servizi da un file di testo. Ogni riga
 	 * rappresenta un servizio e viene colorata con un colore specifico.
 	 * 
-	 * @return Una lista di nomi di servizi.
+	 * @return La lista di nomi di servizi.
 	 */
 	public static List<String> caricaServizi() {
 		return caricaComponente("ListaNomiServizi.txt", Colorato.BLU);
@@ -98,7 +98,7 @@ public abstract class CaricatoreLista {
 	 * Carica la lista dei nomi delle stazioni da un file di testo. Ogni riga
 	 * rappresenta una stazione e viene colorata con un colore specifico.
 	 * 
-	 * @return Una lista di nomi di stazioni.
+	 * @return La lista di nomi di stazioni.
 	 */
 	public static List<String> caricaStazioni() {
 		return caricaComponente("ListaNomiStazioni.txt", Colorato.NERO_CHIARO);
@@ -110,7 +110,7 @@ public abstract class CaricatoreLista {
 	 * 
 	 * @param fileName Il nome del file da cui caricare le proprietà.
 	 * @param colori   I colori da associare ai gruppi di proprietà.
-	 * @return Una mappa contenente i colori e le proprietà associate.
+	 * @return La mappa contenente i colori e le proprietà associate.
 	 */
 	private static Map<String, List<String>> caricaMappaProprieta(String fileName, String... colori) {
 		Map<String, List<String>> mappaProprieta = new LinkedHashMap<>();
@@ -158,7 +158,7 @@ public abstract class CaricatoreLista {
 	 * 
 	 * @param fileName Il nome del file da cui caricare le stringhe.
 	 * @param colori   I colori da associare alle stringhe (opzionale).
-	 * @return Una lista di stringhe con o senza colori associati.
+	 * @return La lista di stringhe con o senza colori associati.
 	 */
 	private static List<String> caricaComponente(String fileName, String... colori) {
 		List<String> lista = new ArrayList<>();

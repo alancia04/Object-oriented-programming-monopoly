@@ -16,14 +16,14 @@ public interface GiocoService {
 	/**
 	 * Salva la partita in corso su un nuovo file.
 	 * 
-	 * @param Lo stato corrente della partita da salvare.
+	 * @param gioco Lo stato corrente della partita da salvare.
 	 */
 	public void salvaPartita(Gioco gioco);
 	
 	/**
 	 * Carica una partita di un file esistente
 	 * 
-	 * @return o stato della partita caricata.
+	 * @return Lo stato della partita caricata.
 	 */
 	public Gioco caricaPartita();
 

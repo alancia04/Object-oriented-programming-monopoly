@@ -43,7 +43,6 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le proprietà possedute.
 	 * 
-	 * @param <T> Il tipo di proprietà, estende CaselleProprietà.
 	 * @parag g Il gioctore che possiede la proprietà
 	 * @param p La proprietà di riferimento per il colore
 	 */
@@ -87,64 +86,7 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 			proprieta.setPrezzoPagamento(proprieta.getAffittoBase());
 		}
 	}
-
-	/**
-	 * Gestisce le azioni quando un giocatore si trova su una casella "Proprietà".
-	 * 
-	 * @parag g Il gioctore che si trova sulla proprietà
-	 * @param gimpl L'istanza di {@link GiocoImpl}
-	 */
-	/*@Override
-	public void azioni(Giocatore g, Gioco gioco) {
-		TabelloneImpl ti = new TabelloneImpl();
-		// Recupera la proprietà sulla casella in cui si trova il giocatore
-		Proprietà proprietà = (Proprietà) ti.controllaPosizione(g, gioco);
-		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), proprietà));
-		GiocatoreImpl gi = new GiocatoreImpl();
-
-		if (proprietà.getAcquistabile()) {
-			// Gestione per giocatore umano
-			if (!g.getIsVirtuale()) {
-				System.out.println(String.format("\nVuoi comprare la proprietà? (Hai %d$)\n0: Sì \n1: No", g.getPortafoglio()));
-				int scelta = TastieraSingleton.prendiInput(0, 1);
-				if (scelta == 0) {
-					gi.conseguenzaAcquistoProprietà(g, proprietà, gioco);
-				} else { // if(scelta == 1)
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
-				}
-			} else {
-				// Gestione per giocatore virtuale
-
-				// Se il giocatore virtuale ha abbastanza soldi in più,
-				// acquista la proprietà
-				if (gi.controlloSoldi(g, proprietà.getPrezzoAcquisto() + 100)) {
-					gi.conseguenzaAcquistoProprietà(g, proprietà, gioco);
-				} else {
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
-				}
-			}
-		} else {
-			// Gestione dell'affitto se il giocatore non possiede la proprietà
-			if (!g.getMyProprietà().contains(proprietà)) {
-				Giocatore proprietario = trovaProprietario(proprietà, gioco);
-				TastieraSingleton
-						.aggiornaLog(String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d$",
-								proprietario.getNome(), g.getNome(), proprietà.getPrezzoPagamento()));
-				try {
-					gi.paga(g, proprietà.getPrezzoPagamento(), false, gioco);
-				} catch (SoldiInsufficientiException e) {
-				}
-				// Verifica che nè il giocatore nè il proprietario siano in bancarotta
-				if (gioco.getGiocatori().contains(proprietario)
-						&& gioco.getGiocatori().contains(g)) {
-					gi.incassa(proprietario, proprietà.getPrezzoPagamento());
-				}
-			} else {
-				TastieraSingleton.aggiornaLog(String.format("\nLa proprietà è già in possesso di %s", g.getNome()));
-			}
-		}
-	}*/
-
+	
 	/**
 	 * Aggiorna il prezzo di pagamento in base al numero di case costruite.
 	 * <p>
@@ -163,9 +105,7 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 		int bonus = p.getNumCase() * 50;
 
 		// Aggiorna il prezzo di pagamento della proprietà con il bonus
-		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus); // p.getAffittoBase() + 20 è il prezzo della proprietà
-																// con terzina, che devi implicitamente avere per
-																// costruire una casa
+		p.setPrezzoPagamento(p.getAffittoBase() + 20 + bonus);
 
 		if (p.getNumCase() > 0)
 			TerminaleSingleton.aggiornaLog(String.format(
@@ -188,11 +128,9 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	 * </p>
 	 *
 	 * @param g     Il giocatore su cui costruire la casa
-	 * @param gimpl L'istanza di {@link GiocoImpl}
-	 * @throws NoProprietàException       Se il giocatore non possiede proprietà su
-	 *                                    cui costruire
-	 * @throws ProprietàCompletaException Se la proprietà selezionata ha già il
-	 *                                    numero massimo di case
+	 * @param gioco L'istanza del gioco corrente
+	 * @throws NoTerzinaException       	Se il giocatore non possiede nessuna terzina
+	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi
 	 */
 	public void costruisciCasa(Giocatore g, Gioco gioco) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine
@@ -201,9 +139,7 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 				.collect(Collectors.toList());
 		// Rimuove quelle che hanno 4 case
 		terzine.removeAll(terzine.stream().filter(p -> p.getNumCase() == 4).collect(Collectors.toList()));
-		// Ordina in base al numero (cioè al colore)
-		//terzine = terzine.stream().sorted(Comparator.comparingInt(Proprietà::getNumero)).collect(Collectors.toList());
-
+		
 		Proprieta proprieta = null;
 		int n = 0;
 

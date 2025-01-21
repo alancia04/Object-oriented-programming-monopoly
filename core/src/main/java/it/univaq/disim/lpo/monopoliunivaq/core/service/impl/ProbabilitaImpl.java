@@ -35,8 +35,9 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 	/**
 	 * Pesca casualmente una carta dal mazzo delle Probabilità e la esegue
 	 * 
-	 * @param g Il giocatore che pesca la carta Probabilità
-	 * @param gimpl L'istanza di {@link GiocoImpl}
+	 * @param pro	L'istanza della classe
+	 * @param g 	Il giocatore che pesca la carta Probabilità
+	 * @param gioco L'istanza del gioco corrente
 	 */
 	@Override
 	public void azioni(Probabilita pro, Giocatore g, Gioco gioco) {
@@ -44,7 +45,8 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 		TabelloneSingleton tab = gioco.getTabellone();
 		TabelloneImpl ti = new TabelloneImpl();
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
-		TerminaleSingleton.aggiornaLog(String.format("\n%s è finito su una Probabilità! La carta pescata è: ", g.getNome()));
+		TerminaleSingleton.aggiornaLog(String.format("\n%s è finito su una Probabilità!", g.getNome()));
+		TerminaleSingleton.aggiornaLog(String.format("\nLa carta pescata è: "));
 		
 		// Pesca una carta probabilità casuale
 		int n = cartaPescata.nextInt(ListaProbabilita.values().length);
@@ -53,13 +55,13 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 		switch(probabilità) {
 		
 		case GUADAGNA50:{
-			TerminaleSingleton.aggiornaLog("\nGuadagni 50$. ");
+			TerminaleSingleton.aggiornaLog("Guadagni 50$. ");
 			TerminaleSingleton.longSleep();
 			gi.incassa(g, 50);
 			break;
 		}
 		case PAGA50:{
-			TerminaleSingleton.aggiornaLog("\nPaga 50$ alla banca. ");
+			TerminaleSingleton.aggiornaLog("Paga 50$ alla banca. ");
 			TerminaleSingleton.longSleep();
 			try {
 				gi.paga(g, 50, false, gioco);
@@ -67,13 +69,13 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 			break;
 		}
 		case GUADAGNA100:{
-			TerminaleSingleton.aggiornaLog("\nGuadagni 100$. ");
+			TerminaleSingleton.aggiornaLog("Guadagni 100$. ");
 			TerminaleSingleton.longSleep();
 			gi.incassa(g, 100);
 			break;
 		}
 		case PAGA100:{
-			TerminaleSingleton.aggiornaLog("\nPaga 100$ alla banca. ");
+			TerminaleSingleton.aggiornaLog("Paga 100$ alla banca. ");
 			TerminaleSingleton.longSleep();
 			try {
 				gi.paga(g, 100, false, gioco);
@@ -86,20 +88,23 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 		    int index = random.nextInt(listaP.size());
 		    
 		    Proprieta goal = listaP.get(index);
-		    TerminaleSingleton.aggiornaLog(String.format("\nVai a %s", goal.getNome()));
+		    TerminaleSingleton.aggiornaLog(String.format("Vai a %s", goal.getNome()));
 		    TerminaleSingleton.longSleep();
+		    
 		    // Ottieni la posizione sul tabellone della proprietà selezionata
 		    for (Map.Entry<Integer, Casella> entry : tab.getCorrispondenza().entrySet()) {
 		        if (entry.getValue().equals(goal)) {
 		            g.setPosizione(entry.getKey());
 		        }
 		    }
+		    TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 		    ti.attivaCasella(g, gioco); // Attiva la casella sulla quale il giocatore si trova ora
 		    break;
 		}
 		case VAIALLULTIMAPROPRIETà:{
 			Proprieta ultimaProprietà = tab.getListaProprieta().get(tab.getListaProprieta().size()-1);
-			TerminaleSingleton.aggiornaLog(String.format("\nVai a %s", ultimaProprietà.getNome()));
+			TerminaleSingleton.aggiornaLog(String.format("Vai a %s", ultimaProprietà.getNome()));
 			TerminaleSingleton.longSleep();
 			int j=tab.getCorrispondenza().size()-1;
 			while(!(tab.getCorrispondenza().get(j).getNome().equals(ultimaProprietà.getNome())))
@@ -107,6 +112,8 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 			
 			// Imposta la posizone del giocatore sull'ultima proprietà
 			g.setPosizione(j);
+			TerminaleSingleton.aggiornaLog(ti.stampaTabellone(gioco));
+			TerminaleSingleton.longSleep();
 			ti.attivaCasella(g, gioco);
 			break;
 		}

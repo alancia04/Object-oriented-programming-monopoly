@@ -22,6 +22,14 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiExcepti
  */
 public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements CasellaService<T> {
 	
+	/**
+     * Esegue l'azione principale della casella, che si attiva appena un
+     * giocatore la raggiunge.
+     * 
+     * @param casella La casella sulla quale il giocatore si è fermato.
+     * @param g Il giocatore che è arrivato sulla casella.
+     * @param gioco L'istanza corrente del gioco.
+     */
 	@Override
 	public void azioni(T casella, Giocatore g, Gioco gioco) {
 		TabelloneImpl ti = new TabelloneImpl();
@@ -37,7 +45,7 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 		TerminaleSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), casellaProp));
 		TerminaleSingleton.shortSleep();
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
-
+		
 		if (casellaProp.getAcquistabile()) {
 			// Gestione per giocatore umano
 			if (!g.getIsVirtuale()) {
@@ -108,7 +116,7 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 	 * proprietà.
 	 * </p>
 	 * 
-	 * @param nome Il nome della casella
+	 * @param cp Una casella proprietà
 	 * @return Il tipo di casella Proprietà corrispondente ai valori di
 	 *         {@link ListaCaselleProprietà}
 	 */
@@ -120,38 +128,15 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 		if(cp.getClass() == Servizio.class)
 			return ListaCaselleProprieta.ABBONAMENTO;
 		return null;
-		
-		//---------------------------------------------------
-		
-		/*List<String> ls = Arrays.stream(ListaStazioni.values())
-                .map(Enum::toString)
-                .collect(Collectors.toList());
-		if(ls.contains(cp.getNomeStringa()))
-			return ListaCaselleProprieta.CONSOLE;
-		
-		//ls.clear();
-		ls = Arrays.stream(ListaServizi.values())
-                .map(Enum::toString)
-                .collect(Collectors.toList());
-		if(ls.contains(cp.getNomeStringa()))
-			return ListaCaselleProprieta.ABBONAMENTO;
-		
-		// Altrimenti è una Proprietà
-		return ListaCaselleProprieta.PROPRIETA;*/
-		
-		//---------------------------------------------------
-		
-		/*for (ListaStazioni ls : ListaStazioni.values())
-			if (ls.toString().equals(((CaselleProprietà)cp).getNome()))
-				return ListaCaselleProprietà.STAZIONE;
-		for (ListaServizi ls : ListaServizi.values())
-			if (ls.toString().equals(((CaselleProprietà)cp).getNome()))
-				return ListaCaselleProprietà.SERVIZIO;
-		// Altrimenti è una Proprietà
-		return ListaCaselleProprietà.PROPRIETà;*/
-
 	}
-
+	
+	/**
+	 * Permette di risalire al proprietario di una proprietà ritornandolo
+	 * 
+	 * @param proprietà	La proprietà della quale si cerca il proprietario
+	 * @param gioco		L'istanza del gioco corrente
+	 * @return Il giocatore proprietario della proprietà
+	 */
 	public <E extends CasellaProprieta> Giocatore trovaProprietario(E proprietà, Gioco gioco) {
 		for (Giocatore giocatore :gioco.getGiocatori()) {
 			if (giocatore.getMyCaselle().contains(proprietà)) {

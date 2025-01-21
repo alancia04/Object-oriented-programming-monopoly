@@ -21,9 +21,9 @@ public class ServizioImpl extends CasellaProprietaAbstractImpl<Servizio> impleme
 		GiocatoreService gi = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		int numeroServiziPosseduti = gi.getMyServizi(g).size();
 		// Calcola il bonus in base al numero di servizi posseduti
-		// 1 servizii: +0 // 2 servizii: +10 // 3 servizi: +20
+		// 1 servizio: +0 // 2 servizii: +10 // 3 servizi: +20
 		int bonus = 10 * (numeroServiziPosseduti - 1);
-
+		
 		// Aggiorna il prezzo di pagamento per ogni servizio posseduto
 		for (Servizio s : gi.getMyServizi(g))
 			s.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST + bonus);
@@ -40,63 +40,4 @@ public class ServizioImpl extends CasellaProprietaAbstractImpl<Servizio> impleme
 			servizio.setPrezzoPagamento(TabelloneSingleton.PREZZO_PAGAMENTO_SERVIZI_COST);
 		}
 	}
-
-	/**
-	 * Gestisce le azioni quando un giocatore si trova su una casella "Servizi"
-	 * 
-	 * @param g     Il gioctore che si trova sul servizio
-	 * @param gimpl L'istanza di {@link GiocoImpl}
-	 */
-	/*@Override
-	public void azioni(Giocatore g, Gioco gioco) {
-		TabelloneImpl ti = new TabelloneImpl();
-		// Recupera il servizio sulla casella in cui si trova il giocatore
-		Servizi servizio = (Servizi) ti.controllaPosizione(g, gioco);
-		TastieraSingleton.aggiornaLog(String.format("\n%s è finito su %s", g.getNome(), servizio));
-		GiocatoreImpl gi = new GiocatoreImpl();
-
-		if (servizio.getAcquistabile()) {
-			// Gestione per giocatore umano
-			if (!g.getIsVirtuale()) {
-				System.out.println(String.format("\nVuoi comprare il servizio? (Hai %d$)\n0: Sì \n1: No", g.getPortafoglio()));
-				int scelta = TastieraSingleton.prendiInput(0, 1);
-
-				if (scelta == 0) {
-					gi.conseguenzaAcquistoProprietà(g, servizio, gioco);
-				} else { // if(scelta == 1)
-					TastieraSingleton.aggiornaLog(String.format("\n%s non ha acquistato la proprietà", g.getNome()));
-				}
-			} else {
-				// Gestione per giocatore virtuale
-				// Se il giocatore virtuale ha almeno 2 servizi o abbastanza soldi, acquista
-				if (gi.controlloSoldi(g, servizio.getPrezzoAcquisto() + 100)) {
-					gi.conseguenzaAcquistoProprietà(g, servizio, gioco);
-				} else {
-					TastieraSingleton.aggiornaLog(String.format("%s non ha acquistato la proprietà", g.getNome()));
-				}
-			}
-		} else {
-			// Gestione dell'affitto se il giocatore non possiede la stazione
-			if (!g.getMyServizi().contains(servizio)) {
-				Giocatore proprietario = trovaProprietario(servizio, gioco);
-				TastieraSingleton.aggiornaLog(
-						String.format("\nLa proprietà è posseduta da %s: %s deve pagare un affitto di %d$ x dado",
-								proprietario.getNome(), g.getNome(), servizio.getPrezzoPagamento()));
-				int molt = gi.lancioDadi();
-				System.out.println(String.format("\n%s ha tirato il dado ed è uscito %d: l'affitto è di %d$",
-						g.getNome(), molt, molt * servizio.getPrezzoPagamento()));
-				try {
-					gi.paga(g, molt * servizio.getPrezzoPagamento(), false, gioco);
-				} catch (SoldiInsufficientiException e) {
-				}
-				// Controlla che sia il proprietario che l'ospite non stiano in bancarotta
-				if (gioco.getGiocatori().contains(proprietario)
-						&& gioco.getGiocatori().contains(g)) {
-					gi.incassa(proprietario, molt * servizio.getPrezzoPagamento());
-				}
-			} else {
-				System.out.println("Il servizio è già in tuo possesso");
-			}
-		}
-	}*/
 }

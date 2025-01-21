@@ -39,6 +39,7 @@ public abstract class Giocatore implements Serializable {
 	 * 
 	 * @param n Il nome del giocatore
 	 * @param v True se il giocatore è virtuale, false altrimenti
+	 * @param p La pedina del giocatore
 	 */
 	public Giocatore(String n, boolean v, ListaPedineGiocatori p) {
 		nome = n;
@@ -109,7 +110,6 @@ public abstract class Giocatore implements Serializable {
 	 * Imposta lo stato di prigionia del giocatore.
 	 * 
 	 * @param p True per mettere il giocatore in prigione, false per liberarlo.
-	 * @return Il nuovo stato di prigionia del giocatore.
 	 */
 	public void setInPrigione(boolean p) {
 		inPrigione = p;

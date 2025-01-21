@@ -23,8 +23,6 @@ public abstract class Colorato {
 		
 	}
 	
-	//Modificati i colori in base alle esigenze del terminale 
-	
 	/**
 	 * Stringa del colore Rosso.
 	 */
