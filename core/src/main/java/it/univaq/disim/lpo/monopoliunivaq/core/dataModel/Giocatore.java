@@ -31,7 +31,7 @@ public abstract class Giocatore implements Serializable {
 	private boolean isVirtuale;
 	private int turniInPrigione;
 	private List<CasellaProprieta> myCaselle;
-	private ListaPedineGiocatori pedina;
+	private String pedina;
 	
 	/**
 	 * Costruisce un'istanza di Giocatore con il nome specificato 
@@ -41,7 +41,7 @@ public abstract class Giocatore implements Serializable {
 	 * @param v True se il giocatore è virtuale, false altrimenti
 	 * @param p La pedina del giocatore
 	 */
-	public Giocatore(String n, boolean v, ListaPedineGiocatori p) {
+	public Giocatore(String n, boolean v, String p) {
 		nome = n;
 		posizione = 0;
 		portafoglio = 500;
@@ -156,7 +156,7 @@ public abstract class Giocatore implements Serializable {
 	 * 
 	 * @return La pedina acquisita dal giocatore.
 	 */
-	public ListaPedineGiocatori getPedina() {
+	public String getPedina() {
 		return pedina;
 	}
 	

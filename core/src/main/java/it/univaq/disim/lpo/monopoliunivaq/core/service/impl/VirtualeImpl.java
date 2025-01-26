@@ -14,7 +14,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaCaselleProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
@@ -82,7 +81,6 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
 		UniformRandomProvider random = RandomSource.WELL_1024_A.create();
-		CasellaProprietaService impl = null;
 		CasellaProprieta daVendere = null;
 
 		while (!controlloSoldi(g, costo)) {
@@ -93,14 +91,10 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 				// Vendi servizi
 			} else if (!getMyServizi(g).isEmpty()) {
 				daVendere = getMyServizi(g).get(random.nextInt(getMyServizi(g).size()));
-				g.getMyCaselle().remove(daVendere);
-				impl = new ServizioImpl();
-
+				
 				// Vendi stazioni
 			} else if (!getMyStazioni(g).isEmpty()) {
 				daVendere = getMyStazioni(g).get(random.nextInt(getMyStazioni(g).size()));
-				g.getMyCaselle().remove(daVendere);
-				impl = new StazioneImpl();
 
 				// Vendi proprietà
 			} else {
@@ -118,8 +112,6 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 				// Se hai proprietà "sfuse"
 				if (!nonTerzine.isEmpty()) {
 					daVendere = nonTerzine.get(random.nextInt(nonTerzine.size()));
-					g.getMyCaselle().remove(daVendere);
-					impl = new ProprietaImpl();
 
 					// Hai solo terzine
 					// Vendi le case delle proprietà, da quelle che ne hanno di meno
@@ -156,13 +148,6 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 					// Hai solo terzine senza case (perdi la terzina)
 				} else {
 					daVendere = terzine.get(random.nextInt(terzine.size()));
-					TerminaleSingleton.aggiornaLog(String.format(
-							"%s ha perso la terzina di %s!"
-									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
-							g.getNome(), daVendere.getNome()));
-					TerminaleSingleton.shortSleep();
-					g.getMyCaselle().remove(daVendere);
-					impl = new ProprietaImpl();
 				}
 
 			}
@@ -174,7 +159,7 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 			TerminaleSingleton.shortSleep();
 			incassa(g, daVendere.getPrezzoAcquisto() / 2);
 			daVendere.setAcquistabile(true);
-			impl.aggiornaPrezzo(g, daVendere);
+			GiocatoreServiceFactory.getGiocatoreService(g.getClass()).aggiungiProprieta(g, daVendere, false);
 
 		}
 

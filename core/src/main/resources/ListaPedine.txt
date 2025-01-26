@@ -1,0 +1,9 @@
+Nel seguente elenco verranno considerate solo le righe piene e non contenenti il simbolo: *
+
+************************************************************************************
+$
+£
+ç
+₹
+฿
+₨*

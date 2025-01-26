@@ -40,6 +40,15 @@ public abstract class CaricatoreLista {
 	public static List<String> caricaGiocatoriVirtuali() {
 		return caricaComponente("ListaNomiGiocatoriVirtuali.txt");
 	}
+	
+	/**
+	 * Carica la lista delle pedine da un file di testo. Ogni riga rappresenta una pedina.
+	 * 
+	 * @return La lista di nomi di giocatori virtuali.
+	 */
+	public static List<String> caricaPedine() {
+		return caricaComponente("ListaPedine.txt");
+	}
 
 	/**
 	 * Carica la mappa delle proprietà con i rispettivi colori associati da un file
@@ -214,6 +223,7 @@ public abstract class CaricatoreLista {
 		map.put("ListaNomiServizi.txt", (n + 1) / 2);
 		map.put("ListaNomiStazioni.txt", n);
 		map.put("ListaNomiTerzine.txt", n);
+		map.put("ListaPedine.txt", n);
 
 		for (String entry : map.keySet()) {
 			int numeroRighe = 0;

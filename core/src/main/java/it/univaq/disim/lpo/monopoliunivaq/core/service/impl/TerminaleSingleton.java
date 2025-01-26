@@ -186,7 +186,7 @@ public class TerminaleSingleton {
 			Thread.sleep(850);
 		} catch (InterruptedException e) {
 			return;
-		}	
+		}
 	}
 	
 	/**

@@ -19,7 +19,7 @@ public class Virtuale extends Giocatore {
      * @param v Indica se il giocatore è virtuale, true.
      * @param p La pedina del giocatore
      */
-	public Virtuale(String n, boolean v, ListaPedineGiocatori p) {
+	public Virtuale(String n, boolean v, String p) {
 		super(n, v, p);
 	}
 

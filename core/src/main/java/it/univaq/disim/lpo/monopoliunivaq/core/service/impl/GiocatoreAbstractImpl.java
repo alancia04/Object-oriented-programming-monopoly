@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Giocatore;
@@ -337,11 +338,17 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 				Collections.sort(getMyProprieta(g));
 			} else {
 				ProprietaImpl pi = new ProprietaImpl();
-				if (pi.controllaGruppo(g, (Proprieta) proprietà))
-					TerminaleSingleton.aggiornaLog(String.format(
-							"\n%s ha perso la terzina di %s!"
-									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
-							g.getNome(), proprietà.getNome()));
+				if (pi.controllaGruppo(g, (Proprieta) proprietà)) {
+					// Carica la mappa delle terzine
+			        Map<String, List<String>> mappaTerzine = CaricatoreLista.caricaTerzine();
+			        // Ottieni la lista delle righe per il colore specificato
+			        List<String> righeColore = mappaTerzine.get(proprietà.getColore());					        
+			        // Prendi la prima riga come nome della terzina
+		            String terzina = righeColore.get(0);
+		            TerminaleSingleton.aggiornaLog(String.format("\n%s ha perso la terzina di %s!"
+							+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
+							g.getNome(), terzina));
+				}
 				TerminaleSingleton.shortSleep();
 				g.getMyCaselle().remove((Proprieta) proprietà);
 			}			

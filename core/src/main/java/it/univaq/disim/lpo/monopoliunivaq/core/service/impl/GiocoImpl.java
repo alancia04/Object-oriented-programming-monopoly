@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -27,7 +26,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Virtuale;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.FileErratoException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
-import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaPedineGiocatori;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocoService;
 
 public class GiocoImpl implements GiocoService {
@@ -54,7 +52,7 @@ public class GiocoImpl implements GiocoService {
 	public void iniziaPartita(Gioco gioco) {
 
 		TerminaleSingleton.aCapo();
-		System.out.println(Colorato.BIANCO + " - Benvenuto a MonopoliUnivaq! - " + Colorato.RESET);
+		System.out.println("\n" + Colorato.BIANCO + " - Benvenuto a MonopoliUnivaq! - " + Colorato.RESET);
 
 		System.out.print("Cosa vuoi fare?");
 		List<String> list = new ArrayList<>();
@@ -138,7 +136,7 @@ public class GiocoImpl implements GiocoService {
 	 * @param gioco	L'istanza del gioco corrente
 	 */
 	public void creaGiocatori(int n, int v, Gioco gioco) {
-	    List<ListaPedineGiocatori> listaPedine = new ArrayList<>(Arrays.asList(ListaPedineGiocatori.values()));
+	    List<String> listaPedine = CaricatoreLista.caricaPedine();
 	    Set<String> nomiGiocatori = new HashSet<>(); // Set per tenere traccia dei nomi già usati
 	    UniformRandomProvider rng = RandomSource.MWC_256.create();
 
@@ -166,7 +164,7 @@ public class GiocoImpl implements GiocoService {
 	        } while (!nomeValido);
 
 	        System.out.print("Scegli una pedina: ");
-	        ListaPedineGiocatori p = listaPedine.get(TerminaleSingleton.inputMultiplo(listaPedine));
+	        String p = listaPedine.get(TerminaleSingleton.inputMultiplo(listaPedine));
 	        listaPedine.remove(p);
 
 	        // Aggiungi il giocatore umano al gioco
@@ -186,7 +184,7 @@ public class GiocoImpl implements GiocoService {
 	        String nomeBot = nomiBotDisponibili.get(randomIndex);
 	        // Seleziona una pedina casuale dalla lista
 	        int randomPedinaIndex = rng.nextInt(listaPedine.size());
-	        ListaPedineGiocatori pedinaBot = listaPedine.get(randomPedinaIndex);
+	        String pedinaBot = listaPedine.get(randomPedinaIndex);
 	        // Aggiungi il bot al gioco
 	        gioco.getGiocatori().add(new Virtuale(nomeBot, true, pedinaBot));
 	        listaPedine.remove(pedinaBot);

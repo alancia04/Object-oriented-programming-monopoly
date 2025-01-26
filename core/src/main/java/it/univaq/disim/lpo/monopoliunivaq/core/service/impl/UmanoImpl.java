@@ -3,7 +3,6 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.CasellaProprieta;
@@ -13,7 +12,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Proprieta;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Scambio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Servizio;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Stazione;
-import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Colorato;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModRisposte;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
@@ -133,8 +131,6 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	 */
 	@Override
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
-		CasellaProprietaService impl = null;
-
 		while (!controlloSoldi(g, costo)) {
 			if (g.getMyCaselle().isEmpty()) {
 				throw new NoProprietaException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
@@ -163,7 +159,6 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 							(s.getPrezzoAcquisto() / 2)));
 					mappa.put(cont++, s);
 				}
-				int casoServ = cont;
 				for (Stazione s : getMyStazioni(g)) {
 					System.out.println(String.format("%d: %s, dalla quale ricevi %d$", cont, s.getNome(),
 							(s.getPrezzoAcquisto() / 2)));
@@ -174,47 +169,21 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 
 				// Vendi una proprietà
 				if (n < casoProp) {
-					ProprietaImpl pI = new ProprietaImpl();
-					Proprieta propScelta = getMyProprieta(g).get(n);
+					Proprieta p = (Proprieta) daVendere;
 
 					// Vendi 1 casa su quella proprietà
-					if ((propScelta.getNumCase() >= 1)) {
+					if ((p.getNumCase() >= 1)) {
+						ProprietaImpl pI = new ProprietaImpl();
 						TerminaleSingleton.aggiornaLog(
-								String.format("\n%s ha demolito una casa su %s", g.getNome(), propScelta.getNome()));
+								String.format("\n%s ha demolito una casa su %s", g.getNome(), p.getNome()));
 						TerminaleSingleton.shortSleep();
 
-						propScelta.setNumCase(propScelta.getNumCase() - 1);
-						pI.modificaCasa(g, propScelta);
-						incassa(g, propScelta.getPrezzoCase() / 2);
+						p.setNumCase(p.getNumCase() - 1);
+						pI.modificaCasa(g, p);
+						incassa(g, p.getPrezzoCase() / 2);
 						continue; // Vai al prossimo ciclo
 
-					} else { // numCase == 0, stai vendendo la proprietà effettiva
-						ProprietaImpl p = new ProprietaImpl();
-						if (p.controllaGruppo(g, propScelta)) {
-							// Carica la mappa delle terzine
-					        Map<String, List<String>> mappaTerzine = CaricatoreLista.caricaTerzine();
-					        // Ottieni la lista delle righe per il colore specificato
-					        List<String> righeColore = mappaTerzine.get(propScelta.getColore());					        
-					        // Prendi la prima riga come nome della terzina
-				            String terzina = righeColore.get(0);
-				            TerminaleSingleton.aggiornaLog(String.format("%s ha perso la terzina di %s!"
-									+ "\nLe proprietà della stesso colore perdono tutte le case (se ne avevano)",
-									g.getNome(), terzina));
-				            TerminaleSingleton.shortSleep();
-						}
-						
-						g.getMyCaselle().remove(daVendere);
-						impl = new ProprietaImpl();
-
-					}
-					// Vendi un servizio
-				} else if (n < casoServ) {
-					g.getMyCaselle().remove(daVendere);
-					impl = new ServizioImpl();
-					// Vendi una stazione
-				} else {
-					g.getMyCaselle().remove(daVendere);
-					impl = new StazioneImpl();
+					} // se numCase == 0, vai avanti
 				}
 
 				TerminaleSingleton.aggiornaLog(
@@ -222,7 +191,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 				TerminaleSingleton.shortSleep();
 				incassa(g, daVendere.getPrezzoAcquisto() / 2);
 				daVendere.setAcquistabile(true);
-				impl.aggiornaPrezzo(g, daVendere);
+				GiocatoreServiceFactory.getGiocatoreService(g.getClass()).aggiungiProprieta(g, daVendere, false);
 			}
 		}
 		try {

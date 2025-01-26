@@ -2,6 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service.impl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -67,17 +68,18 @@ public class TabelloneImpl {
 		TabelloneSingleton tabellone = gioco.getTabellone();
 		// Carica la mappa delle proprietà con colori
 		Map<String, List<String>> mappaProprieta = CaricatoreLista.caricaProprieta();
+		Iterator<String> it = mappaProprieta.keySet().iterator();
 
-		int cont = 0; // Contatore per le proprietà
-		int proprietaPerGiocatore = 6; // Numero di proprietà per giocatore
-
-		// Creazione delle proprietà, in base a n * 6 (6 proprietà per giocatore)
-		for (String colore : mappaProprieta.keySet()) {
+		// Si aggiungono 2 terzine per ogni giocatore; il controllo se esistono gli elementi
+		// nell'iteratore viene fatto all'inizio verificando se ci sono abbastanza
+		// nomi nel file di testo
+		for (int i = 0; i < n*2; i++) {
+			String colore = it.next();
 		    List<String> proprietaList = mappaProprieta.get(colore);
+		    int fattore = i + 1; // Fattore per determinare i prezzi
 
 		    // Aggiungi le proprietà per ogni giocatore
 		    for (String nomeProprieta : proprietaList) {
-		    	int fattore = (cont - 1) / 3 + 1; // Calcolo del fattore per determinare i prezzi
 
 		        // Aggiungi la proprietà al tabellone
 		        tabellone.getListaProprieta().add(creaProprieta(() -> new Proprieta(
@@ -89,10 +91,6 @@ public class TabelloneImpl {
 		                TabelloneSingleton.PREZZO_PAGAMENTO_PROPRIETà_COST * fattore, colore
 		                // L'affitto base di una proprietà è il suo affitto iniziale
 		        		)));
-		        cont++; // Incrementa il contatore per ogni proprietà
-		    }
-		    if (cont == proprietaPerGiocatore * n) {
-		        break;
 		    }
 		}
 
