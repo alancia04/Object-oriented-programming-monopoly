@@ -27,12 +27,12 @@ public class PrigioneImpl implements CasellaService<Prigione>{
 	    	TerminaleSingleton.longSleep();
 	        // Controlla se il giocatore può uscire dalla prigione
 	        boolean esce = gi.controllaTurno(g, gioco);
-	        if (esce) {
+	        if (esce && gioco.getGiocatori().contains(g)) {
 	        	TerminaleSingleton.aggiornaLog(String.format("\n%s è uscito di prigione!", g.getNome()));
 	        	TerminaleSingleton.longSleep();
-	        	gi.esciPrigione(g);
-	        	gi.spostamento(g, gioco); // Continua con il movimento del giocatore
-	        } else {
+	        		gi.esciPrigione(g);
+	        		gi.spostamento(g, gioco); // Continua con il movimento del giocatore
+	        } else if (gioco.getGiocatori().contains(g)) {
 	        	TerminaleSingleton.aggiornaLog(String.format("Turni in prigione: %d", g.getTurniInPrigione() - 1));
 	        	TerminaleSingleton.shortSleep();
 	        	GiocatoreServiceFactory.getGiocatoreService(g.getClass()).mosseTurno(g, gioco); // Gestisce le mosse del giocatore

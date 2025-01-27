@@ -53,7 +53,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 		GiocatoreService gI = GiocatoreServiceFactory.getGiocatoreService(g.getClass());
 		
 		switch (imprevisto) {
-
+		
 		case VAIINPRIGIONE: {
 			TerminaleSingleton.aggiornaLog("Avanza fino alla Prigione più vicina. ");
 			TerminaleSingleton.longSleep();
@@ -76,8 +76,9 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			TerminaleSingleton.longSleep();
 			ViaImpl vi = new ViaImpl();
 			vi.azioni(via, g, gioco);
-
-			ti.attivaCasella(g, gioco);
+			if (g.getPosizione() != 0) {
+				ti.attivaCasella(g, gioco);
+			}
 			break;
 		}
 		case DIETRO3: {
@@ -161,7 +162,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 			}
 			break;
 		}
-
+	
 		}
 
 	}
