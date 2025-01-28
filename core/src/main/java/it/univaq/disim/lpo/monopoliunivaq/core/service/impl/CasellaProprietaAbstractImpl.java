@@ -19,6 +19,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiExcepti
  * in base al nome della casella.
  * </p>
  * 
+ * @param <T> Tipo generico che estende {@link Casella}.
  */
 public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements CasellaService<T> {
 	
@@ -27,8 +28,9 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
      * giocatore la raggiunge.
      * 
      * @param casella La casella sulla quale il giocatore si è fermato.
-     * @param g Il giocatore che è arrivato sulla casella.
-     * @param gioco L'istanza corrente del gioco.
+     * @param g       Il giocatore che è arrivato sulla casella.
+     * @param gioco   L'istanza corrente del gioco.
+     * 
      */
 	@Override
 	public void azioni(T casella, Giocatore g, Gioco gioco) {
@@ -116,9 +118,10 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 	 * proprietà.
 	 * </p>
 	 * 
-	 * @param cp Una casella proprietà
+	 * @param cp  Una casella proprietà.
+	 * @param <E> Il tipo generico che estende {@link CasellaProprieta}.
 	 * @return Il tipo di casella Proprietà corrispondente ai valori di
-	 *         {@link ListaCaselleProprietà}
+	 *         {@link ListaCaselleProprieta}.
 	 */
 	public static <E extends CasellaProprieta> ListaCaselleProprieta getTipoProprieta(E cp) {		
 		if(cp.getClass() == Proprieta.class)
@@ -133,9 +136,10 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 	/**
 	 * Permette di risalire al proprietario di una proprietà ritornandolo
 	 * 
-	 * @param proprietà	La proprietà della quale si cerca il proprietario
-	 * @param gioco		L'istanza del gioco corrente
-	 * @return Il giocatore proprietario della proprietà
+	 * @param proprietà	La proprietà della quale si cerca il proprietario.
+	 * @param gioco		L'istanza del gioco corrente.
+	 * @param <E>       Il tipo generico che estende {@link CasellaProprieta}.
+	 * @return Il giocatore proprietario della proprietà.
 	 */
 	public <E extends CasellaProprieta> Giocatore trovaProprietario(E proprietà, Gioco gioco) {
 		for (Giocatore giocatore :gioco.getGiocatori()) {

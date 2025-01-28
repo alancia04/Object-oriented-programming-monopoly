@@ -17,27 +17,35 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ListaProbabilita;
 import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Probabilita;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione del servizio per la casella "Probabilità" nel gioco MonopoliUnivaq.
+ * <p>
+ * Questa classe gestisce l'estrazione casuale di una carta dal mazzo delle Probabilità e 
+ * l'esecuzione dell'effetto associato alla carta pescata. 
+ * </p>
+ * 
+ */
 public class ProbabilitaImpl implements CasellaService<Probabilita>{
 
 	/**
-	 * Variabile per la pescata casuale di una carta Probabilità
+	 * Variabile per la pescata casuale di una carta Probabilità.
 	 */
 	private UniformRandomProvider cartaPescata;
 	
 	/**
-	 * Costruttore della classe
-	 * Inizializza l'oggetto Random per pescare le carte
+	 * Costruttore della classe.
+	 * Inizializza l'oggetto Random per pescare le carte.
 	 */
 	public ProbabilitaImpl() {
 		cartaPescata = RandomSource.WELL_1024_A.create();
 	}
 
 	/**
-	 * Pesca casualmente una carta dal mazzo delle Probabilità e la esegue
+	 * Pesca casualmente una carta dal mazzo delle Probabilità e la esegue.
 	 * 
-	 * @param pro	L'istanza della classe
-	 * @param g 	Il giocatore che pesca la carta Probabilità
-	 * @param gioco L'istanza del gioco corrente
+	 * @param pro	L'istanza della classe.
+	 * @param g 	Il giocatore che pesca la carta Probabilità.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void azioni(Probabilita pro, Giocatore g, Gioco gioco) {

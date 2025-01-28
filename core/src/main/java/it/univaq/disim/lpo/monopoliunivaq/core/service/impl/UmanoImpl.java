@@ -19,6 +19,13 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione della classe "UmanoImpl", che estende la classe astratta {@link GiocatoreAbstractImpl}.
+ * <p>
+ * Questa classe gestisce le azioni del giocatore umano nel gioco.
+ * </p>
+ * 
+ */
 public class UmanoImpl extends GiocatoreAbstractImpl {
 	
 	/**
@@ -332,7 +339,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	 * le proprietà coinvolte nello scambio.
 	 * </p>
 	 * 
-	 * @param s Lo scambio a cui rispondere
+	 * @param s Lo scambio a cui rispondere.
 	 */
 	@Override
 	public void rispostaScambio(Scambio s) {

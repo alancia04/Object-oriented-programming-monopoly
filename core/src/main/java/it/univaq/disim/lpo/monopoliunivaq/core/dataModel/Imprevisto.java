@@ -1,10 +1,10 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
- * Rappresenta una carta di tipo "Imprevisti" nel gioco MonopoliUnivaq.
+ * Rappresenta una carta di tipo "Imprevisto" nel gioco MonopoliUnivaq.
  * <p>
  * Questa classe estende {@link Carta} e rappresenta le carte imprevisti che
- * possono essere pescate durante il gioco
+ * possono essere pescate durante il gioco.
  * </p>
  * 
  */

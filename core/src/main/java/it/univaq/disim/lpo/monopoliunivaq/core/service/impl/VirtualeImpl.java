@@ -18,15 +18,23 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione della classe "VirtualeImpl", che estende la classe astratta {@link GiocatoreAbstractImpl}.
+ * <p>
+ * Questa classe rappresenta un giocatore virtuale che esegue mosse in base alla situazione della partita.
+ * </p>
+ * 
+ */
+
 public class VirtualeImpl extends GiocatoreAbstractImpl {
 
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di decidere cosa fare dopo
 	 * aver lanciato i dadi
 	 * <p>
-	 * Il giocatore virtuale può scegliere di costruire case su proprietà se: 1.
-	 * Possiede tutte le proprietà di una terzina e 2. Non ha raggiunto il numero
-	 * massimo di case su nessuna delle sue proprietà.
+	 * Il giocatore virtuale può scegliere di costruire case su proprietà se: 
+	 * 1. Possiede tutte le proprietà di una terzina 
+	 * 2. Non ha raggiunto il numero massimo di case su nessuna delle sue proprietà.
 	 * </p>
 	 * <p>
 	 * Se il giocatore virtuale non possiede tutte le proprietà di una terzina o non
@@ -34,8 +42,8 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	 * scambio.
 	 * </p>
 	 * 
-	 * @param g     Giocatore virtuale che sta eseguendo il turno
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param g     Giocatore virtuale che sta eseguendo il turno.
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	@Override
 	public void mosseTurno(Giocatore g, Gioco gioco) {
@@ -71,11 +79,11 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di vendere delle proprietà 
 	 * nel caso in cui non si hanno abbastanza soldi per pagare, se non si dispone 
-	 * di alcuna proprietà si va in bancarotta
+	 * di alcuna proprietà si va in bancarotta.
 	 * 
-	 * @param g		Il giocatore virtuale che vende le proprietà
-	 * @param costo	L'importo che deve pagare
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param g		Il giocatore virtuale che vende le proprietà.
+	 * @param costo	L'importo che deve pagare.
+	 * @param gioco	L'istanza del gioco corrente.
 	 * @throws NoProprietaException	Se il giocatore non possiede caselle Proprietà da vendere.
 	 */
 	@Override
@@ -172,11 +180,11 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	
 	/**
 	 * Permette ad un giocatore virtuale di proporre uno scambio cosi da 
-	 * completare una terzina 
+	 * completare una terzina.
 	 * 
-	 * @param g		Il giocatore che propone lo scambio
-	 * @param gioco	L'istanza del gioco corrente
-	 * @throws NoProprietaException	Se il giocatore non possiede proprietà
+	 * @param g		Il giocatore che propone lo scambio.
+	 * @param gioco	L'istanza del gioco corrente.
+	 * @throws NoProprietaException	Se il giocatore non possiede proprietà.
 	 */
 	@Override
 	public void propostaScambio(Giocatore g, Gioco gioco) throws NoProprietaException {
@@ -235,9 +243,9 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di rispondere ad uno scambio che
-	 * gli è stato proposto da un altro giocatore
+	 * gli è stato proposto da un altro giocatore.
 	 * 
-	 * @param s	Lo scambio a cui rispondere
+	 * @param s	Lo scambio a cui rispondere.
 	 */
 	@Override
 	public void rispostaScambio(Scambio s) {

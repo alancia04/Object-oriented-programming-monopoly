@@ -19,17 +19,6 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.FileErratoException;
  * 
  */
 public abstract class CaricatoreLista {
-	
-	/**
-     * Costruttore predefinito della classe CaricatoreLista.
-     * <p>
-     * Inserito esclusivamente per Javadoc. 
-     * Non ha parametri.
-     * </p>
-     */
-    public CaricatoreLista() {
-    	
-    }
     
 	/**
 	 * Carica la lista dei nomi dei giocatori virtuali da un file di testo. Ogni

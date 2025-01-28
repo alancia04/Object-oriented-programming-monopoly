@@ -10,12 +10,13 @@ import org.fusesource.jansi.AnsiConsole;
 
 /**
  * Classe per gestire operazioni di input/output e lettura/scrittura del file di
- * log
+ * log.
+ * 
  */
 public class TerminaleSingleton {
 
 	/**
-	 * Unica istanza della Tastiera (tramite pattern Singleton)
+	 * Unica istanza della Tastiera (tramite pattern Singleton).
 	 */
 	private static TerminaleSingleton istanza;
 	private Scanner keyboard = new Scanner(System.in);
@@ -25,9 +26,9 @@ public class TerminaleSingleton {
 
 	/**
 	 * Se TastieraSingleton non è stato ancora istanziato, crea una nuova istanza,
-	 * altrimenti restituisce quella già creata
+	 * altrimenti restituisce quella già creata.
 	 * 
-	 * @return La sola istanza di TastieraSingleton
+	 * @return La sola istanza di TastieraSingleton.
 	 */
 	public static TerminaleSingleton getIstanza() {
 		if (istanza == null)
@@ -36,34 +37,34 @@ public class TerminaleSingleton {
 	}
 	
 	/**
-	 * Restituisce l'unica istanza dello Scanner
+	 * Restituisce l'unica istanza dello Scanner.
 	 * 
-	 * @return La sola istanza di Scanner
+	 * @return La sola istanza di Scanner.
 	 */
 	public Scanner getScanner() {
 		return keyboard;
 	}
 
 	/**
-	 * Legge un Integer da console
+	 * Legge un Integer da console.
 	 * 
-	 * @return L'Integer letto
+	 * @return L'Integer letto.
 	 */
 	public Integer leggiInteger() {
 		return keyboard.nextInt();
 	}
 
 	/**
-	 * Legge una stringa da console
+	 * Legge una stringa da console.
 	 * 
-	 * @return La stringa letta
+	 * @return La stringa letta.
 	 */
 	public String leggiStringa() {
 		return keyboard.next();
 	}
 	
 	/**
-	 * Permette di aspettare che l'utente prema invio
+	 * Permette di aspettare che l'utente prema invio.
 	 * 
 	 */
 	public static void enter() {
@@ -77,11 +78,11 @@ public class TerminaleSingleton {
 	/**
 	 * Dato un minimo e un massimo, prende in input un Integer valido
 	 * nell'intervallo definito; se l'input non è valido, viene chiesto di
-	 * reinserire un altro valore (gstione tramite eccezioni)
+	 * reinserire un altro valore (gstione tramite eccezioni).
 	 * 
-	 * @param minMinimo  dell'intervallo
-	 * @param maxMassimo dell'intervallo
-	 * @return L'Integer preso correttamente
+	 * @param min Minimo  dell'intervallo.
+	 * @param max Massimo dell'intervallo.
+	 * @return L'Integer preso correttamente.
 	 */
 	public static int prendiInput(int min, int max) {
 		int n = 0;
@@ -106,10 +107,11 @@ public class TerminaleSingleton {
 	}
 
 	/**
-	 * Permette di far scegliere all'utente cosa fare tramite un menù a tendina
+	 * Permette di far scegliere all'utente cosa fare tramite un menù a tendina.
 	 * 
-	 * @param lista	La lista delle possibili scelte
-	 * @return Il valore corrispondente alla scelta
+	 * @param <T>   Il tipo degli elementi nella lista.
+	 * @param lista	La lista delle possibili scelte.
+	 * @return Il valore corrispondente alla scelta.
 	 */
 	public static <T> int inputMultiplo(List<T> lista) {
 		System.out.println("\n\n - Scegli un numero corrispondente ad una scelta - ");
@@ -125,9 +127,9 @@ public class TerminaleSingleton {
 
 	/**
 	 * Mette in output su console messaggio e lo scrive in una nuova riga nel file
-	 * log.txt
+	 * log.txt.
 	 * 
-	 * @param messaggioStringa da scrivere nel log
+	 * @param messaggio Stringa da scrivere nel log.
 	 */
 	public static void aggiornaLog(String messaggio) {
 		try {
@@ -142,9 +144,9 @@ public class TerminaleSingleton {
 	}
 
 	/**
-	 * Legge il file di log della partita in corso
+	 * Legge il file di log della partita in corso.
 	 * 
-	 * @param log	Il log da leggere
+	 * @param log Il log da leggere.
 	 */
 	public static void leggiLog(File log) {
 		System.out.println("\n\nEcco il log della partita in corso. ");
@@ -165,7 +167,8 @@ public class TerminaleSingleton {
 	}
 
 	/**
-	 * Svuota il file di log quando viene iniziata una nuova partita
+	 * Svuota il file di log quando viene iniziata una nuova partita.
+	 * 
 	 */
 	public static void svuotaLog() {
 		try {
@@ -179,7 +182,8 @@ public class TerminaleSingleton {
 	
 	/**
 	 * permette di attendere tra un output e un altro sul terminale
-	 * un tempo corto
+	 * un tempo corto.
+	 * 
 	 */
 	public static void shortSleep() {
 		try {
@@ -191,7 +195,7 @@ public class TerminaleSingleton {
 	
 	/**
 	 * permette di attendere tra un output e un altro sul terminale
-	 * un tempo lungo
+	 * un tempo lungo.
 	 * 
 	 */
 	public static void longSleep() {
@@ -202,7 +206,8 @@ public class TerminaleSingleton {
 		}	
 	}
 	/**
-	 * Permette di resettare l'output sul terminale
+	 * Permette di resettare l'output sul terminale.
+	 * 
 	 */
 	public static void aCapo() {
 		AnsiConsole.out().print("\033[H\033[2J");

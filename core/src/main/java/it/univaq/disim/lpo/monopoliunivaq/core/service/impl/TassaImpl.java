@@ -8,13 +8,17 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione del servizio per la casella "Tassa" nel gioco.
+ * 
+ */
 public class TassaImpl implements CasellaService<Tassa> {
 
 	/**
-	 * Gestisce le azioni quando un giocatore si trova su una casella "Tasse"
+	 * Gestisce le azioni quando un giocatore si trova su una casella "Tasse".
 	 * 
-	 * @param g 	Il giocatore che si trova sulla tassa
-	 * @param gioco L'istanza del gioco corrente
+	 * @param g 	Il giocatore che si trova sulla tassa.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void azioni(Tassa t, Giocatore g, Gioco gioco) {

@@ -12,18 +12,6 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 public abstract class Colorato {
 	
 	/**
-	 * Costruttore predefinito della classe Colorato.
-     * <p>
-     * Inserito esclusivamente per Javadoc. 
-     * Non ha parametri.
-     * </p>
-     * 
-	 */
-	public Colorato(){
-		
-	}
-	
-	/**
 	 * Stringa del colore Rosso.
 	 */
 	public static final String ROSSO = "\u001B[31m";

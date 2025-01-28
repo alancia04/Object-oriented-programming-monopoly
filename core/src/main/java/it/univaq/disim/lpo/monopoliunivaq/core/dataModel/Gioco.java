@@ -22,10 +22,25 @@ import java.util.List;
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public class Gioco implements Serializable {
-
+	
+	/**
+	 * Il tabellone di gioco.
+	 */
 	private TabelloneSingleton tabellone;
+	
+	/**
+	 * La lista dei giocatori che partecipano alla partita.
+	 */
 	private List<Giocatore> giocatori;
+	
+	/**
+	 * Il giocatore corrente, cioè colui che sta per effettuare il prossimo turno.
+	 */
 	private Giocatore gTurno;
+	
+	/**
+	 * Il file di log in cui vengono registrate le azioni svolte durante il gioco.
+	 */
 	private File log;
 
 	/**

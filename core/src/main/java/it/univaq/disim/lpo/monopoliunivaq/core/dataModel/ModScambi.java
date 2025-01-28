@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
- * Lista delle modalità di scambio.
+ * Lista delle modalità di scambio nel gioco MonopoliUnivaq.
  */
 public enum ModScambi {
 	

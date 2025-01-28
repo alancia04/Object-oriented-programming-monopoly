@@ -7,14 +7,18 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
+/**
+ * Implementazione del servizio per la casella "Stazione" nel gioco MonopoliUnivaq.
+ * 
+ */
 public class StazioneImpl extends CasellaProprietaAbstractImpl<Stazione> implements CasellaProprietaService {
 
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
-	 * Il prezzo base aumenta di 50 per ogni stazione aggiuntivo oltre la prima
+	 * Il prezzo base aumenta di 50 per ogni stazione aggiuntivo oltre la prima.
 	 * 
-	 * @param g        Il giocatore che possiede le stazioni
-	 * @param stazione Un esempio di stazione per ottenere il prezzo aggiornato
+	 * @param g        Il giocatore che possiede le stazioni.
+	 * @param stazione Un esempio di stazione per ottenere il prezzo aggiornato.
 	 */
 	@Override
 	public <T extends CasellaProprieta> void aggiornaPrezzo(Giocatore g, T stazione) {

@@ -28,13 +28,25 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.FileErratoException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocoService;
 
+/**
+ * Implementazione della logica di gioco per il MonopoliUnivaq.
+ * 
+ */
 public class GiocoImpl implements GiocoService {
+	
 	/**
 	 * Istanza di TastieraSingleton per operazioni di input ecc.
 	 */
 	private TerminaleSingleton tastiera;
+	
+	 /**
+     * Indica se una partita è stata caricata.
+     */
 	private boolean partitaCaricata;
-
+	
+	/**
+     * Costruttore di GiocoImpl. Inizializza la tastiera e la partita caricata.
+     */
 	public GiocoImpl() {
 		tastiera = TerminaleSingleton.getIstanza();
 		partitaCaricata = false;
@@ -45,9 +57,9 @@ public class GiocoImpl implements GiocoService {
 	 * caricarne una esistente; nel primo caso, viene chiesto quanti sono i
 	 * giocatori e quanti quelli virtuali, vengono ordinati in base a chi esegue il
 	 * lancio di dadi maggiore e viene creato il Tabellone di gioco in modo dinamico
-	 * in base al numero di giocatori
+	 * in base al numero di giocatori.
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	public void iniziaPartita(Gioco gioco) {
 
@@ -131,9 +143,9 @@ public class GiocoImpl implements GiocoService {
 	 * disponibile nella lista dei bot.
 	 * </p>
 	 *
-	 * @param n 	Il numero totale di giocatori
-	 * @param v 	Il numero di giocatori virtuali da includere nella partita
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param n 	Il numero totale di giocatori.
+	 * @param v 	Il numero di giocatori virtuali da includere nella partita.
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	public void creaGiocatori(int n, int v, Gioco gioco) {
 	    List<String> listaPedine = CaricatoreLista.caricaPedine();
@@ -196,15 +208,14 @@ public class GiocoImpl implements GiocoService {
 	    }
 	}
 
-
 	/**
 	 * Data una lista di giocatori, ognuno lancia 2 dadi, chi esegue il lancio
 	 * maggiore viene posizionato più in alto nella classifica. In caso di pareggio,
 	 * i giocatori alla pari devono ritirare i dadi fin quando non si può
-	 * determinare una classifica (il metodo viene richiamato in modo ricorsivo)
+	 * determinare una classifica (il metodo viene richiamato in modo ricorsivo).
 	 * 
-	 * @param lista Lista di giocatori da ordinare
-	 * @return Lista di giocatori ordinata
+	 * @param lista Lista di giocatori da ordinare.
+	 * @return Lista di giocatori ordinata.
 	 */
 	public static List<Giocatore> ordinaGiocatori(List<Giocatore> lista) {
 
@@ -249,12 +260,14 @@ public class GiocoImpl implements GiocoService {
 	}
 
 	/**
-	 * Gestisce la continuazione del gioco: la partita andrà avanti finché non
-	 * rimarrà un solo giocatore in gioco; all'inizio di ogni nuovo turno viene
-	 * selezionato il giocatore di turno in base alla classifica prima stilata,
-	 * allora toccherà a lui giocare il proprio turno
+	 * Gestisce la continuazione della partita, facendo avanzare il gioco 
+	 * fino quado non rimarrà un solo giocatore.
+	 * <p> 
+	 * All'inizio di ogni nuovo turno, viene selezionato il giocatore di turno, 
+	 * tramite il metodo "ordinaGiocatori" che lancerà i dadi e si sposterà sul tabellone.
+	 * </p>
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	public void partita(Gioco gioco) {
 
@@ -284,11 +297,11 @@ public class GiocoImpl implements GiocoService {
 	}
 
 	/**
-	 * Restituisce il nuovo giocatore di turno
+	 * Restituisce il nuovo giocatore di turno.
 	 * 
-	 * @param indice	L'indice del giocatore di tunrno
-	 * @param gioco 	L'istanza del gioco corrente
-	 * @return Il giocatore che diventa di turno
+	 * @param indice	L'indice del giocatore di tunrno.
+	 * @param gioco 	L'istanza del gioco corrente.
+	 * @return Il giocatore che diventa di turno.
 	 */
 
 	public Giocatore passaggioTurno(int indice, Gioco gioco) {
@@ -301,11 +314,11 @@ public class GiocoImpl implements GiocoService {
 	}
 
 	/**
-	 * Verifica se la partita può continuare
+	 * Verifica se la partita può continuare.
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
-	 * @return Vero se la partita deve continuare (se ci sono più giocatori in
-	 *         partita), Falso altrimenti
+	 * @param gioco	L'istanza del gioco corrente.
+	 * @return True se la partita deve continuare (se ci sono più giocatori in
+	 *         partita), false altrimenti.
 	 */
 	public boolean continuaGioco(Gioco gioco) {
 
@@ -328,7 +341,7 @@ public class GiocoImpl implements GiocoService {
 	 * una nuova sessione di gioco.
 	 * </p>
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	public void finePartita(Gioco gioco) {
 		// Recupera il primo giocatore come vincitore
@@ -388,11 +401,14 @@ public class GiocoImpl implements GiocoService {
 	/**
 	 * Metodo richiamato alla fine di ogni turno di un giocatore virtuale, tramite
 	 * cui è possibile controllare lo stato della partita, leggere il file di log e
-	 * salvare la partita in corso. Questo metodo è sttao aggiunto anche per evitare
-	 * che, in una partita di soli giocatori virtuali, questi andassero troppo
-	 * velocemente con le loro mosse, rendendo la partita impossibile da seguire
+	 * salvare la partita in corso. 
+	 * <p>
+	 * Questo metodo è stato aggiunto anche per evitare che, 
+	 * in una partita di soli giocatori virtuali, questi andassero troppo
+	 * velocemente con le loro mosse, rendendo la partita impossibile da seguire.
+	 * </p>
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	public void cooldown(Gioco gioco) {
 		List<String> list = new ArrayList<>();
@@ -438,6 +454,11 @@ public class GiocoImpl implements GiocoService {
 		cooldown(gioco);
 	}
 
+	/**
+	 * Visualizza lo stato attuale del gioco.
+	 * 
+	 * @param gioco L'istanza del gioco corrente.
+	 */
 	public void statoGioco(Gioco gioco) {
 
 		StringBuilder sb = new StringBuilder();
@@ -453,9 +474,9 @@ public class GiocoImpl implements GiocoService {
 	// SalvataggioFile
 
 	/**
-	 * Permette di salvare la partita nello stato corrente in un nuovo file
+	 * Permette di salvare la partita nello stato corrente in un nuovo file.
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	@Override
 	public void salvaPartita(Gioco gioco) {
@@ -478,9 +499,9 @@ public class GiocoImpl implements GiocoService {
 
 	/**
 	 * Permette di caricare una partita da un file già esistente e continuarla da
-	 * dove è stata salvata
+	 * dove è stata salvata.
 	 * 
-	 * @return L'istanza del gioco che è stata caricata
+	 * @return L'istanza del gioco che è stata caricata.
 	 */
 	@Override
 	public Gioco caricaPartita() {

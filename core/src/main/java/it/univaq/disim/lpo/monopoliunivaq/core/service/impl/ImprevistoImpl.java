@@ -18,26 +18,33 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione del servizio per le carte di tipo "Imprevisto" nel gioco MonopoliUnivaq.
+ * <p>
+ * Questa classe gestisce l'estrazione di una carta Imprevisto casuale e la sua esecuzione.
+ * </p>
+ * 
+ */
 public class ImprevistoImpl implements CasellaService<Imprevisto> {
 
 	/**
-	 * Variabile per la pescata casuale di una carta Imprevisto
+	 * Variabile per la pescata casuale di una carta Imprevisto.
 	 */
 	private UniformRandomProvider cartaPescata;
 
 	/**
-	 * Costruttore della classe Inizializza l'oggetto Random per pescare le carte
+	 * Costruttore della classe Inizializza l'oggetto Random per pescare le carte.
 	 */
 	public ImprevistoImpl() {
 		cartaPescata = RandomSource.WELL_1024_A.create();
 	}
 
 	/**
-	 * Pesca una carta casuale dal mazzo degli Imprevisto e la esegue
+	 * Pesca una carta casuale dal mazzo degli Imprevisto e la esegue.
 	 * 
-	 * @param imp 	L'istanza della classe
-	 * @param g     Il giocatore che pesca la carta Imprevisto
-	 * @param gioco L'istanza del gioco corrente
+	 * @param imp 	L'istanza della classe.
+	 * @param g     Il giocatore che pesca la carta Imprevisto.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void azioni(Imprevisto imp, Giocatore g, Gioco gioco) {

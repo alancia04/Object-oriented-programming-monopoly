@@ -17,15 +17,19 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoTerzinaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione del servizio per la casella "Proprietà" nel gioco MonopoliUnivaq.
+ * 
+ */
 public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> implements CasellaProprietaService {
 
 	/**
 	 * Verifica se un giocatore possiede tutte le proprietà dello stesso colore
 	 * (terzina).
 	 * 
-	 * @param g         Il giocatore da verificare
-	 * @param proprietà La proprietà di riferimento per il colore
-	 * @return true se il giocatore ha la terzina, false altrimenti
+	 * @param g         Il giocatore da verificare.
+	 * @param proprietà La proprietà di riferimento per il colore.
+	 * @return True se il giocatore ha la terzina, false altrimenti.
 	 */
 	public boolean controllaGruppo(Giocatore g, Proprieta proprietà) {
 
@@ -43,8 +47,8 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	/**
 	 * Aggiorna il prezzo di pagamento per tutte le proprietà possedute.
 	 * 
-	 * @parag g Il gioctore che possiede la proprietà
-	 * @param p La proprietà di riferimento per il colore
+	 * @param g Il gioctore che possiede la proprietà.
+	 * @param p La proprietà di riferimento per il colore.
 	 */
 	@Override
 	public <T extends CasellaProprieta> void aggiornaPrezzo(Giocatore g, T p) {
@@ -96,9 +100,9 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	 * </p>
 	 * 
 	 * @param g Il giocatore che possiede la proprietà su cui è stata costruita la
-	 *          casa
+	 *          casa.
 	 * @param p La proprietà sulla quale viene aggiornata l'affitto in base al
-	 *          numero di case
+	 *          numero di case.
 	 */
 	public void modificaCasa(Giocatore g, Proprieta p) {
 		// Calcola il bonus in base al numero di case
@@ -117,20 +121,18 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	/**
 	 * Costruisce una casa su una delle proprietà del giocatore.
 	 * <p>
-	 * Il metodo consente al giocatore di costruire una casa su una delle sue
-	 * proprietà che fa parte di un gruppo di proprietà (terzina) su cui ha già
-	 * costruito case. Il giocatore deve possedere la proprietà e avere il numero
-	 * sufficiente di fondi per effettuare l'acquisto. Se la proprietà ha già il
-	 * numero massimo di case (4), viene sollevata un'eccezione
-	 * {@link ProprietàCompletaException}. Se il giocatore non possiede alcuna
-	 * terzina su cui costruire, viene sollevata un'eccezione
-	 * {@link ProprietàCompletaException}.
+	 * Il metodo consente al giocatore di costruire una casa su una delle
+	 * proprietà che fa parte di un gruppo di proprietà (terzina).
+	 * </p>
+	 * <p>
+	 * Il giocatore deve possedere la proprietà e avere il numero
+	 * sufficiente di fondi per effettuare l'acquisto.
 	 * </p>
 	 *
-	 * @param g     Il giocatore su cui costruire la casa
-	 * @param gioco L'istanza del gioco corrente
-	 * @throws NoTerzinaException       	Se il giocatore non possiede nessuna terzina
-	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi
+	 * @param g     Il giocatore su cui costruire la casa.
+	 * @param gioco L'istanza del gioco corrente.
+	 * @throws NoTerzinaException       	Se il giocatore non possiede nessuna terzina.
+	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi.
 	 */
 	public void costruisciCasa(Giocatore g, Gioco gioco) throws NoTerzinaException, SoldiInsufficientiException {
 		// Crea la lista di terzine

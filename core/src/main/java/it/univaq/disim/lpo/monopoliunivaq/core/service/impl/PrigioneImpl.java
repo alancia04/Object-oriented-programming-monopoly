@@ -6,15 +6,23 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Prigione;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 
+/**
+ * Implementazione del servizio per la casella "Prigione" nel gioco MonopoliUnivaq.
+ * <p>
+ * Questa classe gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella 
+ * "Prigione".
+ * </p>
+ * 
+ */
 public class PrigioneImpl implements CasellaService<Prigione>{
 
 	/**
-	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione"
-	 * Verifica se il giocatore è già in prigione e se può uscire
-	 * +
-	 * @param pri	L'istanza della classe
-	 * @param g 	Il giocatore che si trova sulla casella "Prigione"
-	 * @param gioco L'istanza del gioco corrente
+	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione".
+	 * Verifica se il giocatore è già in prigione e se può uscire.
+	 * 
+	 * @param pri	L'istanza della classe.
+	 * @param g 	Il giocatore che si trova sulla casella "Prigione".
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void azioni(Prigione pri, Giocatore g, Gioco gioco) {

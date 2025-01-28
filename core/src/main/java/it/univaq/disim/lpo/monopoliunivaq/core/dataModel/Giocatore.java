@@ -23,14 +23,45 @@ import java.util.List;
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public abstract class Giocatore implements Serializable {
-
+	
+	/**
+	 * Il nome del giocatore.
+	 */
 	private String nome;
+	
+	/**
+	 * La posizione del giocatore sul tabellone.
+	 */
 	private int posizione;
+	
+	/**
+	 * I soldi del giocatore nel portafoglio.
+	 */
 	private int portafoglio;
+	
+	/**
+	 * Indica se il giocatore è attualmente in prigione.
+	 */
 	private boolean inPrigione;
+	
+	/**
+	 * Indica se il giocatore è un giocatore virtuale.
+	 */
 	private boolean isVirtuale;
+	
+	/**
+	 * Il numero di turni che il giocatore ha già trascorso in prigione.
+	 */
 	private int turniInPrigione;
+	
+	/**
+	 * La lista delle caselle che il giocatore possiede.
+	 */
 	private List<CasellaProprieta> myCaselle;
+	
+	/**
+	 * La pedina del giocatore.
+	 */
 	private String pedina;
 	
 	/**

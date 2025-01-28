@@ -12,13 +12,22 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.Via;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 
+/**
+ * Factory per la creazione di servizi per le caselle di gioco.
+ * 
+ */
 public class CasellaServiceFactory {
 	
 	/**
-	 * Restituisce il tipo di una casella
-	 * 
-	 * @param c	Una casella service
-	 * @return	Ritorna il tipo di una casella (Via, Imprevisto, Probabilità, Tassa o Prigione)
+	 * Restituisce il servizio specifico associato a una casella.
+     * <p>
+     * Questo metodo determina il tipo di casella fornito come parametro e restituisce 
+     * l'implementazione concreta del servizio corrispondente.
+     * </p>
+     * 
+	 * @param <T> Il tipo generico che estende {@link Casella}.
+	 * @param c	  Una casella azione.
+	 * @return Ritorna il tipo di una casella (Via, Imprevisto, Probabilità, Tassa o Prigione).
 	 */
 	public static <T extends Casella> CasellaService<? extends Casella> getCasellaService(Class<T> c) {
 		if(c == Via.class)
@@ -35,10 +44,15 @@ public class CasellaServiceFactory {
 	}
 	
 	/**
-	 * Restituisce il tipo di una casella
-	 * 
-	 * @param c Una casella proprietà
-	 * @return Ritorna il tipo di una casella (Proprietà, Stazione o Servizio)
+	 * Restituisce il servizio specifico associato a una casella proprietà.
+	 * <p>
+     * Questo metodo determina il tipo di casella proprietà (Proprietà, Stazione, o Servizio) 
+     * e ne restituisce l'implementazione corrispondente.
+     * </p>
+     * 
+	 * @param <T> Il tipo generico della casella, che estende {@link Casella}.
+	 * @param c   Una casella proprietà.
+	 * @return Ritorna il tipo di una casella (Proprietà, Stazione o Servizio).
 	 */
 	public static <T extends Casella> CasellaProprietaService getCasellaProprietaService(Class<T> c) {
 		if(c == Proprieta.class)

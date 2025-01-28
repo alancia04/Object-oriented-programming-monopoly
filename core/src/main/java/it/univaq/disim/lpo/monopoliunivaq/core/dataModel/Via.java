@@ -11,7 +11,14 @@ package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 @SuppressWarnings("serial")	// Per serialVersionUID
 public class Via extends CasellaAzione {
 	
+	/**
+	 * La casella "Via" come punto di partenza.
+	 */
 	private int posizionePartenza;
+	
+	/**
+	 * La casella "Via" come punto di arrivo.
+	 */
 	private int posizioneArrivo;
 	
     /**

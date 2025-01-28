@@ -21,15 +21,23 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.ModScambi;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.NoProprietaException;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiException;
 
+/**
+ * Implementazione astratta della classe Giocatore, che fornisce i metodi di servizio per la gestione delle azioni 
+ * di un giocatore all'interno di un gioco da tavolo.
+ * <p>
+ * La classe implementa l'interfaccia GiocatoreService che definisce le operazioni che un giocatore può compiere.
+ * </p>
+ * 
+ */
 public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 
 	/**
 	 * Questo metodo controlla se un giocatore ha la quantità di soldi necessaria
-	 * prima di pagare
+	 * prima di pagare.
 	 * 
-	 * @param g	Giocatore che deve pagare
-	 * @param costo Soldi da pagare
-	 * @return True se ha abbastanza soldi, false altrimenti
+	 * @param g     Il giocatore che deve pagare.
+     * @param costo L'importo da pagare.
+	 * @return True se il giocatore ha abbastanza soldi, false altrimenti.
 	 */
 	@Override
 	public boolean controlloSoldi(Giocatore g, int costo) {
@@ -38,11 +46,11 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	
 	/**
 	 * Controlla se il giocatore può uscire dalla prigione
-	 * Il giocatore può uscire pagando una somma o lanciando i dadi
+	 * Il giocatore può uscire pagando una somma o lanciando i dadi.
 	 * 
-	 * @param g 	Il giocatore che deve uscire dalla prigione
-	 * @param gioco L'istanza del gioco corrente
-	 * @return true se il giocatore può uscire dalla prigione, false altrimenti
+	 * @param g 	Il giocatore che deve uscire dalla prigione.
+	 * @param gioco L'istanza del gioco corrente.
+	 * @return True se il giocatore può uscire dalla prigione, false altrimenti.
 	 */
 	@Override
 	public boolean controllaTurno(Giocatore g, Gioco gioco) {
@@ -80,8 +88,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	/**
 	 * Restituisce la lista delle proprietà possedute dal giocatore.
 	 * 
-	 * @param g	Il giocatore del quale si vuole la lista di proprietà
-	 * @return La lista delle proprieta
+	 * @param g	Il giocatore del quale si vuole la lista di proprietà.
+	 * @return La lista ordinata delle proprietà possedute dal giocatore.
 	 */
 	@Override
 	public List<Proprieta> getMyProprieta (Giocatore g) {
@@ -99,8 +107,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	/**
 	 * Restituisce la lista dei servizi possedute dal giocatore.
 	 * 
-	 * @param g	Il giocatore del quale si vuole la lista dei servizi
-	 * @return La lista dei servizi
+	 * @param g	Il giocatore del quale si vuole la lista dei servizi.
+	 * @return La lista dei servizi posseduti dal giocatore.
 	 */
 	@Override
 	public List<Servizio> getMyServizi (Giocatore g) {
@@ -117,8 +125,8 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	/**
 	 * Restituisce la lista delle stazioni possedute dal giocatore.
 	 * 
-	 * @param g	Il giocatore del quale si vuole la lista delle stazioni
-	 * @return La lista delle stazioni
+	 * @param g	Il giocatore del quale si vuole la lista delle stazioni.
+	 * @return La lista delle stazioni possedute dal giocatore.
 	 */
 	@Override
 	public List<Stazione> getMyStazioni (Giocatore g) {
@@ -133,9 +141,9 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	}
 	
 	/**
-	 * Gestisce l'uscita del giocatore dalla prigione, ripristinando il suo stato
+	 * Gestisce l'uscita del giocatore dalla prigione, ripristinando il suo stato iniziale.
 	 * 
-	 * @param g	Il giocatore che vuole uscire di prigione
+	 * @param g	Il giocatore che esce di prigione.
 	 */
 	@Override
 	public void esciPrigione (Giocatore g) {
@@ -145,10 +153,10 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	
 	/**
 	 * Manda in bancarotta un giocatore eliminandolo dalla lista di giocatori e
-	 * facendo tornare acquistabili le sue proprietà
+	 * facendo tornare acquistabili le sue proprietà.
 	 * 
-	 * @param g     Giocatore che si trova in bancarotta
-	 * @param gioco L'istanza del gioco corrente
+	 * @param g     Giocatore che si trova in bancarotta.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void bancarotta(Giocatore g, Gioco gioco) {
@@ -172,9 +180,9 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	}
 
 	/**
-	 * Permette di concludere lo scambio tra 2 giocatori
+	 * Permette di concludere lo scambio tra 2 giocatori.
 	 * 
-	 * @param s	Lo scambio da concludere
+	 * @param s	Lo scambio da concludere.
 	 */
 	@Override
 	public void risoluzioneScambio(Scambio s) {
@@ -227,13 +235,14 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	}
 
 	/**
-	 * Questo metodo lancia 2 dadi, il giocatore così si sposta sul tabellone e
-	 * viene attivata la casella sulla quale arriva, se i 2 dadi hanno lo stesso
-	 * numero allora il giocatore può tirare nuovamente, altrimenti ha la
-	 * possibilità di decidere quale azione compiere prima di passare il turno
+	 * Gestisce lo spostamento di un giocatore sul tabellone.
+     * <p>
+     * Questo metodo include il lancio di dadi e l'attivazione della casella di destinazione.
+     * Se i due dadi mostrano lo stesso numero, il giocatore può tirare di nuovo.
+     * </p>
 	 * 
-	 * @param g     Giocatore di turno
-	 * @param gioco L'istanza del gioco corrente
+	 * @param g     Il giocatore di turno.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	@Override
 	public void spostamento(Giocatore g, Gioco gioco) {
@@ -294,11 +303,11 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	/**
 	 * Gestisce le conseguenze dell'acquisto di una proprietà da parte di un
 	 * giocatore aggiungendola alla sua lista di proprietà e rendendola non più
-	 * acquistabile
+	 * acquistabile.
 	 * 
-	 * @param g	Il giocatore che ha acquistato la proprieta
-	 * @param proprietà	La proprietà che è stata acquistata
-	 * @param gioco 	L'istanza del gioco corrente
+	 * @param g	        Il giocatore che ha acquistato la proprieta.
+	 * @param proprietà	La proprietà che è stata acquistata.
+	 * @param gioco 	L'istanza del gioco corrente.
 	 */
 	@Override
 	public <T extends CasellaProprieta> void conseguenzaAcquistoProprieta(Giocatore g, T proprietà, Gioco gioco) {
@@ -321,11 +330,11 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	/**
 	 * Questo metodo verifica il tipo della casella, poi aggiunge o rimuove la
 	 * proprieta dalla lista del giocatore a seconda se aggiungi sia true (aggiunge)
-	 * oppure false (rimuove)
+	 * oppure false (rimuove).
 	 * 
-	 * @param g			Il giocatore al quale va aggiunta/rimossa la proprietà
-	 * @param proprietà	La proprietà da aggiungere/rimuovere
-	 * @param aggiungi	True se la proprietà è da aggiungere, false se è da rimuovere
+	 * @param g			Il giocatore al quale va aggiunta/rimossa la proprietà.
+	 * @param proprietà	La proprietà da aggiungere/rimuovere.
+	 * @param aggiungi	True se la proprietà è da aggiungere, false se è da rimuovere.
 	 */
 	@Override
 	public <T extends CasellaProprieta> void aggiungiProprieta(Giocatore g, T proprietà, boolean aggiungi) {
@@ -380,13 +389,13 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	/**
 	 * Questo metodo permette ad un giocatore di pagare, ma se non ha abbastanza
 	 * soldi deve vendere delle proprietà (se disdire == true, puoi rinunciare a
-	 * pagare)
+	 * pagare).
 	 * 
-	 * @param g			Il giocatore che deve pagare
-	 * @param costo		Importo da pagare
-	 * @param disdire	True permette al giocatore di rinunciare a pagare
-	 * @param gioco		L'istanza del gioco corrente
-	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi
+	 * @param g			Il giocatore che deve pagare.
+	 * @param costo		Importo da pagare.
+	 * @param disdire	True permette al giocatore di rinunciare a pagare.
+	 * @param gioco		L'istanza del gioco corrente.
+	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi.
 	 */
 	@Override
 	public void paga(Giocatore g, int costo, boolean disdire, Gioco gioco) throws SoldiInsufficientiException {
@@ -422,10 +431,10 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	}
 
 	/**
-	 * Questo metodo permette ad un giocatore di incassare soldi
+	 * Questo metodo permette ad un giocatore di incassare soldi.
 	 * 
-	 * @param g			Il giocatore che incassa
-	 * @param guadagno 	Importo da incassare
+	 * @param g			Il giocatore che incassa.
+	 * @param guadagno 	Importo da incassare.
 	 */
 	@Override
 	public void incassa(Giocatore g, int guadagno) {

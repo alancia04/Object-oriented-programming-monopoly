@@ -20,6 +20,9 @@ import java.io.Serializable;
 @SuppressWarnings("serial")	// Per serialVersionUID
 public abstract class Casella implements Serializable{
 	
+	/**
+	 * Il nome della casella.
+	 */
 	private String nome;
 	
 	/**

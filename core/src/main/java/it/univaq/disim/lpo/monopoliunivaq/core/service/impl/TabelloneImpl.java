@@ -20,15 +20,19 @@ import it.univaq.disim.lpo.monopoliunivaq.core.datamodel.TabelloneSingleton;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CreaProprieta;
 
+/**
+ * Implementazione della logica del tabellone nel gioco MonopoliUnivaq.
+ */
 public class TabelloneImpl {
 
 	/**
 	 * Verifica su quale casella si trova il Giocatore passato come parametro,
-	 * utilizzando la sua posizione
+	 * utilizzando la sua posizione.
 	 * 
-	 * @param g 	Giocatore del quale si vuole verificare la posizione
-	 * @param gioco	L'istanza del gioco corrente
-	 * @return Casella su cui si trova il giocatore
+	 * @param <T>   Il tipo generico che estende {@link Casella}.
+	 * @param g 	Giocatore del quale si vuole verificare la posizione.
+	 * @param gioco	L'istanza del gioco corrente.
+	 * @return Casella su cui si trova il giocatore.
 	 */
 	@SuppressWarnings("unchecked")
 	public <T extends Casella> T controllaPosizione(Giocatore g, Gioco gioco) {
@@ -37,10 +41,11 @@ public class TabelloneImpl {
 
 	/**
 	 * Richiama il metodo azioni della casella su cui il giocatore è appena finito
-	 * dopo uno spostamento
+	 * dopo uno spostamento.
 	 * 
-	 * @param g     Giocatore
-	 * @param gioco L'istanza del gioco corrente
+	 * @param <T> Il tipo generico che estende {@link Casella}.
+	 * @param g     Giocatore.
+	 * @param gioco L'istanza del gioco corrente.
 	 */
 	public <T extends Casella> void attivaCasella(Giocatore g, Gioco gioco) {
 		T casella = controllaPosizione(g, gioco);
@@ -51,18 +56,21 @@ public class TabelloneImpl {
 	}
 
 	/**
-	 * Crea il tabellone in modo dinamico: più sono i giocatori coinvolti nella
-	 * partita, più il tabellone sarà grande. Per prima cosa vengono create le
-	 * proprietà che verranno inserite nel tabellone, con nomi presi da una enum
-	 * rpeimpostata e prezzi sempre crescenti; poi viene creato il atbellone vero e
-	 * proprio, cioè la varibile corrispondenza, associando adun Integer sempre
-	 * crescente una particolare casella (e allo stesso modo, in mappaImpl viene
-	 * associata la sua implementazione). Per creare il atbellone in modo dinamico,
-	 * un insieme di caselle con un ordine preimpostato viene inserito nel tabellone
-	 * un numero di volte pari al numero di giocarori
+	 * Crea dinamicamente il tabellone del gioco in base al numero di giocatori.
+	 * <p>
+	 * Il tabellone viene costruito in modo che il numero di caselle e proprietà presenti 
+	 * nel gioco aumenti con l'aumentare dei giocatori. Le proprietà, le stazioni e i servizi
+	 * sono distribuiti dinamicamente, con prezzi crescenti e con una disposizione specifica
+	 * delle caselle.
+	 * </p>
+	 * <p>
+	 * La distribuzione delle caselle avviene in modo che il tabellone sia sempre di dimensioni 
+	 * appropriate, con una forma rettangolare per un numero pari di caselle, e con un numero 
+	 * appropriato di proprietà, stazioni e servizi per ogni giocatore.
+	 * </p>
 	 * 
-	 * @param n 	Numero di giocatori
-	 * @param gioco	L'istanza del gioco corrente
+	 * @param n 	Numero di giocatori.
+	 * @param gioco	L'istanza del gioco corrente.
 	 */
 	public void creaTabellone(int n, Gioco gioco) {
 		TabelloneSingleton tabellone = gioco.getTabellone();
@@ -151,11 +159,12 @@ public class TabelloneImpl {
 	}
 
 	/**
-	 * Metodo per la creazione delle proprietà
+	 * Metodo per la creazione delle proprietà.
 	 * 
+	 * @param <T> Il tipo generico che estende {@link CasellaProprieta}.
 	 * @param cP  Metodo per la creazione della proprietà (tramite
-	 *            lambda-expression)
-	 * @return Proprietà creata
+	 *            lambda-expression).
+	 * @return Proprietà creata.
 	 */
 	public <T extends CasellaProprieta> T creaProprieta(CreaProprieta<T> cP) {
 		return cP.crea();
@@ -178,8 +187,8 @@ public class TabelloneImpl {
 	 * con spazi vuoti.
 	 * </p>
 	 * 
-	 * @param gioco	L'istanza del gioco corrente
-	 * @return Una stringa che rappresenta il tabellone
+	 * @param gioco	L'istanza del gioco corrente.
+	 * @return Una stringa che rappresenta il tabellone.
 	 */
 	public String stampaTabellone(Gioco gioco) {
 
@@ -338,8 +347,8 @@ public class TabelloneImpl {
 	/**
 	 * Funzione per rimuovere i codici ANSI (colori) dal testo.
 	 *
-	 * @param testo Il testo da cui rimuovere i codici ANSI
-	 * @return Il testo senza codici ANSI
+	 * @param testo Il testo da cui rimuovere i codici ANSI.
+	 * @return Il testo senza codici ANSI.
 	 */
 	public static String rimuoviAnsi(String testo) {
 		return testo.replaceAll("\\e\\[[;\\d]*m", ""); // Rimuove i codici ANSI
@@ -348,11 +357,11 @@ public class TabelloneImpl {
 	/**
 	 * Funzione per centrare il testo in una cella.
 	 *
-	 * @param testo          Il testo da centrare
+	 * @param testo          Il testo da centrare.
 	 * @param lunghezzaCella La lunghezza totale della cella in cui centrare il
-	 *                       testo
+	 *                       testo.
 	 * @return Il testo centrato all'interno della cella. Se il testo è più lungo
-	 *         della cella, viene tronco
+	 *         della cella, viene tronco.
 	 */
 	public static String centraTesto(String testo, int lunghezzaCella) {
 		int lunghezzaTesto = rimuoviAnsi(testo).length(); // Calcola la lunghezza effettiva senza i codici ANSI
@@ -368,9 +377,9 @@ public class TabelloneImpl {
 	// Dado
 
 	/**
-	* Questo metodo lancia un dado
+	* Questo metodo lancia un dado.
 	* 
-	* @return Il valore del dado
+	* @return Il valore del dado.
 	*/
 	public int lancioDadi() {
 		UniformRandomProvider dado = RandomSource.WELL_1024_A.create();
@@ -378,11 +387,11 @@ public class TabelloneImpl {
 	}
 
 	/**
-	* Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero)
+	* Questo metodo controlla se 2 dadi sono uguali (hanno lo stesso numero).
 	* 
-	* @param dado1	Il primo dado lanciato
-	* @param dado2	Il secondo dado lanciato
-	* @return True se i 2 dadi hanno lo stesso valore, false altrimenti
+	* @param dado1	Il primo dado lanciato.
+	* @param dado2	Il secondo dado lanciato.
+	* @return True se i 2 dadi hanno lo stesso valore, false altrimenti.
 	*/
 	public boolean controllaDadi(int dado1, int dado2) {
 		return (dado1 == dado2);

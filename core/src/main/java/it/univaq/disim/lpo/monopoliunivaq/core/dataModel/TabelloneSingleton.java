@@ -26,28 +26,95 @@ import java.util.List;
  */
 @SuppressWarnings("serial") // Per serialVersionUID
 public class TabelloneSingleton implements Serializable {
-
+	
+	/**
+	 * L'istanza del TabelloneSingleton.
+	 */
 	private static TabelloneSingleton istanza;
+	
+	/**
+	 * La lista delle proprietà presenti nel tabellone.
+	 */
 	private List<Proprieta> listaProprieta;
+	
+	/**
+	 * La lista delle stazioni presenti nel tabellone.
+	 */
 	private List<Stazione> listaStazioni;
+	
+	/**
+	 * La lista dei servizi presenti nel tabellone.
+	 */
 	private List<Servizio> listaServizi;
+	
+	/**
+	 * La casella "Via" nel tabellone.
+	 */
 	private Via via;
+	
+	/**
+	 * La casella "Imprevisto" nel tabellone.
+	 */
 	private Imprevisto imprevisti;
+	
+	/**
+	 * La casella "Probabilità" nel tabellone.
+	 */
 	private Probabilita probabilita;
+	
+	/**
+	 * La casella "Tassa" nel tabellone.
+	 */
 	private Tassa tasse;
+	
+	/**
+	 * La casella "Prigione" nel tabellone.
+	 */
 	private Prigione prigioni;
+	
+	/**
+	 * La mappa associa ogni numero di casella a una casella specifica.
+	 */
 	private HashMap<Integer, Casella> corrispondenza;
-
+	
+	/**
+	 * Il prezzo di acquisto di una proprietà.
+	 */
 	public static final int PREZZO_ACQUISTO_COST = 50;
+	
+	/**
+	 * Il prezzo di affitto per una proprietà.
+	 */
 	public static final int PREZZO_PAGAMENTO_PROPRIETà_COST = 20;
+	
+	/**
+	 * Il costo per acquistare una casa su una proprietà.
+	 */
 	public static final int PREZZO_CASA_COST = 100;
-
+	
+	/**
+	 * Il prezzo di acquisto di una stazione (console).
+	 */
 	public static final int PREZZO_STAZIONE_COST = 200;
+	
+	/**
+	 * Il prezzo di affitto per una stazione (console).
+	 */
 	public static final int PREZZO_PAGAMENTO_STAZIONI_COST = 50;
-
+	
+	/**
+	 * Il prezzo di acquisto di un servizio (abbonamento).
+	 */
 	public static final int PREZZO_SERVIZI_COST = 150;
+	
+	/**
+	 * Il prezzo di affitto per un servizio (abbonamento).
+	 */
 	public static final int PREZZO_PAGAMENTO_SERVIZI_COST = 20;
 	
+	/**
+	 * L'importo della tassa che un giocatore deve pagare quando atterra sulla casella "Tasse".
+	 */
 	public static final int IMPORTO_TASSA = 150;
 
 	/**
@@ -83,9 +150,9 @@ public class TabelloneSingleton implements Serializable {
 	}
 
 	/**
-	 * Setta l'unica istanza del tabellone al parametro
+	 * Setta l'unica istanza del tabellone al parametro.
 	 * 
-	 * @param tab Tabellone da caricare
+	 * @param tab Tabellone da caricare.
 	 */
 	public void setIstanza(TabelloneSingleton tab) {
 		istanza = tab;
