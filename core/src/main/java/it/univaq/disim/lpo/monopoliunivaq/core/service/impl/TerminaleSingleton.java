@@ -202,7 +202,7 @@ public class TerminaleSingleton {
 			Thread.sleep(1500);
 		} catch (InterruptedException e) {
 			return;
-		}	
+		}
 	}
 	/**
 	 * Permette di resettare l'output sul terminale.

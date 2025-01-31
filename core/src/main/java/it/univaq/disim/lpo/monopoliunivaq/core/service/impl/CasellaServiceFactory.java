@@ -19,7 +19,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 public class CasellaServiceFactory {
 	
 	/**
-	 * Restituisce l'implementazione del servizio specifico associato a una {@link CasellaAzione}.
+	 * Restituisce l'implementazione del servizio specifico associato a una CasellaAzione.
      * <p>
      * Questo metodo determina il tipo di casella fornito come parametro e restituisce 
      * l'implementazione concreta del servizio corrispondente.
@@ -44,7 +44,7 @@ public class CasellaServiceFactory {
 	}
 	
 	/**
-	 * Restituisce l'implementazione del servizio specifico associato a una {@link CasellaProprieta}.
+	 * Restituisce l'implementazione del servizio specifico associato a una CasellaProprieta.
 	 * <p>
      * Questo metodo determina il tipo di casella proprietà (Proprietà, Stazione, o Servizio) 
      * e ne restituisce l'implementazione corrispondente.
