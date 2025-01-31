@@ -31,8 +31,16 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	/**
 	 * Gestisce le mosse del turno del giocatore.
 	 * <p>
-	 * Questo metodo viene utilizzato per eseguire le azioni del giocatore nel corso del suo turno,
-	 * come il lancio dei dadi e lo spostamento sul tabellone.
+	 * Questo metodo viene utilizzato per eseguire le azioni del giocatore nel corso del suo turno
+	 * dopo essersi spostato sul tabellone e aver interagito con le caselle. Il giocatore può: 
+	 * - Costruire una casa su una proprietà;
+	 * - Proporre uno scambio;
+	 * - Visualizzare lo stato di un giocatore;
+	 * - Visualizzare lo stato della partita;
+	 * - Salvare la partita;
+	 * - Leggere il log della partita;
+	 * - Passare il turno;
+	 * - Abbandona la partita.
 	 * </p>
 	 * 
 	 * @param g Giocatore che sta eseguendo il turno.
@@ -126,10 +134,9 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	}
 
 	/**
-	 * Gestisce la vendita di una casella Proprietà.
-	 * <p>
-	 * Questo metodo permette al giocatore di vendere una proprietà in cambio di denaro.
-	 * </p>
+	 * Gestisce la vendita di una casella Proprietà nel caso in cui un giocatore sia a corto
+	 * di soldi e deve effettuare un pagamento; se non ha abbastanza proprietà da vendere
+	 * e non riesce a pagare l'ammontare, viene eliminato dalla partita. 
 	 * 
 	 * @param g 	Il giocatore che sta vendendo la proprietà.
 	 * @param costo La somma di denaro ricevuta dalla vendita.
@@ -140,7 +147,7 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	public void vendiProprietà(Giocatore g, int costo, Gioco gioco) throws NoProprietaException {
 		while (!controlloSoldi(g, costo)) {
 			if (g.getMyCaselle().isEmpty()) {
-				throw new NoProprietaException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
+				throw new NoProprietaException(String.format("\n%s non ha proprietà da vendere!", g.getNome()));
 
 			} else {
 				System.out.println(String.format(
@@ -211,11 +218,14 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	 * Gestisce la proposta di uno scambio di caselle Proprietà.
 	 * <p>
 	 * Questo metodo permette al giocatore di proporre uno scambio di casella Proprietà
-	 * con un altro giocatore durante la partita.
+	 * con un altro giocatore durante la partita. Le possibilità sono:
+	 * - Comprare da altri giocatori offrendo soldi;
+	 * - Vendere ad altri giocatori chiedendo soldi;
+	 * - Scambiare con altri giocatori offrendo una propria proprietà.
 	 * </p>
 	 * 
 	 * @param g Il giocatore che sta proponendo lo scambio.
-	 * @param gioco L'istanza del gioco corrente.
+	 * @param gioco L'istanza del gioco corrente. 
 	 * @throws NoProprietaException Se il giocatore non ha caselle Proprietà da scambiare.
 	 */
 	@Override
@@ -335,8 +345,10 @@ public class UmanoImpl extends GiocatoreAbstractImpl {
 	/**
 	 * Gestisce la risposta a una proposta di scambio.
 	 * <p>
-	 * Questo metodo elabora una proposta di scambio tra due giocatori, inclusa la somma di denaro e/o
-	 * le proprietà coinvolte nello scambio.
+	 * Questo metodo elabora una proposta di scambio tra due giocatori, le possibilità sono:
+	 * - Accettare e concludere lo scambio;
+	 * - Rifiutare e concludere lo scambio;
+	 * - Rilanciare continuando lo scambio con l'altro giocatore. 
 	 * </p>
 	 * 
 	 * @param s Lo scambio a cui rispondere.

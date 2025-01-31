@@ -7,7 +7,7 @@ import java.util.List;
 
 
 /**
- * Rappresenta il tabellone di gioco nel MonopoliUnivaq, implementato come
+ * Rappresenta il tabellone di gioco nel MonopoliUnivaq, implementato con pattern
  * singleton.
  * <p>
  * Questa classe gestisce le varie caselle del tabellone, incluse le Proprietà,

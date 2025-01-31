@@ -16,6 +16,7 @@ public class TassaImpl implements CasellaService<Tassa> {
 
 	/**
 	 * Gestisce le azioni quando un giocatore si trova su una casella "Tasse".
+	 * Il giocatore deve pagare un ammontare pari alla costante {@link IMPORTO_TASSA}. 
 	 * 
 	 * @param g 	Il giocatore che si trova sulla tassa.
 	 * @param gioco L'istanza del gioco corrente.

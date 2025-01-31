@@ -29,7 +29,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocoService;
 
 /**
- * Implementazione della logica di gioco per il MonopoliUnivaq.
+ * Implementazione della logica di gioco generale per il MonopoliUnivaq.
  * 
  */
 public class GiocoImpl implements GiocoService {
@@ -57,7 +57,8 @@ public class GiocoImpl implements GiocoService {
 	 * caricarne una esistente; nel primo caso, viene chiesto quanti sono i
 	 * giocatori e quanti quelli virtuali, vengono ordinati in base a chi esegue il
 	 * lancio di dadi maggiore e viene creato il Tabellone di gioco in modo dinamico
-	 * in base al numero di giocatori.
+	 * in base al numero di giocatori. Viene anche verificato che i file necessari
+	 * siano completi. 
 	 * 
 	 * @param gioco	L'istanza del gioco corrente.
 	 */
@@ -133,7 +134,7 @@ public class GiocoImpl implements GiocoService {
 	 * Crea la lista dei giocatori coinvolti nella partita.
 	 * <p>
 	 * Questo metodo gestisce la creazione dei giocatori, sia umani che virtuali. 
-	 * I nomi dei giocatori virtuali vengono selezionati da una classe enum predefinita 
+	 * I nomi dei giocatori virtuali vengono selezionati da un file predefinito 
 	 * e ogni giocatore riceve una pedina unica.
 	 * </p>
 	 * <p>
@@ -212,7 +213,8 @@ public class GiocoImpl implements GiocoService {
 	 * Data una lista di giocatori, ognuno lancia 2 dadi, chi esegue il lancio
 	 * maggiore viene posizionato più in alto nella classifica. In caso di pareggio,
 	 * i giocatori alla pari devono ritirare i dadi fin quando non si può
-	 * determinare una classifica (il metodo viene richiamato in modo ricorsivo).
+	 * determinare una classifica parziale da rinserire nella classifica totale
+	 * (il metodo viene richiamato in modo ricorsivo).
 	 * 
 	 * @param lista Lista di giocatori da ordinare.
 	 * @return Lista di giocatori ordinata.
@@ -265,6 +267,8 @@ public class GiocoImpl implements GiocoService {
 	 * <p> 
 	 * All'inizio di ogni nuovo turno, viene selezionato il giocatore di turno, 
 	 * tramite il metodo "ordinaGiocatori" che lancerà i dadi e si sposterà sul tabellone.
+	 * Se la partita è stata caricata, il giocatore di turno è l'ultimo ad aver giocato
+	 * nel salvataggio. 
 	 * </p>
 	 * 
 	 * @param gioco	L'istanza del gioco corrente.
@@ -297,7 +301,7 @@ public class GiocoImpl implements GiocoService {
 	}
 
 	/**
-	 * Restituisce il nuovo giocatore di turno.
+	 * Restituisce il nuovo giocatore di turno in base all'ordine stabilito a inizio partita.
 	 * 
 	 * @param indice	L'indice del giocatore di tunrno.
 	 * @param gioco 	L'istanza del gioco corrente.
@@ -314,7 +318,7 @@ public class GiocoImpl implements GiocoService {
 	}
 
 	/**
-	 * Verifica se la partita può continuare.
+	 * Verifica se la partita può continuare in base al numero di giocatori.
 	 * 
 	 * @param gioco	L'istanza del gioco corrente.
 	 * @return True se la partita deve continuare (se ci sono più giocatori in
@@ -384,6 +388,7 @@ public class GiocoImpl implements GiocoService {
 		}
 
 		TerminaleSingleton.aggiornaLog(messaggio.toString());
+		TerminaleSingleton.longSleep();
 		TerminaleSingleton.svuotaLog();
 		System.out.println("\nVuoi iniziare una nuova partita?\n0: Sì \n1: No");
 
@@ -499,7 +504,7 @@ public class GiocoImpl implements GiocoService {
 
 	/**
 	 * Permette di caricare una partita da un file già esistente e continuarla da
-	 * dove è stata salvata.
+	 * dove è stata salvata; bisogna inserire il nome corretto del salvataggio. 
 	 * 
 	 * @return L'istanza del gioco che è stata caricata.
 	 */

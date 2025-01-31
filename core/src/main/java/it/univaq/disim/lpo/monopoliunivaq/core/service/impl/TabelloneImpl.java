@@ -67,6 +67,8 @@ public class TabelloneImpl {
 	 * La distribuzione delle caselle avviene in modo che il tabellone sia sempre di dimensioni 
 	 * appropriate, con una forma rettangolare per un numero pari di caselle, e con un numero 
 	 * appropriato di proprietà, stazioni e servizi per ogni giocatore.
+	 * In base al numero di giocatori, un set specifico di caselle viene ripetuto nel Tabellone,
+	 * così da incrementarne la dimensione. 
 	 * </p>
 	 * 
 	 * @param n 	Numero di giocatori.
@@ -159,11 +161,10 @@ public class TabelloneImpl {
 	}
 
 	/**
-	 * Metodo per la creazione delle proprietà.
+	 * Metodo per la creazione delle proprietà (tramite lambda-expression). 
 	 * 
 	 * @param <T> Il tipo generico che estende {@link CasellaProprieta}.
-	 * @param cP  Metodo per la creazione della proprietà (tramite
-	 *            lambda-expression).
+	 * @param cP  Implementazione del metodo in {@link CreaProprieta}
 	 * @return Proprietà creata.
 	 */
 	public <T extends CasellaProprieta> T creaProprieta(CreaProprieta<T> cP) {
@@ -221,13 +222,13 @@ public class TabelloneImpl {
 				}
 			}
 			String nome = listaCaselle.get(indice++).getNome();
-			tabArray[1][j] = centraTesto(nome, lunghezzaCella);
+			tabArray[1][j] = TerminaleSingleton.centraTesto(nome, lunghezzaCella);
 		}
 
 		// Allinea le pedine
 		for (int j = 0; j < colonne; j++) {
 			if (tabArray[0][j] != null)
-				tabArray[0][j] = centraTesto(tabArray[0][j], lunghezzaCella);
+				tabArray[0][j] = TerminaleSingleton.centraTesto(tabArray[0][j], lunghezzaCella);
 		}
 
 		// Lato destro (dall'alto verso il basso)
@@ -242,7 +243,7 @@ public class TabelloneImpl {
 				}
 			}
 			String nome = listaCaselle.get(indice++).getNome();
-			tabArray[i][colonne - 2] = centraTesto(nome, lunghezzaCella);
+			tabArray[i][colonne - 2] = TerminaleSingleton.centraTesto(nome, lunghezzaCella);
 		}
 
 		// Allinea le pedine
@@ -264,13 +265,13 @@ public class TabelloneImpl {
 				}
 			}
 			String nome = listaCaselle.get(indice++).getNome();
-			tabArray[righe - 2][j] = centraTesto(nome, lunghezzaCella);
+			tabArray[righe - 2][j] = TerminaleSingleton.centraTesto(nome, lunghezzaCella);
 		}
 
 		// Allinea le pedine
 		for (int j = 0; j < colonne; j++) {
 			if (tabArray[righe - 1][j] != null)
-				tabArray[righe - 1][j] = centraTesto(tabArray[righe - 1][j], lunghezzaCella);
+				tabArray[righe - 1][j] = TerminaleSingleton.centraTesto(tabArray[righe - 1][j], lunghezzaCella);
 		}
 
 		// Lato sinistro (dal basso verso l'alto)
@@ -285,7 +286,7 @@ public class TabelloneImpl {
 				}
 			}
 			String nome = listaCaselle.get(indice++).getNome();
-			tabArray[i][1] = centraTesto(nome, lunghezzaCella);
+			tabArray[i][1] = TerminaleSingleton.centraTesto(nome, lunghezzaCella);
 		}
 
 		// Allinea le pedine
@@ -343,41 +344,11 @@ public class TabelloneImpl {
 
 		return sb.toString();
 	}
-
-	/**
-	 * Funzione per rimuovere i codici ANSI (colori) dal testo.
-	 *
-	 * @param testo Il testo da cui rimuovere i codici ANSI.
-	 * @return Il testo senza codici ANSI.
-	 */
-	public static String rimuoviAnsi(String testo) {
-		return testo.replaceAll("\\e\\[[;\\d]*m", ""); // Rimuove i codici ANSI
-	}
-
-	/**
-	 * Funzione per centrare il testo in una cella.
-	 *
-	 * @param testo          Il testo da centrare.
-	 * @param lunghezzaCella La lunghezza totale della cella in cui centrare il
-	 *                       testo.
-	 * @return Il testo centrato all'interno della cella. Se il testo è più lungo
-	 *         della cella, viene tronco.
-	 */
-	public static String centraTesto(String testo, int lunghezzaCella) {
-		int lunghezzaTesto = rimuoviAnsi(testo).length(); // Calcola la lunghezza effettiva senza i codici ANSI
-
-		if (lunghezzaTesto >= lunghezzaCella) {
-			// Se il testo è più lungo della cella, lo tronchiamo
-			return rimuoviAnsi(testo).substring(0, lunghezzaCella - 1) + " ";
-		}
-		int spazi = (lunghezzaCella - lunghezzaTesto) / 2;
-		return " ".repeat(spazi) + testo + " ".repeat(spazi + (lunghezzaCella - lunghezzaTesto) % 2);
-	}
 	
 	// Dado
 
 	/**
-	* Questo metodo lancia un dado.
+	* Questo metodo lancia un dado, restituendo un numero casuale da 1 a 6. 
 	* 
 	* @return Il valore del dado.
 	*/

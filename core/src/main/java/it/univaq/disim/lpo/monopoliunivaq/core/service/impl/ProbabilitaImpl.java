@@ -41,7 +41,7 @@ public class ProbabilitaImpl implements CasellaService<Probabilita>{
 	}
 
 	/**
-	 * Pesca casualmente una carta dal mazzo delle Probabilità e la esegue.
+	 * Pesca casualmente una carta dal mazzo delle Probabilità (la Enum {@link ListaProbabilita}) e la esegue.
 	 * 
 	 * @param pro	L'istanza della classe.
 	 * @param g 	Il giocatore che pesca la carta Probabilità.

@@ -30,11 +30,11 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di decidere cosa fare dopo
-	 * aver lanciato i dadi
+	 * aver lanciato i dadi e aver interagito con le caselle. 
 	 * <p>
 	 * Il giocatore virtuale può scegliere di costruire case su proprietà se: 
 	 * 1. Possiede tutte le proprietà di una terzina 
-	 * 2. Non ha raggiunto il numero massimo di case su nessuna delle sue proprietà.
+	 * 2. Ha abbastanza soldi in più rispetto al costo della casa. 
 	 * </p>
 	 * <p>
 	 * Se il giocatore virtuale non possiede tutte le proprietà di una terzina o non
@@ -80,6 +80,15 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	 * Questo metodo permette ad un giocatore virtuale di vendere delle proprietà 
 	 * nel caso in cui non si hanno abbastanza soldi per pagare, se non si dispone 
 	 * di alcuna proprietà si va in bancarotta.
+	 * Vengono vendute prima le proprietà meno utili cercando di limitare le perdite, l'ordine di vendita è:
+	 * - Servizi;
+	 * - Stazioni;
+	 * - Proprietà singole o doppie;
+	 * - Case da Proprietà con 1 casa;
+	 * - Case da Proprietà con 2 casa;
+	 * - Case da Proprietà con 3 casa;
+	 * - Case da Proprietà con 4 casa;
+	 * - Proprietà con 0 case, perdendo quindi la terzina. 
 	 * 
 	 * @param g		Il giocatore virtuale che vende le proprietà.
 	 * @param costo	L'importo che deve pagare.
@@ -94,7 +103,7 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 		while (!controlloSoldi(g, costo)) {
 
 			if (g.getMyCaselle().isEmpty()) {
-				throw new NoProprietaException(String.format("\n%s non hai proprietà da vendere!", g.getNome()));
+				throw new NoProprietaException(String.format("\n%s non ha proprietà da vendere!", g.getNome()));
 
 				// Vendi servizi
 			} else if (!getMyServizi(g).isEmpty()) {
@@ -181,6 +190,9 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 	/**
 	 * Permette ad un giocatore virtuale di proporre uno scambio cosi da 
 	 * completare una terzina.
+	 * Il virtuale ricerca alcune delle proprietà mancanti per completare delle terzine 
+	 * da altri giocatori; se conviene , propone lo scambio al giocatore che possiede
+	 * la proprietà d'interesse offrendo un prezzo appetibile. 
 	 * 
 	 * @param g		Il giocatore che propone lo scambio.
 	 * @param gioco	L'istanza del gioco corrente.
@@ -205,7 +217,7 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 		nuovaListaGiocatori.addAll(gioco.getGiocatori());
 		nuovaListaGiocatori.remove(g);
 		for (Giocatore gScambio : nuovaListaGiocatori) {
-			// Estrai il colore dalle proprietà del giocatore, senza usare getValEnum()
+			// Estrai il colore dalle proprietà del giocatore
 		    List<String> coloriProp = getMyProprieta(gScambio).stream()
 		            .map(Proprieta::getColore)  // Usa getColore() direttamente
 		            .collect(Collectors.toList());
@@ -243,7 +255,8 @@ public class VirtualeImpl extends GiocatoreAbstractImpl {
 
 	/**
 	 * Questo metodo permette ad un giocatore virtuale di rispondere ad uno scambio che
-	 * gli è stato proposto da un altro giocatore.
+	 * gli è stato proposto da un altro giocatore, valutando se conviene in termini di
+	 * valore delle proprietà e soldi coinvolti. 
 	 * 
 	 * @param s	Lo scambio a cui rispondere.
 	 */

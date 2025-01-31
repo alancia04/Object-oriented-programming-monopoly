@@ -64,7 +64,7 @@ public class TerminaleSingleton {
 	}
 	
 	/**
-	 * Permette di aspettare che l'utente prema invio.
+	 * Permette di aspettare che l'utente prema INVIO.
 	 * 
 	 */
 	public static void enter() {
@@ -108,6 +108,7 @@ public class TerminaleSingleton {
 
 	/**
 	 * Permette di far scegliere all'utente cosa fare tramite un menù a tendina.
+	 * In base ad una serie di possibilità definite in lista, si deve scegliere un numero corrispondente. 
 	 * 
 	 * @param <T>   Il tipo degli elementi nella lista.
 	 * @param lista	La lista delle possibili scelte.
@@ -144,7 +145,7 @@ public class TerminaleSingleton {
 	}
 
 	/**
-	 * Legge il file di log della partita in corso.
+	 * Legge il file di log della partita in corso e lo dà in output. 
 	 * 
 	 * @param log Il log da leggere.
 	 */
@@ -162,12 +163,12 @@ public class TerminaleSingleton {
 			System.out.println("Errore nella lettura del log. ");
 			TerminaleSingleton.longSleep();
 		}
-		System.out.println("\n " + "% ".repeat(50));
+		System.out.println("\n " + "% ".repeat(70));
 		System.out.println("Fine del log");
 	}
 
 	/**
-	 * Svuota il file di log quando viene iniziata una nuova partita.
+	 * Svuota il file di log.
 	 * 
 	 */
 	public static void svuotaLog() {
@@ -181,8 +182,7 @@ public class TerminaleSingleton {
 	}
 	
 	/**
-	 * permette di attendere tra un output e un altro sul terminale
-	 * un tempo corto.
+	 * Permette di dare una pausa tra i vari output su console per un periodo breve. 
 	 * 
 	 */
 	public static void shortSleep() {
@@ -194,8 +194,7 @@ public class TerminaleSingleton {
 	}
 	
 	/**
-	 * permette di attendere tra un output e un altro sul terminale
-	 * un tempo lungo.
+	 * Permette di dare una pausa tra i vari output su console per un periodo lungo. 
 	 * 
 	 */
 	public static void longSleep() {
@@ -212,6 +211,36 @@ public class TerminaleSingleton {
 	public static void aCapo() {
 		AnsiConsole.out().print("\033[H\033[2J");
 		AnsiConsole.out().flush();
+	}
+	
+	/**
+	 * Funzione per rimuovere i codici ANSI (colori) dal testo.
+	 *
+	 * @param testo Il testo da cui rimuovere i codici ANSI.
+	 * @return Il testo senza codici ANSI.
+	 */
+	public static String rimuoviAnsi(String testo) {
+		return testo.replaceAll("\\e\\[[;\\d]*m", ""); // Rimuove i codici ANSI
+	}
+
+	/**
+	 * Funzione per centrare il testo in uno spazio pari a lunghezzaCella. 
+	 *
+	 * @param testo          Il testo da centrare.
+	 * @param lunghezzaCella La lunghezza totale della cella in cui centrare il
+	 *                       testo.
+	 * @return Il testo centrato all'interno della cella. Se il testo è più lungo
+	 *         della cella, viene tronco.
+	 */
+	public static String centraTesto(String testo, int lunghezzaCella) {
+		int lunghezzaTesto = rimuoviAnsi(testo).length(); // Calcola la lunghezza effettiva senza i codici ANSI
+
+		if (lunghezzaTesto >= lunghezzaCella) {
+			// Se il testo è più lungo della cella, lo tronchiamo
+			return rimuoviAnsi(testo).substring(0, lunghezzaCella - 1) + " ";
+		}
+		int spazi = (lunghezzaCella - lunghezzaTesto) / 2;
+		return " ".repeat(spazi) + testo + " ".repeat(spazi + (lunghezzaCella - lunghezzaTesto) % 2);
 	}
 	
 }

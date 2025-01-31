@@ -40,7 +40,7 @@ public class ImprevistoImpl implements CasellaService<Imprevisto> {
 	}
 
 	/**
-	 * Pesca una carta casuale dal mazzo degli Imprevisto e la esegue.
+	 * Pesca una carta casuale dal mazzo degli Imprevisti (la Enum {@link ListaImprevisti}) e la esegue.
 	 * 
 	 * @param imp 	L'istanza della classe.
 	 * @param g     Il giocatore che pesca la carta Imprevisto.

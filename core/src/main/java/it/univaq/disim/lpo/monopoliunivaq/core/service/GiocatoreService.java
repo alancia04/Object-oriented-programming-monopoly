@@ -99,9 +99,9 @@ public interface GiocatoreService {
 	public boolean controlloSoldi(Giocatore g, int costo);
 	
 	/**
-	 * Restituisce la lista delle proprieta possedute dal giocatore.
+	 * Restituisce la lista delle proprietà possedute dal giocatore.
 	 * 
-	 * @param g Il giocatore del quale si vuole la lista delle proprieta
+	 * @param g Il giocatore del quale si vuole la lista delle proprietà
 	 * @return 	La lista ordinata delle proprietà possedute dal giocatore.
 	 */
 	public List<Proprieta> getMyProprieta (Giocatore g);
@@ -155,7 +155,7 @@ public interface GiocatoreService {
 	 * giocatore aggiungendola alla sua lista di proprietà e rendendola non più
 	 * acquistabile.
 	 * 
-	 * @param g	        Il giocatore che ha acquistato la proprieta.
+	 * @param g	        Il giocatore che ha acquistato la proprietà.
 	 * @param proprietà	La proprietà che è stata acquistata.
 	 * @param gioco 	L'istanza del gioco corrente.
 	 * @param <T>   Il tipo generico che estende {@link CasellaProprieta}.
@@ -164,7 +164,7 @@ public interface GiocatoreService {
 	
 	/**
 	 * Questo metodo verifica il tipo della casella, poi aggiunge o rimuove la
-	 * proprieta dalla lista del giocatore a seconda se aggiungi sia true (aggiunge)
+	 * proprietà dalla lista del giocatore a seconda se aggiungi sia true (aggiunge)
 	 * oppure false (rimuove).
 	 * 
 	 * @param g			Il giocatore al quale va aggiunta/rimossa la proprietà.

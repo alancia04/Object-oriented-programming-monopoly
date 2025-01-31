@@ -18,7 +18,10 @@ public class PrigioneImpl implements CasellaService<Prigione>{
 
 	/**
 	 * Gestisce le azioni che devono essere eseguite quando un giocatore si trova sulla casella "Prigione".
-	 * Verifica se il giocatore è già in prigione e se può uscire.
+	 * Verifica se il giocatore è già in prigione e se può uscire; il giocatore rimane fermo
+	 * in prigione per 3 turni, al termine dei quali deve pagare una somma per poter uscire;
+	 * quando arriva il suo turno, può comunque lanciare i dadi, e se risulta in un
+	 * lancio doppio, può uscire immediatamente di prigione senza pagare nulla. 
 	 * 
 	 * @param pri	L'istanza della classe.
 	 * @param g 	Il giocatore che si trova sulla casella "Prigione".

@@ -14,7 +14,7 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 public class StazioneImpl extends CasellaProprietaAbstractImpl<Stazione> implements CasellaProprietaService {
 
 	/**
-	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore
+	 * Aggiorna il prezzo di pagamento per tutte le stazioni possedute dal giocatore. 
 	 * Il prezzo base aumenta di 50 per ogni stazione aggiuntivo oltre la prima.
 	 * 
 	 * @param g        Il giocatore che possiede le stazioni.

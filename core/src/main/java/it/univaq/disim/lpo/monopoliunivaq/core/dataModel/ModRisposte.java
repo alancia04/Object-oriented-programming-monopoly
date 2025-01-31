@@ -1,7 +1,7 @@
 package it.univaq.disim.lpo.monopoliunivaq.core.datamodel;
 
 /**
- * Lista delle modalità di risposta nel gioco MonopoliUnivaq.
+ * Lista delle modalità di risposta negli scambi. 
  */
 public enum ModRisposte {
 	

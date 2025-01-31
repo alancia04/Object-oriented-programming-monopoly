@@ -14,8 +14,8 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.GiocatoreService;
 public class ServizioImpl extends CasellaProprietaAbstractImpl<Servizio> implements CasellaProprietaService {
 
 	/**
-	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore
-	 * Il prezzo base aumenta di 10 per ogni servizio aggiuntivo oltre il primo.
+	 * Aggiorna il prezzo di pagamento per tutti i servizi posseduti dal giocatore. 
+	 * Il moltiplicatore aumenta di 10 per ogni servizio aggiuntivo oltre il primo.
 	 * 
 	 * @param g        Il giocatore che possiede i servizi.
 	 * @param servizio Un esempio di servizio per ottenere il prezzo aggiornato.

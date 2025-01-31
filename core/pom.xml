@@ -4,20 +4,12 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>it.univaq.disim.lpo.monopoliunivaq</groupId>
 	<artifactId>monopoliunivaq-DALTrio</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<properties>
 		<maven.compiler.release>17</maven.compiler.release>
-		<skipTests>true</skipTests>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
-			<dependency>
-				<groupId>org.junit</groupId>
-				<artifactId>junit-bom</artifactId>
-				<version>5.10.2</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
 			<!-- Libreria RNG -->
 			<dependency>
 				<groupId>org.apache.commons</groupId>
@@ -43,11 +35,6 @@
 	</dependencyManagement>
 
 	<dependencies>
-		<dependency>
-			<groupId>org.junit.jupiter</groupId>
-			<artifactId>junit-jupiter</artifactId>
-			<scope>test</scope>
-		</dependency>
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-rng-simple</artifactId>
@@ -75,15 +62,6 @@
 				<version>3.0.0</version>
 				<configuration>
 					<mainClass>it.univaq.disim.lpo.monopoliunivaq.core.Runner</mainClass>
-				</configuration>
-			</plugin>
-			<!-- Includere il plugin di test -->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.2.5</version>
-				<configuration>
-					<skipTests>${skipTests}</skipTests>
 				</configuration>
 			</plugin>
 			<!-- Genera la documentazione Javadoc-->
@@ -127,12 +105,6 @@
 					<show>public</show>
 					<outputDirectory>${project.build.directory}/javadoc</outputDirectory>
 				</configuration>
-			</plugin>
-			<!-- Plugin per la generazione dei report di test -->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-report-plugin</artifactId>
-				<version>3.0.0-M8</version>
 			</plugin>
 			<!-- Plugin per generare report informativi sul progetto -->
 			<plugin>

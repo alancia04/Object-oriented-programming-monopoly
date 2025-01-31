@@ -2,7 +2,7 @@ package it.univaq.disim.lpo.monopoliunivaq.core.service;
 
 /**
  * Eccezione lanciata quando una proprietà è già completa 
- * e si cerca di aumentarla.
+ * e si cerca di costruire altre case. 
  * <p>
  * Questa eccezione viene lanciata quando un giocatore cerca di  
  * aumentare il numero di case in una proprietà che ha già raggiunto

@@ -24,8 +24,15 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.SoldiInsufficientiExcepti
 public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements CasellaService<T> {
 	
 	/**
-     * Esegue l'azione principale della casella, che si attiva appena un
+     * Esegue l'azione principale della {@link CasellaProprieta}, che si attiva appena un
      * giocatore la raggiunge.
+     * <p>
+     * Se la proprietà è libera, il giocatore può acquistarla, se è già in possesso
+     * di qualcuno, il giocatore che ci è finito sopra deve pagare l'affitto
+     * corrispondente al giocatore che la possiede.
+     * Se la casella raggiunta è un {@link Servizio}, il giocatore deve lanciare un dado: l'affitto
+     * sarà pari al risultato del lancio x il moltiplicatore del servizio specifico. 
+     * </p>
      * 
      * @param casella La casella sulla quale il giocatore si è fermato.
      * @param g       Il giocatore che è arrivato sulla casella.
@@ -112,11 +119,8 @@ public abstract class CasellaProprietaAbstractImpl<T extends Casella> implements
 	}
 
 	/**
-	 * Restituisce il tipo di casella Proprietà in base al nome della casella.
+	 * Restituisce il tipo di casella Proprietà in base alla classe della casella.
 	 * <p>
-	 * Questo metodo controlla se il nome corrisponde a una stazione, servizio o
-	 * proprietà.
-	 * </p>
 	 * 
 	 * @param cp  Una casella proprietà.
 	 * @param <E> Il tipo generico che estende {@link CasellaProprieta}.

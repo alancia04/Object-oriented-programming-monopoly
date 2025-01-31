@@ -13,21 +13,21 @@ import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaService;
 import it.univaq.disim.lpo.monopoliunivaq.core.service.CasellaProprietaService;
 
 /**
- * Factory per la creazione di servizi per le caselle di gioco.
+ * Factory per la creazione delle implementazioni delle caselle in base al loro tipo. 
  * 
  */
 public class CasellaServiceFactory {
 	
 	/**
-	 * Restituisce il servizio specifico associato a una casella.
+	 * Restituisce l'implementazione del servizio specifico associato a una {@link CasellaAzione}.
      * <p>
      * Questo metodo determina il tipo di casella fornito come parametro e restituisce 
      * l'implementazione concreta del servizio corrispondente.
      * </p>
      * 
 	 * @param <T> Il tipo generico che estende {@link Casella}.
-	 * @param c	  Una casella azione.
-	 * @return Ritorna il tipo di una casella (Via, Imprevisto, Probabilità, Tassa o Prigione).
+	 * @param c	  La classe di una casella azione.
+	 * @return Ritorna l'implementazione di una casella (Via, Imprevisto, Probabilità, Tassa o Prigione).
 	 */
 	public static <T extends Casella> CasellaService<? extends Casella> getCasellaService(Class<T> c) {
 		if(c == Via.class)
@@ -44,15 +44,15 @@ public class CasellaServiceFactory {
 	}
 	
 	/**
-	 * Restituisce il servizio specifico associato a una casella proprietà.
+	 * Restituisce l'implementazione del servizio specifico associato a una {@link CasellaProprieta}.
 	 * <p>
      * Questo metodo determina il tipo di casella proprietà (Proprietà, Stazione, o Servizio) 
      * e ne restituisce l'implementazione corrispondente.
      * </p>
      * 
 	 * @param <T> Il tipo generico della casella, che estende {@link Casella}.
-	 * @param c   Una casella proprietà.
-	 * @return Ritorna il tipo di una casella (Proprietà, Stazione o Servizio).
+	 * @param c   La classe di una casella proprietà.
+	 * @return Ritorna l'implementazione di una casella (Proprietà, Stazione o Servizio).
 	 */
 	public static <T extends Casella> CasellaProprietaService getCasellaProprietaService(Class<T> c) {
 		if(c == Proprieta.class)

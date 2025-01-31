@@ -180,7 +180,7 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 	}
 
 	/**
-	 * Permette di concludere lo scambio tra 2 giocatori.
+	 * Permette di concludere lo scambio tra 2 giocatori in base alle variabili dell'oggetto Scambio. 
 	 * 
 	 * @param s	Lo scambio da concludere.
 	 */
@@ -262,9 +262,9 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 
 		// Aggiorna la posizione del giocatore
 		g.setPosizione((g.getPosizione() + dado1 + dado2) % gioco.getTabellone().getCorrispondenza().size());
-		gioco.getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
-		TerminaleSingleton.aggiornaLog(tip.stampaTabellone(gioco));
+		System.out.println(tip.stampaTabellone(gioco));
 		TerminaleSingleton.longSleep();
+		gioco.getTabellone().getVia().setPosizioneArrivo(g.getPosizione());
 		// Verifica se il giocatore ha passato il Via
 		if (g.getPosizione() != 0) {
 			ViaImpl vi = new ViaImpl();
@@ -388,12 +388,12 @@ public abstract class GiocatoreAbstractImpl implements GiocatoreService {
 
 	/**
 	 * Questo metodo permette ad un giocatore di pagare, ma se non ha abbastanza
-	 * soldi deve vendere delle proprietà (se disdire == true, puoi rinunciare a
-	 * pagare).
+	 * soldi deve vendere delle proprietà fino a quando non avrà abbastanza soldi;
+	 * se disdire == true, può rinunciare a pagare invece di vendere delle proprietà.
 	 * 
 	 * @param g			Il giocatore che deve pagare.
 	 * @param costo		Importo da pagare.
-	 * @param disdire	True permette al giocatore di rinunciare a pagare.
+	 * @param disdire	se True permette al giocatore di rinunciare a pagare.
 	 * @param gioco		L'istanza del gioco corrente.
 	 * @throws SoldiInsufficientiException	Se il giocatore non possiede abbastanza soldi.
 	 */

@@ -45,7 +45,9 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	}
 
 	/**
-	 * Aggiorna il prezzo di pagamento per tutte le proprietà possedute.
+	 * Aggiorna il prezzo di pagamento per le proprietà dello stesso colore di p:
+	 * se il giocatore possiede tutta la terzina i prezzi vengono incrementati di 20 unità,
+	 * altrimenti tornano all'affitto base. 
 	 * 
 	 * @param g Il gioctore che possiede la proprietà.
 	 * @param p La proprietà di riferimento per il colore.
@@ -122,7 +124,8 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 	 * Costruisce una casa su una delle proprietà del giocatore.
 	 * <p>
 	 * Il metodo consente al giocatore di costruire una casa su una delle
-	 * proprietà che fa parte di un gruppo di proprietà (terzina).
+	 * proprietà che fa parte di un gruppo di proprietà (terzina), per un massimo di 
+	 * 4 case su ogni proprietà.
 	 * </p>
 	 * <p>
 	 * Il giocatore deve possedere la proprietà e avere il numero
@@ -154,7 +157,7 @@ public class ProprietaImpl extends CasellaProprietaAbstractImpl<Proprieta> imple
 			scelta.add(Colorato.BIANCO + "INDIETRO" + Colorato.RESET);
 
 			if (!g.getIsVirtuale()) {
-				System.out.println("Su quale proprietà vuoi costruire una casa?");
+				System.out.println(String.format("Su quale proprietà vuoi costruire una casa? (Hai %d$)", g.getPortafoglio()));
 				n = TerminaleSingleton.inputMultiplo(scelta);
 				// Torna indietro
 				if (n == scelta.size() - 1) {

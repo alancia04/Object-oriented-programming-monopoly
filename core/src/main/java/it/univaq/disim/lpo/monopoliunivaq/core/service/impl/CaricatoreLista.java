@@ -198,9 +198,10 @@ public abstract class CaricatoreLista {
 	 * Verifica che i file di configurazione contengano un numero sufficiente di
 	 * righe per la partita corrente.
 	 * 
-	 * @param n Numero di proprietà richieste.
+	 * @param n Numero di giocatori totali.
 	 * @param v Numero di giocatori virtuali richiesti.
-	 * @throws FileErratoException Se un file non contiene abbastanza righe.
+	 * @throws FileErratoException Se un file non contiene abbastanza entrate.
+	 * @throws IOException 
 	 */
 	public static void testFile(int n, int v) throws FileErratoException {
 		String riga;
@@ -217,17 +218,21 @@ public abstract class CaricatoreLista {
 		for (String entry : map.keySet()) {
 			int numeroRighe = 0;
 
-			try (InputStream inputStream = classLoader.getResourceAsStream(entry);
-					BufferedReader br = new BufferedReader(new InputStreamReader(inputStream))) {
-				while ((riga = br.readLine()) != null) {
-					riga = riga.trim();
-					// Ignora righe vuote e quelle che terminano con '*'
-					if (!riga.isEmpty() && !riga.endsWith("*"))
-						numeroRighe++;
-				}
+			try (InputStream inputStream = classLoader.getResourceAsStream(entry)) {
+			    if (inputStream == null) {
+			        throw new FileErratoException("File non trovato!");
+			    }
+			    try (BufferedReader br = new BufferedReader(new InputStreamReader(inputStream))) {
+			    	while ((riga = br.readLine()) != null) {
+			    		riga = riga.trim();
+			    		// Ignora righe vuote e quelle che terminano con '*'
+			    		if (!riga.isEmpty() && !riga.endsWith("*"))
+			    			numeroRighe++;
+			    	}
+			    }
 			} catch (IOException e) {
-				System.out.println(" ! Errore nel caricamento dei file ! ");
-			}
+		    	System.out.println(" ! Errore nel caricamento dei file ! ");
+		    }
 
 			if(numeroRighe < map.get(entry))
 				throw new FileErratoException(String.format("\nIl file %s non ha abbastanza entrate per la partita corrente. \nEntrate mancanti: %d", entry, map.get(entry)-numeroRighe));
